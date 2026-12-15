@@ -1,0 +1,729 @@
+{
+  "sources": [
+    {
+      "alias": "PROJECT",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_Staged_Agent_Prompt.md",
+      "bytes": 68286,
+      "sha256": "8ba93b1741afb84f3b9b03e0933ba9a0a50cc1cb6dec39ff2f9aad37e6a103ed",
+      "observed_bytes": 68286,
+      "observed_sha256": "8ba93b1741afb84f3b9b03e0933ba9a0a50cc1cb6dec39ff2f9aad37e6a103ed",
+      "match": true
+    },
+    {
+      "alias": "PROJECT",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/bikhod/6_hybrid_data_generation_strategy.md",
+      "bytes": 9193,
+      "sha256": "bee79d7c4d12bbf9bd84d8402b530cdb40f3ce8ee6e0a668e9808d7c4d31d3d3",
+      "observed_bytes": 9193,
+      "observed_sha256": "bee79d7c4d12bbf9bd84d8402b530cdb40f3ce8ee6e0a668e9808d7c4d31d3d3",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/DINOv3_ExPLoRA_4DSTEM_Staged_Agent_Prompt.md",
+      "bytes": 59318,
+      "sha256": "412991e153e477ab53f5641fdc3cac420a76f642799b1ab0017b2fcdeb30e40e",
+      "observed_bytes": 59318,
+      "observed_sha256": "412991e153e477ab53f5641fdc3cac420a76f642799b1ab0017b2fcdeb30e40e",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/notebooks/DINOv3_ExPLoRA_4DSTEM.ipynb",
+      "bytes": 15417,
+      "sha256": "4d3512f4a475a32d88f827af009c9da1a43c30988ddeb9c8c68d8d74f3201248",
+      "observed_bytes": 15417,
+      "observed_sha256": "4d3512f4a475a32d88f827af009c9da1a43c30988ddeb9c8c68d8d74f3201248",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/configs/explora_vits16_poisson.yaml",
+      "bytes": 17910,
+      "sha256": "b6e4604f7971c56c853d5774ccb9ede303a7322698ea922e66315cf88ebbc388",
+      "observed_bytes": 17910,
+      "observed_sha256": "b6e4604f7971c56c853d5774ccb9ede303a7322698ea922e66315cf88ebbc388",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/pyproject.toml",
+      "bytes": 1905,
+      "sha256": "979b4f906ce1c513d58a4423bf77c5cca88f7d4f1422792b3a407daf9cbfff32",
+      "observed_bytes": 1905,
+      "observed_sha256": "979b4f906ce1c513d58a4423bf77c5cca88f7d4f1422792b3a407daf9cbfff32",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/uv.lock",
+      "bytes": 149480,
+      "sha256": "e3f0a854b58284ad47caffb9c92f73afdef101c5e67d3b9e2684633f31fd0b5f",
+      "observed_bytes": 149480,
+      "observed_sha256": "e3f0a854b58284ad47caffb9c92f73afdef101c5e67d3b9e2684633f31fd0b5f",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/setup_DINOexplora_env.sh",
+      "bytes": 3871,
+      "sha256": "b1c23d0261481b2013588ac4212a225a049cbdfe6c9af83d1c059ac0bbeab606",
+      "observed_bytes": 3871,
+      "observed_sha256": "b1c23d0261481b2013588ac4212a225a049cbdfe6c9af83d1c059ac0bbeab606",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/run_moderate_gpu.sh",
+      "bytes": 2094,
+      "sha256": "ed0393aeacbff8131f8d4b9f1c50fb02d72f9f20dfa78f9a8b77a599d96588d3",
+      "observed_bytes": 2094,
+      "observed_sha256": "ed0393aeacbff8131f8d4b9f1c50fb02d72f9f20dfa78f9a8b77a599d96588d3",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/outputs/runs/moderate-01/candidates.csv",
+      "bytes": 381,
+      "sha256": "47d9e9eabf70f3eb60924f7a1e308340fa17800fb483c6eab3787b288e71b897",
+      "observed_bytes": 381,
+      "observed_sha256": "47d9e9eabf70f3eb60924f7a1e308340fa17800fb483c6eab3787b288e71b897",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/outputs/runs/moderate-01/run_plan.json",
+      "bytes": 12098,
+      "sha256": "e3cd4fbf3b5571e1333945629d1e6877ce04a258e7d7337bcf5a2b9fd3c4e798",
+      "observed_bytes": 12098,
+      "observed_sha256": "e3cd4fbf3b5571e1333945629d1e6877ce04a258e7d7337bcf5a2b9fd3c4e798",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/backbone.py",
+      "bytes": 15134,
+      "sha256": "0d9445f81d002ce2c87de6a4fee54df70729677d28ba2380fb65f890c1a64a86",
+      "observed_bytes": 15134,
+      "observed_sha256": "0d9445f81d002ce2c87de6a4fee54df70729677d28ba2380fb65f890c1a64a86",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/lora.py",
+      "bytes": 13395,
+      "sha256": "17d84a71c67e6929339c9ce00a724fe7134ca19fa8d7ad840246d7ad9869fa5c",
+      "observed_bytes": 13395,
+      "observed_sha256": "17d84a71c67e6929339c9ce00a724fe7134ca19fa8d7ad840246d7ad9869fa5c",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/ssl.py",
+      "bytes": 32662,
+      "sha256": "a04fe914581a01461bbae364b53b01e55c6a1f072f970532cdfa4b59ebf1695a",
+      "observed_bytes": 32662,
+      "observed_sha256": "a04fe914581a01461bbae364b53b01e55c6a1f072f970532cdfa4b59ebf1695a",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/poisson.py",
+      "bytes": 27348,
+      "sha256": "b2e21a14e2ec1a4276f9763a7d8a2e3bc887145ad8c4a174f76457a12ad66314",
+      "observed_bytes": 27348,
+      "observed_sha256": "b2e21a14e2ec1a4276f9763a7d8a2e3bc887145ad8c4a174f76457a12ad66314",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/quartet.py",
+      "bytes": 12532,
+      "sha256": "3257a1f593bd9058c629f9486e561abf41fcfcb4075545516d0941559dcb739e",
+      "observed_bytes": 12532,
+      "observed_sha256": "3257a1f593bd9058c629f9486e561abf41fcfcb4075545516d0941559dcb739e",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/a7.py",
+      "bytes": 5028,
+      "sha256": "3c4c4b9d0b29825b1aeacfa8ce88797a511216cf90b1587377f0bf0a69103d18",
+      "observed_bytes": 5028,
+      "observed_sha256": "3c4c4b9d0b29825b1aeacfa8ce88797a511216cf90b1587377f0bf0a69103d18",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/probe.py",
+      "bytes": 20940,
+      "sha256": "729145d4fd8e74998a01c68925308fce7e424ba621f03c41b08ef8f2d3ee2247",
+      "observed_bytes": 20940,
+      "observed_sha256": "729145d4fd8e74998a01c68925308fce7e424ba621f03c41b08ef8f2d3ee2247",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/probe_targets.py",
+      "bytes": 8396,
+      "sha256": "7880fbb5cbba795bb8e19f1608bdb726e2f536cb52c8768593c0583a7c74746c",
+      "observed_bytes": 8396,
+      "observed_sha256": "7880fbb5cbba795bb8e19f1608bdb726e2f536cb52c8768593c0583a7c74746c",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/detection.py",
+      "bytes": 9025,
+      "sha256": "8fe4bda6281e787c81aa05fc88a0bebe406436ad9453a16942199fc6c14da75c",
+      "observed_bytes": 9025,
+      "observed_sha256": "8fe4bda6281e787c81aa05fc88a0bebe406436ad9453a16942199fc6c14da75c",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/cycles.py",
+      "bytes": 26812,
+      "sha256": "5e1e4a60e5014eb9664437a8ee038a02afc3299fee672fbc043d0487a4b04436",
+      "observed_bytes": 26812,
+      "observed_sha256": "5e1e4a60e5014eb9664437a8ee038a02afc3299fee672fbc043d0487a4b04436",
+      "match": true
+    },
+    {
+      "alias": "PREV",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/src/explora4d/saved_run.py",
+      "bytes": 22163,
+      "sha256": "aa2bef361736211d75195482b248cbed0c3cdf0a6a82b5049d46977ddee8da16",
+      "observed_bytes": 22163,
+      "observed_sha256": "aa2bef361736211d75195482b248cbed0c3cdf0a6a82b5049d46977ddee8da16",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/abTEM_simulation.py",
+      "bytes": 71448,
+      "sha256": "77eb20162d6673dc25c294e618b879c56518d6b594576e34f765b6d0bf208414",
+      "observed_bytes": 71448,
+      "observed_sha256": "77eb20162d6673dc25c294e618b879c56518d6b594576e34f765b6d0bf208414",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/training_utils.py",
+      "bytes": 23313,
+      "sha256": "c913b9b30c241f75f5fa602322c4b22902edc3fe80fb3d664a8cf077eedd1054",
+      "observed_bytes": 23313,
+      "observed_sha256": "c913b9b30c241f75f5fa602322c4b22902edc3fe80fb3d664a8cf077eedd1054",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/partial_thermal.py",
+      "bytes": 24363,
+      "sha256": "801e4bdf7ad92d404665e10023f9d36c6a79c4b37db9a540c7a141a19588a1c6",
+      "observed_bytes": 24363,
+      "observed_sha256": "801e4bdf7ad92d404665e10023f9d36c6a79c4b37db9a540c7a141a19588a1c6",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/thermal_robustness.py",
+      "bytes": 72674,
+      "sha256": "37e52d672aadab5206bd84cfd7255183d94a16c1715e893e5b074951d97fef53",
+      "observed_bytes": 72674,
+      "observed_sha256": "37e52d672aadab5206bd84cfd7255183d94a16c1715e893e5b074951d97fef53",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/robustness_noise.py",
+      "bytes": 28436,
+      "sha256": "0bf81a81d7f209c54efda6c9dd2fa0ff1144df85d0d92e301fb83257e9e91072",
+      "observed_bytes": 28436,
+      "observed_sha256": "0bf81a81d7f209c54efda6c9dd2fa0ff1144df85d0d92e301fb83257e9e91072",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/run_abtem.sbatch",
+      "bytes": 4216,
+      "sha256": "3633a46bd02336f22d752db2c64d9d9d5267f7a5de8274cf9252229931a705a1",
+      "observed_bytes": 4216,
+      "observed_sha256": "3633a46bd02336f22d752db2c64d9d9d5267f7a5de8274cf9252229931a705a1",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/notebooks/5_poisson_noise.ipynb",
+      "bytes": 60645852,
+      "sha256": "a975b99ba68f78cd8296771a9d20f79744fcc68982184c3992adbe64ef29b7dd",
+      "observed_bytes": 60645852,
+      "observed_sha256": "a975b99ba68f78cd8296771a9d20f79744fcc68982184c3992adbe64ef29b7dd",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pyproject.toml",
+      "bytes": 1075,
+      "sha256": "71d317f239b99c1ac8697313511f3c50880e5475c34ce1a348f6aca3413f139c",
+      "observed_bytes": 1075,
+      "observed_sha256": "71d317f239b99c1ac8697313511f3c50880e5475c34ce1a348f6aca3413f139c",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/uv.lock",
+      "bytes": 89492,
+      "sha256": "3d9e3a545c96a2eb3278b875985ec007253ab903cd8a67820373b42529c0613c",
+      "observed_bytes": 89492,
+      "observed_sha256": "3d9e3a545c96a2eb3278b875985ec007253ab903cd8a67820373b42529c0613c",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/setup_4DMAKE_abTEM_env.sh",
+      "bytes": 2079,
+      "sha256": "b95c54dbd52959d23422c1ee4ecdd929444bcb8645104f21fa762a2212cea24b",
+      "observed_bytes": 2079,
+      "observed_sha256": "b95c54dbd52959d23422c1ee4ecdd929444bcb8645104f21fa762a2212cea24b",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt",
+      "bytes": 777,
+      "sha256": "08560a6c6199191ff33dddf8812d610afca63c3fcca7f82ffb379b81e863b55c",
+      "observed_bytes": 777,
+      "observed_sha256": "08560a6c6199191ff33dddf8812d610afca63c3fcca7f82ffb379b81e863b55c",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/conditions/baseline.json",
+      "bytes": 181,
+      "sha256": "9426d2d72640a36f634f1e4e6f45057008340721110f88d35c04d0ee710b494f",
+      "observed_bytes": 181,
+      "observed_sha256": "9426d2d72640a36f634f1e4e6f45057008340721110f88d35c04d0ee710b494f",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/conditions/defocus_p_B.json",
+      "bytes": 382,
+      "sha256": "bd41fe1bf689036064b9b3ca44dfa8cc8e24f2fb79eb94bc19d52bd826c51b49",
+      "observed_bytes": 382,
+      "observed_sha256": "bd41fe1bf689036064b9b3ca44dfa8cc8e24f2fb79eb94bc19d52bd826c51b49",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/conditions/defocus_m_C.json",
+      "bytes": 379,
+      "sha256": "83324e8749fa5a1e77a456bd6a1c7b4ba98fb737b72b9bc4def2b521e38796b6",
+      "observed_bytes": 379,
+      "observed_sha256": "83324e8749fa5a1e77a456bd6a1c7b4ba98fb737b72b9bc4def2b521e38796b6",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/conditions/astig_D.json",
+      "bytes": 482,
+      "sha256": "f739b98568eefdf5d9e8f9bc2103e86bb92537f5006a5b6adff4266a8ab220db",
+      "observed_bytes": 482,
+      "observed_sha256": "f739b98568eefdf5d9e8f9bc2103e86bb92537f5006a5b6adff4266a8ab220db",
+      "match": true
+    },
+    {
+      "alias": "SIM",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/conditions/alpha105_E.json",
+      "bytes": 322,
+      "sha256": "ed69e086b80afdfde6816507835dc616410fae4d10227fdbb5f97a4620ea934a",
+      "observed_bytes": 322,
+      "observed_sha256": "ed69e086b80afdfde6816507835dc616410fae4d10227fdbb5f97a4620ea934a",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl",
+      "bytes": 1737212,
+      "sha256": "6bc0238abb0cc67f60ffc159cec67a37243754b61e1462edba76c35daed9d691",
+      "observed_bytes": 1737212,
+      "observed_sha256": "6bc0238abb0cc67f60ffc159cec67a37243754b61e1462edba76c35daed9d691",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv",
+      "bytes": 411643,
+      "sha256": "23934c416c5f013e809de8ed4271e023c2e70e8416d1cad120201db64c21f924",
+      "observed_bytes": 411643,
+      "observed_sha256": "23934c416c5f013e809de8ed4271e023c2e70e8416d1cad120201db64c21f924",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/run_manifest.json",
+      "bytes": 4104991,
+      "sha256": "7674b8ed1ab4157c54b85540adaed850c1d6834e8adb8a61da0547b6b2bfa4be",
+      "observed_bytes": 4104991,
+      "observed_sha256": "7674b8ed1ab4157c54b85540adaed850c1d6834e8adb8a61da0547b6b2bfa4be",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis/poisson_noise_decision.json",
+      "bytes": 18684,
+      "sha256": "621d4da33537ce6e8df8eb68b316d45229188b59334aa174b9f4b9e9f183b8b4",
+      "observed_bytes": 18684,
+      "observed_sha256": "621d4da33537ce6e8df8eb68b316d45229188b59334aa174b9f4b9e9f183b8b4",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis/noise_rho_summary.csv",
+      "bytes": 23589,
+      "sha256": "caf4ab21dab669445bfb93d18a6b01dab42a72fe1dd573e7390029b9443073a2",
+      "observed_bytes": 23589,
+      "observed_sha256": "caf4ab21dab669445bfb93d18a6b01dab42a72fe1dd573e7390029b9443073a2",
+      "match": true
+    },
+    {
+      "alias": "DATA",
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis/checks.csv",
+      "bytes": 122691,
+      "sha256": "e025c5caa2fff9328bc2966998bd342603f180daeb7ca624914d430868fc03d3",
+      "observed_bytes": 122691,
+      "observed_sha256": "e025c5caa2fff9328bc2966998bd342603f180daeb7ca624914d430868fc03d3",
+      "match": true
+    },
+    {
+      "alias": "WEIGHTS",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+      "bytes": 86531063,
+      "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+      "observed_bytes": 86531063,
+      "observed_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+      "match": true
+    }
+  ],
+  "interpreter": {
+    "sys.executable": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+    "sys.prefix": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset",
+    "python_version": "3.12.12",
+    "pid": 390267,
+    "host": "nid200260",
+    "cwd": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/notebooks",
+    "PYTHONPATH": "/opt/nersc/pymon",
+    "expected_executable": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+    "ok": true
+  },
+  "kernelspec": {
+    "name": "dinoexplora-newdataset",
+    "resource_dir": "/global/u1/i/iman/.local/share/jupyter/kernels/dinoexplora-newdataset",
+    "argv0": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+    "display_name": "DINOexploraNewDataset",
+    "kernelspecs_using_this_env": [],
+    "ok": false
+  },
+  "vscode": {
+    "settings": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/.vscode/settings.json",
+    "defaultInterpreterPath": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+    "ok": true
+  },
+  "packages": {
+    "ok": true,
+    "table": [
+      {
+        "module": "dinoexplora_pilot",
+        "distribution": "dinoexplora-pilot",
+        "version": "0.1.0",
+        "location": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot",
+        "expected_root": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot",
+        "origin_ok": true
+      },
+      {
+        "module": "dinov3",
+        "distribution": "dinov3",
+        "version": "0.0.1",
+        "location": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/third_party/dinov3/dinov3",
+        "expected_root": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/third_party/dinov3/dinov3",
+        "origin_ok": true
+      },
+      {
+        "module": "abtem",
+        "distribution": "abtem",
+        "version": "1.0.10",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/abtem",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "ase",
+        "distribution": "ase",
+        "version": "3.29.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/ase",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "py4DSTEM",
+        "distribution": "py4DSTEM",
+        "version": "0.14.16",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/py4DSTEM",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "torch",
+        "distribution": "torch",
+        "version": "2.14.1+cu130",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/torch",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "torchvision",
+        "distribution": "torchvision",
+        "version": "0.29.1+cu130",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/torchvision",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "cupy",
+        "distribution": "cupy-cuda13x",
+        "version": "14.2.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/cupy",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "numpy",
+        "distribution": "numpy",
+        "version": "2.5.4",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/numpy",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "scipy",
+        "distribution": "scipy",
+        "version": "1.18.1",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/scipy",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "pandas",
+        "distribution": "pandas",
+        "version": "3.1.1",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/pandas",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "h5py",
+        "distribution": "h5py",
+        "version": "3.16.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/h5py",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "numba",
+        "distribution": "numba",
+        "version": "0.68.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/numba",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "pyarrow",
+        "distribution": "pyarrow",
+        "version": "26.0.1",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/pyarrow",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "ipykernel",
+        "distribution": "ipykernel",
+        "version": "7.4.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/ipykernel",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "jupyter_client",
+        "distribution": "jupyter-client",
+        "version": "8.10.0",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/jupyter_client",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      },
+      {
+        "module": "nbconvert",
+        "distribution": "nbconvert",
+        "version": "7.17.2",
+        "location": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nbconvert",
+        "expected_root": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages",
+        "origin_ok": true
+      }
+    ]
+  },
+  "lock": {
+    "locked_packages": 156,
+    "installed_packages": 156,
+    "version_mismatch": {},
+    "missing": [],
+    "not_in_lock": [],
+    "uv": "/global/homes/i/iman/.local/bin/uv",
+    "uv_version": {
+      "returncode": 0,
+      "output": "uv 0.9.27"
+    },
+    "uv_lock_check": {
+      "returncode": 0,
+      "output": "Using CPython 3.12.12 interpreter at: \u001b[36m/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python\u001b[39m\n\u001b[2mResolved \u001b[1m156 packages\u001b[0m \u001b[2min 7ms\u001b[0m\u001b[0m"
+    },
+    "uv_pip_check": {
+      "returncode": 0,
+      "output": "\u001b[2mUsing Python 3.12.12 environment at: /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset\u001b[0m\n\u001b[2mChecked \u001b[1m156 packages\u001b[0m \u001b[2min 73ms\u001b[0m\u001b[0m\n\u001b[2mAll installed packages are compatible\u001b[0m"
+    },
+    "ok": true
+  },
+  "dinov3": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/third_party/dinov3",
+    "head": "6876159a11b4df116f30f667f8c9888617df0751",
+    "origin": "https://github.com/facebookresearch/dinov3.git",
+    "dirty_files": [],
+    "expected_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+    "ok": true
+  },
+  "pyarrow": {
+    "pyarrow": "26.0.1",
+    "zstd_available": true,
+    "codec": "ZSTD",
+    "row_groups": 2,
+    "round_trip_equal": true,
+    "ok": true
+  },
+  "strict_load": {
+    "weights": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "hub_entry": "dinov3_vits16",
+    "device": "cpu",
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "n_tensors": 188,
+    "n_parameters": 21601152,
+    "all_tensors_finite_after_load": true,
+    "dtype_casts": {
+      "rope_embed.periods": "torch.bfloat16 -> torch.float32"
+    },
+    "depth": 12,
+    "embed_dim": 384,
+    "n_storage_tokens": 4,
+    "ok": true
+  },
+  "tests": {
+    "command": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m pytest -q -p no:cacheprovider -m not gpu --junitxml=/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/pytest_cpu.xml",
+    "returncode": 0,
+    "summary": "\u001b[32m\u001b[32m\u001b[1m17 passed\u001b[0m, \u001b[33m1 deselected\u001b[0m\u001b[32m in 13.22s\u001b[0m\u001b[0m",
+    "tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                        [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m17 passed\u001b[0m, \u001b[33m1 deselected\u001b[0m\u001b[32m in 13.22s\u001b[0m\u001b[0m",
+    "junit": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/pytest_cpu.xml",
+    "ok": true
+  },
+  "gpu": {
+    "pid": 390267,
+    "host": "nid200260",
+    "slurm_job_id": "62375188",
+    "cuda_visible_devices": "0",
+    "torch": {
+      "pid": 390267,
+      "operation": "(256,256) float32 matmul + torch.cuda.synchronize",
+      "result_device": "cuda:0",
+      "device_index": 0,
+      "visible_devices": 1,
+      "device_name": "NVIDIA A100-SXM4-80GB",
+      "capability": [
+        8,
+        0
+      ],
+      "uuid": "925fac76-4fb7-01db-58bd-03b21a9ecf97",
+      "torch": "2.14.1+cu130",
+      "torch_cuda_runtime": "13.0",
+      "matmul_fp32_precision": "none",
+      "finite": true,
+      "max_rel_error_vs_cpu_float64": 1.1745555685974092e-07,
+      "ok": true
+    },
+    "cupy": {
+      "pid": 390267,
+      "operation": "(256,256) complex64 cupy.fft.fft2 + Device.synchronize",
+      "array_module": "cupy",
+      "device_index": 0,
+      "visible_devices": 1,
+      "device_name": "NVIDIA A100-SXM4-80GB",
+      "pci_bus_id": "0000:03:00.0",
+      "cupy": "14.2.0",
+      "cuda_runtime": 13020,
+      "cufft_version": 12000,
+      "finite": true,
+      "max_rel_error_vs_numpy_complex128": 2.2352162494260666e-07,
+      "ok": true
+    },
+    "abtem": {
+      "pid": 390267,
+      "operation": "abTEM Potential(64 Si atoms, 64x64, 2 A slices) + Probe(300 keV, 20 mrad).multislice",
+      "abtem": "1.0.10",
+      "potential_array_module": "cupy",
+      "pattern_array_module": "cupy",
+      "device_index": 0,
+      "n_slices": 6,
+      "pattern_shape": [
+        1,
+        64,
+        64
+      ],
+      "pattern_dtype": "float32",
+      "total_intensity": 0.9909436312534219,
+      "finite": true,
+      "ok": true
+    },
+    "cuda_libraries": {
+      "pid": 390267,
+      "libraries": {
+        "libcublas": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcublas.so.13"
+        ],
+        "libcudart": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13"
+        ],
+        "libcufft": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcufft.so.12"
+        ],
+        "libcurand": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcurand.so.10"
+        ],
+        "libcusolver": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcusolver.so.12"
+        ],
+        "libcusparse": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libcusparse.so.12"
+        ],
+        "libnvJitLink": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libnvJitLink.so.13"
+        ],
+        "libnvrtc": [
+          "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13"
+        ]
+      },
+      "outside_env": [],
+      "duplicated": [],
+      "ok": true
+    },
+    "same_pid": true,
+    "ok": true
+  }
+}

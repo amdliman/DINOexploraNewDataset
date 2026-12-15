@@ -1,0 +1,6 @@
+{
+  "condition_id": "defocus_p_B",
+  "description": "Optics of defocus_p (C10 = -8000 / -2000 / -500 A at alpha = 1 / 2 / 4 mrad) with its own frozen-phonon snapshot (salt B; same-snapshot baseline fpB). Thermal-views pilot, 18_GenerateData/thermal_views_plan/PLAN.md.",
+  "fp_seed_salt": "B",
+  "aberrations": {"1": {"C10": -8000.0}, "2": {"C10": -2000.0}, "4": {"C10": -500.0}}
+}

@@ -1,0 +1,30 @@
+{
+  "stage": 5,
+  "state": "prepared",
+  "utc": "2026-12-07T17:54:53+00:00",
+  "checks": {
+    "V2-05A": "PENDING",
+    "V2-05B": "PENDING"
+  },
+  "first_cell": [
+    "core-f21-p21-u500-global-poisson_only-s0",
+    "core-f21-p21-u500-global-poisson_only-s1",
+    "core-f21-p21-u500-global-physical-s0",
+    "core-f21-p21-u500-global-physical-s1",
+    "core-f21-p21-u500-global_patch-poisson_only-s0",
+    "core-f21-p21-u500-global_patch-poisson_only-s1",
+    "core-f21-p21-u500-global_patch-physical-s0",
+    "core-f21-p21-u500-global_patch-physical-s1"
+  ],
+  "pending_later_rows": 26,
+  "matrix_source": "reports/v2/stage_03/verified_job62815247/bulk/run_matrix.csv",
+  "matrix_sha256": "0aa4e092d870040e11c30033b50ada040e97e57ce07e4b929c2bd47268c0b188",
+  "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+  "first_estimate_gpu_h": 0.571404099446204,
+  "matrix_estimate_gpu_h": 5.642095065983218,
+  "submission": "sbatch slurm/v2_stage05_compare.sbatch",
+  "report": "reports/v2/stage_05/job_<jobid>/",
+  "evaluation": "seven open development families",
+  "fresh_test": "28 families reserved for Stage 6",
+  "cpu_checks": "cpu_checks.csv"
+}

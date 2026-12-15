@@ -1,0 +1,28 @@
+# Large run data and model outputs (66 GB) stay on Perlmutter
+outputs/
+
+# Unmodified clone of facebookresearch/dinov3 (see README.md for the commit)
+third_party/
+
+# Scratch notes
+bikhod/
+
+# reports/: keep only small text summaries (.json, .md, .txt);
+# weights, parquet, npz, png, csv, notebooks and logs stay on Perlmutter
+reports/**
+!reports/**/
+!reports/**/*.json
+!reports/**/*.md
+!reports/**/*.txt
+
+# Python / tooling caches and build metadata
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Editor / agent local settings
+.vscode/
+.claude/

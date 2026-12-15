@@ -1,0 +1,25 @@
+manifest probe_sum == dataProbe.sum(dtype=float64): 378 / 378
+alpha 1: archive probe arrays distinct=25, sums rel spread=1.14e-01; generated distinct=1, generated array in archive=True; generated vs archive sum rel max=1.17e-01; max pixel diff / peak=2.20e-01
+alpha 2: archive probe arrays distinct=25, sums rel spread=1.07e-01; generated distinct=1, generated array in archive=True; generated vs archive sum rel max=1.09e-01; max pixel diff / peak=3.59e-01
+alpha 4: archive probe arrays distinct=25, sums rel spread=1.12e-01; generated distinct=1, generated array in archive=True; generated vs archive sum rel max=1.14e-01; max pixel diff / peak=7.26e-01
+distinct dataProbe arrays per (alpha, source, role):
+source             archive  generated
+alpha role                           
+1     alpha105_E       1.0        NaN
+      astig_D         21.0        NaN
+      baseline         1.0        1.0
+      defocus_m_C      1.0        NaN
+      defocus_p_B      1.0        NaN
+2     alpha105_E       1.0        NaN
+      astig_D         21.0        NaN
+      baseline         1.0        1.0
+      defocus_m_C      1.0        NaN
+      defocus_p_B      1.0        NaN
+4     alpha105_E       1.0        NaN
+      astig_D         21.0        NaN
+      baseline         1.0        1.0
+      defocus_m_C      1.0        NaN
+      defocus_p_B      1.0        NaN
+alpha 1: generated baseline probe bitwise = archive baseline probe: True (42 stacks)
+alpha 2: generated baseline probe bitwise = archive baseline probe: True (42 stacks)
+alpha 4: generated baseline probe bitwise = archive baseline probe: True (42 stacks)

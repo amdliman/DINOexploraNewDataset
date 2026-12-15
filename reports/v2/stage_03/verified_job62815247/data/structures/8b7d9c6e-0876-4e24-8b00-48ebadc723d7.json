@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0014118877462088,
+  "atoms": 57451,
+  "axis_xy_residual": 1.5914333664445035e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0011313989312631278,
+  "lattice_rows_A": [
+   [
+    0.8883115562031292,
+    -2.2541270101765885,
+    1.8104967274726926
+   ],
+   [
+    1.514939842703829,
+    2.617814247396077,
+    0.00949937890649599
+   ],
+   [
+    -3.291562955110087,
+    1.8904397729571,
+    3.9686483025899215
+   ]
+  ],
+  "nn_periodic_min_A": 1.80053472863871,
+  "repeat_A": 7.599141136441802,
+  "rotation": [
+   [
+    0.791457043792984,
+    0.11977224928107398,
+    -0.5993749712263793
+   ],
+   [
+    0.11977224928107397,
+    0.9312113343036752,
+    0.3442383754994802
+   ],
+   [
+    0.5993749712263793,
+    -0.3442383754994802,
+    0.7226683780966592
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 4.0237829582456254e-17,
+  "seam_dropped": 0,
+  "uvw": [
+   2,
+   1,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "2d3840522552a62d9025ed70e4e4cfef5d9307f6260934fc12f1f7d1ddeeb0c2",
+  "orientation_uuid": "8b7d9c6e-0876-4e24-8b00-48ebadc723d7",
+  "parent_uuid": "8468e07a-8f6e-42fb-981a-5bf4943c9ea8",
+  "parent_xyz_sha256": "0bd91c4a3404dfd2fb8cda923ebd3cde90cf19777ec39d9fd22bcc6913bd51b7",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   2,
+   1,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "8f41058e8c093eb31fc5bee4610a78d0edb1f1d8e3e6a29fdba7d7e79183e419"
+}

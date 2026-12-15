@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9797300132895013,
+  "atoms": 70036,
+  "axis_xy_residual": 5.7746859232602e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.003455365811868172,
+  "lattice_rows_A": [
+   [
+    -3.349316814926864,
+    0.13536118507313596,
+    5.423873741127347
+   ],
+   [
+    0.13536118507313574,
+    -3.349316814926864,
+    5.423873741127347
+   ],
+   [
+    3.213955629853728,
+    3.213955629853728,
+    -4.471647409571784
+   ]
+  ],
+  "nn_periodic_min_A": 1.398040068344339,
+  "repeat_A": 6.37610007268291,
+  "rotation": [
+   [
+    0.9611553248038596,
+    -0.038844675196140384,
+    -0.2732609244112547
+   ],
+   [
+    -0.038844675196140384,
+    0.9611553248038596,
+    -0.2732609244112547
+   ],
+   [
+    0.2732609244112547,
+    0.2732609244112547,
+    0.9223106496077192
+   ]
+  ],
+  "rotation_det": 0.9999999999999998,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   1,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "edbf0491b2210ab65b5d6fb40e9ccc3fd85c4a3bd4ddf02179d808aef5bf3e33",
+  "orientation_uuid": "792bba70-14db-49eb-833c-f8c9d1bf9149",
+  "parent_uuid": "ecd17e74-e443-4b3b-968b-e595942dd3de",
+  "parent_xyz_sha256": "7b75f5f5a349d53204d9073939c510bf0e07eae2fff41a2f78883173a1ceedc6",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   1,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "2dd8f57e68031cf0f63bd302a08f0b4747cffa8bd09c2320e283e687a545fbea"
+}

@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9815235314789285,
+  "atoms": 72619,
+  "axis_xy_residual": 3.267734561006246e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0013908205841446364,
+  "lattice_rows_A": [
+   [
+    2.6542852629726146,
+    -4.597356848172672,
+    -4.7428918300547733e-07
+   ],
+   [
+    0.33926251499868837,
+    3.2607779932771375,
+    4.17530215327589
+   ],
+   [
+    -3.332810292969991,
+    -1.924199138381603,
+    1.7735444131424452
+   ]
+  ],
+  "nn_periodic_min_A": 1.0601255757643222,
+  "repeat_A": 10.124148245405042,
+  "rotation": [
+   [
+    0.563908506051781,
+    -0.2517775700227246,
+    -0.7865209800354346
+   ],
+   [
+    -0.25177757002272455,
+    0.8546361356590113,
+    -0.45409815112955915
+   ],
+   [
+    0.7865209800354346,
+    0.45409815112955915,
+    0.4185446417107923
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   2,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "3b082d07e887f13e976d4c427af67c4f8bb36f162c9283d0a18542a5ad450d43",
+  "orientation_uuid": "553841d5-4574-4218-af5f-1df0437ae91d",
+  "parent_uuid": "d8fbb2a2-6c4c-47bc-92cf-ecaec2cb9b1c",
+  "parent_xyz_sha256": "355579953baed1880c99472c287c082669ed38ad244f98fc94b93eeb390a83e1",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   2,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "1e51e5dbaaf99eda2999fc1737a12310aba32d186eef5dd40c6e8cd25d3a8c27"
+}

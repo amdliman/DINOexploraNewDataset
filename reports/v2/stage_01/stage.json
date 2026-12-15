@@ -1,0 +1,429 @@
+{
+  "stage": 1,
+  "title": "Image, target and scorer agree in detector coordinates",
+  "written_utc": "2026-12-06T14:54:59+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "V2-01A",
+      "status": "PASS",
+      "expected": "coordinate fixtures (asymmetric disks through the template, impulses, beam/edge cuts, pixel shuffle), translations of 1/5/8/16 px along both axes exactly equivariant, swapped axes and shifted references lower template AP, wrong depth and changed field refused, exact oracle F1 = AP = 1, trace of every seeded validation panel frame consistent; ideal-target ceiling measured",
+      "observed": "98 rows: 92 PASS, 6 RECORDED, 0 FAIL; ideal-target ceiling (validation) recall 1.0000, AP 1.0000",
+      "inputs": {
+        "config": "configs/pilot_v2.yaml",
+        "config_sha256": "b3c5f249b4ff52c18655537dfbfc8f85c05234d9a8a30f8e839242bebcabd580",
+        "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+        "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+        "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+        "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+        "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "pos_weight": 25.785448578526985,
+        "i_g_edges": [
+          10.503172558119442,
+          27.65226573271272,
+          73.97453103981715
+        ]
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/alignment_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/trace.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/translations.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/mismatches.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/pairing.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/fixtures_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_55767653-d292-469e-959b-beed66a0d406_a2_d420_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_22716465-b290-404f-b480-77a1a41147d9_a4_d220_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_overlay.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/trace_cases.png"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "V2-01B",
+      "status": "PASS",
+      "expected": "the template, the saved pretrained/SSL heads and their mean-map priors reproduced on the same 525 validation frames: anchors within 0.001 (template AP 0.07534, P@100 0.423, AP 0.172/0.078/0.025 at 1/2/4 mrad; pretrained AP 0.06541, P@100 0.215; physical P@100 0.209-0.210; prior F1 0.1625, AP 0.0636) and every V1 metrics.json head and floor value exactly",
+      "observed": "264 rows: 264 PASS, 0 FAIL; template AP 0.07534, P@100 0.4230; pretrained AP 0.06541, P@100 0.2149; prior F1 0.1625, AP 0.0636",
+      "inputs": {
+        "config": "configs/pilot_v2.yaml",
+        "config_sha256": "b3c5f249b4ff52c18655537dfbfc8f85c05234d9a8a30f8e839242bebcabd580",
+        "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+        "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+        "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+        "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+        "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "pos_weight": 25.785448578526985,
+        "i_g_edges": [
+          10.503172558119442,
+          27.65226573271272,
+          73.97453103981715
+        ]
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/anchors.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/control_metrics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/frame_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/content_margins.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/observability.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/derangement.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_controls_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_by_angle_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/observability_aggregate.png"
+      ],
+      "notes": ""
+    }
+  ],
+  "outcomes": {
+    "template": {
+      "train": {
+        "ap": 0.08016816802603721,
+        "p_at_k": 0.3993460317460317,
+        "f1": 0.1716532420001364,
+        "ap_1mrad": 0.18023141570233506,
+        "ap_2mrad": 0.0913826547454743,
+        "ap_4mrad": 0.023858041035401352
+      },
+      "validation": {
+        "ap": 0.07534258275913594,
+        "p_at_k": 0.4229904761904762,
+        "f1": 0.18944786830888963,
+        "ap_1mrad": 0.17180454593683248,
+        "ap_2mrad": 0.0779913943815357,
+        "ap_4mrad": 0.024616471235553286
+      }
+    },
+    "ideal_target_ceiling": {
+      "train": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "ap": 1.0,
+        "p_at_k": 1.0
+      },
+      "validation": {
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "ap": 1.0,
+        "p_at_k": 1.0
+      }
+    },
+    "content_margins": [
+      {
+        "model": "template",
+        "ap": 0.07534258275913594,
+        "ap_mean_map": null,
+        "ap_wrong_frame": 0.018031225851002343,
+        "ap_margin": 0.0573113569081336,
+        "p_at_k_margin": 0.29466666666666663,
+        "families_positive": 7,
+        "families": 7,
+        "meets_stage2_target": true
+      },
+      {
+        "model": "pretrained_step0",
+        "ap": 0.06540512426531526,
+        "ap_mean_map": 0.06355354072406237,
+        "ap_wrong_frame": 0.05674724885999434,
+        "ap_margin": 0.0018515835412528936,
+        "p_at_k_margin": -0.01765714285714287,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "poisson_only_seed0_epoch005",
+        "ap": 0.0641662166779763,
+        "ap_mean_map": 0.06062284952707493,
+        "ap_wrong_frame": 0.05858211818768832,
+        "ap_margin": 0.0035433671509013664,
+        "p_at_k_margin": -0.011828571428571438,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "poisson_only_seed0_epoch010",
+        "ap": 0.06407457321658688,
+        "ap_mean_map": 0.06036257742818553,
+        "ap_wrong_frame": 0.05900341024544389,
+        "ap_margin": 0.003711995788401354,
+        "p_at_k_margin": -0.011238095238095241,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "poisson_only_seed1_epoch005",
+        "ap": 0.06416011622047671,
+        "ap_mean_map": 0.061084570226009466,
+        "ap_wrong_frame": 0.05850732946856939,
+        "ap_margin": 0.0030755459944672436,
+        "p_at_k_margin": -0.01617142857142856,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "poisson_only_seed1_epoch010",
+        "ap": 0.06390278958647362,
+        "ap_mean_map": 0.06087278426286692,
+        "ap_wrong_frame": 0.05887252340136684,
+        "ap_margin": 0.0030300053236066993,
+        "p_at_k_margin": -0.011828571428571438,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "physical_fixed_seed0_epoch005",
+        "ap": 0.06420731907514203,
+        "ap_mean_map": 0.060327671834491385,
+        "ap_wrong_frame": 0.05865350202605123,
+        "ap_margin": 0.003879647240650645,
+        "p_at_k_margin": -0.009980952380952396,
+        "families_positive": 2,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "physical_fixed_seed0_epoch010",
+        "ap": 0.06401005793621597,
+        "ap_mean_map": 0.0600801668843763,
+        "ap_wrong_frame": 0.059144260722515926,
+        "ap_margin": 0.003929891051839676,
+        "p_at_k_margin": -0.008723809523809523,
+        "families_positive": 2,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "physical_fixed_seed1_epoch005",
+        "ap": 0.06426361246859418,
+        "ap_mean_map": 0.061515501003114814,
+        "ap_wrong_frame": 0.05854015608808996,
+        "ap_margin": 0.002748111465479361,
+        "p_at_k_margin": -0.013847619047619025,
+        "families_positive": 2,
+        "families": 7,
+        "meets_stage2_target": false
+      },
+      {
+        "model": "physical_fixed_seed1_epoch010",
+        "ap": 0.06398550290646415,
+        "ap_mean_map": 0.06055450226111715,
+        "ap_wrong_frame": 0.059038405622207774,
+        "ap_margin": 0.0034310006453470016,
+        "p_at_k_margin": -0.008971428571428575,
+        "families_positive": 1,
+        "families": 7,
+        "meets_stage2_target": false
+      }
+    ],
+    "observability": {
+      "train": {
+        "1mrad": 0.515299737778124,
+        "2mrad": 0.2933243320437255,
+        "4mrad": 0.13692790164943827
+      },
+      "validation": {
+        "1mrad": 0.4727427296234636,
+        "2mrad": 0.24909964694352277,
+        "4mrad": 0.12862269491786388
+      }
+    },
+    "mismatches": [
+      {
+        "perturbation": "swapped axes",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.0426377633093116,
+        "ap_diff_low": -0.06519370042549817,
+        "ap_diff_high": -0.008620312901000654
+      },
+      {
+        "perturbation": "rows +1 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.07258896094995854,
+        "ap_diff_low": -0.005978828532185211,
+        "ap_diff_high": -0.0005401236699394483
+      },
+      {
+        "perturbation": "cols +1 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.07234941035580329,
+        "ap_diff_low": -0.004514835357569479,
+        "ap_diff_high": -0.0020933928581148287
+      },
+      {
+        "perturbation": "rows +3 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.010687753280965362,
+        "ap_diff_low": -0.08549594767115198,
+        "ap_diff_high": -0.050952488139453925
+      },
+      {
+        "perturbation": "cols +3 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.011525261961558123,
+        "ap_diff_low": -0.08425620985597891,
+        "ap_diff_high": -0.05057809155755793
+      },
+      {
+        "perturbation": "rows +5 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.01460416381739645,
+        "ap_diff_low": -0.08392960420685944,
+        "ap_diff_high": -0.04250761614640007
+      },
+      {
+        "perturbation": "cols +5 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.01636829248455606,
+        "ap_diff_low": -0.08192480330128891,
+        "ap_diff_high": -0.04176623490919272
+      },
+      {
+        "perturbation": "rows +8 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.03297785135684535,
+        "ap_diff_low": -0.07388025794408613,
+        "ap_diff_high": -0.015842727562168684
+      },
+      {
+        "perturbation": "cols +8 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.036966715742478354,
+        "ap_diff_low": -0.06780432139115439,
+        "ap_diff_high": -0.014387750484156192
+      },
+      {
+        "perturbation": "rows +16 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.026827862407513746,
+        "ap_diff_low": -0.07402318249772302,
+        "ap_diff_high": -0.026824536099678217
+      },
+      {
+        "perturbation": "cols +16 px",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.027431092769603184,
+        "ap_diff_low": -0.07499118892905406,
+        "ap_diff_high": -0.023633296635920342
+      },
+      {
+        "perturbation": "labels of the farthest depth",
+        "ap_correct": 0.07534258275913594,
+        "ap_perturbed": 0.07460656080951239,
+        "ap_diff_low": -0.004252242899301331,
+        "ap_diff_high": 0.002019351794116739
+      }
+    ],
+    "repairs": "none: no alignment, observability or scoring discrepancy was found, so no baseline is re-versioned"
+  },
+  "departures": [
+    "the trace uses the 9 seeded V1 validation panel frames (thin/middle/thick at 1, 2 and 4 mrad), whose saved pretrained and physical heatmaps exist; every other check covers all 525 validation (and 1,575 training) frames",
+    "a reference is 'resolved' by the measurement when the calibrated template has a local maximum within 2 px (ranked one-to-one matcher); A7's own ring z-score is not used on the template, whose correlation peak at 2 and 4 mrad is as wide as A7's 3-7 px ring",
+    "template scores are kept in float64 in the Stage 1 tables and exports: V1 exports cast scores to float32, which merges distinct template scores into ties and moves AP in the fifth decimal",
+    "the wrong-frame donor is the next family in a keyed cyclic order (one derangement per split, shared by every model); within a (family, angle, depth) cell the donor frame has the same effective angle, so its candidates are already decoded with the receiving frame's geometry",
+    "a wrong depth or a changed field leaves the lattice in place, so localization metrics barely move; the pairing checks (label key, target digest, depth index) are the intended discrepancy and are tested directly",
+    "the family bootstrap of the template mismatches keeps only score levels holding a TP (LevelAP tp_levels_only): the same AP up to summation order; Stage 0 code paths are unchanged"
+  ],
+  "next_action": {
+    "command": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m dinoexplora_pilot.v2 controls --config configs/pilot_v2.yaml",
+    "node": "login node, CPU",
+    "then": "Stage 2 (probe) is implemented in the next session after V2-01A/B are verified"
+  },
+  "outputs": {
+    "alignment_checks": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/alignment_checks.csv",
+      "sha256": "cdfb18c657809605e51fb37bbbcdfb10d06b0da24554c711da819ebadb233809"
+    },
+    "anchors": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/anchors.csv",
+      "sha256": "588d5389374d857e49efeaa55040b37e67adbd10f7c701c8e8458915693dc1b7"
+    },
+    "control_metrics": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/control_metrics.csv",
+      "sha256": "a8db5d30718f7d11c9e9d739fa3bc964612ee34d0988bb3971dc48a8492acb00"
+    },
+    "frame_counts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/frame_counts.csv",
+      "sha256": "47bf09c76352bc2dcb5402e2952fa44bad0cab292cd2629fdf9169c24478acbe"
+    },
+    "trace": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/trace.csv",
+      "sha256": "643af1782ab36540eb5a7b71bd1099aeb6a36b964e40c7f2d010173503a16652"
+    },
+    "translations": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/translations.csv",
+      "sha256": "6dbd548cc88f927187ce5d3739efdd705f4aec9cfe2be3e5195cab3bc5a64630"
+    },
+    "mismatches": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/mismatches.csv",
+      "sha256": "d7012590168e124bcb9866cba119bc871541cbbaf5fc70298f42e06a4497d690"
+    },
+    "pairing": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/pairing.csv",
+      "sha256": "d7508a66445d8d3a9bb539581cd1ef8b4f12d49e79233796b2d95a8eecaba6c7"
+    },
+    "observability": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/observability.csv",
+      "sha256": "0440057845119ce8352c26489e3ea39a2903d45f7518d96bb0ea14f7e9b228d7"
+    },
+    "content_margins": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/content_margins.csv",
+      "sha256": "1b4b30573e47e51ae903c66fc4039ed222c93724c2894c48699b9bd4a5a212de"
+    },
+    "derangement": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/derangement.csv",
+      "sha256": "e795ecade23dc92e25e46d87c362f69c245947a4e8b82ea7725a4f448164af06"
+    }
+  },
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_controls_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_by_angle_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/observability_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/fixtures_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_55767653-d292-469e-959b-beed66a0d406_a2_d420_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_22716465-b290-404f-b480-77a1a41147d9_a4_d220_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/validation_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_overlay.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/figures/trace_cases.png"
+  ],
+  "timings_s": {
+    "inputs_s": 34.74378538131714,
+    "template_train_s": 26.05253505706787,
+    "oracle_train_s": 47.21927237510681,
+    "template_validation_s": 8.590178728103638,
+    "oracle_validation_s": 21.397284507751465,
+    "models_s": 361.46651697158813,
+    "trace_s": 3.9167261123657227,
+    "translations_s": 11.223040580749512,
+    "mismatches_s": 70.71584725379944,
+    "fixtures_s": 71.90049719810486,
+    "figures_s": 12.169028282165527
+  },
+  "elapsed_s": 634.7
+}

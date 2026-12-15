@@ -1,0 +1,150 @@
+{
+  "phase": "design",
+  "written_utc": "2026-12-06T17:04:33+00:00",
+  "device": "cuda",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "feature_precision": "tf32",
+  "weights": {
+    "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5"
+  },
+  "grid": {
+    "square_shapes": {
+      "2": [
+        64,
+        384,
+        16,
+        16
+      ],
+      "5": [
+        64,
+        384,
+        16,
+        16
+      ],
+      "8": [
+        64,
+        384,
+        16,
+        16
+      ],
+      "11": [
+        64,
+        384,
+        16,
+        16
+      ]
+    },
+    "crop_shapes": {
+      "2": [
+        64,
+        384,
+        16,
+        14
+      ],
+      "5": [
+        64,
+        384,
+        16,
+        14
+      ],
+      "8": [
+        64,
+        384,
+        16,
+        14
+      ],
+      "11": [
+        64,
+        384,
+        16,
+        14
+      ]
+    },
+    "expected_square": [
+      64,
+      384,
+      16,
+      16
+    ],
+    "expected_crop": [
+      64,
+      384,
+      16,
+      14
+    ],
+    "v1_last_block_max_abs_diff": 0.0
+  },
+  "cache": {
+    "encoder": "pretrained",
+    "cache_key": "d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10",
+    "directory": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f",
+    "state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "source": "extracted",
+    "timing": {
+      "train": {
+        "frames": 1575,
+        "batches": 25,
+        "forward_seconds": 0.7114043508190662
+      },
+      "validation": {
+        "frames": 525,
+        "batches": 9,
+        "forward_seconds": 0.24239554698579013
+      }
+    },
+    "bytes": 3303015424,
+    "seconds": 14.18310832977295
+  },
+  "head_seconds_per_update": {
+    "affine_b02": 0.006396132986992598,
+    "affine_b05": 0.006321027874946594,
+    "affine_b08": 0.006275881081819534,
+    "affine_b11": 0.006296840962022543,
+    "decoder_b11": 0.04044505883939564,
+    "decoder_b02-05-08-11": 0.04344672407023609,
+    "image_fcn": 0.3963100598193705
+  },
+  "canonical_sha256": {
+    "affine_b02": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+    "affine_b05": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+    "affine_b08": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+    "affine_b11": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+    "decoder_b11": "27032a9bd9dfdd6aee57bb9584d08a0500e14e457e4cfc33148f366da92d589a",
+    "decoder_b02-05-08-11": "98bc8f46441577fa8266ccaaa4d97f46235083c688c2f57d91efa9bb4eed8800",
+    "image_fcn": "1dd467db8c29d46be34e8ab384da956b462528f21ee5a90477f4126e2a1900fd"
+  },
+  "parameters": {
+    "affine_b02": 98560,
+    "affine_b05": 98560,
+    "affine_b08": 98560,
+    "affine_b11": 98560,
+    "decoder_b11": 442497,
+    "decoder_b02-05-08-11": 656001,
+    "image_fcn": 56417
+  },
+  "inputs": {
+    "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+    "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+    "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+    "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "pos_weight": 25.785448578526985,
+    "i_g_edges": [
+      10.503172558119442,
+      27.65226573271272,
+      73.97453103981715
+    ],
+    "subset": null,
+    "frames": {
+      "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+      "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+    }
+  },
+  "inputs_s": 27.37960934638977
+}

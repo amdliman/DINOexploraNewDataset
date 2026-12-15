@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0132142206569918,
+  "atoms": 133493,
+  "axis_xy_residual": 1.4838669109919848e-16,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0062849737439416575,
+  "lattice_rows_A": [
+   [
+    4.4699943070011505,
+    2.5879059098153507,
+    2.965565912925404
+   ],
+   [
+    3.5268600123305936e-16,
+    -6.323772382795094e-16,
+    5.955895170886152
+   ],
+   [
+    3.1728602799912005,
+    -3.7677383883183864,
+    1.4821494773207335
+   ]
+  ],
+  "nn_periodic_min_A": 0.8387511674076428,
+  "repeat_A": 5.955895170886153,
+  "rotation": [
+   [
+    0.7489605531861778,
+    0.4336111656279533,
+    0.5010383686044634
+   ],
+   [
+    0.4336111656279533,
+    0.25103944681382206,
+    -0.8654250708098176
+   ],
+   [
+    -0.5010383686044634,
+    0.8654250708098176,
+    -2.220446049250313e-16
+   ]
+  ],
+  "rotation_det": 0.9999999999999999,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   0,
+   1,
+   0
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "c581da188ea1b2391df336df7cbc7fafa506cf1b7d72d1e6dfb186476b1ecce4",
+  "orientation_uuid": "48dc8065-281e-4db3-8fc9-8a28bab2dc42",
+  "parent_uuid": "d5d75fce-8ded-4e11-8b34-53c253838f8f",
+  "parent_xyz_sha256": "95498ce3cf8a2d94af6125e8bcd7b447a5d06e91c769909915ab8b388320bf37",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   0,
+   1,
+   0
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "5290eefd2a3da057956157335a59a2cae06e75b1654a012fb3345768bec001db"
+}

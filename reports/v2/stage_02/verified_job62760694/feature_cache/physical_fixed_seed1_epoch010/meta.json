@@ -1,0 +1,179 @@
+{
+  "cache_key": "6a0207016ba605ddbd2502f77e04a0ddac7cace67f0922a8cc3a6397d977108b",
+  "record": {
+    "version": "v2-feature-cache-v1",
+    "encoder": {
+      "name": "physical_fixed_seed1_epoch010",
+      "state_sha256": "a50655a75a6e4b9e9c547c14876bc40ea40227c0a91e55311255e8a823fd7154",
+      "file_sha256": "266cbb84fb0882c41ac5071fc00ba4541310db522ff8c5ed107f11551d0b1a16",
+      "hub_entry": "dinov3_vits16",
+      "dinov3_commit": "6876159a11b4df116f30f667f8c9888617df0751"
+    },
+    "layers": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "normalization": "get_intermediate_layers(n=blocks, reshape=True, norm=True): the final LayerNorm applied to each block's tokens, CLS and storage tokens removed, [B, 384, H/16, W/16]",
+    "preprocessing": {
+      "transform": "log window once on the clean linear dataMeas, 3 channels, ImageNet normalization",
+      "offset": 7.55e-05,
+      "ceiling": 2.02,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "extraction": {
+      "precision": "tf32",
+      "batch": 64,
+      "dtype": "float32",
+      "backend": "cuda",
+      "matmul_fp32_precision": "tf32",
+      "conv_fp32_precision": "tf32",
+      "autocast": false,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "torch": "2.14.1+cu130",
+      "layout": "frames in the given order, consecutive batches",
+      "device_name": "NVIDIA A100-SXM4-40GB"
+    },
+    "frames": {
+      "train": {
+        "n": 1575,
+        "order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a"
+      },
+      "validation": {
+        "n": 525,
+        "order_sha256": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+      }
+    }
+  },
+  "files": [
+    {
+      "split": "train",
+      "block": 2,
+      "file": "train_b02.npy",
+      "shape": [
+        1575,
+        384,
+        16,
+        16
+      ],
+      "bytes": 619315328,
+      "sha256": "ab4d5fd1f92ceb1ed4e14449d5ef61bad2aa2c1cda36e1775601ba477cf5e69c"
+    },
+    {
+      "split": "train",
+      "block": 5,
+      "file": "train_b05.npy",
+      "shape": [
+        1575,
+        384,
+        16,
+        16
+      ],
+      "bytes": 619315328,
+      "sha256": "ddd356cd31168a32ab7d7f1dbafe2fd8072547351819af76725781168cb27518"
+    },
+    {
+      "split": "train",
+      "block": 8,
+      "file": "train_b08.npy",
+      "shape": [
+        1575,
+        384,
+        16,
+        16
+      ],
+      "bytes": 619315328,
+      "sha256": "cde4476f2cdfb0669e18eb72d389be8fbfce2d354f7eebf4c1661a66a62cedf2"
+    },
+    {
+      "split": "train",
+      "block": 11,
+      "file": "train_b11.npy",
+      "shape": [
+        1575,
+        384,
+        16,
+        16
+      ],
+      "bytes": 619315328,
+      "sha256": "e12bea6bcd01177768fbb75461e0b8fcda546e6b5df3b84c2749912873c272f5"
+    },
+    {
+      "split": "validation",
+      "block": 2,
+      "file": "validation_b02.npy",
+      "shape": [
+        525,
+        384,
+        16,
+        16
+      ],
+      "bytes": 206438528,
+      "sha256": "976ef90ecae70748479edb549db56cdde5a265827c7e0b6da1753e798c4fcbc3"
+    },
+    {
+      "split": "validation",
+      "block": 5,
+      "file": "validation_b05.npy",
+      "shape": [
+        525,
+        384,
+        16,
+        16
+      ],
+      "bytes": 206438528,
+      "sha256": "65e78d3ad6cacb328b6c850f91ee2f97b6378390198d79193d98f175b27b45cd"
+    },
+    {
+      "split": "validation",
+      "block": 8,
+      "file": "validation_b08.npy",
+      "shape": [
+        525,
+        384,
+        16,
+        16
+      ],
+      "bytes": 206438528,
+      "sha256": "b00b541650d114ea86944d3b9ceb4cc20d682920d71b24343e3ca477979fb47c"
+    },
+    {
+      "split": "validation",
+      "block": 11,
+      "file": "validation_b11.npy",
+      "shape": [
+        525,
+        384,
+        16,
+        16
+      ],
+      "bytes": 206438528,
+      "sha256": "565a7755d44d11f7d1d48644cc7b8ab05db30bd3e6179e0d6ec50c27e53ca3dd"
+    }
+  ],
+  "written_utc": "2026-12-06T18:20:40+00:00",
+  "bytes": 3303015424,
+  "timing": {
+    "train": {
+      "frames": 1575,
+      "batches": 25,
+      "forward_seconds": 0.8451627485919744
+    },
+    "validation": {
+      "frames": 525,
+      "batches": 9,
+      "forward_seconds": 0.2870841796975583
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "run_id": "pilot-v1",
+  "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+  "arm": "physical_fixed",
+  "seed": 1,
+  "milestone": "epoch010",
+  "cycle": 2,
+  "epoch": 10,
+  "update": 500,
+  "label": "physical_fixed \u00b7 seed 1 \u00b7 epoch 10 \u00b7 update 500",
+  "update_index": 500,
+  "total_updates": 500,
+  "model_sha256": "bba73ec67261dda4a53dc1771ec419b6d3acddcfb194d024cc17ce8cda9ed8ca",
+  "optimizer_sha256": "930d8e9f326ea4669216380f6b73bd5dda3fabfd17abcd0dbf276aa4a507b984",
+  "schedules_sha256": "ff07acb283987cc9ff06fffc0afa367545fcc8ba62a0c1392478780c88523b52",
+  "sampler_sha256": "9c55c1c343dfd1bb86114a5dfc515849e01f64b8704a12bc6160c3843e8bd5f9",
+  "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+  "identities": {
+    "backbone": "69a214c1e1e04f49b9a5b8581c19e354eda7d26e8af1721cad17bbe70e6ea9ad",
+    "budget": "60ae3629de5f495c713949755bf091823546af479c58165a9d8faab0fe857ba4",
+    "model": "787d977c3395225f0e3d47236b466120edb5c4ec01bd26818e53a8c481e73e76",
+    "views": "640c2eec4cc23ffe70dd2e4b090652eca32f20d86b127afc41e2c5fb3d5b50ce",
+    "detector": "44f6d3f3035c23e5b1d85491f15700247e3088fc4c7d3f08fa455e6d52eaca31",
+    "target": "6077b7965263d8c04046a7d990d01fb3282f927e9f53dc3f9650dc5ab284edb9",
+    "pilot": "448fab4169b05552647b7ab13b40d5670e52d337788d204cf4f50b2948859b14",
+    "stage1": "a08e50613baff59c9625fc1d139a7fd8bd0ed9348f9040be56a5ff0a8604ee3d"
+  },
+  "probe": {
+    "update_index": 500,
+    "model_sha256": "bba73ec67261dda4a53dc1771ec419b6d3acddcfb194d024cc17ce8cda9ed8ca",
+    "optimizer_sha256": "930d8e9f326ea4669216380f6b73bd5dda3fabfd17abcd0dbf276aa4a507b984",
+    "ema_tokens_sha256": "ea8dc8c07c252b7a309d8f31c70247018c24ce58af30b990204ef131d9f73763"
+  },
+  "probe_tokens": "probe_tokens_update000500.pt",
+  "snapshot": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed1/snapshots/epoch010.pt",
+    "file_sha256": "266cbb84fb0882c41ac5071fc00ba4541310db522ff8c5ed107f11551d0b1a16",
+    "state_sha256": "a50655a75a6e4b9e9c547c14876bc40ea40227c0a91e55311255e8a823fd7154"
+  },
+  "precision": "bf16",
+  "scaler": "none: BF16 autocast needs no loss scaling",
+  "job": "62616733",
+  "rng": "torch CPU/CUDA generator states in the checkpoint; every view draw is keyed (replayable)",
+  "cycle_seconds": 103.523916721344,
+  "checkpoint": "update000500.pt",
+  "checkpoint_sha256": "1dc8345cffe8f68cef5a7363816a1d09ac10327d91ff6c246f14032ef04199e6",
+  "committed_utc": "2026-12-04T18:32:20+00:00"
+}

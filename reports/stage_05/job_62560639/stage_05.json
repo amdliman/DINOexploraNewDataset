@@ -1,0 +1,249 @@
+{
+  "stage": 5,
+  "title": "Trainable parameters, SSL loss and EMA",
+  "written_utc": "2026-12-04T00:58:03+00:00",
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S5-01",
+      "status": "PASS",
+      "expected": "Original, initial student (train and eval mode) and initial teacher, and a reloaded copy, give bit-identical normalized patch tokens and CLS at all 12 blocks on real inputs (FP32, TF32 off); RoPE rescale/shift/jitter None and identical train/eval/repeated grids in every encoder and after a reload into a model holding the hub default; dropout and drop-path 0; trainable set = the rule set (LoRA Q/V of blocks 0-10, block 11, all LayerNorms, final norm, CLS and storage tokens, DINO head); AdamW holds exactly the trainable student tensors, prototypes in their own group; every checkpoint tensor (and the all-zero bias masks) bit-identical in student and teacher; LoRA B = 0, delta 0, scale 1/32",
+      "observed": "encoders checked 5/5 (hub default rescale_coords 2.0; augmented control repeats equal: False); step-zero blocks bitwise equal 60/60 (max |\u0394| 0); trainable tensors 114 = rule set 114: True; trainable values backbone 2,335,488, head 22,352,128; optimizer membership exact True; checkpoint tensors equal student 188/188, teacher 188/188; LoRA blocks 11 with B = 0 and delta 0: True; reloaded state bit-identical True",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/determinism.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/step0_features.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/parameters.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/parameter_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/optimizer_groups.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/lora_init.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5-02",
+      "status": "PASS",
+      "expected": "On real physical_fixed batches (steps 0, 49, every input identified by logical ID, view ID and SHA-256): FP32 Sinkhorn-Knopp targets within 1e-06 of float64 from the same logits; each of the six (teacher, student) cross-entropies (0,1), (1,0), (0,2), (1,2), (0,3), (1,3), R0 and R1 within 1e-05 relative of float64; DINOv3's global and local terms, their mean and the total = mean + 0.1 (R0 + R1) within 5e-05; identical KoLeo neighbors; the 8-pair mean with the diagonal differs by more than 5e-05",
+      "observed": "terms passed step 0 (32 examples): 17/17, step 49 (7 examples): 17/17; largest relative difference 5.76e-07; inputs identified 156 views (39 logical examples)",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/loss_terms.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/loss_pairs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/check_inputs.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S5-03",
+      "status": "PASS",
+      "expected": "Disposable production state at update 30: one permitted update changes exactly the trainable tensors with nonzero gradient (LoRA A and the masked qkv bias stay put), leaves frozen tensors and the K slice bit-identical, targets are detached and from the pre-step teacher, the teacher equals the EMA of the post-step student (within FP32 rounding) and the clock advances by one; a NaN update is skipped with student, teacher, AdamW state and clock unchanged; the archived schedules match DINOv3's CosineScheduler",
+      "observed": "permitted 13/13, skipped 6/6, schedules 8/8; update 30: loss 11.2545 (DINO 11.0786, R0 0.860, R1 0.899), grad norm backbone 0.563 / head 0.882, teacher entropy 10.881 nats, prototypes used 61, student CLS variance 0.0759",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/update_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/update_tensors.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/skipped_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/update_metrics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/schedule_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/ssl_schedules.parquet"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "ready for Iman / verification pending",
+  "written_by": "notebooks/stage05_explora_model_check.ipynb",
+  "departures": [
+    "The prototype layer is weight-normalized as in ExPLoRA's (DINOv2's) head, g trainable from 1, ported from 17_DINOexplora build_head; DINOv3's own head has a plain last layer held in check by head weight decay",
+    "The EMA covers the student's trainable tensors only (DINOv3 averages all parameters): frozen tensors are equal in both models and stay bit-identical to the checkpoint instead of being averaged with themselves",
+    "Initial model: torch.manual_seed(int.from_bytes(SHA-256('pilot-ssl-init-v1:<seed>')[:8], 'little') >> 1) inside torch.random.fork_rng; draws on the CPU in this order: LoRA A_q, A_v of blocks 0-10, then the DINO head (DINOv3 init_weights: truncated normal std 0.02, zero biases; prototype norms g = 1). LoRA A and the head are drawn on the CPU and moved to the device, so a seed gives the same initial student and teacher in every arm and on every device",
+    "One update uses one microbatch (effective batch 32, accumulation 1): each Sinkhorn-Knopp and KoLeo pool is the update's batch, including epoch tails of 7; the trainer refuses other settings and batches with fewer than two distinct logical examples per global slot",
+    "Schedule lengths are fractions of the horizon rounded with Python round, as 17_DINOexplora build_schedules: S = 500 gives LR warm-up 25, teacher-temperature warm-up 75 and prototype freeze round(7.5) = 8 updates. As in DINOv3's CosineScheduler the first update's LR is 0",
+    "A skipped update (any non-finite loss, gradient norm or diagnostic) clears the gradients and leaves the student, teacher, AdamW state and schedule clock unchanged; which batch the next attempt uses is a Stage 7 decision",
+    "Encoder and head forward passes run under CUDA BF16 autocast; Sinkhorn-Knopp, cross-entropies and KoLeo run in FP32 with IEEE matmuls and convolutions (TF32 off through torch's fp32_precision API)"
+  ],
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/figures/train_physical_fixed_seed0_step0-49_loss_terms.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/figures/train_physical_fixed_seed0_update30_parameter_update.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/figures/train_paired_seed0_ssl_schedules_aggregate.png"
+  ],
+  "model": {
+    "weights": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "hub_entry": "dinov3_vits16",
+    "device": "cuda",
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "n_tensors": 188,
+    "n_parameters": 21601152,
+    "all_tensors_finite_after_load": true,
+    "depth": 12,
+    "embed_dim": 384,
+    "n_storage_tokens": 4,
+    "rope_augmentation_on_construction": {
+      "rescale_coords": 2,
+      "shift_coords": null,
+      "jitter_coords": null
+    }
+  },
+  "fingerprint": {
+    "model": {
+      "adapter": {
+        "lora_rank": 32,
+        "lora_alpha": 1,
+        "unfrozen_last_blocks": 1,
+        "trainable_tokens": [
+          "cls_token",
+          "storage_tokens"
+        ]
+      },
+      "head": {
+        "n_prototypes": 65536,
+        "hidden_dim": 2048,
+        "bottleneck_dim": 256,
+        "nlayers": 3
+      },
+      "ssl": {
+        "student_temp": 0.1,
+        "teacher_temp": [
+          0.04,
+          0.07
+        ],
+        "teacher_temp_warmup_fraction": 0.15,
+        "momentum_teacher": [
+          0.994,
+          1.0
+        ],
+        "koleo_loss_weight": 0.1
+      },
+      "optim": {
+        "base_lr": 0.001,
+        "lr_reference_batch": 1024,
+        "min_lr": 1e-06,
+        "warmup_fraction": 0.05,
+        "freeze_last_layer_fraction": 0.015,
+        "weight_decay": 0.0,
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "clip_grad": 3.0,
+        "precision": "bf16"
+      },
+      "check": {
+        "arm": "physical_fixed",
+        "steps": [
+          0,
+          49
+        ],
+        "feature_examples": 4,
+        "update_index": 30,
+        "preflight_updates": 5,
+        "tolerances": {
+          "loss_rel": 1e-05,
+          "einsum_rel": 5e-05,
+          "sinkhorn_abs": 1e-06
+        }
+      }
+    },
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "sinkhorn_iterations": 3,
+    "peak_lr": 0.0001767766952966369,
+    "horizon_updates": 500,
+    "schedule_steps": {
+      "lr_warmup": 25,
+      "teacher_temp_warmup": 75,
+      "prototype_freeze": 8
+    },
+    "device": "cuda",
+    "precision": "bf16",
+    "torch": "2.14.1+cu130",
+    "sampler": {
+      "arm": "physical_fixed",
+      "seed": 0,
+      "rank": 0,
+      "world_size": 1,
+      "batch_size": 32,
+      "logical_examples": 1575,
+      "logical_ids_sha256": "7f2d283e5d7dbe7233a749c18a75f15681625c95474c351f56814dfafaed0322",
+      "updates_per_epoch": 50,
+      "last_batch_size": 7,
+      "tail": "include; a singleton tail adds the epoch's first example as occurrence 1",
+      "sign_schedule": "keyed half split of the logical keys (stream sign), flipped every epoch and occurrence",
+      "dose_range": [
+        3000000.0,
+        30000000.0
+      ],
+      "dose_law": "log-uniform, one independent draw per slot and visit",
+      "count_sampler": "numpy 2.5.4 Generator.poisson via counting.count_frame (float64 -> float32)",
+      "rng": "numpy.random.default_rng(int.from_bytes(SHA-256('pilot-views-v1:<stream>:<seed>:<rank>:<key...>')[:16], 'little')); keys: order (epoch), sign (), candidate/dose/counts (epoch, occurrence, logical ID, slot)",
+      "preprocess": {
+        "offset": 7.55e-05,
+        "ceiling": 2.02,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      }
+    }
+  },
+  "preflight": {
+    "phase": "summary",
+    "device": "cuda",
+    "precision": "bf16",
+    "microbatch": 32.0,
+    "accumulation": 1.0,
+    "updates_timed": 4.0,
+    "seconds_per_update": 0.3156481282,
+    "data_seconds_cold": 3.2372427212,
+    "data_seconds_warm": 1.0862290902,
+    "workers_to_match_warm": 4.0,
+    "workers_to_match_cold": 11.0,
+    "parameters_student_teacher": 88987904.0,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_total_gb": 42.404806656,
+    "peak_allocated_gb": 7.059666944,
+    "peak_reserved_gb": 8.036286464
+  },
+  "sources_sha256": {
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "ssl.py": "05b85ddea1177cac2692f3fdbb1ebb72da67868d96f7504fad92c040ead5e1de",
+    "stage05.py": "f30ed261b8af571e16b1f0d979e39cd78546b5f342568717b8957502a5f40343",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7"
+  }
+}

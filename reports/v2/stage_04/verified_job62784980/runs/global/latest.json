@@ -1,0 +1,24 @@
+{
+  "arm": "global",
+  "cycle": 2,
+  "update_index": 500,
+  "total_updates": 500,
+  "model_sha256": "e70574958a23b072aa0c8257e7a58c6a3e57b6eec8c5def71314023a28b1ef53",
+  "optimizer_sha256": "dde8cd642acbff3d2a64ce041d275b3bad2343c9a59a1c5f02ebc1cdc249f13e",
+  "probe": {
+    "update_index": 500,
+    "model_sha256": "e70574958a23b072aa0c8257e7a58c6a3e57b6eec8c5def71314023a28b1ef53",
+    "optimizer_sha256": "dde8cd642acbff3d2a64ce041d275b3bad2343c9a59a1c5f02ebc1cdc249f13e",
+    "ema_tokens_sha256": "34d62043ea2382aeec9f27052a9fcede20683166161e60a13cbb45b7b64fcc56"
+  },
+  "probe_tokens": "probe_tokens_update000500.pt",
+  "schedules_sha256": "98f838c2d74f7a2e659ce2c72783c7824544903d178fe4503fc3bad6bc7620a3",
+  "patch": null,
+  "mask_scheme": null,
+  "precision": "bf16",
+  "job": "62784980",
+  "sampler": "physical_fixed seed 0 (V1 QuartetSampler)",
+  "checkpoint": "update000500.pt",
+  "checkpoint_sha256": "9b75b9b32cc6cddbc8460f27233a4b757e929cb1a837f17fd2047ebeb43712ce",
+  "committed_utc": "2026-12-07T03:18:48+00:00"
+}

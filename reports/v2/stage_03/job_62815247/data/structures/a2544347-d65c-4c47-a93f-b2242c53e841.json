@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9988894113880357,
+  "atoms": 199672,
+  "axis_xy_residual": 2.713440661179629e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0019560650896040532,
+  "lattice_rows_A": [
+   [
+    3.869243417944802,
+    -4.47091307399942,
+    -2.578601213642946
+   ],
+   [
+    1.9373023772231535,
+    3.355506517121006,
+    5.157201573948121
+   ],
+   [
+    -0.9686511886115768,
+    -1.677753258560503,
+    1.455495220806648
+   ]
+  ],
+  "nn_periodic_min_A": 0.792332327042824,
+  "repeat_A": 8.068192015561417,
+  "rotation": [
+   [
+    0.9001662492590458,
+    -0.1729171476680219,
+    -0.3997504017974928
+   ],
+   [
+    -0.1729171476680219,
+    0.7004986817010507,
+    -0.6923880826367865
+   ],
+   [
+    0.3997504017974928,
+    0.6923880826367865,
+    0.6006649309600964
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   0,
+   1,
+   2
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "1d0181326d0be4b13c3528dd93136c0cf5c599f93c273bde26bf920c9a0cac10",
+  "orientation_uuid": "a2544347-d65c-4c47-a93f-b2242c53e841",
+  "parent_uuid": "debfde78-9401-4240-99f4-f88e53d34044",
+  "parent_xyz_sha256": "28ebb4485484627c11c107b2d14b7b4e127fea682f907e8d6dda175b12c0af9e",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   0,
+   1,
+   2
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "9687be7f76b287d9efa58293f7549e026687655b820c5343ab39371f7acc39ea"
+}

@@ -1,0 +1,306 @@
+{
+  "stage": 0,
+  "title": "Reproduce the V1 failure and reserve new materials",
+  "written_utc": "2026-12-06T03:26:10+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "V2-00A",
+      "status": "PASS",
+      "expected": "every reported V1 number reproduced from the saved file that holds it (or RECORDED where no file allows it), 0 FAIL; top-16 offsets frozen from Stage 6 training predictions with first four [176, 80, 91, 181]; all 256 offsets counted per split/model/angle/family",
+      "observed": "615 claims: 592 PASS, 23 RECORDED, 0 FAIL; top16 [176, 80, 91, 181, 187, 85, 0, 11, 5, 240, 16, 86, 186, 136, 182, 90]; 420 offset groups, 420 with 256 offsets; 34 identified V1 model files",
+      "inputs": {
+        "config": "configs/pilot_v2.yaml",
+        "config_sha256": "70428b00c78017d0de00c0b58b4bf024863eeb6005ec984199ca15a355957677",
+        "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+        "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+        "lock_sha256": "a7e0160317dcd878bc8f2c88eb8fbe1f7e783df46689eeac9dbada346c153b61",
+        "v1_config_sha256": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/v1_evidence.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/patch_offsets.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/offset_shares.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/snapshots.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/threshold_curves.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/budget_curves.csv"
+      ],
+      "notes": "probe-budget AP at 20/50/100 epochs is RECORDED: those fits exported counts but no AP events"
+    },
+    {
+      "id": "V2-00B",
+      "status": "PASS",
+      "expected": "disjoint family roles (0 shared key values between training, development selection, fresh validation, fresh test and retired V1 test), split digests, stage budgets, cached-data reuse and the registered primary contrasts and metrics in cohort_plan.json",
+      "observed": "roles {'fresh_test': 28, 'fresh_validation': 14, 'train_expansion': 42} + V1 21/7/14; 11/11 registry checks; roles sha256 efebe87a43d4; 25 budget rows",
+      "inputs": {
+        "cohort_version": "v2-cohort-v1",
+        "roles_sha256": "efebe87a43d46e47dc1e397975ce9abc0505f739d2e1912f3c9393058f0e432d",
+        "members_sha256": "26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a",
+        "families": "0fcfeed3640b38e553790adb44050179436774ae0bcd40a9fcceffb8b8f0c6eb",
+        "entities": "6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4",
+        "roles": "efebe87a43d46e47dc1e397975ce9abc0505f739d2e1912f3c9393058f0e432d"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/cohort_plan.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/strata.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/stage_budgets.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/families_v2-cohort-v1.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/entities_v2-cohort-v1.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/splits/v2-cohort-v1_roles.csv"
+      ],
+      "notes": ""
+    }
+  ],
+  "outcomes": {
+    "v1_reproduction": {
+      "PASS": 592,
+      "RECORDED": 23
+    },
+    "physical_epoch5_winners": [
+      "epoch005",
+      "epoch005"
+    ],
+    "offset_shares_top16": [
+      {
+        "split": "train",
+        "model": "pretrained_step0",
+        "source": "prediction",
+        "total": 2725405,
+        "top16": 1273852,
+        "share_top16": 0.46739915718948194,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "pretrained_step0",
+        "source": "prediction",
+        "total": 1000858,
+        "top16": 543641,
+        "share_top16": 0.5431749558878483,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "poisson_only_seed0_epoch005",
+        "source": "prediction",
+        "total": 1001386,
+        "top16": 466474,
+        "share_top16": 0.4658283618904199,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "poisson_only_seed0_epoch010",
+        "source": "prediction",
+        "total": 1003201,
+        "top16": 460721,
+        "share_top16": 0.4592509377482678,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "poisson_only_seed1_epoch005",
+        "source": "prediction",
+        "total": 1000883,
+        "top16": 466331,
+        "share_top16": 0.46591959299938157,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "poisson_only_seed1_epoch010",
+        "source": "prediction",
+        "total": 1002228,
+        "top16": 460405,
+        "share_top16": 0.4593814980224061,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "physical_fixed_seed0_epoch005",
+        "source": "prediction",
+        "total": 1000389,
+        "top16": 459260,
+        "share_top16": 0.45908141732865915,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "physical_fixed_seed0_epoch010",
+        "source": "prediction",
+        "total": 1000980,
+        "top16": 450391,
+        "share_top16": 0.449950048952027,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "physical_fixed_seed1_epoch005",
+        "source": "prediction",
+        "total": 1000286,
+        "top16": 460224,
+        "share_top16": 0.4600924135697191,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "physical_fixed_seed1_epoch010",
+        "source": "prediction",
+        "total": 1001268,
+        "top16": 451821,
+        "share_top16": 0.45124881650067716,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "train",
+        "model": "none",
+        "source": "reference",
+        "total": 576791,
+        "top16": 75364,
+        "share_top16": 0.13066084595633426,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "train",
+        "model": "none",
+        "source": "available_pixel",
+        "total": 99737925,
+        "top16": 6188700,
+        "share_top16": 0.06204961653252762,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "none",
+        "source": "reference",
+        "total": 253815,
+        "top16": 27552,
+        "share_top16": 0.1085515040482241,
+        "share_uniform": 0.0625
+      },
+      {
+        "split": "validation",
+        "model": "none",
+        "source": "available_pixel",
+        "total": 33245975,
+        "top16": 2062900,
+        "share_top16": 0.06204961653252762,
+        "share_uniform": 0.0625
+      }
+    ],
+    "qa_rows": 9,
+    "precision_ap": {
+      "physical - pretrained": {
+        "development_7": {
+          "families": 7,
+          "se": 0.0014360008511916755,
+          "half_width_95": 0.0028145099501045456,
+          "mde": 0.004023078757896238,
+          "resolves_smallest_gain": true
+        },
+        "fresh_validation": {
+          "families": 14,
+          "se": 0.0010154059396672882,
+          "half_width_95": 0.001990159071435936,
+          "mde": 0.002844746270955983,
+          "resolves_smallest_gain": true
+        },
+        "fresh_test": {
+          "families": 28,
+          "se": 0.0007180004255958378,
+          "half_width_95": 0.0014072549750522728,
+          "mde": 0.002011539378948119,
+          "resolves_smallest_gain": true
+        }
+      },
+      "physical - poisson": {
+        "development_7": {
+          "families": 7,
+          "se": 0.00018042234310104935,
+          "half_width_95": 0.0003536212944843854,
+          "mde": 0.0005054685694492061,
+          "resolves_smallest_gain": true
+        },
+        "fresh_validation": {
+          "families": 14,
+          "se": 0.00012757786228431792,
+          "half_width_95": 0.00025004801530187403,
+          "mde": 0.00035742025313419704,
+          "resolves_smallest_gain": true
+        },
+        "fresh_test": {
+          "families": 28,
+          "se": 9.021117155052467e-05,
+          "half_width_95": 0.0001768106472421927,
+          "mde": 0.00025273428472460306,
+          "resolves_smallest_gain": true
+        }
+      }
+    }
+  },
+  "departures": [
+    "17_DINOexplora used all 1,000 catalog specimens; its split is recorded as provenance, not used as an exclusion, because no 17_DINOexplora encoder or detector is carried into V2 (Iman to confirm)",
+    "family strata use a V2 keyed representative (v2-cohort-v1, seed 0); V1 families keep their V1 roles",
+    "fresh-test stacks are generated sealed in Stage 3 (as V1 did) and labelled only after the Stage 6 lock"
+  ],
+  "next_action": {
+    "command": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m dinoexplora_pilot.v2 audit --config configs/pilot_v2.yaml",
+    "node": "login node, CPU",
+    "then": "Stage 1 (controls) is implemented in the next session"
+  },
+  "outputs": {
+    "v1_evidence": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/v1_evidence.csv",
+      "sha256": "c8b220c748cfcaf419df3625c6471056e6cd05e9107178bc82d2e9b7022ae8fe"
+    },
+    "patch_offsets": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/patch_offsets.csv",
+      "sha256": "dc846d6ea6eacb0bf3a7902d924f71519e88a575ad37a4a63c12ea90fee7d629"
+    },
+    "offset_shares": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/offset_shares.csv",
+      "sha256": "1a122b08dbc92e0ef71c0f1f1664a5cfb0fa4ca00cdb27f07d406be68f11a47e"
+    },
+    "snapshots": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/snapshots.csv",
+      "sha256": "4e5f7b2eae3ca517a1bf4756c58543a87da2c0e5cbbd73b36a6b5f842ce443ca"
+    },
+    "threshold_curves": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/threshold_curves.csv",
+      "sha256": "ac1a2ab6b60fffc1e79810341c9686202b759745898b12d9ee3d705ef3b686a8"
+    },
+    "budget_curves": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/budget_curves.csv",
+      "sha256": "766a15b93166097e85e326dddbb1b3aa503abaeb6df3e337c690a03d7634993c"
+    },
+    "validation_metrics": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/validation_metrics.csv",
+      "sha256": "e9a3c46ccdcb52d5eef7505fa08b36c1b985227a50b555a0594ddc6ef27fb14c"
+    },
+    "test_contrasts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/test_contrasts.csv",
+      "sha256": "6547baef1c3e51f8de19b247f61e39d167fe00451c99603d53ef3af82d96cf96"
+    },
+    "strata": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/strata.csv",
+      "sha256": "8e45676220138a15bd030e28114579058e6df067b80704e4c4707e6f14a8cd71"
+    },
+    "stage_budgets": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/stage_budgets.csv",
+      "sha256": "77d88058647cd370d8b1e4958ebf87c6f377cc9802d087d3cfc6048c3bc4b4a2"
+    },
+    "inventory": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/inventory.csv",
+      "sha256": "8509a0a74e1cc677fb2b8e1535841f54ce48b065d2e54c2317529136524e2b12"
+    },
+    "cohort_plan": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/cohort_plan.json",
+      "sha256": "8b31de3316a41e843f6c54621652984a74c0de32902850724f5ff4c7678e52b2"
+    }
+  },
+  "elapsed_s": 584.0
+}

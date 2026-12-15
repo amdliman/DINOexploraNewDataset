@@ -1,0 +1,152 @@
+{
+  "stage": 2,
+  "title": "Generator, manifest and archive parity",
+  "written_utc": "2026-12-03T15:39:48+00:00",
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S2-01",
+      "status": "PASS",
+      "expected": "mean square of u/sigma = 1 per axis, cross-field correlation = rho per axis and pairwise difference RMS = sqrt(2(1-rho)) RMS(sigma), each within 5 standard errors, for both smoke specimens at rho 0.95 and the toy controls rho 0 and 1",
+      "observed": "216/216 within tolerance; rho 0 correlation: 36/36 (worst 0.45 tol); rho 0 difference RMS (A): 12/12 (worst 0.53 tol); rho 0 variance / sigma^2: 24/24 (worst 0.38 tol); rho 0.95 correlation: 36/36 (worst 0.49 tol); rho 0.95 difference RMS (A): 12/12 (worst 0.53 tol); rho 0.95 variance / sigma^2: 24/24 (worst 0.39 tol); rho 1 correlation: 36/36 (worst 0.00 tol); rho 1 difference RMS (A): 12/12 (worst 0.00 tol); rho 1 variance / sigma^2: 24/24 (worst 0.37 tol)",
+      "inputs": {
+        "specimens": [
+          "debfde78-9401-4240-99f4-f88e53d34044",
+          "f248f1b7-8c86-494a-95d6-7f4b0379156a"
+        ]
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/field_statistics.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2-02",
+      "status": "PASS",
+      "expected": "field digests equal the archive for every slot and archived rho; ThB6 field 0 baseline 2 mrad and every other rebuilt stack within log-image L2 <= 1e-5, dataPots max-abs rel <= 1e-7, probe sum rel <= 1e-6",
+      "observed": "field digests 40/40 equal; generated stacks within tolerance 10/10 (worst image 3.69e-06, worst targets 8.18e-09, worst probe sum 0.0e+00); targets bitwise equal 0/10; primary: image 3.45e-06, targets 6.44e-09, probe sum 75.175575 vs 75.175575; this-environment repeat image 3.43e-06, targets 6.44e-09; archive repeat floor image 3.50e-06, targets 6.44e-09",
+      "inputs": {
+        "tolerances": {
+          "image_log_l2": 1e-05,
+          "targets_max_rel": 1e-07,
+          "probe_sum_rel": 1e-06
+        },
+        "generator": {
+          "version": "pilot-generator-v1",
+          "sources_sha256": {
+            "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0",
+            "fields.py": "dcfd8ac3300fc8d440badb22bd3724cc264eb9541fa36de9c408858e0b53cb82"
+          },
+          "uv_lock_sha256": "a07457acf67aa74c33ad7f59a4b191ee628c3b13832ebb06f0a67a4d65e65533",
+          "abtem_version": "1.0.10",
+          "numpy_version": "2.5.4"
+        }
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/field_digests.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/parity.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S2-03",
+      "status": "PASS",
+      "expected": "manifest bytes equal the job record and validate; for each smoke specimen the 5 slot candidates open their own file, 4 distinct fields and targets, slot-1 signs share field and target; unchanged rerun writes 0 stacks; after deleting one sidecar and leaving a stale temporary file exactly that stack is rewritten and the stale file removed; archive references checksum-verified",
+      "observed": "manifest 1600 views, 64 stacks, problems none; slot failures {'f248f1b7-8c86-494a-95d6-7f4b0379156a': [], 'debfde78-9401-4240-99f4-f88e53d34044': []}; first: 10 written / 0 reused; unchanged rerun: 0 written / 10 reused; after deleting one sidecar and leaving a stale temporary file: 1 written / 9 reused; stale removed True; rewritten = probe True; archive references verified True",
+      "inputs": {
+        "manifest": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/manifest.parquet",
+        "manifest_sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/restart.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/smoke_job.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/figures"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "verified",
+  "written_by": "notebooks/stage02_smoke_generation_check.ipynb",
+  "departures": [
+    "Smoke = 2 training specimens (ThB6, C3N4) at 2 mrad with all 4 quartet fields (10 stacks); parity is required on all 10, with ThB6 field 0 baseline as the named primary field",
+    "Single-worker generator: held-out generation is 21 potentials + 63 stacks (minutes of GPU time), so no sharding; one HDF5 handle and one potential in memory at a time",
+    "A generated stack's identity includes the SHA-256 of physics.py and fields.py; editing either refuses reuse and needs a new dataset version",
+    "CPU target route uses the legacy_targets port with NumPy (CPU tests only); the GPU route is unchanged",
+    "Candidate IDs include the generator, so an archive stack and its regenerated copy are distinct candidates"
+  ],
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/figures/train_smoke_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_contact.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/figures/train_smoke_debfde78-9401-4240-99f4-f88e53d34044_a2_contact.png"
+  ],
+  "smoke_job": {
+    "slurm_job_id": "62507425",
+    "host": "nid001241",
+    "device_name": "NVIDIA A100-SXM4-40GB",
+    "written_utc": "2026-12-03T15:35:00+00:00",
+    "smoke_root": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke",
+    "smoke_bytes": 199410004,
+    "timing": {
+      "potential_mean_s": 5.470103136496618,
+      "stack_mean_s": 0.9673977759899571,
+      "gpu_pool_peak_bytes": 27024452608,
+      "bytes_per_stack": 19933336.0,
+      "pilot_potentials": 21,
+      "pilot_stacks": 63,
+      "pilot_projection_gpu_s": 175.8182257537963
+    },
+    "wall_s": 70.6267785190139,
+    "parts": {
+      "statistics": true,
+      "field_digests": true,
+      "parity": true,
+      "primary_parity": true,
+      "restart": true,
+      "archive_references_verified": true,
+      "manifest_published": true
+    },
+    "manifest": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/manifest.parquet",
+      "sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96",
+      "rows": 1600,
+      "bytes": 43378,
+      "version": "pilot-manifest-v1",
+      "views_by_source": {
+        "archive": 1350,
+        "generated": 250
+      },
+      "stacks": 64,
+      "fields": 8,
+      "targets": 400
+    }
+  },
+  "verification": {
+    "verdict": "verified",
+    "verified_utc": "2026-12-03T16:00:00+00:00",
+    "run": {
+      "slurm_job_id": "62507425",
+      "node": "nid001241",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "job_wall_s": 70.6,
+      "notebook_host": "login16",
+      "notebook_interpreter": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python"
+    },
+    "reviewed": [
+      "checks.csv and stage_02.json agree: S2-01, S2-02, S2-03 PASS; notebook 8/8 code cells executed, no errors",
+      "code identity: physics.py and fields.py SHA-256 in the job record equal the repository; config SHA-256 equal; no source edited after the job",
+      "S2-01 recomputed exactly (max abs diff 0.0): 216/216 within 5 SE, worst 0.53 of tolerance; field digests 40/40 equal the archive",
+      "S2-02 recomputed from raw HDF5 with independent code: 10/10 stacks within archive tolerances; worst log-image L2 3.69e-6, worst dataPots rel 8.18e-9; probes bitwise equal to the archive; qx, qy, thicknesses equal; sidecar field digests, sim IDs, effective alpha and aberrations equal the archive entries",
+      "cross-environment difference (cuFFT 12.0 vs 12.5) is at the repeatability floor: same-environment repeat 3.43e-6 / 6.44e-9, archive repeat 3.50e-6 / 6.44e-9",
+      "S2-03: manifest bytes equal the job record; 64 files re-read: target digests, target IDs, probe sums and file SHA-256 all match (0 mismatches); 25 views per stack; 250 generated views pair with archive views of the same field_id under distinct candidate IDs; restart 10/0, 0/10, 1/9 as expected; no temporary files left"
+    ],
+    "observations": [
+      "GPU computation is not bitwise repeatable (same-input repeat 3.4e-6 image, 6.4e-9 targets; targets bitwise equal 0/10): a regenerated stack gets a new dataPots digest, so label caches must key on the stored file's target digest",
+      "peak CuPy pool 27.0 GB (C3N4, 199,894 atoms) fits the 40 GB A100; first potential 17.6 s includes warm-up; mean 5.47 s/potential incl. targets, 0.97 s/stack; held-out projection 21 potentials + 63 stacks = 176 GPU-s",
+      "saved notebook kernelspec reads python3 although it ran on the project interpreter (VS Code interpreter selection)"
+    ],
+    "frozen_copy": "reports/stage_02/verified_job62507425 (read-only, SHA256SUMS inside)"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Probe-budget diagnostic",
+  "written_utc": "2026-12-04T03:39:02+00:00",
+  "host": "nid001208",
+  "status": "PASS",
+  "settings": {
+    "epochs": [
+      5,
+      20,
+      50,
+      100
+    ],
+    "plateau_fraction": 0.9,
+    "ap_gate": 0.1,
+    "stage6_verified": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184",
+    "stage6_protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+    "stage6_head_sha256": "efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9",
+    "loss_rel": 1e-05
+  },
+  "decision": {
+    "rule": "leveled-off budget = smallest tested budget with >= 0.9 of the training-loss drop from 5 to 100 epochs; gate: validation AP >= 0.1 and above its mean map's AP",
+    "train_loss": {
+      "5": 1.2440382586847867,
+      "20": 1.2016700771924314,
+      "50": 1.1793881683348721,
+      "100": 1.1644638358206212
+    },
+    "leveled_off_epochs": 100,
+    "validation_ap": 0.0488872900919646,
+    "validation_ap_mean_map": 0.04751536956095687,
+    "gate_passed": false,
+    "gate_by_budget": {
+      "5": false,
+      "20": false,
+      "50": false,
+      "100": false
+    },
+    "larger_budget_supported": false,
+    "outcome": "keep the prescribed 5 epochs: the leveled-off budget (100) fails the gate"
+  },
+  "protocol_sha256": {
+    "5": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+    "20": "863ee189b9a7343e50fd55d7af064706d83d08ca935dc1adf801a32bd09c7185",
+    "50": "30d650cbbb914f43a485faea6b54b6f9bfc60028abb06b82d575315f9ba97a51",
+    "100": "61ec0088a9b3a56d3a2960fb78cb44e16e11ba2fbc8da289b296c11dc1a943d5"
+  },
+  "head_state_sha256": {
+    "5": "efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9",
+    "20": "5aca0f5b3f6bb5ab384ff763ff6e023118722479b119a845b81dc4949e15bb25",
+    "50": "c53eb96cd24215c3caee9b71e4801d52f0e15763ec339f18ca23bc3996dfd3d2",
+    "100": "93aa2c66ee6d30e49fd5c19df99c524884b130a6e5cd79306aee5c0cf0bd1dd1"
+  },
+  "device": "cuda",
+  "feature_precision": "tf32",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "extraction": {
+    "train": {
+      "frames": 1575,
+      "batches": 25,
+      "input_seconds": 12.195386182051152,
+      "forward_seconds": 2.6156992190517485
+    },
+    "validation": {
+      "frames": 525,
+      "batches": 9,
+      "input_seconds": 1.016784758074209,
+      "forward_seconds": 0.2421868199016899
+    }
+  },
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget/figures/trainval_pretrained_step0_probe_budget_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_probe_budget_panel.png"
+  ],
+  "inputs": {
+    "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+    "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+    "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+    "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "label_read_seconds": 18.2686495881062
+  },
+  "encoder_state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+  "wall_s": 244.35373997688293,
+  "sources_sha256": {
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "probe_budget.py": "7ebb51a7bab574b826fecce1832d975878ca37ec563dce10057d01092f3a5fd3"
+  }
+}

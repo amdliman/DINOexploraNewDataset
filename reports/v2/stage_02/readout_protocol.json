@@ -1,0 +1,312 @@
+{
+  "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+  "fixed_utc": "2026-12-06T17:20:27+00:00",
+  "protocol": {
+    "version": "v2-readout-protocol-v1",
+    "name": "v2r1-affine_b02-e020",
+    "status": "content-reading",
+    "limitation": "",
+    "readout": {
+      "name": "affine_b02",
+      "head": "affine",
+      "layers": [
+        2
+      ],
+      "parameters": 98560,
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "init": "affine: V1 canonical_head(probe_seed); others: torch.manual_seed(int.from_bytes(SHA-256('v2-readout-init-v1:' + canonical JSON of [architecture, probe_seed])[:8], 'little') >> 1) inside torch.random.fork_rng, PyTorch default initialization of every layer on the CPU"
+    },
+    "fit": {
+      "epochs": 20,
+      "effective_batch": 64,
+      "train_frames": 1575,
+      "updates": 500,
+      "tail": "include",
+      "order": {
+        "scheme": "V1 probe_order: keyed permutation of the sorted training frame IDs per epoch",
+        "order_seed": 29,
+        "probe_seed": 17
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "schedule": "constant"
+      },
+      "loss": "V1 masked_bce_sum(pos_weight) / eligible pixels of the update's batch",
+      "head_precision": {
+        "precision": "fp32 (IEEE)",
+        "matmul_fp32_precision": "ieee",
+        "conv_fp32_precision": "ieee",
+        "autocast": false,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false
+      }
+    },
+    "features": {
+      "blocks_cached": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "normalization": "get_intermediate_layers(n=blocks, reshape=True, norm=True): the final LayerNorm applied to each block's tokens, CLS and storage tokens removed, [B, 384, H/16, W/16]",
+      "preprocessing": {
+        "transform": "log window once on the clean linear dataMeas, 3 channels, ImageNet normalization",
+        "offset": 7.55e-05,
+        "ceiling": 2.02,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "extraction": {
+        "precision": "tf32",
+        "batch": 64,
+        "dtype": "float32",
+        "backend": "cuda",
+        "matmul_fp32_precision": "tf32",
+        "conv_fp32_precision": "tf32",
+        "autocast": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": false,
+        "torch": "2.14.1+cu130",
+        "layout": "frames in the given order, consecutive batches",
+        "device_name": "NVIDIA A100-SXM4-40GB"
+      }
+    },
+    "scoring": {
+      "score_threshold": 0.5,
+      "nms_radius_px": 3.0,
+      "match_radius_px": 2.0,
+      "coordinates": "(row,col) detector pixel centers, subpixel A7 references",
+      "geometry": "A7 geometric beam and edge cuts at the view's effective alpha before local maxima and NMS",
+      "maxima": "3x3, inclusive threshold, first row then column of each 8-connected maximum plateau",
+      "nms": "descending score then row then column, suppress strictly inside Euclidean radius",
+      "matching": "inclusive Euclidean gate, maximum cardinality then minimum total distance",
+      "candidates": "every eligible post-NMS local maximum (threshold 0); primary = score >= score_threshold",
+      "ranked_ap": "all eligible post-NMS local maxima, any score; per frame in descending score (ties: row, then col), each matched to the nearest unmatched A7 center within the match radius (equal distances: A7 order); events pooled over frames, equal scores accumulated as one level; AP = sum_j (R_j - R_{j-1}) P_j over descending score levels from R_0 = 0, recall denominator = all accepted references; 0 with references and no predictions, undefined without references",
+      "precision_at": 100,
+      "controls": "mean training heatmap decoded per frame geometry; wrong frame = Stage 1 derangement"
+    },
+    "content_target": {
+      "ap_margin": 0.01,
+      "families": "positive AP margin over both controls in a majority",
+      "met": true
+    },
+    "selection": {
+      "rule": "among selectable readouts meeting the content target, highest pooled validation AP, then P@100, then fewer parameters, then fewer updates; without any, the same order over every selectable readout, and the selection is provisional",
+      "candidates": [
+        {
+          "readout": "affine_b02",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 98560,
+          "ap": 0.08276568003278986,
+          "p_at_k": 0.28259047619047617,
+          "ap_margin": 0.023249678454522027,
+          "ap_margin_low": 0.014584485750045641,
+          "ap_margin_high": 0.02847661004356669,
+          "families_positive": 5,
+          "families": 7,
+          "meets_target": true
+        },
+        {
+          "readout": "affine_b02",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 98560,
+          "ap": 0.10931151035965064,
+          "p_at_k": 0.3607047619047619,
+          "ap_margin": 0.048076591138788136,
+          "ap_margin_low": 0.02496736408030739,
+          "ap_margin_high": 0.07351499005550333,
+          "families_positive": 6,
+          "families": 7,
+          "meets_target": true
+        },
+        {
+          "readout": "affine_b05",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 98560,
+          "ap": 0.06318942689654142,
+          "p_at_k": 0.19881904761904762,
+          "ap_margin": -0.0004819952542857303,
+          "ap_margin_low": -0.011322581551092684,
+          "ap_margin_high": 0.0048734101060081275,
+          "families_positive": 3,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "affine_b05",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 98560,
+          "ap": 0.056878420129839395,
+          "p_at_k": 0.17944761904761905,
+          "ap_margin": -0.0003613267224304717,
+          "ap_margin_low": -0.01698434160386558,
+          "ap_margin_high": 0.008368186057606482,
+          "families_positive": 3,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "affine_b08",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 98560,
+          "ap": 0.06491158443939918,
+          "p_at_k": 0.19457142857142856,
+          "ap_margin": 0.003164765777805195,
+          "ap_margin_low": -0.0026348244964283585,
+          "ap_margin_high": 0.005594757221606461,
+          "families_positive": 3,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "affine_b08",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 98560,
+          "ap": 0.05651094505730611,
+          "p_at_k": 0.17066666666666666,
+          "ap_margin": -0.0028190218144847554,
+          "ap_margin_low": -0.019957331080958002,
+          "ap_margin_high": 0.00715599580580647,
+          "families_positive": 2,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "affine_b11",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 98560,
+          "ap": 0.06540512426531526,
+          "p_at_k": 0.21489523809523808,
+          "ap_margin": 0.0018515835412528936,
+          "ap_margin_low": -0.006765237710055074,
+          "ap_margin_high": 0.007664880927683896,
+          "families_positive": 1,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "affine_b11",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 98560,
+          "ap": 0.05444324359894352,
+          "p_at_k": 0.1831809523809524,
+          "ap_margin": -0.0024020136520820495,
+          "ap_margin_low": -0.01959311701466665,
+          "ap_margin_high": 0.009528714903613037,
+          "families_positive": 1,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "decoder_b11",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 442497,
+          "ap": 0.005988997580761638,
+          "p_at_k": 0.06907370127323591,
+          "ap_margin": 0.002153318123420835,
+          "ap_margin_low": -0.006632765087358451,
+          "ap_margin_high": 0.011902521041327656,
+          "families_positive": 2,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "decoder_b11",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 442497,
+          "ap": 0.023594553727478776,
+          "p_at_k": 0.148,
+          "ap_margin": 0.0070598258044003714,
+          "ap_margin_low": -0.003645561361808859,
+          "ap_margin_high": 0.01388847531621868,
+          "families_positive": 4,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "decoder_b02-05-08-11",
+          "epochs": 5,
+          "updates": 125,
+          "parameters": 656001,
+          "ap": 0.014100274147492492,
+          "p_at_k": 0.1286857142857143,
+          "ap_margin": -0.015940029707170136,
+          "ap_margin_low": -0.03354497741863957,
+          "ap_margin_high": -0.00603220731500871,
+          "families_positive": 0,
+          "families": 7,
+          "meets_target": false
+        },
+        {
+          "readout": "decoder_b02-05-08-11",
+          "epochs": 20,
+          "updates": 500,
+          "parameters": 656001,
+          "ap": 0.03225228606341498,
+          "p_at_k": 0.1564,
+          "ap_margin": 0.012614882262507118,
+          "ap_margin_low": -0.00027645799054037154,
+          "ap_margin_high": 0.022206696800074196,
+          "families_positive": 4,
+          "families": 7,
+          "meets_target": true
+        }
+      ]
+    },
+    "inputs": {
+      "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+      "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+      "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+      "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+      "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+      "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+      "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+      "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+      "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+      "pos_weight": 25.785448578526985,
+      "i_g_edges": [
+        10.503172558119442,
+        27.65226573271272,
+        73.97453103981715
+      ],
+      "subset": null,
+      "frames": {
+        "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+        "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+      }
+    },
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "design": {
+      "model": "pretrained/affine_b02/e020",
+      "head_sha256": "65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8",
+      "ap": 0.10931151035965064,
+      "p_at_k": 0.3607047619047619,
+      "ap_margin": 0.048076591138788136
+    }
+  }
+}

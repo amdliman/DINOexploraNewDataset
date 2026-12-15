@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0011618838434482,
+  "atoms": 62902,
+  "axis_xy_residual": 1.1025902393060352e-16,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0006995008107850142,
+  "lattice_rows_A": [
+   [
+    6.03615667994337,
+    -1.1764112242073435,
+    3.526928257478872
+   ],
+   [
+    -2.495280966860317,
+    7.76156940253801,
+    1.1935625860835377
+   ],
+   [
+    -1.7704378565415266,
+    -3.292579089165334,
+    3.9792915170380763
+   ]
+  ],
+  "nn_periodic_min_A": 0.9574211582090523,
+  "repeat_A": 12.67907387763856,
+  "rotation": [
+   [
+    0.767640972227829,
+    -0.31834675731029854,
+    -0.5562217901764829
+   ],
+   [
+    -0.31834675731029854,
+    0.5638445432412852,
+    -0.7620594945061996
+   ],
+   [
+    0.5562217901764829,
+    0.7620594945061996,
+    0.3314855154691142
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 2.220446049250313e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   1,
+   2
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "4e824ad46f4372876e3cc7ca9eabf45190ea20a7c0d8ea586c6b14d2c5f5f8c6",
+  "orientation_uuid": "e4bf136e-926a-48f4-a73c-04a4e36c5e8c",
+  "parent_uuid": "1817dcb0-929b-4887-a1b5-c43bce4d7c57",
+  "parent_xyz_sha256": "dcc5864742f434cf024a08c0a34b08d099014054b6e3cc74f39e93101b9ef4e6",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   1,
+   2
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "c200e4a239cd84310681d659d2f0f0d6f478c8ad308a6d39b7c077ee97e283d3"
+}

@@ -1,0 +1,12 @@
+Follow-up on two exact-equality flags in summary.json (2026-12-03, agent):
+
+C_generated.probe_sum_ok = 21/63: the script compared the manifest probe_sum with
+dataProbe.astype(float64).sum(), whereas the manifest stores dataProbe.sum(dtype=float64).
+The two summation orders differ in the last bit (<= 3.9e-16 relative). With the manifest's
+formula all 378/378 stacks are equal, and the generated baseline probe is bitwise identical
+to the archive baseline probe at each alpha (probe_sums.txt).
+
+F_weight.equal_to_saved.training_mean_I_G = False: 1.5e-15 relative. The I_G values are
+bitwise equal (2,100/2,100 records); the port sums a cache-read column, this script the
+original A7 DataFrame column, so the floating-point summation order differs. The statistic
+is informational; pos_weight and both training digests are exactly equal.

@@ -1,0 +1,429 @@
+{
+  "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+  "written_utc": "2026-12-04T15:04:32+00:00",
+  "plan": {
+    "version": "pilot-run-plan-v1",
+    "run_id": "pilot-v1",
+    "question": "Does SSL on physical views (physical_fixed) improve the fresh one-layer detector on held-out materials over the pretrained encoder and over Poisson-only SSL?",
+    "arms": {
+      "reference": "pretrained",
+      "adapted": [
+        "poisson_only",
+        "physical_fixed"
+      ],
+      "optional_not_run": [
+        "physical_pool8"
+      ],
+      "descriptions": {
+        "pretrained": "immutable original DINOv3, zero SSL updates (the step-0 reference, outside the ranking)",
+        "poisson_only": "four independently counted views of the exact abTEM slot-0 baseline, same moderate dose law",
+        "physical_fixed": "the four role-assigned optical/thermal fields of the archive quartet, fresh independent counts",
+        "physical_pool8": "one candidate per role from the compatible eight-field pool, matched signs and doses (implemented in views.QuartetSampler; needs the optional eight-field generation)"
+      }
+    },
+    "seeds": {
+      "ssl": [
+        0,
+        1
+      ],
+      "paired": "every adapted arm runs every SSL seed with the same logical stream",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "declared_ssl_runs": 4,
+      "planned_ssl_runs": 4,
+      "both_seeds_fit": true
+    },
+    "horizon": {
+      "cycles": 2,
+      "epochs_per_cycle": 5,
+      "epochs": 10,
+      "updates_per_epoch": 50,
+      "total_updates": 500,
+      "milestones": [
+        {
+          "cycle": 1,
+          "epoch": 5,
+          "update": 250,
+          "name": "epoch005"
+        },
+        {
+          "cycle": 2,
+          "epoch": 10,
+          "update": 500,
+          "name": "epoch010"
+        }
+      ],
+      "tail": 7,
+      "batch": 32,
+      "logical_examples": 1575,
+      "stage1_clock": {
+        "ssl_updates_per_epoch": 50,
+        "ssl_epochs": 10,
+        "ssl_updates_per_run": 500,
+        "ssl_milestones": [
+          {
+            "epoch": 5,
+            "update": 250
+          },
+          {
+            "epoch": 10,
+            "update": 500
+          }
+        ],
+        "head_updates_per_fit": 125
+      },
+      "clock": "only successful SSL optimizer updates advance it; schedules are built once for the total"
+    },
+    "ssl": {
+      "model": {
+        "adapter": {
+          "lora_rank": 32,
+          "lora_alpha": 1,
+          "unfrozen_last_blocks": 1,
+          "trainable_tokens": [
+            "cls_token",
+            "storage_tokens"
+          ]
+        },
+        "head": {
+          "n_prototypes": 65536,
+          "hidden_dim": 2048,
+          "bottleneck_dim": 256,
+          "nlayers": 3
+        },
+        "ssl": {
+          "student_temp": 0.1,
+          "teacher_temp": [
+            0.04,
+            0.07
+          ],
+          "teacher_temp_warmup_fraction": 0.15,
+          "momentum_teacher": [
+            0.994,
+            1.0
+          ],
+          "koleo_loss_weight": 0.1
+        },
+        "optim": {
+          "base_lr": 0.001,
+          "lr_reference_batch": 1024,
+          "min_lr": 1e-06,
+          "warmup_fraction": 0.05,
+          "freeze_last_layer_fraction": 0.015,
+          "weight_decay": 0.0,
+          "adamw_betas": [
+            0.9,
+            0.999
+          ],
+          "clip_grad": 3.0,
+          "precision": "bf16"
+        },
+        "check": {
+          "arm": "physical_fixed",
+          "steps": [
+            0,
+            49
+          ],
+          "feature_examples": 4,
+          "update_index": 30,
+          "preflight_updates": 5,
+          "tolerances": {
+            "loss_rel": 1e-05,
+            "einsum_rel": 5e-05,
+            "sinkhorn_abs": 1e-06
+          }
+        }
+      },
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "sinkhorn_iterations": 3,
+      "peak_lr": 0.0001767766952966369,
+      "schedule_steps": {
+        "lr_warmup": 25,
+        "teacher_temp_warmup": 75,
+        "prototype_freeze": 8
+      },
+      "schedules_sha256": "ff07acb283987cc9ff06fffc0afa367545fcc8ba62a0c1392478780c88523b52",
+      "precision": "bf16",
+      "clip_grad": 3.0,
+      "initial_model": "build_ssl_model(cfg, seed): identical in every arm (keyed by the SSL seed)"
+    },
+    "samplers": {
+      "poisson_only/seed0": {
+        "arm": "poisson_only",
+        "seed": 0,
+        "rank": 0,
+        "world_size": 1,
+        "batch_size": 32,
+        "logical_examples": 1575,
+        "logical_ids_sha256": "7f2d283e5d7dbe7233a749c18a75f15681625c95474c351f56814dfafaed0322",
+        "updates_per_epoch": 50,
+        "last_batch_size": 7,
+        "tail": "include; a singleton tail adds the epoch's first example as occurrence 1",
+        "sign_schedule": "keyed half split of the logical keys (stream sign), flipped every epoch and occurrence",
+        "dose_range": [
+          3000000.0,
+          30000000.0
+        ],
+        "dose_law": "log-uniform, one independent draw per slot and visit",
+        "count_sampler": "numpy 2.5.4 Generator.poisson via counting.count_frame (float64 -> float32)",
+        "rng": "numpy.random.default_rng(int.from_bytes(SHA-256('pilot-views-v1:<stream>:<seed>:<rank>:<key...>')[:16], 'little')); keys: order (epoch), sign (), candidate/dose/counts (epoch, occurrence, logical ID, slot)",
+        "preprocess": {
+          "offset": 7.55e-05,
+          "ceiling": 2.02,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "physical_fixed/seed0": {
+        "arm": "physical_fixed",
+        "seed": 0,
+        "rank": 0,
+        "world_size": 1,
+        "batch_size": 32,
+        "logical_examples": 1575,
+        "logical_ids_sha256": "7f2d283e5d7dbe7233a749c18a75f15681625c95474c351f56814dfafaed0322",
+        "updates_per_epoch": 50,
+        "last_batch_size": 7,
+        "tail": "include; a singleton tail adds the epoch's first example as occurrence 1",
+        "sign_schedule": "keyed half split of the logical keys (stream sign), flipped every epoch and occurrence",
+        "dose_range": [
+          3000000.0,
+          30000000.0
+        ],
+        "dose_law": "log-uniform, one independent draw per slot and visit",
+        "count_sampler": "numpy 2.5.4 Generator.poisson via counting.count_frame (float64 -> float32)",
+        "rng": "numpy.random.default_rng(int.from_bytes(SHA-256('pilot-views-v1:<stream>:<seed>:<rank>:<key...>')[:16], 'little')); keys: order (epoch), sign (), candidate/dose/counts (epoch, occurrence, logical ID, slot)",
+        "preprocess": {
+          "offset": 7.55e-05,
+          "ceiling": 2.02,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "poisson_only/seed1": {
+        "arm": "poisson_only",
+        "seed": 1,
+        "rank": 0,
+        "world_size": 1,
+        "batch_size": 32,
+        "logical_examples": 1575,
+        "logical_ids_sha256": "7f2d283e5d7dbe7233a749c18a75f15681625c95474c351f56814dfafaed0322",
+        "updates_per_epoch": 50,
+        "last_batch_size": 7,
+        "tail": "include; a singleton tail adds the epoch's first example as occurrence 1",
+        "sign_schedule": "keyed half split of the logical keys (stream sign), flipped every epoch and occurrence",
+        "dose_range": [
+          3000000.0,
+          30000000.0
+        ],
+        "dose_law": "log-uniform, one independent draw per slot and visit",
+        "count_sampler": "numpy 2.5.4 Generator.poisson via counting.count_frame (float64 -> float32)",
+        "rng": "numpy.random.default_rng(int.from_bytes(SHA-256('pilot-views-v1:<stream>:<seed>:<rank>:<key...>')[:16], 'little')); keys: order (epoch), sign (), candidate/dose/counts (epoch, occurrence, logical ID, slot)",
+        "preprocess": {
+          "offset": 7.55e-05,
+          "ceiling": 2.02,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "physical_fixed/seed1": {
+        "arm": "physical_fixed",
+        "seed": 1,
+        "rank": 0,
+        "world_size": 1,
+        "batch_size": 32,
+        "logical_examples": 1575,
+        "logical_ids_sha256": "7f2d283e5d7dbe7233a749c18a75f15681625c95474c351f56814dfafaed0322",
+        "updates_per_epoch": 50,
+        "last_batch_size": 7,
+        "tail": "include; a singleton tail adds the epoch's first example as occurrence 1",
+        "sign_schedule": "keyed half split of the logical keys (stream sign), flipped every epoch and occurrence",
+        "dose_range": [
+          3000000.0,
+          30000000.0
+        ],
+        "dose_law": "log-uniform, one independent draw per slot and visit",
+        "count_sampler": "numpy 2.5.4 Generator.poisson via counting.count_frame (float64 -> float32)",
+        "rng": "numpy.random.default_rng(int.from_bytes(SHA-256('pilot-views-v1:<stream>:<seed>:<rank>:<key...>')[:16], 'little')); keys: order (epoch), sign (), candidate/dose/counts (epoch, occurrence, logical ID, slot)",
+        "preprocess": {
+          "offset": 7.55e-05,
+          "ceiling": 2.02,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      }
+    },
+    "probe": {
+      "budget": {
+        "epochs": 5,
+        "effective_batch": 64,
+        "microbatch": 64,
+        "accumulation": 1,
+        "tail": "include",
+        "precision": "fp32",
+        "extraction_batch": 64,
+        "feature_precision": "tf32"
+      },
+      "updates_per_fit": 125,
+      "fresh_fit": "one per milestone and per reference: a copy of the canonical head, a new AdamW, the protocol's keyed epoch order",
+      "expected_protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8"
+    },
+    "baseline": {
+      "source": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184",
+      "head_sha256": "efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9",
+      "rule": "the verified Stage 6 head and its validation scores are reused only when the probe protocol recomputed on the run's device equals the verified Stage 6 protocol; otherwise pretrained is fitted once under the run's protocol"
+    },
+    "selection": {
+      "scope": "within each adapted arm and SSL seed",
+      "candidates": [
+        "epoch005",
+        "epoch010"
+      ],
+      "rule": [
+        "highest fresh-probe clean validation micro-F1@0.5",
+        "then lower eligible-pixel heatmap loss",
+        "then earlier epoch"
+      ],
+      "reference": "pretrained is the step-0 reference outside the ranking",
+      "reported_not_used": [
+        "ranked AP",
+        "mean-map floor",
+        "patch-token change"
+      ],
+      "lock": "selection_lock.json freezes every winner, the arm choices and the decoding settings before any test frame is opened"
+    },
+    "metrics": {
+      "primary": "micro F1@0.5: inclusive score threshold 0.5, one-to-one matching within 2 px with maximum cardinality, then minimum total distance; TP/FP/FN pooled over frames",
+      "secondary": "ranked AP at 2 px: all eligible post-NMS local maxima, any score; per frame in descending score (ties: row, then col), each matched to the nearest unmatched A7 center within the match radius (equal distances: A7 order); events pooled over frames, equal scores accumulated as one level; AP = sum_j (R_j - R_{j-1}) P_j over descending score levels from R_0 = 0, recall denominator = all accepted references; 0 with references and no predictions, undefined without references",
+      "also": [
+        "micro precision and recall",
+        "median matched localization error (px)",
+        "eligible-pixel heatmap loss",
+        "recall per training-defined I_G bin"
+      ],
+      "floor": "each fresh head's mean training heatmap, decoded with each frame's geometry and scored identically: a content-free floor, reported beside F1 and AP only"
+    },
+    "contrasts": {
+      "primary": [
+        "physical_fixed - pretrained",
+        "physical_fixed - poisson_only"
+      ],
+      "metric": "clean test micro-F1@0.5",
+      "context": [
+        "poisson_only - pretrained"
+      ],
+      "secondary": "ranked AP at 2 px across arms (diagnostic)",
+      "uncertainty": "2,000 whole held-out formula/leakage-group bootstrap resamples (seed 0), pooled F1 recomputed per model on each resample; seeds averaged inside a resample",
+      "optional": "physical_pool8 - physical_fixed only under a new plan declared while the test is sealed"
+    },
+    "locked_test": {
+      "frames": "Stage 1 test split: 14 groups, 1050 clean nominal frames; sealed until locked_test, after the selection lock",
+      "models": "pretrained + each adapted arm's validation winner for each SSL seed",
+      "regimes": [
+        "clean"
+      ],
+      "exports": "Stage 6 Parquet tables, per-frame counts and losses, seeded test panels"
+    },
+    "qa": {
+      "arm": "physical_fixed",
+      "alpha_mrad": 2,
+      "depths_A": [
+        60,
+        260,
+        500
+      ],
+      "seed": 0,
+      "epoch_key": -1,
+      "quartets": 63,
+      "logical_ids_sha256": "6b2090ee0d94b27f8f4839fd092cf4875fbf54af31168a193bcf5bb7592f331c",
+      "diagnostics": [
+        "|Z_EMA - Z_original|_F / |Z_original|_F per frame and slot (FP32), with the original encoder repeated on the same tensors and layout as the repeatability floor",
+        "CLS cosine of positive pairs (slot 0 vs 1-3) and of a different specimen at the same alpha and depth",
+        "same-grid patch-token cosine and top-1 correspondence"
+      ]
+    },
+    "identities": {
+      "backbone": "69a214c1e1e04f49b9a5b8581c19e354eda7d26e8af1721cad17bbe70e6ea9ad",
+      "budget": "60ae3629de5f495c713949755bf091823546af479c58165a9d8faab0fe857ba4",
+      "model": "787d977c3395225f0e3d47236b466120edb5c4ec01bd26818e53a8c481e73e76",
+      "views": "640c2eec4cc23ffe70dd2e4b090652eca32f20d86b127afc41e2c5fb3d5b50ce",
+      "detector": "44f6d3f3035c23e5b1d85491f15700247e3088fc4c7d3f08fa455e6d52eaca31",
+      "target": "6077b7965263d8c04046a7d990d01fb3282f927e9f53dc3f9650dc5ab284edb9",
+      "pilot": "448fab4169b05552647b7ab13b40d5670e52d337788d204cf4f50b2948859b14",
+      "stage1": "a08e50613baff59c9625fc1d139a7fd8bd0ed9348f9040be56a5ff0a8604ee3d"
+    }
+  },
+  "estimate": {
+    "runs": 4,
+    "fresh_fits": 8,
+    "gpu_hours": {
+      "ssl": 0.1738666666666667,
+      "head_fits": 0.0017416666666666668,
+      "features": 0.0069825
+    },
+    "cpu_hours_scoring": 0.0359625,
+    "storage_gb": {
+      "latest": 2.4,
+      "snapshots_and_best": 1.038,
+      "validation_exports": 0.33429696299999995
+    },
+    "basis": "budget.assumptions (Stage 5 and Stage 6 measurements)"
+  }
+}

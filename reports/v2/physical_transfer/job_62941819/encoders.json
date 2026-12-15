@@ -1,0 +1,163 @@
+{
+  "original": {
+    "recipe": "original",
+    "arm": "original",
+    "seed": -1,
+    "update": 0,
+    "encoder": {
+      "pretrained": true,
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+      "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+    },
+    "state": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "run": "pretrained"
+  },
+  "archived_physical_s0": {
+    "recipe": "global_patch",
+    "arm": "physical",
+    "seed": 0,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-physical-s0/snapshots/u000500.pt",
+      "file_sha256": "aa023bd18bba7a5285aa6d049171a4b2c25ad43a9c652be34a9c1a1d0a4e0c80",
+      "state_sha256": "bc5db3f6e27d63ac019f157144b351624586f8efaed3ff0a1aa47ae61963c497"
+    },
+    "state": "bc5db3f6e27d63ac019f157144b351624586f8efaed3ff0a1aa47ae61963c497",
+    "run": "core-f21-p21-u500-global_patch-physical-s0"
+  },
+  "archived_physical_s1": {
+    "recipe": "global_patch",
+    "arm": "physical",
+    "seed": 1,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-physical-s1/snapshots/u000500.pt",
+      "file_sha256": "424f41deb27f23f51ec20ea8187b62536ae7bbbc1b0c4ea90952ac189b742404",
+      "state_sha256": "b0a0211c2e5f8653e314e7692e6664293d917f3f1e72570d09a7338b9648ad01"
+    },
+    "state": "b0a0211c2e5f8653e314e7692e6664293d917f3f1e72570d09a7338b9648ad01",
+    "run": "core-f21-p21-u500-global_patch-physical-s1"
+  },
+  "archived_poisson_only_s0": {
+    "recipe": "global_patch",
+    "arm": "poisson_only",
+    "seed": 0,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-poisson_only-s0/snapshots/u000500.pt",
+      "file_sha256": "dfe31cb7106e0a20741e077b599f6bca49606742038e033794d5e46c0ed8ad4b",
+      "state_sha256": "7a22d24dc6ffca33abae4ea8256ee730187207f477518ce12b879d8773c1bede"
+    },
+    "state": "7a22d24dc6ffca33abae4ea8256ee730187207f477518ce12b879d8773c1bede",
+    "run": "core-f21-p21-u500-global_patch-poisson_only-s0"
+  },
+  "archived_poisson_only_s1": {
+    "recipe": "global_patch",
+    "arm": "poisson_only",
+    "seed": 1,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-poisson_only-s1/snapshots/u000500.pt",
+      "file_sha256": "49455995b95b2ad69e662f5e83b1cf00194628945c54384ba19da001ca0859cd",
+      "state_sha256": "9db0257d74f9ff1e670ff0a6e2b5ad40ce77511246afcb87fa830190ad8c84ff"
+    },
+    "state": "9db0257d74f9ff1e670ff0a6e2b5ad40ce77511246afcb87fa830190ad8c84ff",
+    "run": "core-f21-p21-u500-global_patch-poisson_only-s1"
+  },
+  "early_physical_s0_u250": {
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 0,
+    "update": 250,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s0/encoder_250.pt",
+      "file_sha256": "dcfd3eff596c17c97b63b97b1ad22a7fead8a43a405597dbbf6f7ff79dbfda30",
+      "state_sha256": "68ae92a4249913cf3c9a4dbd8830d9ea5bc9042997547058e2d6c87032499361"
+    },
+    "state": "68ae92a4249913cf3c9a4dbd8830d9ea5bc9042997547058e2d6c87032499361"
+  },
+  "early_physical_s0_u500": {
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 0,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s0/encoder_500.pt",
+      "file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+      "state_sha256": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1"
+    },
+    "state": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1"
+  },
+  "early_poisson_only_s0_u250": {
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 0,
+    "update": 250,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s0/encoder_250.pt",
+      "file_sha256": "555bb59eade9a92b32e57cb180285ba0ea3189f9a55435e7cb65dab48675fd87",
+      "state_sha256": "2d5853afccd67982d2584adfddd3c618d1217cb5ab28317dc1befd23a7a104d0"
+    },
+    "state": "2d5853afccd67982d2584adfddd3c618d1217cb5ab28317dc1befd23a7a104d0"
+  },
+  "early_poisson_only_s0_u500": {
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 0,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s0/encoder_500.pt",
+      "file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+      "state_sha256": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca"
+    },
+    "state": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca"
+  },
+  "early_physical_s1_u250": {
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 1,
+    "update": 250,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s1/encoder_250.pt",
+      "file_sha256": "6e8112c112a3b3338822d91c9bef8777606119220256605f7142e0d615d65c70",
+      "state_sha256": "670e7f1be9dd8e04382bda7f9b5793eaf583e6fefeccdb965519a55f742ec5d6"
+    },
+    "state": "670e7f1be9dd8e04382bda7f9b5793eaf583e6fefeccdb965519a55f742ec5d6"
+  },
+  "early_physical_s1_u500": {
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 1,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s1/encoder_500.pt",
+      "file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+      "state_sha256": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf"
+    },
+    "state": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf"
+  },
+  "early_poisson_only_s1_u250": {
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 1,
+    "update": 250,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s1/encoder_250.pt",
+      "file_sha256": "d39177b2a3a9472f787372b5612139db813b9873ee4a4738c43160324639ad10",
+      "state_sha256": "6ddab38f80d6423bb0f89fd0b21a938255168ce52e569ae9eff6a21206069208"
+    },
+    "state": "6ddab38f80d6423bb0f89fd0b21a938255168ce52e569ae9eff6a21206069208"
+  },
+  "early_poisson_only_s1_u500": {
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 1,
+    "update": 500,
+    "encoder": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s1/encoder_500.pt",
+      "file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+      "state_sha256": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220"
+    },
+    "state": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "stage": 0,
+  "title": "Source audit, single environment and checkpoint",
+  "written_utc": "2026-12-01T20:04:07+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S0-01",
+      "status": "PASS",
+      "expected": "45 recorded reference files unchanged, weights SHA-256 08c60483bc63c04f..., audit document tracing the data-to-target and input-to-loss paths",
+      "observed": "45/45 files match; weights digest matches; audit document present",
+      "inputs": {
+        "source_hashes": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/source_hashes.csv",
+        "weights_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/source_audit.md",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/source_hashes.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/environment_evidence.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S0-02",
+      "status": "FAIL",
+      "expected": "kernel and jobs use /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python; installed == uv.lock; uv lock --check and uv pip check pass; one kernelspec 'dinoexplora-newdataset'; modules from project/env/vendor; DINOv3 at 6876159a11b4; strict load with no missing/unexpected keys; PyArrow zstd; project CPU tests pass",
+      "observed": "passed: ['interpreter', 'vscode', 'packages', 'lock', 'dinov3', 'pyarrow', 'strict_load', 'tests']; failed: ['kernelspec']; not run: []; strict load 188 tensors, 21601152 parameters",
+      "inputs": {
+        "python": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+        "uv_lock": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/uv.lock",
+        "dinov3_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+        "weights_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/environment_evidence.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/pytest_cpu.xml"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S0-03",
+      "status": "PASS",
+      "expected": "one kernel PID runs a synchronized torch CUDA matmul, a CuPy FFT and an abTEM multislice on CuPy arrays, all finite, with CUDA runtime libraries only from the environment, inside a Slurm allocation",
+      "observed": "PID 390267 on nid200260 (job 62375188): torch NVIDIA A100-SXM4-80GB cc [8, 0] ok=True; cupy cupy cuFFT 12000 ok=True; abtem cupy ok=True; same PID=True; CUDA libraries in env=True",
+      "inputs": {
+        "cuda_visible_devices": "0"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/environment_evidence.json"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "ready for Iman / verification pending",
+  "written_by": "notebooks/stage00_environment_check.ipynb",
+  "evidence_files": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/environment_evidence.json",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/pytest_cpu.xml",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/source_audit.md",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/source_hashes.csv"
+  ]
+}

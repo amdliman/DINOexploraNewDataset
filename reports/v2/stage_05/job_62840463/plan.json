@@ -1,0 +1,174 @@
+{
+  "version": "stage5-1",
+  "cell": [
+    "core-f21-p21-u2000-global-physical-s0",
+    "core-f21-p21-u2000-global-poisson_only-s0",
+    "core-f21-p21-u2000-global_patch-physical-s0",
+    "core-f21-p21-u2000-global_patch-poisson_only-s0",
+    "core-f21-p21-u2000-global-physical-s1",
+    "core-f21-p21-u2000-global-poisson_only-s1",
+    "core-f21-p21-u2000-global_patch-physical-s1",
+    "core-f21-p21-u2000-global_patch-poisson_only-s1"
+  ],
+  "families": 21,
+  "horizon": 2000,
+  "experiment": "core",
+  "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+  "selection_split": "development_7",
+  "selection": "highest clean pooled AP, higher F1@0.5, earlier update",
+  "selection_candidates": [
+    1000,
+    2000
+  ],
+  "training_manifest_sha256": "f0dfe67d7d22d2f12843f9f0396850b36b875a4520389e3537a3ef7507254942",
+  "v1_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+  "bulk_manifest_sha256": "9a6d95e31699e9d10f48f769fed710abc97dde81dcb7d6ed98ebbad16976bc07",
+  "matrix_sha256": "0aa4e092d870040e11c30033b50ada040e97e57ce07e4b929c2bd47268c0b188",
+  "split_sha256": "621868022891ddea186d2802b96873a77fd3dc7613a4edb4a4c566250d4343ce",
+  "cohort": "v2-cohort-v2",
+  "orientations": "v2-orient-v1",
+  "derangement_version": "v2-cohort-v1",
+  "loader": {
+    "workers_63_families": 12,
+    "workers_21_families": 8,
+    "cache_bytes_per_worker": 2500000000
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 0,
+    "purpose": "stage02-margins"
+  },
+  "gain_ap": 0.01,
+  "patch": {
+    "weight": 1.0,
+    "mask_ratio": 0.3,
+    "head": {
+      "n_prototypes": 4096,
+      "hidden_dim": 2048,
+      "bottleneck_dim": 256,
+      "nlayers": 3
+    },
+    "student_temp": 0.1,
+    "sinkhorn_iterations": 3
+  },
+  "model": {
+    "adapter": {
+      "lora_rank": 32,
+      "lora_alpha": 1,
+      "unfrozen_last_blocks": 1,
+      "trainable_tokens": [
+        "cls_token",
+        "storage_tokens"
+      ]
+    },
+    "head": {
+      "n_prototypes": 65536,
+      "hidden_dim": 2048,
+      "bottleneck_dim": 256,
+      "nlayers": 3
+    },
+    "ssl": {
+      "student_temp": 0.1,
+      "teacher_temp": [
+        0.04,
+        0.07
+      ],
+      "teacher_temp_warmup_fraction": 0.15,
+      "momentum_teacher": [
+        0.994,
+        1.0
+      ],
+      "koleo_loss_weight": 0.1
+    },
+    "optim": {
+      "base_lr": 0.001,
+      "lr_reference_batch": 1024,
+      "min_lr": 1e-06,
+      "warmup_fraction": 0.05,
+      "freeze_last_layer_fraction": 0.015,
+      "weight_decay": 0.0,
+      "adamw_betas": [
+        0.9,
+        0.999
+      ],
+      "clip_grad": 3.0,
+      "precision": "bf16"
+    },
+    "check": {
+      "arm": "physical_fixed",
+      "steps": [
+        0,
+        49
+      ],
+      "feature_examples": 4,
+      "update_index": 30,
+      "preflight_updates": 5,
+      "tolerances": {
+        "loss_rel": 1e-05,
+        "einsum_rel": 5e-05,
+        "sinkhorn_abs": 1e-06
+      }
+    }
+  },
+  "backbone": "69a214c1e1e04f49b9a5b8581c19e354eda7d26e8af1721cad17bbe70e6ea9ad",
+  "probe_inputs": {
+    "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+    "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+    "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+    "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "pos_weight": 25.785448578526985,
+    "i_g_edges": [
+      10.503172558119442,
+      27.65226573271272,
+      73.97453103981715
+    ],
+    "subset": null,
+    "frames": {
+      "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+      "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+    }
+  },
+  "v1_config_sha256": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5",
+  "sources": {
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "ssl.py": "05b85ddea1177cac2692f3fdbb1ebb72da67868d96f7504fad92c040ead5e1de",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "stage05.py": "f30ed261b8af571e16b1f0d979e39cd78546b5f342568717b8957502a5f40343",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_budget.py": "7ebb51a7bab574b826fecce1832d975878ca37ec563dce10057d01092f3a5fd3",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "v2/readouts.py": "43ee7a8ec08b02a775dbd54d938c9b384eac2069fea0cbe151f724e5fb53c53b",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/controls.py": "da5a674a8886c6d11a3836fa1622f60149575b7fd547907f63eca7f6c0bcf21d",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/cohort.py": "7eecb66d33ba03007581d018c477a6a2b15dde4501ce63339047b9df6dedc812",
+    "v2/stage05.py": "1aac2c3e74029fcccf0cba0da1d0de51a551cb793caa8a81a4393e009297e851",
+    "v2/stage05_plan.py": "f93656cb25869d568b51d9fa92cc1e81a42f77bf38b6830f9cbd3dbc4b44ec99",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/stage05_results.py": "1ee1fbb2b39b11d8ef37a2d8328a8ce40e11b52591dc87beb44f0028b3a05b80",
+    "v2/stage05_train.py": "f4861ce13924c2bf56710dfa496223687d81fb6b87027e217f168b8800746c34"
+  },
+  "short_schedule": {
+    "job": "62821461",
+    "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62821461",
+    "inventory_sha256": "4caa9b385f7044bc6c6ce752536b5003b5e7ee10458c71bfb52185f07973ec42",
+    "plan_sha256": "19e921aaad00cc9f6ef0bd7ca0fe566a180b98510fc7ad4bd18548de203185c5"
+  },
+  "runtime": {
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.4",
+    "cuda": "13.0",
+    "device": "NVIDIA A100-SXM4-40GB"
+  }
+}

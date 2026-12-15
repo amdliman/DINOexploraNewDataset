@@ -1,0 +1,16 @@
+{
+  "source": "v1",
+  "detail": "V1 dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2 and both verified milestone files",
+  "snapshots": {
+    "250": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed1/snapshots/epoch005.pt",
+      "file_sha256": "b336d9fcf50628862bdc86ca7ca159e810a346a1675b069a88dd024a7125f476",
+      "state_sha256": "33ae72e09d59e7a490f47a60ba14e849a1413b0711d00d9a903b4b096274ebff"
+    },
+    "500": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed1/snapshots/epoch010.pt",
+      "file_sha256": "266cbb84fb0882c41ac5071fc00ba4541310db522ff8c5ed107f11551d0b1a16",
+      "state_sha256": "a50655a75a6e4b9e9c547c14876bc40ea40227c0a91e55311255e8a823fd7154"
+    }
+  }
+}

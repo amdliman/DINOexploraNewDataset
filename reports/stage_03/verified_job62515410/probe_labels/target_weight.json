@@ -1,0 +1,25 @@
+{
+  "version": "probe-target-weight-v1",
+  "scope": "full_training_split",
+  "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+  "target": {
+    "sigma_px": 1.0,
+    "support_sigma": 3.0
+  },
+  "frames": 1575,
+  "empty_frames": 0,
+  "training_ids_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+  "training_labels_sha256": "0d539e009a9cf3f0afff0fe5269b4b8d84a63ddbc32740a3e6835789b7871b2b",
+  "eligible_pixels": 95650132,
+  "positive_mass": 3570973.6844459483,
+  "negative_mass": 92079158.31555405,
+  "pos_weight": 25.785448578526985,
+  "accepted_training_peaks": 576791,
+  "training_mean_I_G": 84.64925179103042,
+  "manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+  "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+  "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+  "a7_cache": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+  "written_utc": "2026-12-03T17:48:01+00:00",
+  "written_by": "python -m dinoexplora_pilot prepare_probes"
+}

@@ -1,0 +1,174 @@
+{
+  "stage": 3,
+  "title": "dataPots and A7 controls",
+  "written_utc": "2026-12-03T16:40:59+00:00",
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S3-01",
+      "status": "PASS",
+      "expected": "legacy P46204 (278) and P37236 (579): count, detector ranks and +inf mask exact, values within 1 binary64 ULP, fixture provenance verified; same field: one target stack and plane for baseline/defocus\u00b1/astig/1.05\u03b1, identical labels at identical effective \u03b1, every 1.05\u03b1 gain/loss a z>=7, edge>=2 candidate in (r_DB(\u03b1), r_DB(1.05\u03b1)] and every ignore-mask change its pixel; synthetic center in the annulus accepted at \u03b1, ignored at 1.05\u03b1; regenerated vs archive targets: matched centers within 0.01 px, no unexplained flips",
+      "observed": "legacy P46204 278/278, P37236 579/579, ranks exact 2/2, max ULP {'P46204': 0, 'P37236': 0}, provenance ok; optics: same target 354/354 views, identical labels 54/54 same-\u03b1 views, 1.05\u03b1: lost 0 (all in annulus: True), gained 0, mask changes explained True; synthetic 3/3; recomputation 200/200 planes, max plane rel 1.37e-08, max shift 4.90e-07 px, max z rel 3.38e-06, count changes 0, unexplained 0",
+      "inputs": {
+        "legacy_expected_sha256": "5d931e1545c44dc586c71498f4939842efb9a402da853ac0a40ce9010f5be7c1",
+        "smoke_manifest_sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/legacy_fixtures.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/optics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/optics_changes.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/synthetic_annulus.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/recomputation.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3-02",
+      "status": "PASS",
+      "expected": "every smoke stack's target digest recomputed from its file = manifest = sidecar, field ID = field digest, pairing ok; per specimen 4 distinct quartet fields and targets, one target per field across optics and \u03b1; ThB6 260 \u00c5 field 1 vs 0 rel. L2 = 0.02565 \u00b1 5e-07; map L2 and one-to-one A7 drift (\u22642 px) tabulated for fields 1\u20133 by \u03b1 and depth (common geometry) and for the actual quartet labels",
+      "observed": "provenance 4/4 specimen\u00d7source groups ok; regression rel L2 0.025650; 450 common-geometry frame pairs: rel L2 0.0163\u20130.0507, recall 0.957\u20131.000, precision 0.977\u20131.000, median shift 0.012 px (max 0.37); review items (recall or precision < 0.8): 0",
+      "inputs": {
+        "smoke_manifest_sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_stacks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_provenance.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_pairs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/quartet_summary.csv"
+      ],
+      "notes": "distributional drift is for review before training; it does not decide this check"
+    },
+    {
+      "id": "S3-03",
+      "status": "PASS",
+      "expected": "for each noise view, 3 doses \u00d7 2 replicas: one target plane, one ordered center list, one mask and one label record; cached labels = fresh A7; all counted frames distinct; total counts within 5 Poisson SD of D \u03a3I/\u03a3P; each mispair (field, target pointer, depth, nominal/effective \u03b1) raises PairingError and the correct pairing passes",
+      "observed": "12/12 views pass over 72 realizations (doses [3776776.0, 9486833.0, 23829847.0]); max |count z| 3.49; mispairs caught 7/7, control passes True",
+      "inputs": {
+        "count_seed": 20261203
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/noise.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/noise_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/mispair.csv"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "verified",
+  "written_by": "notebooks/stage03_label_audit_check.ipynb",
+  "departures": [
+    "A7 port adds a.candidates(), the refined maxima with z and I_G before the decision, so the optics control can account for each beam-mask change; detect_a7 = candidates + accepted_sites, unchanged",
+    "Label cache key = stored dataPots stack SHA-256 + depth index/\u00c5 + effective alpha + energy; namespace = A7 code/config/grid/versions. Format 2 (17_DINOexplora used frame ID + plane digest)",
+    "Thermal control at 'fixed optics' compares the four quartet fields' targets (a target does not depend on optics, verified in the optics control) at the common nominal alpha; the actual quartet labels add slot 3 at its own effective alpha",
+    "Weak/strong split for thermal recall = below/above the reference frame's median I_G",
+    "Noise control uses the fixed doses p10/p50/p90 of the log-uniform law (3.78e6, 9.49e6, 2.38e7) and 2 replicas",
+    "Recomputation parity (generated in this environment vs archive targets of the same field) matches centers at 2 px and requires agreement to 0.01 px; a gained/lost center counts as explained only within 1e-3 of the z, beam or edge threshold"
+  ],
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_legacy_a7_fixtures.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_optics_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_optics_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_drift_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_noise_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_noise_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png"
+  ],
+  "a7_cache": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+    "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "frames": 956,
+    "accepted_centers": 555193,
+    "bytes": 34750464
+  },
+  "a7_identity": {
+    "format": 2,
+    "key": "stored dataPots stack SHA-256 (little-endian float32), depth index and A, effective alpha, energy",
+    "method": {
+      "name": "A7",
+      "maxima": {
+        "sigma": 0.5,
+        "minSpacing": 3,
+        "subpixel": "poly",
+        "minAbsoluteIntensity": 0,
+        "minRelativeIntensity": 0,
+        "relativeToPeak": 0,
+        "edgeBoundary": 2,
+        "maxNumPeaks": 100000
+      },
+      "min_z": 7.0,
+      "ring_squared_px_inclusive": [
+        9,
+        49
+      ],
+      "mad_scale": 1.4826,
+      "edge_min_px": 2,
+      "direct_beam_margin_px": 1.0,
+      "a7_source_sha256": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+      "get_maxima_2D_sha256": "fda5cc56c48a3eb497b94b0a98a3419e5244ff89ea39c2ea73ccbd1edcf60e0e",
+      "filter_2D_maxima_sha256": "7791a1212e7d219ea275fb44d15b4515b06842545e9108f2592597ec508d4d18"
+    },
+    "grid": {
+      "shape": [
+        256,
+        256
+      ],
+      "center_rc": [
+        128,
+        128
+      ],
+      "dq_inv_A_per_px": 0.02,
+      "energy_kV": 300.0,
+      "wavelength_A": 0.01968748814405213
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "py4DSTEM": "0.14.16"
+    }
+  },
+  "sources_sha256": {
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+    "labels.py": "45916ddd95fd58eb5b6e5982df56341f2d535caf0e38dcebd8503c2ce49bdebe",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "stage03.py": "2cbfd350b334809c6c42d19840f082a8e937b1cb13f1bc9540d41774c3117310"
+  },
+  "verification": {
+    "verdict": "verified",
+    "verified_utc": "2026-12-03T17:02:10+00:00",
+    "run": {
+      "notebook_host": "login16",
+      "notebook_interpreter": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+      "first_run": "nbconvert 16:19-16:24 UTC; filled the A7 cache (956 frames; cache mtime 16:24:40 UTC)",
+      "evidence_run": "VS Code 16:38-16:41 UTC, wall 156 s, reused the cache; its outputs and these reports are the evidence"
+    },
+    "reviewed": [
+      "checks.csv and stage_03.json agree: S3-01, S3-02, S3-03 PASS; notebook 10/10 code cells executed, no errors",
+      "code identity: SHA-256 of a7.py, labels.py, counting.py and stage03.py equal sources_sha256; no source edited after 16:11 UTC, before both runs; config, fixture and smoke manifest SHA-256 equal the recorded inputs",
+      "independent cross-check (h5py/numpy/scipy, the original 17_DINOexplora a7.py 3c4c4b9d..., direct SQLite reads; no dinoexplora_pilot import), 1,400 original-A7 evaluations:",
+      "provenance: 64/64 stacks re-read from HDF5: target digest = manifest, thicknesses[depth_index] = depth_A, field_id = field digest, probe sum equal; one target per field; 4 fields and 4 targets per specimen x source",
+      "A7 cache: 956/956 records (555,193 centers) equal the original A7 on their own plane: rank, row, col, z, I_G and ignore mask bitwise, plane SHA-256 and beam radius equal",
+      "optics: 600 archive target x depth x alpha cases: 0 eligible candidates in (r_DB(alpha), r_DB(1.05 alpha)], labels and masks identical; nearest eligible beyond the beam 8.9506 px (C3N4), 12.1214 px (ThB6 field 0) = optics.csv",
+      "synthetic annulus: 3/3 accepted at alpha and ignored at 1.05 alpha with the original A7 (radii 3.61, 6.32, 11.31 px)",
+      "thermal: 600/600 thermal_pairs rows reproduced with an independent LSA matcher (max cardinality within 2 px, then min distance): counts, weak/strong recall identical, rel. L2 diff 0.0, shift diff <= 6e-17 px; regression rel. L2 0.025649890 (expected 0.025650 +/- 5e-7)",
+      "recomputation: 200/200 generated-vs-archive planes: 0 count changes, plane rel <= 1.37e-8, shift <= 4.9e-7 px, z rel <= 3.4e-6, equal to recomputation.csv",
+      "noise: 12/12 views x 6 realizations: one plane, center list, mask and record each, equal to the original A7's digests 72/72; 72 distinct counted frames; doses = 3e6 x 10^{0.1,0.5,0.9}; expected counts D sum(I)/sum(P) recomputed from the files (rel diff 6e-16); count z mean -0.076, SD 1.009, max |z| 3.49",
+      "mispairing: 7/7 caught and control passes; field-0/field-1 targets 84525cea.../29db4c00..., thicknesses[12, 13] = 260, 280 A, alpha105_E semiangle 2.1 mrad, as in the error messages",
+      "legacy fixtures: the original A7 also gives 278 and 579 centers, detector ranks exact and values bitwise equal to the fixture",
+      "figures: 8/8 PNGs reviewed with their CSVs (frame/array identity, display limits, centers and matches recorded); thermal gains/losses lie at the detector periphery"
+    ],
+    "observations": [
+      "no eligible A7 center lies in any 1.05 alpha beam annulus on ThB6 or C3N4, so the real-data beam-mask accounting is empty; the synthetic center exercises the rule, and held-out specimens may differ (the cache keys on effective alpha)",
+      "thermal drift (common geometry): rel. L2 0.016-0.051, largest at the thinnest depths; recall 0.957-1.000, precision 0.977-1.000; strong-peak recall 1.000 everywhere: every gained or lost center is weak and peripheral. No review item (recall or precision < 0.8)",
+      "A7 cache at verification: 956 frames = 756 archive (438,916 centers, as in the dry run) + 200 regenerated targets from the recomputation check (116,277 centers); 34.75 MB, SHA-256 6c6c47be06b591488e4c484e03c41aed1ec542e20132782ef8e1bb036789b56b; prepare_probes will add records to it",
+      "saved notebook kernelspec reads python3 although it ran on the project interpreter (VS Code interpreter selection), as in Stage 2"
+    ],
+    "frozen_copy": "reports/stage_03/verified_login16_20261203T164059Z (read-only, SHA256SUMS inside)"
+  }
+}

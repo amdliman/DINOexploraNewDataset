@@ -1,0 +1,130 @@
+{
+  "written_utc": "2026-12-03T17:34:13+00:00",
+  "host": "nid001204",
+  "slurm_job_id": "62515410",
+  "python": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "config": {
+    "path": "configs/pilot.yaml",
+    "sha256": "35f33a677d693e0d60a3c35c0a19571399e6dc5d35eb146059c3c93652c160a1"
+  },
+  "inputs": {
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "archive_manifest_sha256": "7674b8ed1ab4157c54b85540adaed850c1d6834e8adb8a61da0547b6b2bfa4be",
+    "condition_files_sha256": {
+      "alpha105_E": "ed69e086b80afdfde6816507835dc616410fae4d10227fdbb5f97a4620ea934a",
+      "astig_D": "f739b98568eefdf5d9e8f9bc2103e86bb92537f5006a5b6adff4266a8ab220db",
+      "baseline": "9426d2d72640a36f634f1e4e6f45057008340721110f88d35c04d0ee710b494f",
+      "defocus_m_C": "83324e8749fa5a1e77a456bd6a1c7b4ba98fb737b72b9bc4def2b521e38796b6",
+      "defocus_p_B": "bd41fe1bf689036064b9b3ca44dfa8cc8e24f2fb79eb94bc19d52bd826c51b49"
+    }
+  },
+  "heldout": {
+    "uuids": [
+      "22716465-b290-404f-b480-77a1a41147d9",
+      "c305bb21-a32f-41f0-be3d-d1c691ba7192",
+      "f4c4b800-4a21-4a8e-91e9-e28514506945",
+      "530417ec-a6e7-49be-9301-10f865025976",
+      "55767653-d292-469e-959b-beed66a0d406",
+      "0637dad1-5d03-470a-b693-166b0f3c53bf",
+      "c80d2c89-a072-4dbc-848e-24afd39bda0f",
+      "2a877f10-ef5b-4564-9913-a10693944c01",
+      "b86391c3-1e48-4a67-ba25-3dce3949dd11",
+      "8a0b238b-b08b-4f1a-85df-6eaf138c5efc",
+      "f0134e1d-455c-4f3f-9f68-4375d56996b0",
+      "b1181296-3e25-4b19-9142-b4ce2c7997f5",
+      "f9e478e7-762e-4ed9-b797-d46453f533b2",
+      "431bbf70-9afc-41b8-aaf5-f88381fc2175",
+      "fa6ec554-b53e-4519-b49b-683aff82be5d",
+      "aa65403e-8653-41a0-a0d7-95ca31e8780b",
+      "eeca80f3-a81e-41a6-9223-9098c58adb57",
+      "83f9edff-f496-471b-8d1c-9b60ca019e17",
+      "ef31555c-55ef-4520-ad95-cbe94a1b4345",
+      "1171dfb8-5bc4-4ed9-b92f-6e3f2f21442f",
+      "726811d7-1ffa-45d7-ba88-92309b044770"
+    ],
+    "field": 0,
+    "condition": "baseline",
+    "pool": {
+      "sampler_version": "partial-thermal-sampler-v1",
+      "master_seed": 20261129,
+      "draw_id": 0,
+      "rho": 0.95
+    }
+  },
+  "generator": {
+    "version": "pilot-generator-v1",
+    "sources_sha256": {
+      "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0",
+      "fields.py": "dcfd8ac3300fc8d440badb22bd3724cc264eb9541fa36de9c408858e0b53cb82"
+    },
+    "uv_lock_sha256": "a07457acf67aa74c33ad7f59a4b191ee628c3b13832ebb06f0a67a4d65e65533",
+    "abtem_version": "1.0.10",
+    "numpy_version": "2.5.4"
+  },
+  "sources_sha256": {
+    "pilot_data.py": "38c810fa0f152d3789b6f1cbd79405d1193a85dfc682f49a65e81d0c9757ae95",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "generate.py": "8c398ac81cbb3e45a2bf68da40d24c5cd61504cf5cfc303aaf2cc94ab81cd566",
+    "labels.py": "45916ddd95fd58eb5b6e5982df56341f2d535caf0e38dcebd8503c2ce49bdebe",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9"
+  },
+  "clean_root": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean",
+  "manifest": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/manifest.parquet",
+    "sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "rows": 9450,
+    "bytes": 117997,
+    "version": "pilot-manifest-v1",
+    "views_by_source": {
+      "archive": 7875,
+      "generated": 1575
+    },
+    "stacks": 378,
+    "fields": 105,
+    "targets": 2625
+  },
+  "checks": {
+    "held-out stacks = held-out specimens x alpha": true,
+    "one field and one target per held-out specimen across alpha": true,
+    "held-out field = field 0 of the specimen's own pool": true,
+    "held-out optics = nominal baseline": true,
+    "archive training quartets checksum-verified": true,
+    "slot-0 frames = frozen Stage 1 frames": true,
+    "probe sums = training baseline per alpha": true,
+    "manifest validates": true
+  },
+  "metrics": {
+    "heldout_specimens": 21,
+    "alphas": 3,
+    "train_specimens": 21,
+    "generated_stacks": 63,
+    "written": 63,
+    "reused": 0,
+    "fields": 21,
+    "targets": 21,
+    "references": 315,
+    "references_verified": 315,
+    "nominal_frames": 3150,
+    "frozen_frames": 3150,
+    "probe_sum_max_rel": 0.0,
+    "views": 9450
+  },
+  "timing": {
+    "potentials_built": 21,
+    "stacks_written": 63,
+    "potential_gpu_s": 48.86912159086205,
+    "stack_gpu_s": 34.56821516389027,
+    "gpu_pool_peak_bytes": 27023834112,
+    "bytes_written": 1255800168,
+    "wall_s": 113.02149706892669
+  },
+  "ok": true,
+  "departures": [
+    "Held-out field = field 0 (stream slot-0) of each held-out specimen's own partial-thermal pool (master seed 20261129, draw 0, rho 0.95), the recipe of the training slot-0 probe frames; every stream seed contains the uuid, so each specimen is independently seeded. No held-out specimen is in a dev/QA list, the only sources of corrected-recipe stacks, so all 21 are generated",
+    "Clean manifest = the archive training quartet stacks (slots 0-3 with both defocus signs; the same-field audit controls are left out) + the generated held-out baseline stacks. Test views are listed for identity only; prepare_probes never reads their targets",
+    "S3-04 (generate_pilot) and S3-05 (prepare_probes) are added to Stage 3's Done-when list so both deliveries are verified before Stage 4",
+    "Probe targets port 17_DINOexplora probe_targets.py (7880fbb5): sigma 1 px, support 3 sigma, eligibility = A7's inclusive edge and strict beam cut at integer pixel centers at the view's effective alpha, minus the ignore mask; pos_weight = (eligible - positive) / positive over every training frame"
+  ]
+}

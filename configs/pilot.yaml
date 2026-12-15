@@ -1,0 +1,313 @@
+# DINOv3 + ExPLoRA physical-views pilot: one configuration for jobs, notebooks and tests.
+# Stage 0 defines the roots, the single environment and the pretrained backbone. Later stages add their own sections.
+# Paths are absolute so every interpreter, batch job and kernel resolves the same files.
+
+paths:
+  stem: /pscratch/sd/i/iman/5_4DSTEM
+  project: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+  prev: /pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora                  # read-only reference
+  sim: /pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM     # read-only reference
+  data: /pscratch/sd/i/iman/1_datasets/simulated_Bragg
+  source: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated
+  xyz: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1
+  archive: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1
+  evidence: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis
+  pilot: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1  # new dataset content
+
+environment:
+  prefix: /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset
+  python_version: "3.12.12"
+  kernel_name: dinoexplora-newdataset
+  kernel_display_name: DINOexploraNewDataset
+  uv_cache_dir: /pscratch/sd/i/iman/.cache/uv   # $PSCRATCH/.cache/uv, as in the setup script
+
+backbone:
+  hub_entry: dinov3_vits16
+  weights: /pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  weights_sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+  dinov3_path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/third_party/dinov3
+  dinov3_repo: https://github.com/facebookresearch/dinov3.git
+  dinov3_commit: 6876159a11b4df116f30f667f8c9888617df0751
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 1: source metadata, frozen cohort and split, display panels and budget (python -m dinoexplora_pilot plan).
+# Values are the staged prompt's design decisions (Stages 1, 6 and 7) unless marked as an assumption.
+
+sources:
+  catalog: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl
+  xyz_manifest: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv
+  archive_manifest: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/run_manifest.json
+  archive_timings: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/timings.csv
+  pilot_uuids: /pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt
+
+cohort:
+  split_seed: 0
+  panel_seed: 0
+  # A leakage family is the transitive closure of uuids sharing any of these keys (composition = reduced atomic_numbers).
+  family_keys: [pretty_formula, mat_id, xyz_sha256, composition]
+  systems: [cubic, hexagonal, monoclinic, orthorhombic, tetragonal, triclinic, trigonal]
+  validation_groups_per_system: 1
+  test_groups_per_system: 2
+  alphas_mrad: [1, 2, 4]
+  depth_bands_A: {"20-80": [20, 80], "100-300": [100, 300], "320-500": [320, 500]}
+  # Every catalog row of a held-out specimen must carry this nominal recipe.
+  recipe: {E0: 300, probeDefocus: 0, numFP: 1, sliceThickness: 2, numSlices: 10, cell_size: [50, 50, 500],
+           no_pixels: [512, 512], rotation_type: unrotated}
+
+# Known development/QA specimens: their families are kept out of the locked test (validation may use them).
+dev_qa:
+  uuid_lists:
+    /pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt: "archive cohort: sensitivity, rho grid and noise decision"
+    /pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/throughput_uuids.txt: "gate-4 throughput run (abtem_corrected_v1_gate4)"
+  uuids:
+    9f854a25-26ba-4bae-9e00-229442d7b048: "legacy A7 fixture P46204 (VFeCoO4, 1 mrad, 100 A)"
+    7d8cfbb7-b2e4-43e0-9254-bf7376b25e67: "legacy A7 fixture P37236 (Mg(CoO2)2, 2 mrad, 240 A)"
+
+# Archive quartet for SSL (draw 0, rho 0.95): slot k reads field k; slot 1 takes one defocus sign per visit.
+quartet:
+  rho: 0.95
+  draw_id: 0
+  slots:
+    - {slot: 0, field: 0, conditions: [baseline]}
+    - {slot: 1, field: 1, conditions: [defocus_p_B, defocus_m_C]}
+    - {slot: 2, field: 2, conditions: [astig_D]}
+    - {slot: 3, field: 3, conditions: [alpha105_E]}
+  # Same-field auxiliary controls for the Stage 3 label/physics audit (no regeneration).
+  audit: {field: 0, conditions: [defocus_p_B, defocus_m_C, astig_D, alpha105_E]}
+
+budget:
+  arms: [pretrained, poisson_only, physical_fixed]   # pretrained = SSL step-0 reference, fitted once
+  ssl_seeds: [0, 1]
+  probe_seed: 17
+  order_seed: 29
+  ssl: {cycles: 2, epochs_per_cycle: 5, effective_batch: 32, microbatch: 32, accumulation: 1, tail: include}
+  # Stage 5 pins from Iman's preflight (job 62560639, nid001600, A100-SXM4-40GB): one GPU, CUDA BF16 autocast
+  # (model.optim.precision), microbatch 32 x accumulation 1 at 7.06 GB peak allocated; 0.316 s per update vs one loader
+  # process at 1.09 s (warm) / 3.24 s (cold) per batch -> 4 / 11 workers to keep up; 8 workers, each with its own stack
+  # cache (views.cache_bytes; 315 stacks = 2.06 GB), on the shared-QOS 32-CPU allocation.
+  ssl_run: {device: cuda, gpus: 1, workers: 8}
+  probe: {epochs: 5, effective_batch: 64, microbatch: 64, accumulation: 1, tail: include, precision: fp32,
+          extraction_batch: 64, feature_precision: tf32}
+  # Assumption until Stage 2 fixes it: two training specimens at 2 mrad, all four quartet fields rebuilt.
+  smoke: {specimens: 2, alphas_mrad: [2], potentials_per_specimen: 4, stacks_per_specimen_alpha: 5}
+  stress_regime: false   # optional 1e6 e-/frame test regime (Stage 7)
+  assumptions:
+    ssl_seconds_per_example: 0.00978   # 17_DINOexplora moderate-01: 2561.08 s / (4090 updates x 64), A100 40 GB, BF16
+    # Measured in Stage 6 job 62568184 (A100, reports/stage_06/verified_job62568184/budget_measurements.csv).
+    feature_seconds_per_frame: 0.00133 # encoder forward only, TF32, batch 64, 2100 frames (input read: +0.0025 s/frame)
+    head_seconds_per_update: 0.00627   # mean of updates 2..125 on cached features (forward, loss, backward, AdamW)
+    scoring_seconds_per_frame: 0.0137  # CPU decode at threshold 0 + primary + ranked matcher, one process
+    candidates_per_frame: 2370         # training frames, every eligible post-NMS maximum (validation: 2361)
+    references_per_frame: 366          # training frames, accepted A7 centers (validation: 483)
+    # zstd Parquet bytes per row of the Stage 6 train+validation export.
+    bytes_per_row: {candidates: 6.27, references: 16.19, matches: 9.34, ap_events: 5.51, pr_curve: 14.13}
+    checkpoint_bytes: 600000000        # latest/best: student+EMA backbone and DINO head, AdamW moments (~25 M FP32)
+    snapshot_bytes: 86500000           # one EMA backbone, 21.6 M FP32 parameters
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 2: generator, manifest and archive parity (python -m dinoexplora_pilot generate_smoke, GPU batch job).
+
+# The verified Stage 1 copy; later stages read the split from here and check its digest.
+stage1:
+  frozen: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/verified_login31_20261201T211657Z
+  split_sha256: d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69
+  frames_sha256: 8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359
+
+generation:
+  # Byte-identical copies of 18_GenerateData/4D-MAKE-abTEM/conditions/*.json (checked against the archive record).
+  conditions_dir: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/conditions
+  master_seed: 20261129   # partial-thermal-sampler-v1 master seed of archive draw 0
+  smoke:
+    root_name: smoke      # dataset root paths.pilot/smoke
+    # ThB6 (the prompt's regression specimen) and C3N4 (largest training specimen, 199,894 atoms: time/memory bound).
+    uuids: [f248f1b7-8c86-494a-95d6-7f4b0379156a, debfde78-9401-4240-99f4-f88e53d34044]
+    alphas_mrad: [2]
+    statistics_rhos: [0.95, 0.0, 1.0]   # pool rho, then the toy controls
+    parity: {uuid: f248f1b7-8c86-494a-95d6-7f4b0379156a, field: 0, condition: baseline, alpha_mrad: 2}
+    restart_probe: {uuid: f248f1b7-8c86-494a-95d6-7f4b0379156a, field: 2, condition: astig_D}
+  # Archive validation tolerances (3_partial_thermal.ipynb IMAGE_TOL, TARGET_TOL); probe sums to 1e-6 relative.
+  tolerances: {image_log_l2: 1.0e-5, targets_max_rel: 1.0e-7, probe_sum_rel: 1.0e-6}
+  # Held-out clean generation (python -m dinoexplora_pilot generate_pilot; slurm/stage03_generate_pilot.sbatch).
+  # One native thermal field per validation/test specimen, reused across the 3 alpha: field 0 (stream slot-0) of the
+  # specimen's own pool (master_seed, quartet draw_id and rho), the recipe of the training slot-0 probe frames.
+  pilot:
+    root_name: clean      # dataset root paths.pilot/clean: sim/, manifest.parquet (versioned clean manifest), manifest.json
+    field: 0
+    condition: baseline
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3: A7 labels and the training-only label audit (notebooks/stage03_label_audit_check.ipynb, CPU;
+# python -m dinoexplora_pilot audit_labels).
+
+labels:
+  a7_cache_dir: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7
+  # The verified Stage 2 smoke manifest (job 62507425): 1,600 views, 64 stacks.
+  smoke_manifest: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/manifest.parquet
+  smoke_manifest_sha256: b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96
+  # Probe labels (python -m dinoexplora_pilot prepare_probes, CPU): clean nominal train and validation frames only;
+  # locked-test labels are derived inside locked_test. Stage 6 targets: Gaussian sigma 1 px, support <= 3 sigma.
+  probe:
+    dir: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe
+    splits: [train, validation]
+    target: {sigma_px: 1.0, support_sigma: 3.0}
+  audit:
+    uuids: [f248f1b7-8c86-494a-95d6-7f4b0379156a, debfde78-9401-4240-99f4-f88e53d34044]   # ThB6, C3N4 (training)
+    alphas_mrad: [1, 2, 4]
+    depths_A: [60, 260, 500]      # representative thin / middle / thick (one per depth band)
+    figure: {alpha_mrad: 2, depth_A: 260}
+    match_radius_px: 2.0          # one-to-one A7 matching radius (thermal drift and recomputation parity)
+    recomputation_tolerance_px: 0.01   # generated vs archive target: matched centers must agree to this
+    borderline: 1.0e-3            # |z - 7|/7, |r - r_DB| and |edge - 2| below this explain a recomputation flip
+    # Fixed doses = quantiles 0.1, 0.5, 0.9 of the log-uniform law on [3e6, 3e7] e-/frame (the study's p10/p50/p90).
+    doses: {low: 3.0e+6, high: 3.0e+7, quantiles: [0.1, 0.5, 0.9]}
+    count_replicas: 2
+    count_seed: 20261203
+    noise_roles: [baseline, alpha105_E]   # field 0, nominal and effective alpha
+    # Prompt regression: ThB6 draw 0, rho 0.95, 2 mrad, 260 A: rel. L2 of field 1 vs field 0 baseline targets.
+    regression: {uuid: f248f1b7-8c86-494a-95d6-7f4b0379156a, alpha_mrad: 2, depth_A: 260, rel_l2: 0.025650,
+                 tolerance: 5.0e-7}
+  # Legacy A7 fixtures: 17_DINOexplora tests/fixtures/a7_expected.csv.gz (copied byte-identically into tests/fixtures/),
+  # extracted from the historical export references/Iman_code3/outputs/peak_settings/accepted_peaks.csv.
+  legacy:
+    expected: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/tests/fixtures/a7_expected.csv.gz
+    expected_sha256: 5d931e1545c44dc586c71498f4939842efb9a402da853ac0a40ce9010f5be7c1
+    original_export: /pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/references/Iman_code3/outputs/peak_settings/accepted_peaks.csv
+    original_export_sha256: d3082176aed55f7bf130496050adee95d451c0c56a917fed99357a46e69dbecf
+    max_ulp: 1
+    fixtures:
+      - {sample_id: P46204, uuid: 9f854a25-26ba-4bae-9e00-229442d7b048, sim_id: 464f21ec-f0a6-4981-8b78-dc3ef9aa6332,
+         formula: VFeCoO4, alpha_mrad: 1, t_index: 4, thickness_A: 100, accepted: 278,
+         dataPots_blake2b_64: c8fb848c7ce1bc6d,
+         ordered_export_sha256: b18e9dd413495805516cb03a9641ed1fc342d3cda013103810fd1ef146d483d2}
+      - {sample_id: P37236, uuid: 7d8cfbb7-b2e4-43e0-9254-bf7376b25e67, sim_id: 84e91429-caf8-42cf-b194-968879f182a6,
+         formula: Mg(CoO2)2, alpha_mrad: 2, t_index: 11, thickness_A: 240, accepted: 579,
+         dataPots_blake2b_64: 83bd59f7946d12e2,
+         ordered_export_sha256: 41802266e98adec89bd46cf7479bc5b8cccd3fc9b84ecd70e2fa6e7b59c1037a}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 4: online view sampler (src/dinoexplora_pilot/views.py) and its check
+# (notebooks/stage04_view_sampler_check.ipynb, CPU; python -m dinoexplora_pilot verify_views).
+# The SSL seed, batch and horizon of the check come from budget (ssl_seeds[0], ssl.effective_batch, cycles x epochs).
+
+views:
+  # The verified Stage 3 clean manifest (job 62515410); the sampler reads only its training rows.
+  clean_manifest_sha256: 0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7
+  dose_range: [3.0e+6, 3.0e+7]   # incident e-/frame: one independent log-uniform draw per slot and visit
+  cache_bytes: 2.5e+9            # per process / loader worker: LRU of whole clean stacks (315 training stacks = 2.06 GB)
+  check:
+    quartet: {uuid: f248f1b7-8c86-494a-95d6-7f4b0379156a, alpha_mrad: 2, depth_A: 260}   # ThB6 regression frame
+    subset_depths_A: [60, 260, 500]   # input-space comparison: all 21 training specimens x 3 alpha x these depths
+    moments: {roles: [baseline, alpha105_E], replicas: 200, dose_quantile: 0.5}   # per-pixel count moments (p50 dose)
+    workers: 2                        # DataLoader replay of real batches
+    cache_bytes: 1.5e+9               # the check's shared stack cache (all 21 specimens' stacks at one alpha fit)
+    toy_batch_size: 4                 # toy: 6 logical keys -> 2 updates per epoch (4 + 2)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 5: ExPLoRA student, EMA teacher and SSL loss (src/dinoexplora_pilot/{lora,ssl}.py) and their check
+# (notebooks/stage05_explora_model_check.ipynb, GPU; python -m dinoexplora_pilot verify_model).
+# Values are the staged prompt's Stage 5 recipe (ExPLoRA's DINOv2 recipe, as audited in 17_DINOexplora). The batch,
+# horizon and SSL seeds come from budget.ssl and budget.ssl_seeds.
+
+model:
+  adapter:
+    lora_rank: 32
+    lora_alpha: 1                  # update scale lora_alpha / lora_rank = 1/32; A Kaiming-uniform, B = 0
+    unfrozen_last_blocks: 1        # block 11 (0-based) trained entirely; LoRA on Q and V of blocks 0-10
+    trainable_tokens: [cls_token, storage_tokens]
+  head: {n_prototypes: 65536, hidden_dim: 2048, bottleneck_dim: 256, nlayers: 3}   # weight-normalized prototypes
+  ssl:
+    student_temp: 0.1
+    teacher_temp: [0.04, 0.07]           # linear warm-up over the first fraction of the horizon, then constant
+    teacher_temp_warmup_fraction: 0.15
+    momentum_teacher: [0.994, 1.0]       # cosine over the horizon
+    koleo_loss_weight: 0.1               # total = mean of the six pair cross-entropies + 0.1 (R0 + R1)
+  optim:
+    base_lr: 1.0e-3                      # peak LR = base_lr * sqrt(effective_batch / lr_reference_batch)
+    lr_reference_batch: 1024
+    min_lr: 1.0e-6
+    warmup_fraction: 0.05                # fractions of the horizon, rounded with Python round (17_DINOexplora)
+    freeze_last_layer_fraction: 0.015
+    weight_decay: 0.0
+    adamw_betas: [0.9, 0.999]
+    clip_grad: 3.0                       # per module: backbone, DINO head
+    precision: bf16                      # CUDA BF16 autocast for SSL forward passes; FP32 weights, targets and loss
+  check:
+    arm: physical_fixed
+    steps: [0, 49]                       # SSL batches of seed 0: the first (32 examples) and epoch 0's 7-example tail
+    feature_examples: 4                  # step-zero features: slots 0-3 of the first 4 examples (16 frames)
+    update_index: 30                     # disposable update clock: LR and prototype LR > 0, momentum < 1
+    preflight_updates: 5                 # timed production updates (the first is warm-up), on disposable state
+    tolerances:
+      loss_rel: 1.0e-5     # pair cross-entropies and KoLeo vs float64 (FP32 tree sums); CPU dry run <= 1e-7
+      einsum_rel: 5.0e-5   # DINOv3 global/local terms, DINO, total: one FP32 einsum over B x 65,536 products per
+                           # pair; CPU dry run <= 4.8e-6; the 8-pair contrast with the diagonal differs by >= 3e-4
+      sinkhorn_abs: 1.0e-6               # FP32 targets vs float64 Sinkhorn-Knopp from the same logits
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 6: one-layer detector, scoring and the pretrained baseline (src/dinoexplora_pilot/probe.py, detection.py) and
+# its check (notebooks/stage06_detector_scoring_check.ipynb, GPU batch job slurm/stage06_detector_scoring.sbatch;
+# python -m dinoexplora_pilot verify_detector). Fit budget, seeds and precisions come from budget.probe,
+# budget.probe_seed and budget.order_seed; targets from labels.probe.target.
+
+detector:
+  # Verified inputs: Stage 3 probe frames and train-only weight (job 62515410), Stage 1 panels and plan.
+  probe_frames_sha256: 9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1
+  target_weight_sha256: 2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6
+  panels_sha256: 3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b
+  plan_sha256: 7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22
+  optimizer: {lr: 1.0e-3, betas: [0.9, 0.999], eps: 1.0e-8, weight_decay: 0.0}   # AdamW, constant LR (17_DINOexplora)
+  decode: {score_threshold: 0.5, nms_radius_px: 3.0, match_radius_px: 2.0}       # 17_DINOexplora DetectionSettings
+  intensity_quantiles: [0.25, 0.5, 0.75]   # I_G bin edges: quantiles of all accepted training centers' I_G
+  bootstrap: {draws: 2000, seed: 0}        # whole leakage-family resamples for the depth-curve bands
+  export_row_group_rows: 1000000           # Parquet row-group bound
+  check:
+    threshold_sweep: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]   # operating-point diagnostic (primary matcher)
+    flags: {weak_validation_f1: 0.5, operating_point_gain: 0.05}     # reported to Iman; they decide no row
+    tolerances:
+      loss_rel: 1.0e-5     # masked BCE (FP32 sum over eligible pixels) vs float64 explicit
+      adamw_abs: 1.0e-7    # first AdamW step vs -lr g / (|g| + eps); two independent heads on one batch
+    precision_frames: 64   # first training frames: TF32 vs IEEE features, and one Poisson count at the p50 dose
+  # Probe-budget diagnostic (informational; changes no stage record). Fresh pretrained fits identical to Stage 6
+  # except the number of epochs, each scored beside its mean training map (a content-free predictor). Decision rule,
+  # fixed before the run (src/dinoexplora_pilot/probe_budget.py): the leveled-off budget is the smallest tested one
+  # with >= plateau_fraction of the training-loss drop from the first to the last budget; a larger budget is supported
+  # only if that budget is larger than 5 epochs and its validation AP is >= ap_gate and above its mean map's AP.
+  budget_diagnostic:
+    epochs: [5, 20, 50, 100]   # 125, 500, 1,250 and 2,500 updates; the first is the prescribed budget.probe.epochs
+    plateau_fraction: 0.9
+    ap_gate: 0.10              # Stage 6 validation AP at 5 epochs: 0.065
+    stage6_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184
+    stage6_protocol_sha256: 8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8
+    stage6_head_sha256: efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 7: the matched pilot (src/dinoexplora_pilot/pilot.py, report stage07.py; operator notebook
+# notebooks/DINOv3_ExPLoRA_Physical_Views.ipynb, GPU batch job slurm/stage07_pilot.sbatch; python -m dinoexplora_pilot
+# pilot_plan | run_one_cycle | resume). Arms, SSL seeds, horizon and batch come from budget; the probe from
+# budget.probe (unchanged, protocol 8221c9bf...); the SSL model from model. One call trains one SSL cycle per run.
+
+pilot:
+  run_id: pilot-v1
+  runs_dir: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs
+  optional_arms: [physical_pool8]   # implemented in views.QuartetSampler; not run (needs the eight-field generation)
+  # The probe protocol records the GPU model: the verified Stage 6 protocol is A100-SXM4-40GB (sbatch gpu&hbm40g).
+  allocation: {gpu_name: NVIDIA A100-SXM4-40GB}
+  # Step-0 reference: the verified Stage 6 head is reused only if the run's recomputed protocol equals this one.
+  baseline:
+    verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184
+    protocol_sha256: 8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8
+    head_sha256: efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9
+  # Training-QA quartets: physical_fixed quartets of every training specimen at one angle and three depths, realized
+  # once with this seed and an off-schedule epoch key (identical for every arm, seed and milestone).
+  qa: {alpha_mrad: 2, depths_A: [60, 260, 500], seed: 0, epoch_key: -1}
+  # Restart test at each committed cycle boundary: the next update's loss (no step) and the EMA patch tokens of the
+  # first `frames` QA frames must agree within `rel` (relative) after a reload, in the same and in a new process.
+  restart: {frames: 8, rel: 1.0e-6}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 8: CPU review of the saved pilot (src/dinoexplora_pilot/stage08.py, notebooks/stage08_results_review.ipynb).
+# The review opens the run read-only and writes reports/stage_08/ only. The group bootstrap is detector.bootstrap
+# (2,000 whole held-out family resamples, seed 0), as declared in run_plan.json contrasts.uncertainty. The run's small
+# records must still equal the verified Stage 7 copies below.
+review:
+  stage7_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07/verified_job62631789

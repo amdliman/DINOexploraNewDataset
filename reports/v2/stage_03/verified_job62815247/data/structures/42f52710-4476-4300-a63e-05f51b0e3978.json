@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0186334932297043,
+  "atoms": 134207,
+  "axis_xy_residual": 8.822011433907464e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.001135372968623094,
+  "lattice_rows_A": [
+   [
+    3.835980603505211,
+    0.7402810974650631,
+    4.495544904997915
+   ],
+   [
+    -1.917990301752605,
+    -0.37014054873253216,
+    5.6264550529753565
+   ],
+   [
+    1.237734487313823,
+    -4.701053211698856,
+    1.6815986536524883
+   ]
+  ],
+  "nn_periodic_min_A": 0.873268213876539,
+  "repeat_A": 15.748455010948629,
+  "rotation": [
+   [
+    0.9640945684134979,
+    0.18605437798957877,
+    0.1894872860814203
+   ],
+   [
+    0.18605437798957877,
+    0.035905431586501946,
+    -0.9818831745240866
+   ],
+   [
+    -0.1894872860814203,
+    0.9818831745240866,
+    0.0
+   ]
+  ],
+  "rotation_det": 0.9999999999999998,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   2,
+   0
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "c581da188ea1b2391df336df7cbc7fafa506cf1b7d72d1e6dfb186476b1ecce4",
+  "orientation_uuid": "42f52710-4476-4300-a63e-05f51b0e3978",
+  "parent_uuid": "d5d75fce-8ded-4e11-8b34-53c253838f8f",
+  "parent_xyz_sha256": "95498ce3cf8a2d94af6125e8bcd7b447a5d06e91c769909915ab8b388320bf37",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   2,
+   0
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "f4de66b949a937d5e75f47b2455bd7b96c79eb61aa52d0372fb0f861cef9a2db"
+}

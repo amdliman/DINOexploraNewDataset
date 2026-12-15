@@ -1,0 +1,569 @@
+{
+  "stage": 4,
+  "title": "SSL objective: V1-parity global control, masked-patch loss, 500-update pilot, cost and loader",
+  "written_utc": "2026-12-07T03:24:49+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "V2-04A",
+      "status": "PASS",
+      "expected": "global control = V1 update bit for bit (or V1's own repeat floor explained); initial global parts = V1 build_ssl_model; batch identity and schedules = V1 physical_fixed seed 0 over updates 0-499; patch arithmetic fixtures; local Sinkhorn == explicit == one-rank gloo; finite targets summing to 1; gradients on the intended tensors",
+      "observed": "parity: default: V2 control vs V1 max abs diff 0.00286 (V1 repeat not bitwise, max abs diff 0.00365); deterministic: V2 control vs V1 bitwise (V1 repeat bitwise). Initial models: 13/13 identity rows. Batch identity and schedules vs V1 logs: global 500 updates identity True schedules True (loss max |diff| vs V1 log 0.00115), global_patch 500 updates identity True schedules True (loss max |diff| vs V1 log 0.00888). Schedules bitwise V1 Stage 5: True. Fixtures 24/24 (hand, Sinkhorn local == gloo == float64, masks, real tail batch). Gradient checks 21/21. Parts: {'parity': True, 'init': True, 'batch identity': True, 'schedules': True, 'fixtures': True, 'gradients': True}.",
+      "inputs": {
+        "config_sha256": "b951403e06c9ad6ec7a3bc28734b1b2f1f2d48acb7fad04e5d7174c938c5c335",
+        "v1_config_sha256": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5",
+        "sources": {
+          "ssl.py": "05b85ddea1177cac2692f3fdbb1ebb72da67868d96f7504fad92c040ead5e1de",
+          "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+          "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+          "stage05.py": "f30ed261b8af571e16b1f0d979e39cd78546b5f342568717b8957502a5f40343",
+          "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+          "v2/loader.py": "0bbcbb4e42fb10ae185c7ad1e684f5acf3a1aa7d4958c06557e8cd4495837908",
+          "v2/ssl_qa.py": "edc1a4b9af28e84181b845744f606cd9f54fd467e30f0d7314196c203e653448",
+          "v2/stage04.py": "47e0489a548148b05067b244959f9ab3c6fa1eb2757f73cb0d6055cf8226c393",
+          "v2/stage04_report.py": "742a1d5f44024e002c1c1b2f7402b0a48f499a4097645f4954479d4cc7288b75"
+        },
+        "v1_logs": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed0/logs",
+        "stage3_verified": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_job62769760",
+        "job": "62784980"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/schedules.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loss_fixtures.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/init_identity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/parity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/gradient_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_preflight.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_logs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/step_timing.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/patch_cost.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/batch_identity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loader_throughput.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/cache_stats.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/stack_reads.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/page_cache.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/miss_parts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/mask_coverage.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_flags.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_drift.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_similarity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_location.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/restart.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/peak_memory.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_measured.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_totals.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/step_time.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/patch_factor.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/data_wait.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/cache_hit_rate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/loader_rates.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/mask_coverage.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/training.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/spatial_qa.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/run_matrix.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/fixtures.npz",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage04-verify-ssl-v1/job_62784980"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "V2-04B",
+      "status": "PASS",
+      "expected": "EMA includes the patch head; prototype freeze follows V1; restart into a fresh trainer verified; spatial QA at 0/250/500 for both arms with collapse and absolute-position flags; ssl_preflight with the tail batch, exact KoLeo pool, memory and throughput; measured budget and run_matrix_measured.csv",
+      "observed": "EMA incl. patch head and prototype freeze: True. Restart into a fresh trainer: 28/28 checks passed, bitwise 28. Spatial QA milestones 6/6; flags: global 0: collapse False, absolute position False; global 250: collapse False, absolute position False; global 500: collapse False, absolute position False; global_patch 0: collapse False, absolute position False; global_patch 250: collapse False, absolute position False; global_patch 500: collapse False, absolute position False. Preflight: s/update {'global': 0.322, 'global_patch': 0.372}, peak GB {'global': 6.63, 'global_patch': 8.34}, tail {'global': 7.0, 'global_patch': 7.0} examples with KoLeo pool {'global': 7.0, 'global_patch': 7.0}. Patch factor 1.127 [1.116, 1.137]; Stage 3 matrix reproduced True; measured total 5.35 GPU-h. Parts: {'ema and freeze': True, 'restart': True, 'qa': True, 'preflight': True, 'budget': True}.",
+      "inputs": {
+        "config_sha256": "b951403e06c9ad6ec7a3bc28734b1b2f1f2d48acb7fad04e5d7174c938c5c335",
+        "v1_config_sha256": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5",
+        "sources": {
+          "ssl.py": "05b85ddea1177cac2692f3fdbb1ebb72da67868d96f7504fad92c040ead5e1de",
+          "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+          "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+          "stage05.py": "f30ed261b8af571e16b1f0d979e39cd78546b5f342568717b8957502a5f40343",
+          "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+          "v2/loader.py": "0bbcbb4e42fb10ae185c7ad1e684f5acf3a1aa7d4958c06557e8cd4495837908",
+          "v2/ssl_qa.py": "edc1a4b9af28e84181b845744f606cd9f54fd467e30f0d7314196c203e653448",
+          "v2/stage04.py": "47e0489a548148b05067b244959f9ab3c6fa1eb2757f73cb0d6055cf8226c393",
+          "v2/stage04_report.py": "742a1d5f44024e002c1c1b2f7402b0a48f499a4097645f4954479d4cc7288b75"
+        },
+        "v1_logs": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed0/logs",
+        "stage3_verified": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_job62769760",
+        "job": "62784980"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/schedules.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loss_fixtures.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/init_identity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/parity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/gradient_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_preflight.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_logs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/step_timing.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/patch_cost.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/batch_identity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loader_throughput.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/cache_stats.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/stack_reads.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/page_cache.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/miss_parts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/mask_coverage.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_flags.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_drift.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_similarity.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_location.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/restart.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/peak_memory.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_measured.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_totals.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/step_time.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/patch_factor.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/data_wait.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/cache_hit_rate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/loader_rates.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/mask_coverage.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/training.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/spatial_qa.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/run_matrix.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/fixtures.npz",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage04-verify-ssl-v1/job_62784980"
+      ],
+      "notes": ""
+    }
+  ],
+  "job": "62784980",
+  "device": "cuda",
+  "precision": "bf16",
+  "smoke": null,
+  "wall_s": 813.8700228000525,
+  "phases_s": {
+    "fixtures, schedules, initial models": 3.488758658990264,
+    "check batches, QA quartets, original encoder": 28.56072389287874,
+    "parity": 21.398840775014833,
+    "gradient checks and real-batch arithmetic": 7.092602760065347,
+    "preflight": 6.850632383022457,
+    "pilot (both arms, two cycles, QA)": 520.5305294129066,
+    "loader benchmarks": 220.0224644439295
+  },
+  "memory_limits": {
+    "slurm": {
+      "SLURM_JOB_ID": "62784980",
+      "SLURM_MEM_PER_NODE": null,
+      "SLURM_MEM_PER_CPU": "1796",
+      "SLURM_MEM_PER_GPU": null,
+      "SLURM_CPUS_PER_TASK": "32",
+      "SLURM_CPUS_ON_NODE": "32",
+      "SLURMD_NODENAME": "nid003312"
+    },
+    "mem_total_bytes": 269731840000,
+    "cgroup": [
+      {
+        "path": "/sys/fs/cgroup/system.slice/slurmstepd.scope/job_62784980/step_0/user/task_0",
+        "memory.max": "max",
+        "memory.high": "max",
+        "memory.peak": 1968185344,
+        "memory.current": 1968185344
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice/slurmstepd.scope/job_62784980/step_0/user",
+        "memory.max": 60263759872,
+        "memory.high": 60263759872,
+        "memory.peak": 1969303552,
+        "memory.current": 1969303552
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice/slurmstepd.scope/job_62784980/step_0",
+        "memory.max": "max",
+        "memory.high": "max",
+        "memory.peak": 1998307328,
+        "memory.current": 1998110720
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice/slurmstepd.scope/job_62784980",
+        "memory.max": 60263759872,
+        "memory.high": 60263759872,
+        "memory.peak": 2998267904,
+        "memory.current": 2997813248
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice/slurmstepd.scope",
+        "memory.max": "max",
+        "memory.high": "max",
+        "memory.peak": 239080370176,
+        "memory.current": 51096854528
+      },
+      {
+        "path": "/sys/fs/cgroup/system.slice",
+        "memory.max": "max",
+        "memory.high": "max",
+        "memory.peak": 243061874688,
+        "memory.current": 75604258816
+      }
+    ],
+    "limit_bytes": 60263759872
+  },
+  "settings": {
+    "patch": {
+      "weight": 1.0,
+      "mask_ratio": 0.3,
+      "head": {
+        "n_prototypes": 4096,
+        "hidden_dim": 2048,
+        "bottleneck_dim": 256,
+        "nlayers": 3
+      },
+      "student_temp": 0.1,
+      "sinkhorn_iterations": 3
+    },
+    "mask_scheme": "slot: (rank of the logical key in a keyed permutation + epoch + occurrence) mod 2; mask: numpy.random.default_rng(SHA-256('v2-patch-mask-v1:mask:<seed>:<epoch>:<occurrence>:<logical_id>:<slot>')[:16]).choice(eligible patch indices, round(ratio x eligible), replace=False)",
+    "head_init_scheme": "torch.manual_seed(int.from_bytes(SHA-256('v2-patch-head-init-v1:<seed>')[:8], 'little') >> 1) inside torch.random.fork_rng, after V1's build_ssl_model: V1's draws are unchanged",
+    "bounds": {
+      "1": [
+        0,
+        250
+      ],
+      "2": [
+        250,
+        500
+      ]
+    },
+    "order": [
+      "global",
+      "global_patch"
+    ],
+    "workers": 8,
+    "cache_bytes": 2500000000,
+    "exclusions": {
+      "first": 50,
+      "last": 1
+    },
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 0
+    }
+  },
+  "q1": {
+    "bootstrap": {
+      "column": "step_seconds",
+      "draws": 2000,
+      "seed": 0,
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "control_mean": 0.38990175811019284,
+      "patch_mean": 0.43936896888333277,
+      "ratio": 1.126870961066966,
+      "control_low": 0.3834590996409674,
+      "control_high": 0.39572334121132735,
+      "patch_low": 0.43207533230525597,
+      "patch_high": 0.44585820251905495,
+      "ratio_low": 1.116157748333004,
+      "ratio_high": 1.1369891788591535
+    },
+    "step_seconds_steady_mean": {
+      "global": 0.38990175811019284,
+      "global_patch": 0.43936896888333277
+    },
+    "v1_ssl_step_s": 0.36499699496198446,
+    "assumption": 1.3,
+    "run_matrix": {
+      "v1 (Stage 3)": {
+        "runs": 34,
+        "ssl_step_s": 0.36499699496198446,
+        "patch_factor": 1.3,
+        "updates_global": 20000,
+        "updates_global_patch": 21000,
+        "ssl_gpu_h": 4.7956549615838515,
+        "feature_and_head_gpu_h": 0.346622843760997,
+        "data_wait_gpu_h": 0.0,
+        "total_gpu_h": 5.142277805344849,
+        "total_gpu_h_with_wait": 5.142277805344849,
+        "formula_total_gpu_h": 5.142277805344849
+      },
+      "stage4 measured": {
+        "runs": 34,
+        "ssl_step_s": 0.38990175811019284,
+        "patch_factor": 1.126870961066966,
+        "updates_global": 20000,
+        "updates_global_patch": 21000,
+        "ssl_gpu_h": 4.7291065302094015,
+        "feature_and_head_gpu_h": 0.346622843760997,
+        "data_wait_gpu_h": 0.2717525325289791,
+        "total_gpu_h": 5.075729373970399,
+        "total_gpu_h_with_wait": 5.347481906499378,
+        "formula_total_gpu_h": 5.075729373970399
+      },
+      "stage4 low": {
+        "runs": 34,
+        "ssl_step_s": 0.3834590996409674,
+        "patch_factor": 1.116157748333004,
+        "updates_global": 20000,
+        "updates_global_patch": 21000,
+        "ssl_gpu_h": 4.626999928531577,
+        "feature_and_head_gpu_h": 0.346622843760997,
+        "data_wait_gpu_h": 0.2717525325289791,
+        "total_gpu_h": 4.973622772292574,
+        "total_gpu_h_with_wait": 5.245375304821554,
+        "formula_total_gpu_h": 4.9736227722925745
+      },
+      "stage4 high": {
+        "runs": 34,
+        "ssl_step_s": 0.39572334121132735,
+        "patch_factor": 1.1369891788591535,
+        "updates_global": 20000,
+        "updates_global_patch": 21000,
+        "ssl_gpu_h": 4.823073087941992,
+        "feature_and_head_gpu_h": 0.346622843760997,
+        "data_wait_gpu_h": 0.2717525325289791,
+        "total_gpu_h": 5.169695931702988,
+        "total_gpu_h_with_wait": 5.441448464231967,
+        "formula_total_gpu_h": 5.1696959317029885
+      }
+    },
+    "stage3_matrix_reproduced": true
+  },
+  "q2": {
+    "stacks_21": 315,
+    "stack_gb_21": 6.27900084,
+    "cache_bytes_per_worker": 2500000000,
+    "workers": 8,
+    "pilot": {
+      "global": {
+        "steady_wait_s_mean": 0.04896601744583485,
+        "steady_wait_s_max": 0.15020850487053394,
+        "first_epoch_wait_s_mean": 0.13177746800938622
+      },
+      "global_patch": {
+        "steady_wait_s_mean": 0.048864894264597614,
+        "steady_wait_s_max": 0.1502921269275248,
+        "first_epoch_wait_s_mean": 0.1351939529646188
+      }
+    },
+    "pilot_epochs_hit_rate_last": 0.9998412698412699,
+    "benchmarks": {
+      "a: 2.5e9 B": {
+        "batches_per_s": 7.01432320482267,
+        "hit_rate": 0.9816666666666667,
+        "misses_per_batch": 2.31,
+        "build_seconds_mean": 1.0994563268800266,
+        "implied_wait_s_global": 0.0,
+        "implied_wait_s_global_patch": 0.0,
+        "workers_needed_global": 3,
+        "workers_needed_global_patch": 3,
+        "worker_max_rss_gb": 6.97491456,
+        "worker_private_gb_max": 2.273333248,
+        "worker_cache_gb_max": 2.064384
+      },
+      "b: 0.83e9 B": {
+        "batches_per_s": 2.7689304722068075,
+        "hit_rate": 0.4529365079365079,
+        "misses_per_batch": 68.93,
+        "build_seconds_mean": 2.921542583629489,
+        "implied_wait_s_global": 0.0,
+        "implied_wait_s_global_patch": 0.0,
+        "workers_needed_global": 8,
+        "workers_needed_global_patch": 7,
+        "worker_max_rss_gb": 5.763915776,
+        "worker_private_gb_max": 1.064595456,
+        "worker_cache_gb_max": 0.8257536
+      },
+      "c: below one stack": {
+        "batches_per_s": 1.7542131575143654,
+        "hit_rate": 0.012985865724381625,
+        "misses_per_batch": 124.14444444444445,
+        "build_seconds_mean": 4.584868888435368,
+        "implied_wait_s_global": 0.18015439254424154,
+        "implied_wait_s_global_patch": 0.1306871817711016,
+        "workers_needed_global": 12,
+        "workers_needed_global_patch": 11,
+        "worker_max_rss_gb": 5.072039936,
+        "worker_private_gb_max": 0.266182656,
+        "worker_cache_gb_max": 0.0065536
+      },
+      "c: below one stack, pages dropped": {
+        "batches_per_s": 1.0580232362461692,
+        "hit_rate": 0.013174603174603174,
+        "misses_per_batch": 124.34,
+        "build_seconds_mean": 7.810402782354504,
+        "implied_wait_s_global": 0.555257068030494,
+        "implied_wait_s_global_patch": 0.5057898572573541,
+        "workers_needed_global": 21,
+        "workers_needed_global_patch": 18,
+        "worker_max_rss_gb": 5.0767872,
+        "worker_private_gb_max": 0.261083136,
+        "worker_cache_gb_max": 0.0065536
+      }
+    },
+    "miss_seconds": {
+      "job_first_read_median": 0.03744643717072904,
+      "job_first_reads": 215,
+      "job_reread_median": 0.026990569895133376,
+      "job_rereads": 10169,
+      "page_cache_file_read_median": 0.0021067335037514567,
+      "dropped_pages_file_read_median": 0.017945356550626457,
+      "load_stack_page_cache_median": 0.018415790051221848,
+      "stage3_lustre_stack_read_s": 0.01788,
+      "stage3_page_cache_stack_read_s": 0.0025
+    },
+    "lustre_emulation": "verified: dropping the pages made reads 8.5x slower",
+    "memory": {
+      "limit_bytes": 60263759872,
+      "slurm": {
+        "SLURM_JOB_ID": "62784980",
+        "SLURM_MEM_PER_NODE": null,
+        "SLURM_MEM_PER_CPU": "1796",
+        "SLURM_MEM_PER_GPU": null,
+        "SLURM_CPUS_PER_TASK": "32",
+        "SLURM_CPUS_ON_NODE": "32",
+        "SLURMD_NODENAME": "nid003312"
+      },
+      "worker_peak_rss_gb": 6.97491456
+    },
+    "step_seconds": {
+      "global": 0.38990175811019284,
+      "global_patch": 0.43936896888333277
+    }
+  },
+  "parity": {
+    "ok": true,
+    "text": "default: V2 control vs V1 max abs diff 0.00286 (V1 repeat not bitwise, max abs diff 0.00365); deterministic: V2 control vs V1 bitwise (V1 repeat bitwise)"
+  },
+  "outputs": {
+    "schedules": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/schedules.csv",
+      "sha256": "3ec1381311beed8c8cb9062b1d833d9a5626505ca857bbeb0d621e435683d437"
+    },
+    "loss_fixtures": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loss_fixtures.csv",
+      "sha256": "c0e6f2fc5964210181ea10fd1053530ec2dfd87e87bdbcfa3d6221e23912e589"
+    },
+    "init_identity": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/init_identity.csv",
+      "sha256": "42edf2600ef987e03a0376187dbee2e57dd9a56fbd64db286ada1eb96177d1f6"
+    },
+    "parity": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/parity.csv",
+      "sha256": "a6093d154390bd5a9ed94efdf312a849ee39444623527819b34229f01e57d2b8"
+    },
+    "gradient_checks": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/gradient_checks.csv",
+      "sha256": "f445251c10ac267ad5d88bdfb36468616a12aa2e9412732a87da83dca4b568a7"
+    },
+    "ssl_preflight": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_preflight.csv",
+      "sha256": "517fab2caa2a4f9e9d31a4e7be255e85a88677b63a93e2b205ae151c4ed6960c"
+    },
+    "ssl_logs": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/ssl_logs.csv",
+      "sha256": "cde25deb9a84f3b470d0feba6201f297f2afa4176cf5aef044abe9012522e7fc"
+    },
+    "step_timing": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/step_timing.csv",
+      "sha256": "6dd354e63241e6c70a3e28f4209b9f31a308685a8eff6a7f9efbdcbfd40230b0"
+    },
+    "patch_cost": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/patch_cost.csv",
+      "sha256": "29d6797cb452c6606144940d7b266ed2cedb43915aa557e2b82728a1de73290b"
+    },
+    "batch_identity": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/batch_identity.csv",
+      "sha256": "ebc426e1c34db5ce6ec66598a175d3b67e149d4dde2ba2fa9b7944a62fbfe47a"
+    },
+    "loader_throughput": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/loader_throughput.csv",
+      "sha256": "a30cf8db8953dc77729d8697cf6d9f7b73caca546fb51c9c1ca094383e276f18"
+    },
+    "cache_stats": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/cache_stats.csv",
+      "sha256": "077d07ed460b4eb2f76a1fa41b6b6e43064f6c1b8fdbd4aab44095ea80e61ac2"
+    },
+    "stack_reads": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/stack_reads.csv",
+      "sha256": "546632c68fe469090ff10ca01df1b6d08a216d8cd92072f1fc6dc90f565a8b80"
+    },
+    "page_cache": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/page_cache.csv",
+      "sha256": "6c8a9860c62489e61aa45bfb85903f3fcd1465623441afeb92efbf2cae5605f5"
+    },
+    "miss_parts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/miss_parts.csv",
+      "sha256": "165021f80fe738a3fe81b5e222a62d645a6edcd4a821fbc9970fcf753183ae51"
+    },
+    "mask_coverage": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/mask_coverage.csv",
+      "sha256": "ccc7e35647fcb74fc2809f69e338b6f579e68275679af98f646a780ee0148079"
+    },
+    "spatial_qa": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa.csv",
+      "sha256": "18e1a82daef6850f9e5e84845614f16ab257dd56455e724e6afeea66127afa1a"
+    },
+    "spatial_qa_flags": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_flags.csv",
+      "sha256": "dc1edd1dd44333e4eabca780188ad033b9561ab99f786b99c559b7ba41531aa2"
+    },
+    "spatial_qa_drift": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_drift.csv",
+      "sha256": "35211ab87a9f06cb2bbd4e691bfff2b7da96bf3f2d7117398b8bfc58fa6a56ff"
+    },
+    "spatial_qa_similarity": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_similarity.csv",
+      "sha256": "ebf3c9a7b146902281bb75ae21c0112aae7da3bb924499acb7f511e839baa4d9"
+    },
+    "spatial_qa_location": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/spatial_qa_location.csv",
+      "sha256": "25b3f0370cee01968b7cf5520540d9634f98b23ce75d6cb37c5924129eb38175"
+    },
+    "restart": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/restart.csv",
+      "sha256": "4c5b8e9d4a9cfe66eec995157923cbabdb6e43205e1a674d8adf3d929b4979ac"
+    },
+    "peak_memory": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/peak_memory.csv",
+      "sha256": "ba05575d46e37cbf1559f47b99c62a179cc4eaf9f517a0ceee54751bce9e6516"
+    },
+    "run_matrix_measured": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_measured.csv",
+      "sha256": "238a7537294cfaabe84679345c50ec98b3cf5ab41414d49bc6b4afdb6e7f63ab"
+    },
+    "run_matrix_totals": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/run_matrix_totals.csv",
+      "sha256": "2150e5ca2930cfca7a3804d869c2b5200fffb495190130ddc3cb9407133e5592"
+    }
+  },
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/step_time.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/patch_factor.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/data_wait.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/cache_hit_rate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/loader_rates.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/mask_coverage.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/training.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/spatial_qa.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_04/figures/run_matrix.png"
+  ],
+  "runs": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage04-verify-ssl-v1/job_62784980",
+  "records": {
+    "global": {
+      "checkpoint": "update000500.pt",
+      "checkpoint_sha256": "9b75b9b32cc6cddbc8460f27233a4b757e929cb1a837f17fd2047ebeb43712ce",
+      "update_index": 500
+    },
+    "global_patch": {
+      "checkpoint": "update000500.pt",
+      "checkpoint_sha256": "33912d424ce25eb44fe409a33a227ac8396f4cd5842d25caf34b657a5ca1016c",
+      "update_index": 500
+    }
+  },
+  "next": "Iman: verify the job snapshot (verify_stage04.py), then bulk generation (V2_STAGE_STATUS.md)"
+}

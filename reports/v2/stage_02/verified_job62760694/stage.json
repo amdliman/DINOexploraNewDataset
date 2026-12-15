@@ -1,0 +1,423 @@
+{
+  "stage": 2,
+  "title": "Find a detector that uses the frame, with existing encoders",
+  "written_utc": "2026-12-06T18:26:50+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "V2-02A",
+      "status": "PASS",
+      "expected": "layer comparison (affine head on blocks 2/5/8/11), decoder comparison at block 11 and on blocks 2+5+8+11, an image-only FCN; each scored with its mean-map prior and the Stage 1 wrong-frame control; shift and multi-peak fixtures; 256-offset counts; the V1 control reproduced",
+      "observed": "70 ledger rows: 49 PASS, 21 RECORDED, 0 FAIL; best DINO readout pretrained/affine_b02/e020 AP 0.10931, margin +0.04808 [+0.02497, +0.07351], 6/7 families; selected v2r1-affine_b02-e020 (content-reading)",
+      "inputs": {
+        "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+        "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+        "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+        "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+        "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "pos_weight": 25.785448578526985,
+        "i_g_edges": [
+          10.503172558119442,
+          27.65226573271272,
+          73.97453103981715
+        ],
+        "subset": null,
+        "frames": {
+          "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+          "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+        }
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/control_metrics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/fit_history.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/fit_curves.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/offset_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/shift_fixtures.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/readout_diagnostics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/budget_measurements.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/probe_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/frame_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/probe_matrix.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/validation_readouts_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/validation_margins_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/validation_by_angle_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/fit_curves_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/validation_offsets_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/shift_fixtures_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_55767653-d292-469e-959b-beed66a0d406_a2_d420_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_22716465-b290-404f-b480-77a1a41147d9_a4_d220_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/design/figures/design_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_panel.png"
+      ],
+      "notes": "carried from the design job /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/job_62758370"
+    },
+    {
+      "id": "V2-02B",
+      "status": "PASS",
+      "expected": "new paired validation scores of the pretrained encoder and the 8 V1 snapshots with the frozen, hashed readout (refitted from its canonical start), or a documented readout limitation",
+      "observed": "52 ledger rows: 52 PASS, 0 RECORDED, 0 FAIL; readout v2r1-affine_b02-e020 (content-reading); AP contrasts: physical - pretrained epoch005 -0.00059 [-0.00112, -0.00027]; physical - poisson epoch005 -0.00010 [-0.00024, +0.00001]; physical - pretrained epoch010 -0.00070 [-0.00128, -0.00032]; physical - poisson epoch010 -0.00012 [-0.00030, +0.00002]",
+      "inputs": {
+        "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+        "protocol": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/job_62758370/readout_protocol.json",
+        "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+        "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+        "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+        "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+        "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "pos_weight": 25.785448578526985,
+        "i_g_edges": [
+          10.503172558119442,
+          27.65226573271272,
+          73.97453103981715
+        ],
+        "subset": null,
+        "frames": {
+          "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+          "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+        }
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/control_metrics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/fit_history.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/offset_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/paired_contrasts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/budget_measurements.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/probe_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/frame_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/probe_matrix.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_validation_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_margins_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_contrasts_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_offsets_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_55767653-d292-469e-959b-beed66a0d406_a2_d420_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_22716465-b290-404f-b480-77a1a41147d9_a4_d220_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_panel.png"
+      ],
+      "notes": ""
+    }
+  ],
+  "phase": "snapshots",
+  "outcomes": {
+    "readout": {
+      "name": "v2r1-affine_b02-e020",
+      "status": "content-reading",
+      "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "limitation": ""
+    },
+    "encoders": [
+      {
+        "encoder": "pretrained",
+        "ap": 0.10931151035965064,
+        "p_at_k": 0.3607047619047619,
+        "ap_mean_map": 0.06123491922086251,
+        "ap_wrong_frame": 0.04340918848167378,
+        "ap_margin": 0.048076591138788136,
+        "ap_margin_low": 0.02496736408030739,
+        "ap_margin_high": 0.07351499005550333,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "physical_fixed_seed0_epoch005",
+        "ap": 0.10879636368535921,
+        "p_at_k": 0.35975238095238093,
+        "ap_mean_map": 0.06118035036057046,
+        "ap_wrong_frame": 0.04340161022507137,
+        "ap_margin": 0.04761601332478875,
+        "ap_margin_low": 0.024718631416793594,
+        "ap_margin_high": 0.0726052806768988,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "physical_fixed_seed0_epoch010",
+        "ap": 0.10867703252255513,
+        "p_at_k": 0.35982857142857144,
+        "ap_mean_map": 0.060871243048706156,
+        "ap_wrong_frame": 0.04337693332677152,
+        "ap_margin": 0.047805789473848975,
+        "ap_margin_low": 0.025229406183296554,
+        "ap_margin_high": 0.07259339844226925,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "physical_fixed_seed1_epoch005",
+        "ap": 0.1086483446710523,
+        "p_at_k": 0.35927619047619047,
+        "ap_mean_map": 0.06152889418396405,
+        "ap_wrong_frame": 0.04340449811662295,
+        "ap_margin": 0.04711945048708825,
+        "ap_margin_low": 0.024169553343029605,
+        "ap_margin_high": 0.07229956630422518,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "physical_fixed_seed1_epoch010",
+        "ap": 0.10854717808493575,
+        "p_at_k": 0.35942857142857143,
+        "ap_mean_map": 0.061426301216121956,
+        "ap_wrong_frame": 0.04335360862505677,
+        "ap_margin": 0.04712087686881379,
+        "ap_margin_low": 0.024375935351750318,
+        "ap_margin_high": 0.07223467174603333,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "poisson_only_seed0_epoch005",
+        "ap": 0.10882804185171253,
+        "p_at_k": 0.3594095238095238,
+        "ap_mean_map": 0.06121843380827456,
+        "ap_wrong_frame": 0.04338953261895212,
+        "ap_margin": 0.04760960804343797,
+        "ap_margin_low": 0.024420610269812168,
+        "ap_margin_high": 0.07260638122875088,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "poisson_only_seed0_epoch010",
+        "ap": 0.10872735564952148,
+        "p_at_k": 0.3594095238095238,
+        "ap_mean_map": 0.06123031893727843,
+        "ap_wrong_frame": 0.04339572401381476,
+        "ap_margin": 0.04749703671224305,
+        "ap_margin_low": 0.024667554452345336,
+        "ap_margin_high": 0.07259533182029587,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "poisson_only_seed1_epoch005",
+        "ap": 0.10881027836715777,
+        "p_at_k": 0.3599047619047619,
+        "ap_mean_map": 0.06121969575095161,
+        "ap_wrong_frame": 0.043393789204111556,
+        "ap_margin": 0.04759058261620616,
+        "ap_margin_low": 0.02450941281807814,
+        "ap_margin_high": 0.07260442008845536,
+        "families_positive": 6,
+        "meets_target": true
+      },
+      {
+        "encoder": "poisson_only_seed1_epoch010",
+        "ap": 0.10873319803199853,
+        "p_at_k": 0.35986666666666667,
+        "ap_mean_map": 0.06128619957235057,
+        "ap_wrong_frame": 0.0433851741054026,
+        "ap_margin": 0.04744699845964796,
+        "ap_margin_low": 0.024338109574360903,
+        "ap_margin_high": 0.07263316426486649,
+        "families_positive": 6,
+        "meets_target": true
+      }
+    ],
+    "contrasts": [
+      {
+        "milestone": "epoch005",
+        "contrast": "physical - pretrained",
+        "metric": "ap",
+        "point_seed_mean": -0.0005891561814448804,
+        "per_seed": "[-0.0005151466742914224, -0.0006631656885983384]",
+        "bootstrap_sd": 0.00022006261919320299,
+        "low_95": -0.0011221303545882564,
+        "high_95": -0.0002743380290957595,
+        "draws": 2000,
+        "mde_development_7": 0.0006165241809909006,
+        "mde_fresh_validation": 0.0004359484291441482,
+        "mde_fresh_test": 0.0003082620904954503
+      },
+      {
+        "milestone": "epoch005",
+        "contrast": "physical - pretrained",
+        "metric": "p_at_k",
+        "point_seed_mean": -0.001190476190476214,
+        "per_seed": "[-0.0009523809523809823, -0.0014285714285714457]",
+        "bootstrap_sd": 0.0007613412932863479,
+        "low_95": -0.0027145238095237926,
+        "high_95": 0.00021928571428571223,
+        "draws": 2000,
+        "mde_development_7": 0.002132962513210042,
+        "mde_fresh_validation": 0.0015082322571075219,
+        "mde_fresh_test": 0.001066481256605021
+      },
+      {
+        "milestone": "epoch005",
+        "contrast": "physical - poisson",
+        "metric": "ap",
+        "point_seed_mean": -9.680593122939757e-05,
+        "per_seed": "[-3.167816635331333e-05, -0.0001619336961054818]",
+        "bootstrap_sd": 6.413593561661177e-05,
+        "low_95": -0.0002363560797149153,
+        "high_95": 1.0698439707723743e-05,
+        "draws": 2000,
+        "mde_development_7": 0.00017968228917334455,
+        "mde_fresh_validation": 0.00012705456513359412,
+        "mde_fresh_test": 8.984114458667227e-05
+      },
+      {
+        "milestone": "epoch005",
+        "contrast": "physical - poisson",
+        "metric": "p_at_k",
+        "point_seed_mean": -0.00014285714285713902,
+        "per_seed": "[0.00034285714285714475, -0.0006285714285714228]",
+        "bootstrap_sd": 0.0002909711477777716,
+        "low_95": -0.0007523809523809766,
+        "high_95": 0.0003333333333333251,
+        "draws": 2000,
+        "mde_development_7": 0.0008151804665115688,
+        "mde_fresh_validation": 0.0005764196357611437,
+        "mde_fresh_test": 0.0004075902332557844
+      },
+      {
+        "milestone": "epoch010",
+        "contrast": "physical - pretrained",
+        "metric": "ap",
+        "point_seed_mean": -0.0006994050559052112,
+        "per_seed": "[-0.0006344778370955262, -0.0007643322747148962]",
+        "bootstrap_sd": 0.0002443727054576142,
+        "low_95": -0.0012833240150257315,
+        "high_95": -0.00032024271461390276,
+        "draws": 2000,
+        "mde_development_7": 0.0006846309593203262,
+        "mde_fresh_validation": 0.00048410719394565403,
+        "mde_fresh_test": 0.0003423154796601631
+      },
+      {
+        "milestone": "epoch010",
+        "contrast": "physical - pretrained",
+        "metric": "p_at_k",
+        "point_seed_mean": -0.0010761904761904806,
+        "per_seed": "[-0.0008761904761904749, -0.0012761904761904863]",
+        "bootstrap_sd": 0.0008302991050017676,
+        "low_95": -0.0027714285714285636,
+        "high_95": 0.0004571428571428504,
+        "draws": 2000,
+        "mde_development_7": 0.0023261536991853794,
+        "mde_fresh_validation": 0.0016448390547761543,
+        "mde_fresh_test": 0.0011630768495926897
+      },
+      {
+        "milestone": "epoch010",
+        "contrast": "physical - poisson",
+        "metric": "ap",
+        "point_seed_mean": -0.00011817153701457195,
+        "per_seed": "[-5.032312696634511e-05, -0.00018601994706279878]",
+        "bootstrap_sd": 8.111778134015996e-05,
+        "low_95": -0.00029565871806420534,
+        "high_95": 2.347738951635706e-05,
+        "draws": 2000,
+        "mde_development_7": 0.0002272583771287121,
+        "mde_fresh_validation": 0.00016069593954916214,
+        "mde_fresh_test": 0.00011362918856435604
+      },
+      {
+        "milestone": "epoch010",
+        "contrast": "physical - poisson",
+        "metric": "p_at_k",
+        "point_seed_mean": -9.523809523792615e-06,
+        "per_seed": "[0.0004190476190476522, -0.0004380952380952374]",
+        "bootstrap_sd": 0.0004552161435060968,
+        "low_95": -0.0009428571428571348,
+        "high_95": 0.0008288095238095227,
+        "draws": 2000,
+        "mde_development_7": 0.0012753268186930723,
+        "mde_fresh_validation": 0.0009017922417269382,
+        "mde_fresh_test": 0.0006376634093465362
+      }
+    ],
+    "feature_cache_gb_total": 29.727138816
+  },
+  "departures": [
+    "fit grid: one fit per readout read at 5 and 20 epochs (125 and 500 updates): the keyed epoch order does not depend on the budget, so the 5-epoch head is exactly the prefix of the 20-epoch fit (V1 probe-budget evidence)",
+    "decoder width 128 with two 3x3 token convolutions and upsampling widths 64/32/16/8; nearest 2x upsampling (expand + reshape, deterministic on CUDA); the image-only FCN is 7 dilated 3x3 convolutions of width 32 (67 px receptive field) on the encoder's own 3-channel input",
+    "'early, middle and late tokens together' = all four cached blocks 2, 5, 8 and 11",
+    "every head uses V1's AdamW (lr 1e-3, constant), batch 64, positive weight, order seed and IEEE FP32 head scope; no learning-rate or loss search (a different loss would be a separate matched experiment)",
+    "the selection pool is the DINO readouts at both budgets (12 heads); the image-only FCN is a diagnostic",
+    "the content controls are Stage 1's: the head's mean training heatmap decoded with each frame's geometry, and the Stage 1 keyed cyclic family derangement; margins and their 95% intervals use 2,000 shared whole-family resamples",
+    "the overfit and permuted-label diagnostics run for the selected readout whatever the outcome, so a miss needs no second job; 'earlier patch embeddings or shifted grids' (prompt item 5) are left for a follow-up if needed"
+  ],
+  "preflight": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/preflight.json",
+  "outputs": {
+    "control_metrics": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/control_metrics.csv",
+      "sha256": "3259c8e3d4a05a1249ba312919e4c8dd0ad65e4146631a12ba98f775ec65bb79"
+    },
+    "fit_history": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/fit_history.csv",
+      "sha256": "8bf8cf86c502c8355275fed3233b9f277a65c8471d56292f073479f4372c8d7a"
+    },
+    "offset_counts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/offset_counts.csv",
+      "sha256": "67a0c65c199c891536d8007bbf247667dce9fd7de77db7e2da54bfc0f62566db"
+    },
+    "paired_contrasts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/paired_contrasts.csv",
+      "sha256": "3ad3af2cb9e44016da6644acf456800118d0470d3289fcbb8f7618e91ffe8cfd"
+    },
+    "budget_measurements": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/budget_measurements.csv",
+      "sha256": "b90507524553dc55a24ad0ebbbb997864ec64987a59ad2957f25edc5949b2269"
+    },
+    "probe_checks": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/probe_checks.csv",
+      "sha256": "afa36a97fc89bf1154d47e855e0cd958ee97b9b97fc566647e3140f7bcd901c2"
+    },
+    "frame_counts": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/frame_counts.csv",
+      "sha256": "451bbac708eb699942a942f45ba3074864e24728ed0554f9e3ce68b96690c225"
+    },
+    "probe_matrix": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/probe_matrix.csv",
+      "sha256": "7489ff2a6d125540a6b5494bca4a8ebd980b895b1f89e4959aa96a7d1724af9a"
+    }
+  },
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_validation_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_margins_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_contrasts_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_offsets_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_55767653-d292-469e-959b-beed66a0d406_a2_d420_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_22716465-b290-404f-b480-77a1a41147d9_a4_d220_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/snapshots/figures/snapshots_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_panel.png"
+  ],
+  "timings_s": {
+    "inputs_s": 27.013712167739868,
+    "load_s": 4.697199583053589,
+    "figures_s": 7.31171441078186
+  },
+  "next_action": {
+    "then": "Stage 3 (plan_data, generate, prepare_probes) when Iman asks for it"
+  }
+}

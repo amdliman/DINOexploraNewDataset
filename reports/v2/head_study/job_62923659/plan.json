@@ -1,0 +1,153 @@
+{
+  "source_inventory_sha256": "fc45af461bb839240b2d00aa3d3c3fefb949ee2631eb7495589f3e6174c31bb2",
+  "settings": {
+    "source_job": "job_62840463",
+    "epochs": [
+      5,
+      20,
+      50
+    ],
+    "residual_width": 64,
+    "primary": {
+      "head": "spatial_early_late",
+      "epoch": 50,
+      "views": "physical"
+    }
+  },
+  "heads": {
+    "linear_early": [
+      2
+    ],
+    "spatial_early": [
+      2,
+      2
+    ],
+    "spatial_early_late": [
+      2,
+      11
+    ]
+  },
+  "encoders": {
+    "pretrained": {
+      "encoder": {
+        "pretrained": true,
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+        "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+      },
+      "encoder_state": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "head_sha256": "65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "order_sha256": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "run": "pretrained",
+      "update": 0,
+      "views": "pretrained",
+      "seed": -1,
+      "anchor_ap": 0.10931151035965064
+    },
+    "physical_s0": {
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62840463/training/core-f21-p21-u2000-global_patch-physical-s0/snapshots/u002000.pt",
+        "file_sha256": "5b8de2e0a1a921efcfad70d38893c342aefdec8f002c3ace74cca9c40d746b29",
+        "state_sha256": "a61fc129e50feef42bc1b05590e47d40b4c7e25c73a811b0425b0f05e8729118"
+      },
+      "encoder_state": "a61fc129e50feef42bc1b05590e47d40b4c7e25c73a811b0425b0f05e8729118",
+      "head_sha256": "6b821b7dbee101ef7f38763922af82f9275ebc762c955854ec88623cb9562a4d",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "order_sha256": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "run": "core-f21-p21-u2000-global_patch-physical-s0",
+      "update": 2000,
+      "views": "physical",
+      "seed": 0,
+      "anchor_ap": 0.11012202786310563
+    },
+    "physical_s1": {
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62840463/training/core-f21-p21-u2000-global_patch-physical-s1/snapshots/u001000.pt",
+        "file_sha256": "4131766364d4bde500d52820ec9e9381c384f32e5c22e784cf7ddea6c16c6cf6",
+        "state_sha256": "9aa4172d64d4af5071aeddb00a050e9b5c5d20113582ec0d9e2f57e89b1af096"
+      },
+      "encoder_state": "9aa4172d64d4af5071aeddb00a050e9b5c5d20113582ec0d9e2f57e89b1af096",
+      "head_sha256": "d8e6aa77ccd0d2515d90d15fe4b015c09d4abbe10b1cb611783ff35ab656f23a",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "order_sha256": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "run": "core-f21-p21-u2000-global_patch-physical-s1",
+      "update": 1000,
+      "views": "physical",
+      "seed": 1,
+      "anchor_ap": 0.10973669633864097
+    },
+    "poisson_only_s0": {
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62840463/training/core-f21-p21-u2000-global_patch-poisson_only-s0/snapshots/u001000.pt",
+        "file_sha256": "4835a7116f7d50cb8e70c5d7c16501f4de2f197224900fa292ac8e5cff55a539",
+        "state_sha256": "cd0cf99c3a471e2985f5fe139dfb591846caa060e57c60ec82a0dc60264d8441"
+      },
+      "encoder_state": "cd0cf99c3a471e2985f5fe139dfb591846caa060e57c60ec82a0dc60264d8441",
+      "head_sha256": "6304cc8e204f687b9435bc3b64f0545dcc2e11e4acc88798965ff8a5076280ef",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "order_sha256": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "run": "core-f21-p21-u2000-global_patch-poisson_only-s0",
+      "update": 1000,
+      "views": "poisson_only",
+      "seed": 0,
+      "anchor_ap": 0.10935688433561505
+    },
+    "poisson_only_s1": {
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62840463/training/core-f21-p21-u2000-global_patch-poisson_only-s1/snapshots/u001000.pt",
+        "file_sha256": "c4bc1768c7750215cf316b6b544d391c77e0ee99089d93980df8c1b3afaa4774",
+        "state_sha256": "c700a443edce11d0674d9e7a0d14f7769fed897031d18294317973c5e583fb91"
+      },
+      "encoder_state": "c700a443edce11d0674d9e7a0d14f7769fed897031d18294317973c5e583fb91",
+      "head_sha256": "10c746b9deaa99de587554721fb84adf7a2d0a1b004bb3d181c9931d253085ce",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "order_sha256": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "run": "core-f21-p21-u2000-global_patch-poisson_only-s1",
+      "update": 1000,
+      "views": "poisson_only",
+      "seed": 1,
+      "anchor_ap": 0.10973089136939365
+    }
+  },
+  "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+  "source": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62840463",
+  "inputs": {
+    "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+    "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+    "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+    "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "pos_weight": 25.785448578526985,
+    "i_g_edges": [
+      10.503172558119442,
+      27.65226573271272,
+      73.97453103981715
+    ],
+    "subset": null,
+    "frames": {
+      "train": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+      "validation": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7"
+    }
+  },
+  "gain_ap": 0.01,
+  "implementation": "0b63ee57f4791704683fc0365a034ef0ec64c3a44094aa4b65f157f66bff57cc",
+  "families": [
+    "fam-43f09fd63cf1",
+    "fam-479e20b0bec6",
+    "fam-8a45b5b507ab",
+    "fam-8eb34b00cc10",
+    "fam-a7319c781628",
+    "fam-bc28f2a50bf9",
+    "fam-f62099b03c96"
+  ],
+  "draws": 2000
+}

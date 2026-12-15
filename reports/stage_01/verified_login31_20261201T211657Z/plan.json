@@ -1,0 +1,328 @@
+{
+  "plan_version": "stage1-plan-v1",
+  "written_utc": "2026-12-01T21:16:57+00:00",
+  "invocation": {
+    "python": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+    "argv": [
+      "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/__main__.py",
+      "plan",
+      "--config",
+      "configs/pilot.yaml"
+    ],
+    "cwd": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset",
+    "host": "login31"
+  },
+  "roots": {
+    "stem": "/pscratch/sd/i/iman/5_4DSTEM",
+    "project": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset",
+    "prev": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora",
+    "sim": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM",
+    "data": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg",
+    "source": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated",
+    "xyz": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1",
+    "archive": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1",
+    "evidence": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis",
+    "pilot": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1",
+    "sources": {
+      "catalog": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl",
+      "xyz_manifest": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv",
+      "archive_manifest": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/run_manifest.json",
+      "archive_timings": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/timings.csv",
+      "pilot_uuids": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt"
+    }
+  },
+  "inputs": {
+    "catalog": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl",
+      "bytes": 1737212,
+      "sha256": "6bc0238abb0cc67f60ffc159cec67a37243754b61e1462edba76c35daed9d691"
+    },
+    "xyz_manifest": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv",
+      "bytes": 411643,
+      "sha256": "23934c416c5f013e809de8ed4271e023c2e70e8416d1cad120201db64c21f924"
+    },
+    "archive_manifest": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/run_manifest.json",
+      "bytes": 4104991,
+      "sha256": "7674b8ed1ab4157c54b85540adaed850c1d6834e8adb8a61da0547b6b2bfa4be"
+    },
+    "archive_timings": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/timings.csv",
+      "bytes": 860054,
+      "sha256": "8e66ae7ecec6bd1bde1444c92a3a897795564c6e2748b3cbd21e38aa6b9ac996"
+    },
+    "pilot_uuids": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt",
+      "bytes": 777,
+      "sha256": "08560a6c6199191ff33dddf8812d610afca63c3fcca7f82ffb379b81e863b55c"
+    },
+    "dev_qa:pilot_uuids.txt": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt",
+      "bytes": 777,
+      "sha256": "08560a6c6199191ff33dddf8812d610afca63c3fcca7f82ffb379b81e863b55c"
+    },
+    "dev_qa:throughput_uuids.txt": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/throughput_uuids.txt",
+      "bytes": 1480,
+      "sha256": "b3a8a150bd525dbe0a373309920468b0510a566da36cf235059fa0a60a0c02d2"
+    },
+    "config": {
+      "path": "configs/pilot.yaml",
+      "bytes": 6435,
+      "sha256": "a369cc6d4f22fb9858ab1cd8d66fb2c52c57ea3a82bc910308c7f87e96235e06"
+    }
+  },
+  "policy": {
+    "cohort": {
+      "split_seed": 0,
+      "panel_seed": 0,
+      "family_keys": [
+        "pretty_formula",
+        "mat_id",
+        "xyz_sha256",
+        "composition"
+      ],
+      "systems": [
+        "cubic",
+        "hexagonal",
+        "monoclinic",
+        "orthorhombic",
+        "tetragonal",
+        "triclinic",
+        "trigonal"
+      ],
+      "validation_groups_per_system": 1,
+      "test_groups_per_system": 2,
+      "alphas_mrad": [
+        1,
+        2,
+        4
+      ],
+      "depth_bands_A": {
+        "20-80": [
+          20,
+          80
+        ],
+        "100-300": [
+          100,
+          300
+        ],
+        "320-500": [
+          320,
+          500
+        ]
+      },
+      "recipe": {
+        "E0": 300,
+        "probeDefocus": 0,
+        "numFP": 1,
+        "sliceThickness": 2,
+        "numSlices": 10,
+        "cell_size": [
+          50,
+          50,
+          500
+        ],
+        "no_pixels": [
+          512,
+          512
+        ],
+        "rotation_type": "unrotated"
+      }
+    },
+    "quartet": {
+      "rho": 0.95,
+      "draw_id": 0,
+      "slots": [
+        {
+          "slot": 0,
+          "field": 0,
+          "conditions": [
+            "baseline"
+          ]
+        },
+        {
+          "slot": 1,
+          "field": 1,
+          "conditions": [
+            "defocus_p_B",
+            "defocus_m_C"
+          ]
+        },
+        {
+          "slot": 2,
+          "field": 2,
+          "conditions": [
+            "astig_D"
+          ]
+        },
+        {
+          "slot": 3,
+          "field": 3,
+          "conditions": [
+            "alpha105_E"
+          ]
+        }
+      ],
+      "audit": {
+        "field": 0,
+        "conditions": [
+          "defocus_p_B",
+          "defocus_m_C",
+          "astig_D",
+          "alpha105_E"
+        ]
+      }
+    },
+    "dev_qa": {
+      "uuid_lists": {
+        "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/pilot_uuids.txt": "archive cohort: sensitivity, rho grid and noise decision",
+        "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/throughput_uuids.txt": "gate-4 throughput run (abtem_corrected_v1_gate4)"
+      },
+      "uuids": {
+        "9f854a25-26ba-4bae-9e00-229442d7b048": "legacy A7 fixture P46204 (VFeCoO4, 1 mrad, 100 A)",
+        "7d8cfbb7-b2e4-43e0-9254-bf7376b25e67": "legacy A7 fixture P37236 (Mg(CoO2)2, 2 mrad, 240 A)"
+      }
+    }
+  },
+  "families": {
+    "uuids": 1000,
+    "families": 950,
+    "multi_member_families": 35,
+    "shared_values_by_key": {
+      "pretty_formula": 35,
+      "mat_id": 10,
+      "xyz_sha256": 10,
+      "composition": 35
+    },
+    "eligible_uuids": 991,
+    "ineligible_reasons": {
+      "system_match": 9
+    },
+    "dev_qa_uuids": 62
+  },
+  "groups": {
+    "train": 21,
+    "validation": 7,
+    "test": 14
+  },
+  "frames": {
+    "train": 1575,
+    "validation": 525,
+    "test": 1050
+  },
+  "depths_A": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300,
+    320,
+    340,
+    360,
+    380,
+    400,
+    420,
+    440,
+    460,
+    480,
+    500
+  ],
+  "joins": {
+    "catalog_sha256_equals_archive_record": true,
+    "pilot_list_equals_archive_cohort": true,
+    "archive_sim_ids_equal_catalog": true,
+    "archive_xyz_sha256_equals_manifest": true,
+    "train_specimens_in_distinct_families": true,
+    "depth_grid": true,
+    "quartet_sim_ids_equal_catalog": true
+  },
+  "digests_sha256": {
+    "specimens": "a0f2040f0fdc4c2735bf4b6161e6b856e746f15a21defe3479278ccdcea6134d",
+    "split": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "frames": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "panels": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "test_panels_sealed": "7b055c4f7dee5a7d0098095cbe0c89226a186a87fcb2f901057583a56e6edcbd",
+    "strata": "2cbc730313d547862f7d3c9a2d1031b423e1c5ce97072fe6d7dd03b4ed490707",
+    "leakage": "4e6b87661087b4bc2c67f9c050b6104912b04444d6e3ed7145f59352d663ac53",
+    "train_quartets": "a16e1d89bba344bf8ca6c3ce30fd950b18fdcfbcdf97970986dca23ccf67b8f0",
+    "quartet_coverage": "8646fdafc428e94767c5620d0528ab1f35c38746dbd335bcabebe06ccaae5c59",
+    "xyz_verification": "5b38121533afd97588894ec0a1fbca6ab1cebf4abaa167b2a6a351b61a8c0baf",
+    "costs": "aebadeaa1dab46b0c5e151435a285d91501b8c88592228d18488723e5ddbb6ac",
+    "exports": "3c3e6e59c7f549a4268006081c568643012f8f33995ad2e3b58aabd2603ffa23"
+  },
+  "eligible_quartets": 126,
+  "timing_basis": {
+    "potentials_timed": 357,
+    "stacks_timed": 4236,
+    "potential_mean_s": 2.8954964370906344,
+    "potential_p90_s": 4.204994162637741,
+    "stack_mean_s": 0.8732183590309347,
+    "stack_p90_s": 0.9220212064683437
+  },
+  "generation": {
+    "new_potentials": 21,
+    "new_stacks": 63,
+    "new_bytes": 1455133528,
+    "gpu_hours_mean": 0.04103176024580184,
+    "gpu_hours_p90": 0.052570105219078775
+  },
+  "clock": {
+    "adapted_arms": [
+      "poisson_only",
+      "physical_fixed"
+    ],
+    "ssl_runs": 4,
+    "ssl_updates_per_epoch": 50,
+    "ssl_tail": 7,
+    "ssl_epochs": 10,
+    "ssl_updates_per_run": 500,
+    "ssl_milestones": [
+      {
+        "epoch": 5,
+        "update": 250
+      },
+      {
+        "epoch": 10,
+        "update": 500
+      }
+    ],
+    "ssl_milestone_updates": [
+      250,
+      500
+    ],
+    "head_updates_per_epoch": 25,
+    "head_tail": 39,
+    "head_updates_per_fit": 125,
+    "head_fits_adapted": 8,
+    "head_fits_pretrained": 1,
+    "head_fits": 9,
+    "head_updates_total": 1125,
+    "validation_evaluations": 4725,
+    "test_models": 5,
+    "test_evaluations": 5250,
+    "frame_evaluations": 9975,
+    "stage6_train_evaluations": 1575,
+    "stress_evaluations": 0
+  },
+  "peak_storage_GB": 7.622,
+  "departures": [
+    "Known development/QA specimens = 17_DINOexplora/18_GenerateData pilot cohort (21), gate-4 throughput run (40) and the two legacy A7 fixture specimens (P46204, P37236); their families are excluded from the locked test only",
+    "Held-out candidates must have the same crystal system in the catalog and in the corrected-XYZ symmetry check; the 9 specimens that disagree have an ambiguous stratum and are ineligible as representatives",
+    "Generation GPU time uses the archive's A100-PCIE-40GB timings; project jobs run on A100-SXM4-80GB",
+    "Head-fit, scoring and export sizes use labelled assumptions (configs/pilot.yaml budget.assumptions) until the Stage 6 training-frame export replaces them",
+    "Smoke scope (2 specimens, 2 mrad, 4 fields, 5 stacks each) is an upper-bound assumption until Stage 2",
+    "Stage 1 checks archive file existence and size only; Stage 2 verifies the SHA-256 of every referenced file"
+  ]
+}

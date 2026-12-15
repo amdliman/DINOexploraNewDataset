@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9754228222453927,
+  "atoms": 72034,
+  "axis_xy_residual": 1.36528138572125e-16,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0011522336674348044,
+  "lattice_rows_A": [
+   [
+    -3.0730822056267133,
+    2.2399202647910954,
+    2.617247382033392
+   ],
+   [
+    -0.7204708528133571,
+    -1.3282506176044522,
+    4.362078970055653
+   ],
+   [
+    1.440941705626713,
+    2.6565012352089044,
+    3.4896631760445227
+   ]
+  ],
+  "nn_periodic_min_A": 1.074138211452748,
+  "repeat_A": 12.213821116155827,
+  "rotation": [
+   [
+    0.5810702354423638,
+    -0.13964325485254536,
+    -0.8017837257372732
+   ],
+   [
+    -0.13964325485254536,
+    0.9534522483824849,
+    -0.2672612419124244
+   ],
+   [
+    0.8017837257372732,
+    0.2672612419124244,
+    0.5345224838248488
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 1.1731879733819536e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   0,
+   2,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "87b0cc6d7e231a1e2ec08e293029541533b984efdd8504377e2a137f9b963ac4",
+  "orientation_uuid": "c365a5b9-7a2d-487e-890d-a9e10a712642",
+  "parent_uuid": "b515ba50-a345-434a-9ba8-5b3dae5ae872",
+  "parent_xyz_sha256": "5729d61ef60f59fbf03935bf7fc768314763b9fdb2c91140a9b8fb484fdcb184",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   0,
+   2,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "e1d7fb8ba3f2dfbb595143b66eeac4ef8e43051616ae4c17317dc9ba572d918c"
+}

@@ -1,0 +1,26 @@
+{
+  "scientific": false,
+  "device": "cpu",
+  "cuda_visible_devices": "",
+  "fixture": "physical global+patch, SSL seed 0; 6 real archived exposures, batch 4 with tail 2, 4 updates, reduced projection heads, FP32",
+  "detector": "21 labeled training frames and 7 development frames, one head update per snapshot",
+  "milestones": [
+    0,
+    2,
+    4
+  ],
+  "forced_interruption_update": 2,
+  "mismatched_resume_changed_committed_pointer": false,
+  "recovered_to": 4,
+  "read_only_snapshot_files_checked": 116,
+  "snapshot_inventory_sha256": "9177b4551e098c501365743dfe91b74ddd310a761d45083cf780886100cc5e94",
+  "executed_code_cells": 3,
+  "inline_figures": 5,
+  "kernel": "dinoexplora-newdataset",
+  "training_file_hashes_before_and_after_notebook": "identical",
+  "snapshot_verifier": "python -I, no dinoexplora_pilot import",
+  "gpu_checks": {
+    "V2-05A": "PENDING",
+    "V2-05B": "PENDING"
+  }
+}

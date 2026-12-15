@@ -1,0 +1,35 @@
+{
+  "arm": "global_patch",
+  "cycle": 2,
+  "update_index": 500,
+  "total_updates": 500,
+  "model_sha256": "ace089e693603f4f11c8adac7d1b9a1b7cfb19557c5f72b82faf26e982f81d5f",
+  "optimizer_sha256": "300242d8f17b143720fb14515503f3d77e5db45daff4b9df04ef8cc0d7f5cb29",
+  "probe": {
+    "update_index": 500,
+    "model_sha256": "ace089e693603f4f11c8adac7d1b9a1b7cfb19557c5f72b82faf26e982f81d5f",
+    "optimizer_sha256": "300242d8f17b143720fb14515503f3d77e5db45daff4b9df04ef8cc0d7f5cb29",
+    "ema_tokens_sha256": "f509750d1e37d33c4e9323a286a5070a5816b68c70d5e6f5320976bd8a475300"
+  },
+  "probe_tokens": "probe_tokens_update000500.pt",
+  "schedules_sha256": "98f838c2d74f7a2e659ce2c72783c7824544903d178fe4503fc3bad6bc7620a3",
+  "patch": {
+    "weight": 1.0,
+    "mask_ratio": 0.3,
+    "head": {
+      "n_prototypes": 4096,
+      "hidden_dim": 2048,
+      "bottleneck_dim": 256,
+      "nlayers": 3
+    },
+    "student_temp": 0.1,
+    "sinkhorn_iterations": 3
+  },
+  "mask_scheme": "slot: (rank of the logical key in a keyed permutation + epoch + occurrence) mod 2; mask: numpy.random.default_rng(SHA-256('v2-patch-mask-v1:mask:<seed>:<epoch>:<occurrence>:<logical_id>:<slot>')[:16]).choice(eligible patch indices, round(ratio x eligible), replace=False)",
+  "precision": "bf16",
+  "job": "62784980",
+  "sampler": "physical_fixed seed 0 (V1 QuartetSampler)",
+  "checkpoint": "update000500.pt",
+  "checkpoint_sha256": "33912d424ce25eb44fe409a33a227ac8396f4cd5842d25caf34b657a5ca1016c",
+  "committed_utc": "2026-12-07T03:21:04+00:00"
+}

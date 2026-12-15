@@ -1,0 +1,359 @@
+{
+  "stage": 6,
+  "title": "One-layer detector, scoring and baseline",
+  "written_utc": "2026-12-04T02:26:47+00:00",
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S6-01",
+      "status": "PASS",
+      "expected": "Head = one Conv2d(384, 256, 1) with bias: 98,560 trainable parameters, backbone frozen; patch (2, 7) channel 59 lands at detector (35, 123) and pixel shuffle is the stated map; fresh heads copied from the canonical head are bit-identical and independent; one update changes only that head (AdamW first step = -lr g/(|g| + eps)); masked BCE = float64 explicit, ignored pixels inert, empty lists handled, all-masked batch and zero positive mass refused; update 0 of the real fit = that head",
+      "observed": "sub-checks 12/12 passed; fit update 0 state = isolated head A: True",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/detector_checks.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6-02",
+      "status": "PASS",
+      "expected": "After writing and reading the production Parquet export: refs [(10,10),(10,20)] vs preds [(10,11),(11,10),(40,40)] give TP 1, FP 2, FN 1, F1 0.4; one ref, a higher isolated FP and a matching pred below 0.5 give AP 0.5; equal scores form one PR level, equal distances go to A7 order, maximum cardinality beats greedy; empty frames are indexed and undefined ratios recorded; candidates below 0.5 exported; decoder plateau, NMS (< 3 px), inclusive 0.5 threshold and geometry-first rules",
+      "observed": "fixtures 13/13 passed",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/fixture_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/fixtures"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S6-03",
+      "status": "PASS",
+      "expected": "Features FP32 with TF32 matmul/conv and autocast off on CUDA (restored on exit), patch tokens only; 125 head updates = 5 epochs x (24 x 64 + 39) in the protocol's order, as the Stage 1 plan; pretrained train and validation F1@0.5, AP, PR and fit curves delivered from complete Parquet exports that round-trip; 18 seeded panels whose TP/FP/FN equal the frame tables; no test frame read",
+      "observed": "train: F1@0.5 0.1795 (P 0.1087, R 0.5138), AP 0.0994, median error 1.078 px, loss 1.2440; validation: F1@0.5 0.1621 (P 0.1016, R 0.4007), AP 0.0654, median error 1.266 px, loss 1.5189; precision 3/3, fit 4/4, exports 6/6, panels 18/18 match; splits read ['train', 'validation']",
+      "inputs": {},
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/precision_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/precision_changes.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/fit_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/head_fit.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/export_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/export_sizes.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/metrics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/threshold_sweep.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/depth_curves.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/panel_counts.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/budget_measurements.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/probe_protocol.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/exports",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_15e31b5f-7bbb-4c94-a36a-88ae5aa2a693_a1_d060_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_c311668f-f4ca-4923-87ab-7a8760ecbc36_a1_d100_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_debfde78-9401-4240-99f4-f88e53d34044_a1_d320_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d080_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_8431bd4b-b669-47cd-9c74-fe4548c11203_a2_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_054903ca-f968-4b39-b520-db2c2bf3c3a1_a2_d500_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_054903ca-f968-4b39-b520-db2c2bf3c3a1_a4_d060_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_f21b93f8-f770-48d2-88d8-013a6402b798_a4_d280_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_d5d75fce-8ded-4e11-8b34-53c253838f8f_a4_d400_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_55767653-d292-469e-959b-beed66a0d406_a2_d420_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_22716465-b290-404f-b480-77a1a41147d9_a4_d220_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_panel.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_detection_by_depth_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_weak_peaks_localization_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_counts_ranking_aggregate.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_head_fit_aggregate.png"
+      ],
+      "notes": "flags for Iman: weak detection: validation F1@0.5 0.1621012008706651 < 0.5"
+    }
+  ],
+  "state": "ready for Iman / verification pending",
+  "written_by": "notebooks/stage06_detector_scoring_check.ipynb",
+  "departures": [
+    "Head initialization: one canonical Conv2d(384, 256, 1) drawn on the CPU from torch.manual_seed of SHA-256('pilot-probe-head-init-v1:<probe_seed>') in a forked RNG (17_DINOexplora seeded the generator with probe_seed itself)",
+    "Fit order: each epoch is a keyed permutation of the sorted training frame IDs (stream 'order', order seed, key 'probe-fit', epoch), identical for every fresh fit; 17_DINOexplora used SeedSequence([order_seed, phase, epoch])",
+    "Frozen features are extracted once per encoder in a fixed layout (sorted frame IDs, batches of the extraction batch) and reused by all five epochs and by scoring; the frozen encoder is deterministic in eval mode, so this equals re-extracting every epoch under the same layout",
+    "Constant LR without a scheduler object; the head runs in IEEE FP32 with autocast off and deterministic cuDNN",
+    "Candidate export: one decode at threshold 0 keeps every eligible post-NMS maximum; the primary predictions at 0.5 are its prefix with score >= 0.5 (greedy NMS visits them first and lower scores cannot suppress them)",
+    "Weak-peak strata: four I_G bins with edges at the 25/50/75% quantiles of all accepted training centers' I_G (fixed in the probe protocol before validation scoring)",
+    "Stage 6 panels: one figure per seeded Stage 1 panel frame (9 train, 9 validation) with the single 'pretrained' row; Stage 7 adds one row per adapted arm with the same function",
+    "The A7 cache is opened read-only (SQLite mode=ro); every record must equal the verified Stage 3 label digest"
+  ],
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_15e31b5f-7bbb-4c94-a36a-88ae5aa2a693_a1_d060_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_c311668f-f4ca-4923-87ab-7a8760ecbc36_a1_d100_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_debfde78-9401-4240-99f4-f88e53d34044_a1_d320_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d080_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_8431bd4b-b669-47cd-9c74-fe4548c11203_a2_d300_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_054903ca-f968-4b39-b520-db2c2bf3c3a1_a2_d500_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_054903ca-f968-4b39-b520-db2c2bf3c3a1_a4_d060_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_f21b93f8-f770-48d2-88d8-013a6402b798_a4_d280_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_d5d75fce-8ded-4e11-8b34-53c253838f8f_a4_d400_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a1_d080_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d300_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_f4c4b800-4a21-4a8e-91e9-e28514506945_a1_d480_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d020_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a2_d300_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_55767653-d292-469e-959b-beed66a0d406_a2_d420_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_c305bb21-a32f-41f0-be3d-d1c691ba7192_a4_d020_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_22716465-b290-404f-b480-77a1a41147d9_a4_d220_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/validation_pretrained_step0_0637dad1-5d03-470a-b693-166b0f3c53bf_a4_d420_panel.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_detection_by_depth_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_weak_peaks_localization_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/trainval_pretrained_step0_counts_ranking_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/figures/train_pretrained_step0_head_fit_aggregate.png"
+  ],
+  "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+  "baseline": {
+    "arm": "pretrained",
+    "milestone": "step0",
+    "label": "pretrained \u00b7 SSL step 0",
+    "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+    "encoder_state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "heads": {
+      "canonical": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "pretrained_fit": "efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9"
+    },
+    "splits": {
+      "train": {
+        "metrics": {
+          "frames": 1575,
+          "references": 576791,
+          "candidates": 3732445,
+          "predictions": 2725405,
+          "tp": 296335,
+          "fp": 2429070,
+          "fn": 280456,
+          "precision": 0.10873062902577782,
+          "recall": 0.5137649512561743,
+          "f1": 0.17947753555512755,
+          "ap": 0.09938806911668742,
+          "median_error_px": 1.0777998303531737,
+          "eligible_pixels": 95650132,
+          "heatmap_loss": 1.2440382586847867,
+          "ranked_tp": 325988,
+          "recall_bin0": 0.49011081984493543,
+          "references_bin0": 144198,
+          "recall_bin1": 0.49937932134510427,
+          "references_bin1": 144197,
+          "recall_bin2": 0.5090258465848804,
+          "references_bin2": 144197,
+          "recall_bin3": 0.5565433879569206,
+          "references_bin3": 144199,
+          "undefined": {}
+        },
+        "exports": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/exports/run=stage06_baseline/split=train/arm=pretrained/milestone=step0/regime=clean",
+        "export_sha256": {
+          "frames": "9f9fdacb4116f5d6eb55037f0937e89da1264780923640fc5602e37cb67dcf64",
+          "candidates": "2fdaf945c13d9a18d641e1c7bf36f2620eaf9d01f2d492b665e4d6ec517a167d",
+          "references": "95f1e79b1628057ffc400a18a1cee7dd9b1bb5591efbcb214be72d2475b081ef",
+          "matches": "31ccabd4c541fc0943b7b606512b9574fbca19b7d94d7135a7753d63eb01bc0d",
+          "ap_events": "86b82cb0bf7785646ec1481bfb3d36898a96c762a874ac7c1640d753c26bf9c1",
+          "pr_curve": "3230e30f284ff46feae869096f7471fbdbe5e8e8e59d68da7e74c8ff5fabc5cd"
+        }
+      },
+      "validation": {
+        "metrics": {
+          "frames": 525,
+          "references": 253815,
+          "candidates": 1239729,
+          "predictions": 1000858,
+          "tp": 101692,
+          "fp": 899166,
+          "fn": 152123,
+          "precision": 0.10160482306181297,
+          "recall": 0.4006540196599886,
+          "f1": 0.1621012008706651,
+          "ap": 0.06540512426531526,
+          "median_error_px": 1.2657342486605079,
+          "eligible_pixels": 31984258,
+          "heatmap_loss": 1.5189295515361416,
+          "ranked_tp": 114892,
+          "recall_bin0": 0.34388066047764154,
+          "references_bin0": 56444,
+          "recall_bin1": 0.36158042164234117,
+          "references_bin1": 67830,
+          "recall_bin2": 0.4179119504091818,
+          "references_bin2": 69529,
+          "recall_bin3": 0.47822102246217424,
+          "references_bin3": 60012,
+          "undefined": {}
+        },
+        "exports": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/exports/run=stage06_baseline/split=validation/arm=pretrained/milestone=step0/regime=clean",
+        "export_sha256": {
+          "frames": "eb65dcd603e8cd9e4bd869e8b05d6a5dba15bf4304eeebb8620e40d448fffa5d",
+          "candidates": "5be1c52b0d178990befbe856492e54bab9caf65e03934a1e3871dc224038af13",
+          "references": "da3b16da64d7b7c4dcb2f1a751c52ce7950bc7de87e665a6d372a753b7189dff",
+          "matches": "f7eae0245bb6ee61b24eabd17123febdb1040a39d43fa17e66282b25dddead54",
+          "ap_events": "80d2c4dced5c0337c0f6e9c13339d5e3fab7f2fb90cbb0a3536c26254838d5ed",
+          "pr_curve": "1423bf7da860ea21466b50215fad43ea8e48067d487ef30690c78d9424c5c705"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+    "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+    "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+    "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "a7_cache": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+      "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+      "frames": 2906,
+      "accepted_centers": 1298565,
+      "bytes": 84066304
+    },
+    "a7_cache_file_sha256": "00b0b8898ae95e57d553418f9d98a2f3d0f29794731f4ccc3c993bc5e3aea778",
+    "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+    "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "label_read_seconds": 29.17492318409495
+  },
+  "model": {
+    "weights": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "hub_entry": "dinov3_vits16",
+    "device": "cuda",
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "n_tensors": 188,
+    "n_parameters": 21601152,
+    "all_tensors_finite_after_load": true,
+    "depth": 12,
+    "embed_dim": 384,
+    "n_storage_tokens": 4,
+    "rope_augmentation_on_construction": {
+      "rescale_coords": 2,
+      "shift_coords": null,
+      "jitter_coords": null
+    }
+  },
+  "timings": {
+    "device": "cuda",
+    "extraction_batch": 64,
+    "feature_precision": "tf32",
+    "extraction": {
+      "train": {
+        "frames": 1575,
+        "batches": 25,
+        "input_seconds": 4.211472872179002,
+        "forward_seconds": 2.5499594130087644
+      },
+      "validation": {
+        "frames": 525,
+        "batches": 9,
+        "input_seconds": 1.0578936678357422,
+        "forward_seconds": 0.2428680774755776
+      }
+    },
+    "scoring": {
+      "train": {
+        "frames": 1575,
+        "predict_seconds": 0.5362926342058927,
+        "score_seconds": 21.32514333166182,
+        "write_seconds": 1.2573879649862647
+      },
+      "validation": {
+        "frames": 525,
+        "predict_seconds": 0.17023360799066722,
+        "score_seconds": 7.341537957312539,
+        "write_seconds": 0.4995958849322051
+      }
+    }
+  },
+  "budget_measurements": [
+    {
+      "assumption": "feature_seconds_per_frame",
+      "configured": 0.002,
+      "measured": 0.0013299178526115915,
+      "unit": "s/frame",
+      "basis": "encoder forward only, 2100 train+validation frames, batch 64, tf32 on cuda (input read + preprocessing separately: 0.0025 s/frame)"
+    },
+    {
+      "assumption": "head_seconds_per_update",
+      "configured": 0.05,
+      "measured": 0.006272290119781128,
+      "unit": "s/update",
+      "basis": "mean of updates 2..125 on cached features (forward, loss, backward, AdamW)"
+    },
+    {
+      "assumption": "scoring_seconds_per_frame",
+      "configured": 0.05,
+      "measured": 0.013650800613797314,
+      "unit": "s/frame",
+      "basis": "CPU decode (threshold 0) + primary matcher + ranked matcher, 2100 frames, one process"
+    },
+    {
+      "assumption": "candidates_per_frame",
+      "configured": 1000.0,
+      "measured": 2369.8063492063493,
+      "unit": "rows/frame",
+      "basis": "Stage 6 training-frame export: every eligible post-NMS maximum"
+    },
+    {
+      "assumption": "references_per_frame",
+      "configured": 443.0,
+      "measured": 366.2165079365079,
+      "unit": "rows/frame",
+      "basis": "Stage 6 training-frame export: accepted A7 centers"
+    },
+    {
+      "assumption": "bytes_per_row.candidates",
+      "configured": 17.0,
+      "measured": 6.270057524133307,
+      "unit": "bytes/row",
+      "basis": "zstd Parquet, train+validation: 4,972,174 rows, 31,175,817 bytes"
+    },
+    {
+      "assumption": "bytes_per_row.references",
+      "configured": 35.0,
+      "measured": 16.18608100591616,
+      "unit": "bytes/row",
+      "basis": "zstd Parquet, train+validation: 830,606 rows, 13,444,256 bytes"
+    },
+    {
+      "assumption": "bytes_per_row.matches",
+      "configured": 9.0,
+      "measured": 9.338755913543553,
+      "unit": "bytes/row",
+      "basis": "zstd Parquet, train+validation: 398,027 rows, 3,717,077 bytes"
+    },
+    {
+      "assumption": "bytes_per_row.ap_events",
+      "configured": 7.0,
+      "measured": 5.511692068700733,
+      "unit": "bytes/row",
+      "basis": "zstd Parquet, train+validation: 4,972,174 rows, 27,405,092 bytes"
+    },
+    {
+      "assumption": "bytes_per_row.pr_curve",
+      "configured": 12.0,
+      "measured": 14.12751162037843,
+      "unit": "bytes/row",
+      "basis": "zstd Parquet, train+validation: 3,889,073 rows, 54,942,924 bytes"
+    }
+  ],
+  "flags": [
+    "weak detection: validation F1@0.5 0.1621012008706651 < 0.5"
+  ],
+  "wall_s": 167.2214081287384,
+  "sources_sha256": {
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "job": "62631789",
+  "action": "locked_test",
+  "allocation": {
+    "job": "62631789",
+    "host": "nid001241",
+    "device": "cuda",
+    "cpus": 32,
+    "workers": 8,
+    "torch": "2.14.1+cu130",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_total_gb": 42.404806656
+  },
+  "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+  "started_utc": "2026-12-04T22:30:01+00:00",
+  "status": "complete",
+  "runs": [
+    {
+      "key": "pretrained",
+      "milestone": "step0",
+      "test_f1": 0.15878178044240526,
+      "test_ap": 0.07358023583388079,
+      "floor_f1": 0.16615100853481649,
+      "readback_equal": true
+    },
+    {
+      "key": "poisson_only_seed0",
+      "milestone": "epoch010",
+      "test_f1": 0.16076862125581545,
+      "test_ap": 0.07430956207613107,
+      "floor_f1": 0.16591293016513875,
+      "readback_equal": true
+    },
+    {
+      "key": "physical_fixed_seed0",
+      "milestone": "epoch005",
+      "test_f1": 0.16057025757191962,
+      "test_ap": 0.07437455782658463,
+      "floor_f1": 0.16628107224242003,
+      "readback_equal": true
+    },
+    {
+      "key": "poisson_only_seed1",
+      "milestone": "epoch005",
+      "test_f1": 0.16067120950192448,
+      "test_ap": 0.0741850985815798,
+      "floor_f1": 0.16677312043793957,
+      "readback_equal": true
+    },
+    {
+      "key": "physical_fixed_seed1",
+      "milestone": "epoch005",
+      "test_f1": 0.16053824381406184,
+      "test_ap": 0.07431994714110259,
+      "floor_f1": 0.16666559853806764,
+      "readback_equal": true
+    }
+  ],
+  "lock_sha256": "a7e0160317dcd878bc8f2c88eb8fbe1f7e783df46689eeac9dbada346c153b61",
+  "test_frames": 1050,
+  "ended_utc": "2026-12-04T22:35:36+00:00",
+  "wall_s": 337.36827301979065
+}

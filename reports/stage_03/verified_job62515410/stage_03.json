@@ -1,0 +1,342 @@
+{
+  "stage": 3,
+  "title": "dataPots and A7 controls",
+  "written_utc": "2026-12-03T17:48:02+00:00",
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S3-01",
+      "status": "PASS",
+      "expected": "legacy P46204 (278) and P37236 (579): count, detector ranks and +inf mask exact, values within 1 binary64 ULP, fixture provenance verified; same field: one target stack and plane for baseline/defocus\u00b1/astig/1.05\u03b1, identical labels at identical effective \u03b1, every 1.05\u03b1 gain/loss a z>=7, edge>=2 candidate in (r_DB(\u03b1), r_DB(1.05\u03b1)] and every ignore-mask change its pixel; synthetic center in the annulus accepted at \u03b1, ignored at 1.05\u03b1; regenerated vs archive targets: matched centers within 0.01 px, no unexplained flips",
+      "observed": "legacy P46204 278/278, P37236 579/579, ranks exact 2/2, max ULP {'P46204': 0, 'P37236': 0}, provenance ok; optics: same target 354/354 views, identical labels 54/54 same-\u03b1 views, 1.05\u03b1: lost 0 (all in annulus: True), gained 0, mask changes explained True; synthetic 3/3; recomputation 200/200 planes, max plane rel 1.37e-08, max shift 4.90e-07 px, max z rel 3.38e-06, count changes 0, unexplained 0",
+      "inputs": {
+        "legacy_expected_sha256": "5d931e1545c44dc586c71498f4939842efb9a402da853ac0a40ce9010f5be7c1",
+        "smoke_manifest_sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/legacy_fixtures.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/optics.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/optics_changes.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/synthetic_annulus.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/recomputation.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3-02",
+      "status": "PASS",
+      "expected": "every smoke stack's target digest recomputed from its file = manifest = sidecar, field ID = field digest, pairing ok; per specimen 4 distinct quartet fields and targets, one target per field across optics and \u03b1; ThB6 260 \u00c5 field 1 vs 0 rel. L2 = 0.02565 \u00b1 5e-07; map L2 and one-to-one A7 drift (\u22642 px) tabulated for fields 1\u20133 by \u03b1 and depth (common geometry) and for the actual quartet labels",
+      "observed": "provenance 4/4 specimen\u00d7source groups ok; regression rel L2 0.025650; 450 common-geometry frame pairs: rel L2 0.0163\u20130.0507, recall 0.957\u20131.000, precision 0.977\u20131.000, median shift 0.012 px (max 0.37); review items (recall or precision < 0.8): 0",
+      "inputs": {
+        "smoke_manifest_sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_stacks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_provenance.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_pairs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/thermal_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/quartet_summary.csv"
+      ],
+      "notes": "distributional drift is for review before training; it does not decide this check"
+    },
+    {
+      "id": "S3-03",
+      "status": "PASS",
+      "expected": "for each noise view, 3 doses \u00d7 2 replicas: one target plane, one ordered center list, one mask and one label record; cached labels = fresh A7; all counted frames distinct; total counts within 5 Poisson SD of D \u03a3I/\u03a3P; each mispair (field, target pointer, depth, nominal/effective \u03b1) raises PairingError and the correct pairing passes",
+      "observed": "12/12 views pass over 72 realizations (doses [3776776.0, 9486833.0, 23829847.0]); max |count z| 3.49; mispairs caught 7/7, control passes True",
+      "inputs": {
+        "count_seed": 20261203
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/noise.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/noise_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/mispair.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S3-04",
+      "status": "PASS",
+      "expected": "21 held-out specimens x 3 alpha = 63 baseline stacks from field 0 of each specimen's own pool, one field and one dataPots stack per specimen across alpha, nominal optics; 315 archive training quartet stacks checksum-verified; slot-0 views = the 3150 frozen Stage 1 frames; probe sums within 1e-6 of the training baseline per alpha; manifest validated and published atomically",
+      "observed": "63 held-out stacks (63 written, 0 reused) on NVIDIA A100-SXM4-40GB; 21 fields / 21 targets; references 315/315 verified; slot-0 frames 3150; probe-sum max rel 0.0e+00; manifest 9450 views, 378 stacks, SHA-256 0a230f498416bfe0; failed parts: none",
+      "inputs": {
+        "config_sha256": "35f33a677d693e0d60a3c35c0a19571399e6dc5d35eb146059c3c93652c160a1",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "archive_manifest_sha256": "7674b8ed1ab4157c54b85540adaed850c1d6834e8adb8a61da0547b6b2bfa4be",
+        "condition_files_sha256": {
+          "alpha105_E": "ed69e086b80afdfde6816507835dc616410fae4d10227fdbb5f97a4620ea934a",
+          "astig_D": "f739b98568eefdf5d9e8f9bc2103e86bb92537f5006a5b6adff4266a8ab220db",
+          "baseline": "9426d2d72640a36f634f1e4e6f45057008340721110f88d35c04d0ee710b494f",
+          "defocus_m_C": "83324e8749fa5a1e77a456bd6a1c7b4ba98fb737b72b9bc4def2b521e38796b6",
+          "defocus_p_B": "bd41fe1bf689036064b9b3ca44dfa8cc8e24f2fb79eb94bc19d52bd826c51b49"
+        },
+        "manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/generate_pilot.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/pilot_stacks.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/manifest.parquet"
+      ],
+      "notes": "slurm job 62515410"
+    },
+    {
+      "id": "S3-05",
+      "status": "PASS",
+      "expected": "one clean nominal view per frozen train frame (archive slot 0) and validation frame (generated), 0 test frames; optics = condition file, target stack digest = manifest, labels paired by target, depth and effective alpha; every record re-read identical from the A7 cache; train-only pos_weight = sum M(1-Y) / sum MY (Gaussian sigma 1 px, support 3 sigma) finite and positive, from exactly the frozen training frames and equal to the per-frame sums",
+      "observed": "train 1575 frames, 0 empty, median 290 accepted/frame; validation 525 frames, 0 empty, median 482 accepted/frame; records 1950 new, 150 reused; pos_weight 25.7854 from 1575 frames (95650132 eligible px, positive mass 3.57097e+06); failed parts: none",
+      "inputs": {
+        "manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+        "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/probe_frames.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/probe_summary.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/target_weight.json",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe/frames.parquet",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe/target_weight.json",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "verified",
+  "written_by": "notebooks/stage03_label_audit_check.ipynb",
+  "departures": [
+    "A7 port adds a.candidates(), the refined maxima with z and I_G before the decision, so the optics control can account for each beam-mask change; detect_a7 = candidates + accepted_sites, unchanged",
+    "Label cache key = stored dataPots stack SHA-256 + depth index/\u00c5 + effective alpha + energy; namespace = A7 code/config/grid/versions. Format 2 (17_DINOexplora used frame ID + plane digest)",
+    "Thermal control at 'fixed optics' compares the four quartet fields' targets (a target does not depend on optics, verified in the optics control) at the common nominal alpha; the actual quartet labels add slot 3 at its own effective alpha",
+    "Weak/strong split for thermal recall = below/above the reference frame's median I_G",
+    "Noise control uses the fixed doses p10/p50/p90 of the log-uniform law (3.78e6, 9.49e6, 2.38e7) and 2 replicas",
+    "Recomputation parity (generated in this environment vs archive targets of the same field) matches centers at 2 px and requires agreement to 0.01 px; a gained/lost center counts as explained only within 1e-3 of the z, beam or edge threshold",
+    "Held-out field = field 0 (stream slot-0) of each held-out specimen's own partial-thermal pool (master seed 20261129, draw 0, rho 0.95), the recipe of the training slot-0 probe frames; every stream seed contains the uuid, so each specimen is independently seeded. No held-out specimen is in a dev/QA list, the only sources of corrected-recipe stacks, so all 21 are generated",
+    "Clean manifest = the archive training quartet stacks (slots 0-3 with both defocus signs; the same-field audit controls are left out) + the generated held-out baseline stacks. Test views are listed for identity only; prepare_probes never reads their targets",
+    "S3-04 (generate_pilot) and S3-05 (prepare_probes) are added to Stage 3's Done-when list so both deliveries are verified before Stage 4",
+    "Probe targets port 17_DINOexplora probe_targets.py (7880fbb5): sigma 1 px, support 3 sigma, eligibility = A7's inclusive edge and strict beam cut at integer pixel centers at the view's effective alpha, minus the ignore mask; pos_weight = (eligible - positive) / positive over every training frame"
+  ],
+  "figures": [
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_legacy_a7_fixtures.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_optics_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_optics_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_thermal_drift_aggregate.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_noise_f248f1b7-8c86-494a-95d6-7f4b0379156a_a2_d260.png",
+    "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_noise_debfde78-9401-4240-99f4-f88e53d34044_a2_d260.png"
+  ],
+  "a7_cache": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+    "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "frames": 956,
+    "accepted_centers": 555193,
+    "bytes": 34750464
+  },
+  "a7_identity": {
+    "format": 2,
+    "key": "stored dataPots stack SHA-256 (little-endian float32), depth index and A, effective alpha, energy",
+    "method": {
+      "name": "A7",
+      "maxima": {
+        "sigma": 0.5,
+        "minSpacing": 3,
+        "subpixel": "poly",
+        "minAbsoluteIntensity": 0,
+        "minRelativeIntensity": 0,
+        "relativeToPeak": 0,
+        "edgeBoundary": 2,
+        "maxNumPeaks": 100000
+      },
+      "min_z": 7.0,
+      "ring_squared_px_inclusive": [
+        9,
+        49
+      ],
+      "mad_scale": 1.4826,
+      "edge_min_px": 2,
+      "direct_beam_margin_px": 1.0,
+      "a7_source_sha256": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+      "get_maxima_2D_sha256": "fda5cc56c48a3eb497b94b0a98a3419e5244ff89ea39c2ea73ccbd1edcf60e0e",
+      "filter_2D_maxima_sha256": "7791a1212e7d219ea275fb44d15b4515b06842545e9108f2592597ec508d4d18"
+    },
+    "grid": {
+      "shape": [
+        256,
+        256
+      ],
+      "center_rc": [
+        128,
+        128
+      ],
+      "dq_inv_A_per_px": 0.02,
+      "energy_kV": 300.0,
+      "wavelength_A": 0.01968748814405213
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "py4DSTEM": "0.14.16"
+    }
+  },
+  "sources_sha256": {
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+    "labels.py": "45916ddd95fd58eb5b6e5982df56341f2d535caf0e38dcebd8503c2ce49bdebe",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "stage03.py": "2cbfd350b334809c6c42d19840f082a8e937b1cb13f1bc9540d41774c3117310"
+  },
+  "verification": {
+    "verdict": "verified",
+    "verified_utc": "2026-12-03T17:02:10+00:00",
+    "run": {
+      "notebook_host": "login16",
+      "notebook_interpreter": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+      "first_run": "nbconvert 16:19-16:24 UTC; filled the A7 cache (956 frames; cache mtime 16:24:40 UTC)",
+      "evidence_run": "VS Code 16:38-16:41 UTC, wall 156 s, reused the cache; its outputs and these reports are the evidence"
+    },
+    "reviewed": [
+      "checks.csv and stage_03.json agree: S3-01, S3-02, S3-03 PASS; notebook 10/10 code cells executed, no errors",
+      "code identity: SHA-256 of a7.py, labels.py, counting.py and stage03.py equal sources_sha256; no source edited after 16:11 UTC, before both runs; config, fixture and smoke manifest SHA-256 equal the recorded inputs",
+      "independent cross-check (h5py/numpy/scipy, the original 17_DINOexplora a7.py 3c4c4b9d..., direct SQLite reads; no dinoexplora_pilot import), 1,400 original-A7 evaluations:",
+      "provenance: 64/64 stacks re-read from HDF5: target digest = manifest, thicknesses[depth_index] = depth_A, field_id = field digest, probe sum equal; one target per field; 4 fields and 4 targets per specimen x source",
+      "A7 cache: 956/956 records (555,193 centers) equal the original A7 on their own plane: rank, row, col, z, I_G and ignore mask bitwise, plane SHA-256 and beam radius equal",
+      "optics: 600 archive target x depth x alpha cases: 0 eligible candidates in (r_DB(alpha), r_DB(1.05 alpha)], labels and masks identical; nearest eligible beyond the beam 8.9506 px (C3N4), 12.1214 px (ThB6 field 0) = optics.csv",
+      "synthetic annulus: 3/3 accepted at alpha and ignored at 1.05 alpha with the original A7 (radii 3.61, 6.32, 11.31 px)",
+      "thermal: 600/600 thermal_pairs rows reproduced with an independent LSA matcher (max cardinality within 2 px, then min distance): counts, weak/strong recall identical, rel. L2 diff 0.0, shift diff <= 6e-17 px; regression rel. L2 0.025649890 (expected 0.025650 +/- 5e-7)",
+      "recomputation: 200/200 generated-vs-archive planes: 0 count changes, plane rel <= 1.37e-8, shift <= 4.9e-7 px, z rel <= 3.4e-6, equal to recomputation.csv",
+      "noise: 12/12 views x 6 realizations: one plane, center list, mask and record each, equal to the original A7's digests 72/72; 72 distinct counted frames; doses = 3e6 x 10^{0.1,0.5,0.9}; expected counts D sum(I)/sum(P) recomputed from the files (rel diff 6e-16); count z mean -0.076, SD 1.009, max |z| 3.49",
+      "mispairing: 7/7 caught and control passes; field-0/field-1 targets 84525cea.../29db4c00..., thicknesses[12, 13] = 260, 280 A, alpha105_E semiangle 2.1 mrad, as in the error messages",
+      "legacy fixtures: the original A7 also gives 278 and 579 centers, detector ranks exact and values bitwise equal to the fixture",
+      "figures: 8/8 PNGs reviewed with their CSVs (frame/array identity, display limits, centers and matches recorded); thermal gains/losses lie at the detector periphery"
+    ],
+    "observations": [
+      "no eligible A7 center lies in any 1.05 alpha beam annulus on ThB6 or C3N4, so the real-data beam-mask accounting is empty; the synthetic center exercises the rule, and held-out specimens may differ (the cache keys on effective alpha)",
+      "thermal drift (common geometry): rel. L2 0.016-0.051, largest at the thinnest depths; recall 0.957-1.000, precision 0.977-1.000; strong-peak recall 1.000 everywhere: every gained or lost center is weak and peripheral. No review item (recall or precision < 0.8)",
+      "A7 cache at verification: 956 frames = 756 archive (438,916 centers, as in the dry run) + 200 regenerated targets from the recomputation check (116,277 centers); 34.75 MB, SHA-256 6c6c47be06b591488e4c484e03c41aed1ec542e20132782ef8e1bb036789b56b; prepare_probes will add records to it",
+      "saved notebook kernelspec reads python3 although it ran on the project interpreter (VS Code interpreter selection), as in Stage 2"
+    ],
+    "frozen_copy": "reports/stage_03/verified_login16_20261203T164059Z (read-only, SHA256SUMS inside)"
+  },
+  "next_action": {
+    "stage": 4,
+    "action": "new session: implement Stage 4 (online sampler, verify_views, notebooks/stage04_view_sampler_check.ipynb)"
+  },
+  "generate_pilot": {
+    "record": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/generate_pilot.json",
+    "ok": true,
+    "manifest": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/manifest.parquet",
+      "sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+      "rows": 9450,
+      "bytes": 117997,
+      "version": "pilot-manifest-v1",
+      "views_by_source": {
+        "archive": 7875,
+        "generated": 1575
+      },
+      "stacks": 378,
+      "fields": 105,
+      "targets": 2625
+    },
+    "timing": {
+      "potentials_built": 21,
+      "stacks_written": 63,
+      "potential_gpu_s": 48.86912159086205,
+      "stack_gpu_s": 34.56821516389027,
+      "gpu_pool_peak_bytes": 27023834112,
+      "bytes_written": 1255800168,
+      "wall_s": 113.02149706892669
+    }
+  },
+  "prepare_probes": {
+    "ok": true,
+    "checks": {
+      "one labelled view per frozen train/validation frame": true,
+      "train frames from the archive, validation frames from generated stacks": true,
+      "no test frame labelled": true,
+      "every record re-read identical from the cache": true,
+      "weight from exactly the frozen training frames": true,
+      "weight labels = the labelled training records": true,
+      "weight mass = per-frame sums": true,
+      "pos_weight finite and positive": true
+    },
+    "cache_before": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+      "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+      "frames": 956,
+      "accepted_centers": 555193,
+      "bytes": 34750464
+    },
+    "cache_after": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/a7/a7-3cf178b527650f8a.sqlite3",
+      "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+      "frames": 2906,
+      "accepted_centers": 1298565,
+      "bytes": 84066304
+    },
+    "probe_frames": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe/frames.parquet",
+      "sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+      "rows": 2100
+    },
+    "target_weight": {
+      "pos_weight": 25.785448578526985,
+      "frames": 1575,
+      "eligible_pixels": 95650132,
+      "positive_mass": 3570973.6844459483,
+      "training_ids_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+      "training_labels_sha256": "0d539e009a9cf3f0afff0fe5269b4b8d84a63ddbc32740a3e6835789b7871b2b"
+    },
+    "figures": [
+      "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/train_probe_labels_panels.png",
+      "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/validation_probe_labels_panels.png",
+      "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/figures/trainval_probe_label_counts_aggregate.png"
+    ],
+    "mismatches": [],
+    "sources_sha256": {
+      "pilot_data.py": "38c810fa0f152d3789b6f1cbd79405d1193a85dfc682f49a65e81d0c9757ae95",
+      "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+      "generate.py": "8c398ac81cbb3e45a2bf68da40d24c5cd61504cf5cfc303aaf2cc94ab81cd566",
+      "labels.py": "45916ddd95fd58eb5b6e5982df56341f2d535caf0e38dcebd8503c2ce49bdebe",
+      "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9"
+    },
+    "wall_s": 351.9438372969162
+  },
+  "verification_pilot": {
+    "verdict": "verified",
+    "checks": [
+      "S3-04",
+      "S3-05"
+    ],
+    "verified_utc": "2026-12-03T18:12:00+00:00",
+    "run": {
+      "generate_pilot": "slurm job 62515410 on nid001204 (A100-SXM4-40GB), COMPLETED exit 0, 09:31:42-09:34:16 PST (2:34), wall 113 s",
+      "prepare_probes": "login16, project interpreter, wall 351.9 s; 1,950 new and 150 reused A7 records"
+    },
+    "reviewed": [
+      "job log, sacct and checks.csv/stage_03.json agree: S3-04 and S3-05 PASS, all 8 + 8 named checks true",
+      "code identity: SHA-256 of pilot_data.py, probe_targets.py, generate.py, labels.py, a7.py, physics.py and fields.py equal the job record (prepare_probes recorded the same); no source edited after the job start; config, uv.lock, frozen split.csv/frames.csv, archive run_manifest.json and the 5 condition files equal the recorded inputs (conditions byte-identical to 18_GenerateData)",
+      "independent cross-check (h5py/numpy/pandas; original 18_GenerateData partial_thermal.py 801e4bdf..., original 17_DINOexplora a7.py 3c4c4b9d... and probe_targets.py 7880fbb5...; read-only SQLite; no dinoexplora_pilot import):",
+      "clean manifest: bytes = job record = target_weight.json manifest_sha256; 9,450 unique views, 378 stacks, 105 fields, 2,625 targets; slot-0 baseline views join the 3,150 frozen frames 1:1 with equal split, uuid, sim_id, depth and alpha; 1,575/1,575 training frames carry all 5 quartet roles; generated rows = the 21 frozen validation/test specimens, pool (20261129, draw 0, rho 0.95, slot-0), nominal optics",
+      "63 generated stacks (21 validation, 42 test; identity checks only for test): file SHA-256 = manifest = sidecar, dataPots digest = targets_sha256, field digest rebuilt with the original archive sampler = manifest = sidecar, stream seeds and sidecar identity equal, thicknesses and q grid equal; one dataPots stack, one field and one potential per specimen across the 3 alpha",
+      "probes: manifest probe_sum = dataProbe.sum(dtype=float64) for 378/378 stacks; the generated baseline probe is bitwise identical to the archive baseline probe at each alpha (25 distinct archive probes per alpha = baseline, defocus +/-, 1.05 alpha and 21 per-specimen astigmatism azimuths)",
+      "315 archive training stacks: file SHA-256, dataPots digest, field digest and entry identity equal the archive run_manifest.json entries",
+      "probe frames: 2,100 = frozen train (1,575, archive) + validation (525, generated), 0 test; each = the manifest slot-0 baseline view; frames.parquet = probe_frames.csv",
+      "A7: original A7 re-run on all 2,100 probe planes: 2,100/2,100 cache records and probe_frames.csv rows bitwise equal (ranks, row, col, z, I_G, ignore mask, plane digest, beam radius, label digest); 0 empty frames",
+      "targets and weight with the original 17_DINOexplora build_target/eligibility_mask: eligible pixels and positive mass equal on 2,100/2,100 frames; pos_weight 25.785448578526985, training_ids_sha256 2fec6f2068c9baff..., training_labels_sha256 0d539e009a9cf3f0... and A7 identity key reproduced exactly; mean I_G equal to 1.5e-15 relative (summation order over bitwise-equal values)",
+      "A7 cache: 2,906 frames, 1,298,565 centers, 84,066,304 bytes, SHA-256 00b0b8898ae95e57...; 0 test targets in the cache",
+      "figures: validation and train probe panels and the train/validation count aggregate reviewed with their CSVs"
+    ],
+    "observations": [
+      "validation specimens have more accepted centers per frame (median of specimen medians 482 vs 288 for train) because of which materials they are: validation specimen medians 244-728 lie inside the training range 114-742 (9/21 training specimens exceed 400); counts are flat with depth and alpha in both splits",
+      "the A7 cache will grow in later stages; its SHA-256 at verification is recorded above"
+    ],
+    "independent_check": "reports/stage_03/verified_job62515410/independent_check/"
+  }
+}

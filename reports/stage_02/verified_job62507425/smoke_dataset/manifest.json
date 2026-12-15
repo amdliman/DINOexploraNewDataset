@@ -1,0 +1,69 @@
+{
+  "written_utc": "2026-12-03T15:35:00+00:00",
+  "host": "nid001241",
+  "slurm_job_id": "62507425",
+  "python": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "config": {
+    "path": "configs/pilot.yaml",
+    "sha256": "1d775b55e157d377f50e98c4f28d09d49a62c9fe3030115652d6d59e4ed24680"
+  },
+  "generator": {
+    "version": "pilot-generator-v1",
+    "sources_sha256": {
+      "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0",
+      "fields.py": "dcfd8ac3300fc8d440badb22bd3724cc264eb9541fa36de9c408858e0b53cb82"
+    },
+    "uv_lock_sha256": "a07457acf67aa74c33ad7f59a4b191ee628c3b13832ebb06f0a67a4d65e65533",
+    "abtem_version": "1.0.10",
+    "numpy_version": "2.5.4"
+  },
+  "smoke_root": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke",
+  "smoke_bytes": 199410004,
+  "manifest": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/manifest.parquet",
+    "sha256": "b6adbf4e884263bdba6acb93466aeef72a99ab0ba28d7a8c0ab056054b40cf96",
+    "rows": 1600,
+    "bytes": 43378,
+    "version": "pilot-manifest-v1",
+    "views_by_source": {
+      "archive": 1350,
+      "generated": 250
+    },
+    "stacks": 64,
+    "fields": 8,
+    "targets": 400
+  },
+  "manifest_json": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/manifest.json",
+  "archive_parity_floor": {
+    "repeat_image_error": 3.5010661228330187e-06,
+    "repeat_targets_error": 6.443337419170803e-09,
+    "image_error": 3.5122085301692044e-06,
+    "targets_error": 3.2216687095854013e-09
+  },
+  "tolerances": {
+    "image_log_l2": 1e-05,
+    "targets_max_rel": 1e-07,
+    "probe_sum_rel": 1e-06
+  },
+  "timing": {
+    "potential_mean_s": 5.470103136496618,
+    "stack_mean_s": 0.9673977759899571,
+    "gpu_pool_peak_bytes": 27024452608,
+    "bytes_per_stack": 19933336.0,
+    "pilot_potentials": 21,
+    "pilot_stacks": 63,
+    "pilot_projection_gpu_s": 175.8182257537963
+  },
+  "wall_s": 70.6267785190139,
+  "parts": {
+    "statistics": true,
+    "field_digests": true,
+    "parity": true,
+    "primary_parity": true,
+    "restart": true,
+    "archive_references_verified": true,
+    "manifest_published": true
+  },
+  "ok": true
+}

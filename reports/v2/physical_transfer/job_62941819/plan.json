@@ -1,0 +1,175 @@
+{
+  "settings": {
+    "seeds": [
+      0,
+      1
+    ],
+    "updates": 500,
+    "milestones": [
+      250,
+      500
+    ],
+    "head_epochs": 50,
+    "block": 2,
+    "local_weight": 1.0,
+    "local_temperature": 0.1,
+    "eval_dose_quantile": 0.1,
+    "eval_count_seed": 20261209,
+    "head_reference_job": "job_62923659",
+    "practical_ap": 0.01
+  },
+  "patch_recipe": {
+    "weight": 1.0,
+    "mask_ratio": 0.3,
+    "student_temp": 0.1,
+    "sinkhorn_iterations": 3,
+    "mask_token": "frozen",
+    "head": {
+      "n_prototypes": 4096,
+      "hidden_dim": 2048,
+      "bottleneck_dim": 256,
+      "nlayers": 3
+    }
+  },
+  "v1_config": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5",
+  "archived_encoders": {
+    "original": {
+      "recipe": "original",
+      "arm": "original",
+      "seed": -1,
+      "update": 0,
+      "encoder": {
+        "pretrained": true,
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+        "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+      },
+      "state": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "run": "pretrained"
+    },
+    "archived_physical_s0": {
+      "recipe": "global_patch",
+      "arm": "physical",
+      "seed": 0,
+      "update": 500,
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-physical-s0/snapshots/u000500.pt",
+        "file_sha256": "aa023bd18bba7a5285aa6d049171a4b2c25ad43a9c652be34a9c1a1d0a4e0c80",
+        "state_sha256": "bc5db3f6e27d63ac019f157144b351624586f8efaed3ff0a1aa47ae61963c497"
+      },
+      "state": "bc5db3f6e27d63ac019f157144b351624586f8efaed3ff0a1aa47ae61963c497",
+      "run": "core-f21-p21-u500-global_patch-physical-s0"
+    },
+    "archived_physical_s1": {
+      "recipe": "global_patch",
+      "arm": "physical",
+      "seed": 1,
+      "update": 500,
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-physical-s1/snapshots/u000500.pt",
+        "file_sha256": "424f41deb27f23f51ec20ea8187b62536ae7bbbc1b0c4ea90952ac189b742404",
+        "state_sha256": "b0a0211c2e5f8653e314e7692e6664293d917f3f1e72570d09a7338b9648ad01"
+      },
+      "state": "b0a0211c2e5f8653e314e7692e6664293d917f3f1e72570d09a7338b9648ad01",
+      "run": "core-f21-p21-u500-global_patch-physical-s1"
+    },
+    "archived_poisson_only_s0": {
+      "recipe": "global_patch",
+      "arm": "poisson_only",
+      "seed": 0,
+      "update": 500,
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-poisson_only-s0/snapshots/u000500.pt",
+        "file_sha256": "dfe31cb7106e0a20741e077b599f6bca49606742038e033794d5e46c0ed8ad4b",
+        "state_sha256": "7a22d24dc6ffca33abae4ea8256ee730187207f477518ce12b879d8773c1bede"
+      },
+      "state": "7a22d24dc6ffca33abae4ea8256ee730187207f477518ce12b879d8773c1bede",
+      "run": "core-f21-p21-u500-global_patch-poisson_only-s0"
+    },
+    "archived_poisson_only_s1": {
+      "recipe": "global_patch",
+      "arm": "poisson_only",
+      "seed": 1,
+      "update": 500,
+      "encoder": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62821461/training/core-f21-p21-u500-global_patch-poisson_only-s1/snapshots/u000500.pt",
+        "file_sha256": "49455995b95b2ad69e662f5e83b1cf00194628945c54384ba19da001ca0859cd",
+        "state_sha256": "9db0257d74f9ff1e670ff0a6e2b5ad40ce77511246afcb87fa830190ad8c84ff"
+      },
+      "state": "9db0257d74f9ff1e670ff0a6e2b5ad40ce77511246afcb87fa830190ad8c84ff",
+      "run": "core-f21-p21-u500-global_patch-poisson_only-s1"
+    }
+  },
+  "reference_head": {
+    "epoch": 50,
+    "architecture": {
+      "head": "linear_early",
+      "layers": [
+        2
+      ],
+      "width": 64
+    },
+    "parameters": 98560,
+    "initial_state": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+    "head_state": "34efa344f59a73c9f3e678e4258bbaf6b4d62a6867a8459d5a7d3774a153ba56",
+    "batch_order": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+    "updates": 1250,
+    "metrics": {
+      "head": {
+        "ap": 0.11347009793844619,
+        "f1": 0.19249796997208368,
+        "p_at_k": 0.36756190476190476,
+        "precision": 0.1254253239269416,
+        "recall": 0.4137619920020487,
+        "tp": 105019,
+        "fp": 732284,
+        "fn": 148796,
+        "median_error_px": 1.2168176033227065,
+        "references": 253815,
+        "frames": 525
+      },
+      "mean_map": {
+        "ap": 0.05736229063347638,
+        "f1": 0.1530588500876934,
+        "p_at_k": 0.22451428571428572,
+        "precision": 0.09816187320767325,
+        "recall": 0.34726867994405375,
+        "tp": 88142,
+        "fp": 809783,
+        "fn": 165673,
+        "median_error_px": 1.281270768200708,
+        "references": 253815,
+        "frames": 525
+      },
+      "wrong_frame": {
+        "ap": 0.04199338874366293,
+        "f1": 0.15139700747306892,
+        "p_at_k": 0.1444952380952381,
+        "precision": 0.09864529328092697,
+        "recall": 0.32541811949648364,
+        "tp": 82596,
+        "fp": 754707,
+        "fn": 171219,
+        "median_error_px": 1.298230009275499,
+        "references": 253815,
+        "frames": 525
+      }
+    }
+  },
+  "readout": "a323ba71c57b053e291a73025f074fc7337bee033e5694214c6654212e7a4516",
+  "source_inventory": "4caa9b385f7044bc6c6ce752536b5003b5e7ee10458c71bfb52185f07973ec42",
+  "local_pair": "field 0 nominal to field 0 defocus, or two independent nominal count draws",
+  "endpoint": "mean physical AP at 2 px, fixed 500 updates",
+  "condition_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "dose": 3776776.235382502,
+  "files": {
+    "physical_transfer.py": "502718c258e2f93c1fe81a7abf55d0bf966ef3e7bad29e9f0c41b242dcf944d3",
+    "physical_transfer_train.py": "d83380697154466db170d7467efb42f1fee22e3f86fba810e1db60534bef1fa2",
+    "physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91"
+  }
+}

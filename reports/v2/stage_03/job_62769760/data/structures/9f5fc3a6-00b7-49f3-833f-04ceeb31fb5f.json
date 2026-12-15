@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9814037857073623,
+  "atoms": 70876,
+  "axis_xy_residual": 0.0,
+  "column_fraction": 1.0,
+  "composition_l1": 0.011494252873563232,
+  "lattice_rows_A": [
+   [
+    -1.758608,
+    -5.577036,
+    2.663771
+   ],
+   [
+    1.758608,
+    -5.577036,
+    -2.663771
+   ],
+   [
+    1.758608,
+    5.577036,
+    2.663771
+   ]
+  ],
+  "nn_periodic_min_A": 0.7589759999999828,
+  "repeat_A": 5.327542,
+  "rotation": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 0.0,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   0,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "31e46d6acd39a42e9b0f5e48157a1796133c1e5511bacd4b913c41a4c97583a3",
+  "orientation_uuid": "9f5fc3a6-00b7-49f3-833f-04ceeb31fb5f",
+  "parent_uuid": "6a19b499-ddaa-4d33-a541-40e3e53827ee",
+  "parent_xyz_sha256": "4a79640922d338103b33ef25544a0d4641630d385dc73353c25713fb6fa867ae",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   0,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "6ed6dccc843ccdca4aec015655c9e8f07bdd5a4dfd04c3e1b1b6c59214ffa2b9"
+}

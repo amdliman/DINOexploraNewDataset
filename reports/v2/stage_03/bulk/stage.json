@@ -1,0 +1,1082 @@
+{
+  "stage": 3,
+  "scope": "bulk",
+  "title": "Bulk generation and V2-03B on the bulk data",
+  "written_utc": "2026-12-07T16:13:23+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "V2-03A",
+      "status": "PASS",
+      "expected": "v2-cohort-v2 frozen with split hashes; no fresh-validation or fresh-test family with a member in 17_DINOexplora's training split; 0 key values shared between role groups; V1 roles identical to v2-cohort-v1 and the 21 SSL families a strict subset of the training set; 4/2/6 per system (28/14/42) or a documented shortfall; planned matched views for every training family and the orientation subset",
+      "observed": "12/12 cohort checks; roles fresh_test 28 / fresh_validation 14 / train_expansion 42 (no shortfall); 69 families changed role vs v2-cohort-v1 ({'replacement fresh holdout: next eligible family by v2-cohort-v1 holdout rank': 31, \"excluded from the fresh holdouts: a member is in 17_DINOexplora's training split\": 31, 'moved between fresh roles by v2-cohort-v1 holdout rank': 3, 'knock-on: displaced from the training expansion by a better-ranked released family': 3, 'knock-on: next expansion-eligible family by v2-cohort-v1 expansion rank': 1}); matched views fresh_test 28/28, fresh_validation 14/14, orientation_subset 21/21, train_expansion 42/42, v1_train 21/21; orientation subset 41/42 zone axes (documented shortfall: mp-1027278 (7d82b153): 1/2); roles sha256 621868022891, members sha256 26750223533a (unchanged)",
+      "inputs": {
+        "cohort_version": "v2-cohort-v2",
+        "base_version": "v2-cohort-v1",
+        "families_sha256": "8984eb226f6ac14db310d1a404f05ba2d0c8818aa3826a5024f17748e8aa676e",
+        "roles_sha256": "621868022891ddea186d2802b96873a77fd3dc7613a4edb4a4c566250d4343ce",
+        "members_sha256": "26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a",
+        "entities_v2-cohort-v1_sha256": "6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/families_v2-cohort-v2.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/splits/v2-cohort-v2_roles.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/cohort_diff_v1_v2.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/cohort_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/matched_views.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/cohort_coverage.csv"
+      ],
+      "notes": "carried from plan_data (verified_login24_20261206T214222Z); frozen files re-verified in this run: families 8984eb226f6a, roles 621868022891"
+    },
+    {
+      "id": "V2-03B",
+      "status": "PASS",
+      "expected": "every smoke check passes on the bulk data (training expansion, orientation zone axes, fresh validation; the fresh test reserved), with the effective-angle A7 check at every depth of every training pool; the data priced at bulk-measured rates and the run matrix at the approved planning rates",
+      "observed": "11/11 bulk checks pass on 97 pools (1287 stacks, 32175 views); A7 effective angle: 6225 frames, 624 annulus candidates, 624 changed labels across 166 frames; bulk rates: potential 3.81 s, stack 0.538 s, label 0.109 s; bulk scope at bulk rates 0.59 GPU-h, 0.23 CPU-h, 25.7 GB; run matrix at planning rates 5.64 GPU-h",
+      "inputs": {
+        "manifest_sha256": "9a6d95e31699e9d10f48f769fed710abc97dde81dcb7d6ed98ebbad16976bc07",
+        "frames_csv_sha256": "501b748c848854f1c1b79a747d0481570aba82cdbbe56843ccf8aad4918e19bf",
+        "validation_frames_csv_sha256": "9d6661050f21658d33208d56e49d0df3919108afe93fe9ca6c92beb181e8b5fa",
+        "target_weight_sha256": "9767fbbb27bd2aa1ad3d0192b9847557acc77073a13545def0ce6625814669ad",
+        "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "weights_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+        "generate_device": "NVIDIA A100-SXM4-40GB",
+        "bulk_version": "v2-bulk-v1"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/bulk_checks.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/eligibility_effective_alpha.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/generation_costs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/run_matrix.csv",
+        "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/bulk/v2-bulk-v1/target_weight.json",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/a7_overlays.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/quartets.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/orientations.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/dose_moments.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/view_distances.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/peak_survival.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/eligibility.png",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/bulk/figures/coverage.png"
+      ],
+      "notes": "624 annulus candidates, 624 changed labels across 166 frames. 6225/6225 frames satisfy the effective-angle check."
+    }
+  ],
+  "bulk": {
+    "version": "v2-bulk-v1",
+    "subset": null,
+    "manifest": {
+      "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/bulk/v2-bulk-v1/manifest.parquet",
+      "sha256": "9a6d95e31699e9d10f48f769fed710abc97dde81dcb7d6ed98ebbad16976bc07",
+      "rows": 32175,
+      "bytes": 350330,
+      "version": "v2-bulk-manifest-v1",
+      "views_by_source": {
+        "generated": 32175
+      },
+      "stacks": 1287,
+      "fields": 346,
+      "targets": 8650
+    },
+    "plan": {
+      "verified": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_login24_20261206T214222Z",
+      "candidates": 120,
+      "zone_axes_selected": 41,
+      "parents": 21,
+      "accepted_shortfall": {
+        "mp-1027278": [
+          "2,2,1"
+        ]
+      },
+      "pools": {
+        "training_expansion": 42,
+        "orientation_extra": 41,
+        "fresh_validation": 14
+      }
+    },
+    "generate": {
+      "timing": {
+        "plan_s": 29.64601728809066,
+        "structures_written": 41,
+        "structures_reused": 0,
+        "potentials": 346,
+        "stacks": 1287,
+        "stacks_written": 1287,
+        "generation_s": 2009.7454354593065,
+        "gpu_pool_peak_bytes": 27035031552,
+        "bytes": 25654203432,
+        "wall_s": 2106.778033075854
+      },
+      "rates": {
+        "potential_s": 3.808770476377467,
+        "stack_s": 0.5376152685568787,
+        "stack_bytes": 19933336.0,
+        "structure_s": 0.39667710388170146,
+        "fields": 346,
+        "stacks": 1287,
+        "basis": "this job's stacks (writer timings on reuse)"
+      },
+      "device": "NVIDIA A100-SXM4-40GB",
+      "scopes": [
+        {
+          "scope": "training_expansion",
+          "pools": 42,
+          "fields": 168,
+          "stacks": 630,
+          "bytes": 12558001680
+        },
+        {
+          "scope": "orientation_extra",
+          "pools": 41,
+          "fields": 164,
+          "stacks": 615,
+          "bytes": 12259001640
+        },
+        {
+          "scope": "fresh_validation",
+          "pools": 14,
+          "fields": 14,
+          "stacks": 42,
+          "bytes": 837200112
+        }
+      ]
+    },
+    "structures": [
+      {
+        "uuid": "113df488-ebf7-4f3c-acb9-9ce209456e59",
+        "parent_uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+        "uvw": "2,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/f248f1b7-8c86-494a-95d6-7f4b0379156a/113df488-ebf7-4f3c-acb9-9ce209456e59.xyz",
+        "xyz_sha256": "63266a22913288e9372bc7cc9ac141d881e36fc6480658e132fbe5f02a274b6c",
+        "build_s": 0.800500740064308,
+        "sidecar_sha256": "2c2f22024e8e68bc6b11c523631995c523eb726dcd47538065df0e6f224b970d",
+        "atoms": 126107,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "edc30a74-e17b-4c9e-8e7c-9e1f1a729ae4",
+        "parent_uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+        "uvw": "2,1,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/f248f1b7-8c86-494a-95d6-7f4b0379156a/edc30a74-e17b-4c9e-8e7c-9e1f1a729ae4.xyz",
+        "xyz_sha256": "88673096fa80a8311e3d5141abbe666d8e3c06911b3def25c4470405761dca4a",
+        "build_s": 0.723505977075547,
+        "sidecar_sha256": "dd95733f3629be5544cf0d444573b0b759fb56de7c05955a07bd55d99c80c00e",
+        "atoms": 125946,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "df235e3a-b71f-439d-9187-da299c6414af",
+        "parent_uuid": "8468e07a-8f6e-42fb-981a-5bf4943c9ea8",
+        "uvw": "2,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/8468e07a-8f6e-42fb-981a-5bf4943c9ea8/df235e3a-b71f-439d-9187-da299c6414af.xyz",
+        "xyz_sha256": "7e09ced20a01fb227cdc3a076872ff4cff96e226f33cc0ee5a9b718aac1c6f82",
+        "build_s": 0.4637938579544425,
+        "sidecar_sha256": "a5899dcbd740152dae756f9dce3aec8b3a9ddd5a6cae0a5d3e5aaff3ff01c40f",
+        "atoms": 56859,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "8b7d9c6e-0876-4e24-8b00-48ebadc723d7",
+        "parent_uuid": "8468e07a-8f6e-42fb-981a-5bf4943c9ea8",
+        "uvw": "2,1,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/8468e07a-8f6e-42fb-981a-5bf4943c9ea8/8b7d9c6e-0876-4e24-8b00-48ebadc723d7.xyz",
+        "xyz_sha256": "8f41058e8c093eb31fc5bee4610a78d0edb1f1d8e3e6a29fdba7d7e79183e419",
+        "build_s": 0.41295906505547464,
+        "sidecar_sha256": "b2f3bc7fb5a00e57b692d61c19532fee67c295f3297523dcdfe2a6975f3bcd8b",
+        "atoms": 57451,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "896e0a7a-b168-4a9f-b5f2-041d63a0829d",
+        "parent_uuid": "2f78012c-d29c-4801-aa91-aad75ac2c3ca",
+        "uvw": "1,1,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/2f78012c-d29c-4801-aa91-aad75ac2c3ca/896e0a7a-b168-4a9f-b5f2-041d63a0829d.xyz",
+        "xyz_sha256": "0f5e01e9fadd1759efc2a5f3eed69c2f20ae03220655000c9a1fdeee58508928",
+        "build_s": 0.31673628208227456,
+        "sidecar_sha256": "0adfa97c4d909a324c934b501f9328005ca3ea967aa46341d18a070da1873d80",
+        "atoms": 57405,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "f2d0d84f-b224-4c90-9501-1c3741cfbf59",
+        "parent_uuid": "2f78012c-d29c-4801-aa91-aad75ac2c3ca",
+        "uvw": "2,0,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/2f78012c-d29c-4801-aa91-aad75ac2c3ca/f2d0d84f-b224-4c90-9501-1c3741cfbf59.xyz",
+        "xyz_sha256": "c9d4391bb301968c346236da0a697c4b7247db92e2e587dd433fba2e79ba2936",
+        "build_s": 0.23969445703551173,
+        "sidecar_sha256": "417d7724656beb3c4631f219c0fc4794a9a8a9980229e709214bdbeda5b869a3",
+        "atoms": 57547,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "2235ed4c-6cb8-4759-8d87-e7401c6b5c20",
+        "parent_uuid": "b098d1c9-c47f-4d97-9b17-4a3a01f94e01",
+        "uvw": "0,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/b098d1c9-c47f-4d97-9b17-4a3a01f94e01/2235ed4c-6cb8-4759-8d87-e7401c6b5c20.xyz",
+        "xyz_sha256": "79bc8fbaabe74d281b1510d90a4259a15166a2a4a42c761bbebeab51e1c50c1a",
+        "build_s": 0.6424235391896218,
+        "sidecar_sha256": "08712bb35757b97c748de3014d3ca8159b1d452579d912ba260c4f9cc8e21fe1",
+        "atoms": 128476,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "922ef10d-897b-4699-98ae-aca21fd4c768",
+        "parent_uuid": "b098d1c9-c47f-4d97-9b17-4a3a01f94e01",
+        "uvw": "1,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/b098d1c9-c47f-4d97-9b17-4a3a01f94e01/922ef10d-897b-4699-98ae-aca21fd4c768.xyz",
+        "xyz_sha256": "d4843e570f7f8e894ce69548005c3f438cedcb6603c8f0cd2dbdb33b6c6f736b",
+        "build_s": 0.6600895698647946,
+        "sidecar_sha256": "e961eb74924b7f5c0af6b9edb12cd3f158d8bcc63bc277fb6b5546cbec52f018",
+        "atoms": 130339,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "d7ec012e-ebe4-45e1-8773-c18fdc5d1839",
+        "parent_uuid": "7673aad2-ad11-4737-9450-8b7ac8e8cd4a",
+        "uvw": "2,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/7673aad2-ad11-4737-9450-8b7ac8e8cd4a/d7ec012e-ebe4-45e1-8773-c18fdc5d1839.xyz",
+        "xyz_sha256": "b984b73140d8015f5af451567f040ba13e39d3a278c89af70ce5bf2e6149867e",
+        "build_s": 0.507563330931589,
+        "sidecar_sha256": "5245c7554b0497c8885da71e44a6368ffe037907476d5a67da612637ec65e04a",
+        "atoms": 70056,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "0d5e0220-9f0e-4ff1-aa46-dde59855e018",
+        "parent_uuid": "7673aad2-ad11-4737-9450-8b7ac8e8cd4a",
+        "uvw": "2,1,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/7673aad2-ad11-4737-9450-8b7ac8e8cd4a/0d5e0220-9f0e-4ff1-aa46-dde59855e018.xyz",
+        "xyz_sha256": "ffc3f71401556002e72cceeb5a20c374621c470f28423cece4b7a16b59944e97",
+        "build_s": 0.29133158596232533,
+        "sidecar_sha256": "8745d6b88e36013b94cf1ab8cfb97e91b3863e1e2919ab322b539f7d51eb139f",
+        "atoms": 70032,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "61a715e5-6451-40b5-bc36-393c8acd4065",
+        "parent_uuid": "5e212325-5d3e-4305-90be-b529d9d87db2",
+        "uvw": "2,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/5e212325-5d3e-4305-90be-b529d9d87db2/61a715e5-6451-40b5-bc36-393c8acd4065.xyz",
+        "xyz_sha256": "cbf6b644ded9aa5fab812658c25f1d7fe2915a71daa8d53541b088035555035e",
+        "build_s": 0.45374744990840554,
+        "sidecar_sha256": "e0d4faddd9c4cc5110f98c95591b4ca59fd07ef5b5742765fa43cbc14bfb6cec",
+        "atoms": 85995,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "ce4402c8-73eb-4174-b3a6-39ec92bef75c",
+        "parent_uuid": "5e212325-5d3e-4305-90be-b529d9d87db2",
+        "uvw": "0,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/5e212325-5d3e-4305-90be-b529d9d87db2/ce4402c8-73eb-4174-b3a6-39ec92bef75c.xyz",
+        "xyz_sha256": "fcfa6be56879c98a704e5c686dda99f96fcd03a26d32fb3ecdcfae4b77ea2987",
+        "build_s": 0.35560121620073915,
+        "sidecar_sha256": "9638583a319beef4f263bd626eb88e06e5f7998766140e3f29bf9db847d555db",
+        "atoms": 84838,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "3cb310f2-f523-4e8a-852c-18f5920b87f4",
+        "parent_uuid": "8431bd4b-b669-47cd-9c74-fe4548c11203",
+        "uvw": "2,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/8431bd4b-b669-47cd-9c74-fe4548c11203/3cb310f2-f523-4e8a-852c-18f5920b87f4.xyz",
+        "xyz_sha256": "6e14caa3758a710778636682061ba20a03f7a12753f170e2f57d7bdd0b1400c7",
+        "build_s": 0.15391771798022091,
+        "sidecar_sha256": "c9ba6eea2c14629300bcf12cdda34d19280743c6f9e48cbabea0930377a7ec54",
+        "atoms": 36414,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "91085a63-fd9c-4254-a23d-40ded914bdab",
+        "parent_uuid": "8431bd4b-b669-47cd-9c74-fe4548c11203",
+        "uvw": "0,0,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/8431bd4b-b669-47cd-9c74-fe4548c11203/91085a63-fd9c-4254-a23d-40ded914bdab.xyz",
+        "xyz_sha256": "3616e79d597940be3e9ee9d242c9a3c2ad83867ac35d08c3dd821d8513545c55",
+        "build_s": 0.14056450687348843,
+        "sidecar_sha256": "14becbea1969ba9d89d9c3566928d64dc7b9ed0ddb5a643945e2f81ca43e34ec",
+        "atoms": 36974,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "3a0a7fc5-d9d4-40aa-b412-bdbb2c26c4cf",
+        "parent_uuid": "7d82b153-4cff-4abc-91e4-af276ecc72ab",
+        "uvw": "2,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/7d82b153-4cff-4abc-91e4-af276ecc72ab/3a0a7fc5-d9d4-40aa-b412-bdbb2c26c4cf.xyz",
+        "xyz_sha256": "22f48e6f61f861eeb1b5dd46152b874b046aff229f7701844f372ba5851a382f",
+        "build_s": 0.13976461603306234,
+        "sidecar_sha256": "8675aeb166ee3feabfc045122f4b29152145452b74dbc704b09182ff6144046f",
+        "atoms": 36859,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "c365a5b9-7a2d-487e-890d-a9e10a712642",
+        "parent_uuid": "b515ba50-a345-434a-9ba8-5b3dae5ae872",
+        "uvw": "0,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/b515ba50-a345-434a-9ba8-5b3dae5ae872/c365a5b9-7a2d-487e-890d-a9e10a712642.xyz",
+        "xyz_sha256": "e1d7fb8ba3f2dfbb595143b66eeac4ef8e43051616ae4c17317dc9ba572d918c",
+        "build_s": 0.3271345729008317,
+        "sidecar_sha256": "189541195ccbfef8ce2beeda30019c8e75170ed2199a7cc14b0a6a3c6f1585d0",
+        "atoms": 72034,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "878adf08-b7b3-4a11-a690-2f8645b9ae16",
+        "parent_uuid": "b515ba50-a345-434a-9ba8-5b3dae5ae872",
+        "uvw": "0,2,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/b515ba50-a345-434a-9ba8-5b3dae5ae872/878adf08-b7b3-4a11-a690-2f8645b9ae16.xyz",
+        "xyz_sha256": "9d0fc43c18dafc534f02b0e9a54643a5cd02d4135ba2784d9646deafdbe62981",
+        "build_s": 0.27422175114043057,
+        "sidecar_sha256": "4435e1bc01041c692df56cbeffdaf740c05e1af3da3fc024416a65f2b42ad9dc",
+        "atoms": 70308,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "a2544347-d65c-4c47-a93f-b2242c53e841",
+        "parent_uuid": "debfde78-9401-4240-99f4-f88e53d34044",
+        "uvw": "0,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/debfde78-9401-4240-99f4-f88e53d34044/a2544347-d65c-4c47-a93f-b2242c53e841.xyz",
+        "xyz_sha256": "9687be7f76b287d9efa58293f7549e026687655b820c5343ab39371f7acc39ea",
+        "build_s": 0.8488014698959887,
+        "sidecar_sha256": "83f4a23403b289913f007cab7792e3240b4bc5da127d78a716d350beda2f9960",
+        "atoms": 199672,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "e2076135-28f0-4336-94b1-73731da4bad9",
+        "parent_uuid": "debfde78-9401-4240-99f4-f88e53d34044",
+        "uvw": "1,0,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/debfde78-9401-4240-99f4-f88e53d34044/e2076135-28f0-4336-94b1-73731da4bad9.xyz",
+        "xyz_sha256": "2a0362ce2f84c608a67a2509761ef84ef67976cd9f0a78d4d0eb816ccbf78f9f",
+        "build_s": 0.7291254629381001,
+        "sidecar_sha256": "23adb915cc85a15f4432de6b5c9fa3ffef2d5e661898eeedf93b014401174936",
+        "atoms": 200112,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "48dc8065-281e-4db3-8fc9-8a28bab2dc42",
+        "parent_uuid": "d5d75fce-8ded-4e11-8b34-53c253838f8f",
+        "uvw": "0,1,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/d5d75fce-8ded-4e11-8b34-53c253838f8f/48dc8065-281e-4db3-8fc9-8a28bab2dc42.xyz",
+        "xyz_sha256": "5290eefd2a3da057956157335a59a2cae06e75b1654a012fb3345768bec001db",
+        "build_s": 0.5488222171552479,
+        "sidecar_sha256": "c4dbf13239e9f8a691a46e97e158210968ac52d82e008763c6c1c0b69fcda647",
+        "atoms": 133493,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "42f52710-4476-4300-a63e-05f51b0e3978",
+        "parent_uuid": "d5d75fce-8ded-4e11-8b34-53c253838f8f",
+        "uvw": "1,2,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/d5d75fce-8ded-4e11-8b34-53c253838f8f/42f52710-4476-4300-a63e-05f51b0e3978.xyz",
+        "xyz_sha256": "f4de66b949a937d5e75f47b2455bd7b96c79eb61aa52d0372fb0f861cef9a2db",
+        "build_s": 0.5720132319256663,
+        "sidecar_sha256": "acf455f5e8a84beaa779ce7d5dcde38fad6c5e3d2b1d4022ac24996a2263c2b8",
+        "atoms": 134207,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "b34285b6-e982-44d1-ab8e-bffb3852d96f",
+        "parent_uuid": "c311668f-f4ca-4923-87ab-7a8760ecbc36",
+        "uvw": "2,0,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/c311668f-f4ca-4923-87ab-7a8760ecbc36/b34285b6-e982-44d1-ab8e-bffb3852d96f.xyz",
+        "xyz_sha256": "1e2231579075bdfcccba945f297812c1d60904739ad179f97567fdbef89a4a37",
+        "build_s": 0.47536478214897215,
+        "sidecar_sha256": "ff281dd922428aa84ca1714fe910543d960538d7200b555f66b83c5ab1c22a4a",
+        "atoms": 116456,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "3f603e29-e8bf-4c57-beda-0289d5ea2c5b",
+        "parent_uuid": "c311668f-f4ca-4923-87ab-7a8760ecbc36",
+        "uvw": "1,0,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/c311668f-f4ca-4923-87ab-7a8760ecbc36/3f603e29-e8bf-4c57-beda-0289d5ea2c5b.xyz",
+        "xyz_sha256": "383f78eb63ddbcd72d524295abaa46d63e1af9a3c936bbac7746e1dcb1de70e1",
+        "build_s": 0.4271677650976926,
+        "sidecar_sha256": "b896bbbf1cf13bf9f26ebe3b895d736a90a42d2d6298cf1a948eda0c210826ca",
+        "atoms": 116492,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "96d0ff69-660c-4fa4-aa15-10761064148c",
+        "parent_uuid": "444c94bd-959a-4800-9041-77825c04ff9d",
+        "uvw": "1,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/444c94bd-959a-4800-9041-77825c04ff9d/96d0ff69-660c-4fa4-aa15-10761064148c.xyz",
+        "xyz_sha256": "bca678dd7db26e2274a80a378f3b754b9bb48a2bf38401ddb02401c4679155f5",
+        "build_s": 0.3834595999214798,
+        "sidecar_sha256": "191df527ced15491296333f7868c300b8a5b0b74aec132d9be2dde008eb226d4",
+        "atoms": 60188,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "63976a3d-28d1-4738-aa96-2a096322ec01",
+        "parent_uuid": "444c94bd-959a-4800-9041-77825c04ff9d",
+        "uvw": "0,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/444c94bd-959a-4800-9041-77825c04ff9d/63976a3d-28d1-4738-aa96-2a096322ec01.xyz",
+        "xyz_sha256": "7f6881b1aff8a1bc2e6ea17c68141ebe1da29c844acad90ba72efd4cbb908cfc",
+        "build_s": 0.25794088491238654,
+        "sidecar_sha256": "d9be39f895d0bdc94754d4649cd84f4fd79ef32a4413ce4d4eed92d59c630aaa",
+        "atoms": 60839,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "8b764e3a-8ff7-4801-ab04-13cfa6166dbf",
+        "parent_uuid": "f21b93f8-f770-48d2-88d8-013a6402b798",
+        "uvw": "0,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/f21b93f8-f770-48d2-88d8-013a6402b798/8b764e3a-8ff7-4801-ab04-13cfa6166dbf.xyz",
+        "xyz_sha256": "b3fdd6b77f38303da1473039adbd2605fcc1735bc882e5ac001ebbe074e342cc",
+        "build_s": 0.2203577260952443,
+        "sidecar_sha256": "cfaec8a61698c8b3649b3a42b5fa425fa8bdfdb710686c9058db6265b1f89da4",
+        "atoms": 53970,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "b8edaa20-18e0-49d0-84c8-550da52e5b66",
+        "parent_uuid": "f21b93f8-f770-48d2-88d8-013a6402b798",
+        "uvw": "0,1,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/f21b93f8-f770-48d2-88d8-013a6402b798/b8edaa20-18e0-49d0-84c8-550da52e5b66.xyz",
+        "xyz_sha256": "976e4e5f0de72ccc0f01ef7def33a847c292f145513de156544b4cfefebcab57",
+        "build_s": 0.19501521112397313,
+        "sidecar_sha256": "52596fd9cb48226cfed5f78305ca5135dd6ba1874bc1434d8fd008029d20b801",
+        "atoms": 53200,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "be56bc6c-8eed-406b-9ec6-cb7a59f5a589",
+        "parent_uuid": "4e6cad0b-5093-45e9-a0c8-17ad75be318e",
+        "uvw": "1,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/4e6cad0b-5093-45e9-a0c8-17ad75be318e/be56bc6c-8eed-406b-9ec6-cb7a59f5a589.xyz",
+        "xyz_sha256": "719fcb8cccc4f588b6a3a6b17659887e18d83bc29199ac5450af1c80b3714834",
+        "build_s": 0.33234291104599833,
+        "sidecar_sha256": "8696117f97f02dd5a73fc53462a20811c16202d05ee8bf6c2af0ebb0d320a808",
+        "atoms": 78762,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "6ef731fe-bdc3-4921-a4d6-0197232d88f8",
+        "parent_uuid": "4e6cad0b-5093-45e9-a0c8-17ad75be318e",
+        "uvw": "2,1,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/4e6cad0b-5093-45e9-a0c8-17ad75be318e/6ef731fe-bdc3-4921-a4d6-0197232d88f8.xyz",
+        "xyz_sha256": "550baf708e9ccea884e1506587fdb70f1863e8428665294f50b6a97307db6522",
+        "build_s": 0.32600575406104326,
+        "sidecar_sha256": "4051f522b27ec6fc7c6501e20e98c7c713a39794f9aabbcfaa8948b0f9a4f9a4",
+        "atoms": 78152,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "ff7a78ba-05d6-40e8-929d-55bd1218a389",
+        "parent_uuid": "ecd17e74-e443-4b3b-968b-e595942dd3de",
+        "uvw": "2,0,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/ecd17e74-e443-4b3b-968b-e595942dd3de/ff7a78ba-05d6-40e8-929d-55bd1218a389.xyz",
+        "xyz_sha256": "0e41ce1c34ad900bc5274383ba4b62f9c10c9610024182548aef1670d6fc88d4",
+        "build_s": 0.38127805083058774,
+        "sidecar_sha256": "a2247cf695368a77f0b7e0b37ba4bebb29b4a94dc4a7d237ff0c465a3efc7a2f",
+        "atoms": 70745,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "792bba70-14db-49eb-833c-f8c9d1bf9149",
+        "parent_uuid": "ecd17e74-e443-4b3b-968b-e595942dd3de",
+        "uvw": "1,1,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/ecd17e74-e443-4b3b-968b-e595942dd3de/792bba70-14db-49eb-833c-f8c9d1bf9149.xyz",
+        "xyz_sha256": "2dd8f57e68031cf0f63bd302a08f0b4747cffa8bd09c2320e283e687a545fbea",
+        "build_s": 0.5565670640207827,
+        "sidecar_sha256": "fa2e5bbeb13e747d05f10f3cb31bb1e5f5576e1b46efe75a737d7ba6c0ed635b",
+        "atoms": 70036,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "e18c87a1-3e1a-4d71-988a-27c709ab2eb3",
+        "parent_uuid": "15e31b5f-7bbb-4c94-a36a-88ae5aa2a693",
+        "uvw": "1,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/15e31b5f-7bbb-4c94-a36a-88ae5aa2a693/e18c87a1-3e1a-4d71-988a-27c709ab2eb3.xyz",
+        "xyz_sha256": "15789b2442fc6eaa7567407b293aed8045d15064f65938a3528b82762a4c8b8b",
+        "build_s": 0.22425581398420036,
+        "sidecar_sha256": "fcb0155148601768be28423b37d4a4133d8692a1f6c2c30c40d53af88062df1d",
+        "atoms": 50817,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "f44766ee-2bf8-4073-9662-fb2dfe36a380",
+        "parent_uuid": "15e31b5f-7bbb-4c94-a36a-88ae5aa2a693",
+        "uvw": "1,0,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/15e31b5f-7bbb-4c94-a36a-88ae5aa2a693/f44766ee-2bf8-4073-9662-fb2dfe36a380.xyz",
+        "xyz_sha256": "4988d982d172ef25ce5020f6fcc142b0402b675f68b3b2bdac0f49caa8b6e4c5",
+        "build_s": 0.1903516878373921,
+        "sidecar_sha256": "ddd47cf73ae29d59cf14334eb5e006f1b91bb19bff365957b79947f3007fa2fb",
+        "atoms": 50685,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "56d4070b-aecb-4425-b6f5-048e78d0dfeb",
+        "parent_uuid": "054903ca-f968-4b39-b520-db2c2bf3c3a1",
+        "uvw": "1,0,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/054903ca-f968-4b39-b520-db2c2bf3c3a1/56d4070b-aecb-4425-b6f5-048e78d0dfeb.xyz",
+        "xyz_sha256": "c282ed66b3ee9f802d19e3d4271a8a9964310ee308d2ff73c41f67bac6941105",
+        "build_s": 0.3973095929250121,
+        "sidecar_sha256": "eca3be635584e63949df44985093dc5b17f34bfe7d3a2d07b8c6cd3d182d4566",
+        "atoms": 97711,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "4ae797cb-a6b9-4b18-abc9-aeb3dc76e7e4",
+        "parent_uuid": "054903ca-f968-4b39-b520-db2c2bf3c3a1",
+        "uvw": "1,0,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/054903ca-f968-4b39-b520-db2c2bf3c3a1/4ae797cb-a6b9-4b18-abc9-aeb3dc76e7e4.xyz",
+        "xyz_sha256": "49caff0f94924d2b593d39459bf98ac5024fb4cba1d02497bb9ed538b9b17e09",
+        "build_s": 0.4416252849623561,
+        "sidecar_sha256": "e86613508996ceeb5acafd7cce24d790dba0b4389b39d466db677a24e9105f6b",
+        "atoms": 97458,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "553841d5-4574-4218-af5f-1df0437ae91d",
+        "parent_uuid": "d8fbb2a2-6c4c-47bc-92cf-ecaec2cb9b1c",
+        "uvw": "1,2,1",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/d8fbb2a2-6c4c-47bc-92cf-ecaec2cb9b1c/553841d5-4574-4218-af5f-1df0437ae91d.xyz",
+        "xyz_sha256": "1e51e5dbaaf99eda2999fc1737a12310aba32d186eef5dd40c6e8cd25d3a8c27",
+        "build_s": 0.4289701289962977,
+        "sidecar_sha256": "6df5d5c49fcc888d7e685b28d2285fecbc14a25e90fbb691a8706053220cfeb9",
+        "atoms": 72619,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "07a7dd27-8e5b-4234-8bd2-8e96c67a336e",
+        "parent_uuid": "d8fbb2a2-6c4c-47bc-92cf-ecaec2cb9b1c",
+        "uvw": "0,2,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/d8fbb2a2-6c4c-47bc-92cf-ecaec2cb9b1c/07a7dd27-8e5b-4234-8bd2-8e96c67a336e.xyz",
+        "xyz_sha256": "bae6d78816a8bb6286e5048bcb76ed868fb17ac6e4eaebf162c2be7ce2f9d97b",
+        "build_s": 0.32440508995205164,
+        "sidecar_sha256": "4da7b3961c33d526c0a61a7077f56bd5f04a99cba0780fdf3b933d19513184ae",
+        "atoms": 72592,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "27b45da3-43b5-4bfa-9523-9b5f6e80db26",
+        "parent_uuid": "bd4da286-2266-44b8-8bd5-932061048dda",
+        "uvw": "1,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/bd4da286-2266-44b8-8bd5-932061048dda/27b45da3-43b5-4bfa-9523-9b5f6e80db26.xyz",
+        "xyz_sha256": "2133a49ebc7c651947b9758866553512273e88295db65c9b4495f429b9c7ba82",
+        "build_s": 0.2327300941105932,
+        "sidecar_sha256": "abed4e2bbe0562841bb863e92babeb00a0e18e52bde3e462bbc795620d2da657",
+        "atoms": 50283,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "ebb4bc06-dc2d-4eea-a623-bf6247b61941",
+        "parent_uuid": "bd4da286-2266-44b8-8bd5-932061048dda",
+        "uvw": "2,2,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/bd4da286-2266-44b8-8bd5-932061048dda/ebb4bc06-dc2d-4eea-a623-bf6247b61941.xyz",
+        "xyz_sha256": "1c965a9a5fdfa807734e51c519511ddc23fb555f89bd831c1fb92b68af0be9b4",
+        "build_s": 0.22348555992357433,
+        "sidecar_sha256": "b6b55c55e04524e438a0e4168f90af3ee27230a584940bae10357c76c5e566b5",
+        "atoms": 50752,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "e4bf136e-926a-48f4-a73c-04a4e36c5e8c",
+        "parent_uuid": "1817dcb0-929b-4887-a1b5-c43bce4d7c57",
+        "uvw": "1,1,2",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/1817dcb0-929b-4887-a1b5-c43bce4d7c57/e4bf136e-926a-48f4-a73c-04a4e36c5e8c.xyz",
+        "xyz_sha256": "c200e4a239cd84310681d659d2f0f0d6f478c8ad308a6d39b7c077ee97e283d3",
+        "build_s": 0.39820023998618126,
+        "sidecar_sha256": "36c89eba42009df271aa8a23cba325b34f18bf9e8c3d98259b89a57962b44a6b",
+        "atoms": 62902,
+        "xyz_reused": false
+      },
+      {
+        "uuid": "523e2321-d36d-4fbd-98fd-9b0f55b43cb7",
+        "parent_uuid": "1817dcb0-929b-4887-a1b5-c43bce4d7c57",
+        "uvw": "0,2,0",
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/structures/v2-orient-v1/1817dcb0-929b-4887-a1b5-c43bce4d7c57/523e2321-d36d-4fbd-98fd-9b0f55b43cb7.xyz",
+        "xyz_sha256": "e51869db577a99860280545dc831a8938f53b4a7c2050a24a451f3ec46902802",
+        "build_s": 0.2446153990458697,
+        "sidecar_sha256": "ce355ff460b71a1a2a24a2510a2677bf7c9b2fe7d9f739369a9b2c028135e05e",
+        "atoms": 62935,
+        "xyz_reused": false
+      }
+    ],
+    "checks": [
+      {
+        "check": "field and target digests",
+        "kind": "pass",
+        "expected": "all digest checks",
+        "observed": 5,
+        "of": 5.0,
+        "passed": true
+      },
+      {
+        "check": "scopes, roles and splits = the verified plan; fresh test reserved; orientation experiment shape",
+        "kind": "pass",
+        "expected": "all scope checks",
+        "observed": 6,
+        "of": 6.0,
+        "passed": true
+      },
+      {
+        "check": "coordinate registration (q0 128/128, q step 0.02, probe centroid <= 0.5 px, probe sum)",
+        "kind": "pass",
+        "expected": 1287,
+        "observed": 1287,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "V1 sampler rules: every realized batch of both arms passed the trainer boundary (certificates incl.)",
+        "kind": "pass",
+        "expected": 7488,
+        "observed": 7488,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "dose moments within 5 SE in every lambda bin",
+        "kind": "pass",
+        "expected": 44,
+        "observed": 44,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "physical own distance > Poisson-only own distance (noise ratio > 1, per slot)",
+        "kind": "pass",
+        "expected": 3,
+        "observed": 3,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "same-specimen retrieval at V1's noise-study bar (hit >= 0.95, rival/own p10 >= 1.05), per arm and slot; rivals: all 104 training pools",
+        "kind": "pass",
+        "expected": 6,
+        "observed": 6,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "A7 eligibility at the effective angle, every depth of every training pool: only annulus centers change, kept centers identical",
+        "kind": "pass",
+        "expected": 6225,
+        "observed": 6225,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "the effective-angle accounting detects a constructed annulus center (one per alpha)",
+        "kind": "pass",
+        "expected": 3,
+        "observed": 3,
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "provisional training-only target weight",
+        "kind": "pass",
+        "expected": "6225 frames",
+        "observed": "6225 frames, pos_weight 26.6, 75 empty",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "fresh validation labelled (field 0, every alpha and depth)",
+        "kind": "pass",
+        "expected": "1050 frames",
+        "observed": "1050 frames, 0 empty",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "A7 annulus at the effective angle: candidates and changed labels",
+        "kind": "recorded",
+        "expected": "",
+        "observed": "624 annulus candidates in 166 frames; 624 changed labels across 166 frames (lost 624, gained 0, modified 0); nearest eligible candidate 0.00 px from the annulus",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "saturation and zeros of realized bulk views",
+        "kind": "recorded",
+        "expected": "",
+        "observed": "clipped px max 6, zero px mean 14161",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "pair hardness (rival/own median, physical) pixel / CLS / patch",
+        "kind": "recorded",
+        "expected": "",
+        "observed": "slot 1: 2.08/2.44/1.95; slot 2: 2.06/2.61/2.02; slot 3: 2.37/3.16/2.48",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "peak survival under a changed field (all peaks, by slot)",
+        "kind": "recorded",
+        "expected": "",
+        "observed": "slot 1: 0.968; slot 2: 0.968; slot 3: 0.969",
+        "of": null,
+        "passed": true
+      },
+      {
+        "check": "orientation distinctness: median window RMS between orientations vs physical own pixel distance",
+        "kind": "recorded",
+        "expected": "",
+        "observed": "0.0944 vs 0.0341",
+        "of": null,
+        "passed": true
+      }
+    ],
+    "annulus": [
+      {
+        "nominal_alpha_mrad": "1",
+        "frames": 2075,
+        "annulus_candidates": 0,
+        "frames_with_candidates": 0,
+        "frames_changed": 0,
+        "changed_labels": 0,
+        "lost": 0,
+        "gained": 0,
+        "modified": 0,
+        "annulus_width_px_median": 0.1269842034548878,
+        "nearest_gap_px": 1.2484529679494636,
+        "passed": 2075
+      },
+      {
+        "nominal_alpha_mrad": "2",
+        "frames": 2075,
+        "annulus_candidates": 100,
+        "frames_with_candidates": 25,
+        "frames_changed": 25,
+        "changed_labels": 100,
+        "lost": 100,
+        "gained": 0,
+        "modified": 0,
+        "annulus_width_px_median": 0.2539684069097756,
+        "nearest_gap_px": 0.0,
+        "passed": 2075
+      },
+      {
+        "nominal_alpha_mrad": "4",
+        "frames": 2075,
+        "annulus_candidates": 524,
+        "frames_with_candidates": 141,
+        "frames_changed": 141,
+        "changed_labels": 524,
+        "lost": 524,
+        "gained": 0,
+        "modified": 0,
+        "annulus_width_px_median": 0.5079368138195512,
+        "nearest_gap_px": 0.0,
+        "passed": 2075
+      },
+      {
+        "nominal_alpha_mrad": "all",
+        "frames": 6225,
+        "annulus_candidates": 624,
+        "frames_with_candidates": 166,
+        "frames_changed": 166,
+        "changed_labels": 624,
+        "lost": 624,
+        "gained": 0,
+        "modified": 0,
+        "annulus_width_px_median": 0.2539684069097756,
+        "nearest_gap_px": 0.0,
+        "passed": 6225
+      }
+    ],
+    "constructed_annulus": [
+      {
+        "uuid": "constructed-a1",
+        "pool_kind": "constructed",
+        "nominal_alpha_mrad": 1,
+        "depth_A": 0,
+        "alpha_eff_mrad": 1.05,
+        "beam_radius_nominal_px": 3.5396840690977487,
+        "beam_radius_effective_px": 3.6666682725526365,
+        "n_nominal": 1,
+        "n_effective": 0,
+        "lost": 1,
+        "gained": 0,
+        "modified": 0,
+        "annulus_candidates": 1,
+        "changes_explained": true,
+        "kept_identical": true,
+        "annulus_gap_px": 0.0,
+        "planted_row": 130,
+        "planted_col": 131,
+        "planted_radius_px": 3.605551275463989,
+        "passed": true,
+        "detected": true
+      },
+      {
+        "uuid": "constructed-a2",
+        "pool_kind": "constructed",
+        "nominal_alpha_mrad": 2,
+        "depth_A": 0,
+        "alpha_eff_mrad": 2.1,
+        "beam_radius_nominal_px": 6.079368138195497,
+        "beam_radius_effective_px": 6.333336545105273,
+        "n_nominal": 1,
+        "n_effective": 0,
+        "lost": 1,
+        "gained": 0,
+        "modified": 0,
+        "annulus_candidates": 1,
+        "changes_explained": true,
+        "kept_identical": true,
+        "annulus_gap_px": 0.0,
+        "planted_row": 130,
+        "planted_col": 134,
+        "planted_radius_px": 6.324555320336759,
+        "passed": true,
+        "detected": true
+      },
+      {
+        "uuid": "constructed-a4",
+        "pool_kind": "constructed",
+        "nominal_alpha_mrad": 4,
+        "depth_A": 0,
+        "alpha_eff_mrad": 4.2,
+        "beam_radius_nominal_px": 11.158736276390995,
+        "beam_radius_effective_px": 11.666673090210546,
+        "n_nominal": 1,
+        "n_effective": 0,
+        "lost": 1,
+        "gained": 0,
+        "modified": 0,
+        "annulus_candidates": 1,
+        "changes_explained": true,
+        "kept_identical": true,
+        "annulus_gap_px": 0.0,
+        "planted_row": 136,
+        "planted_col": 136,
+        "planted_radius_px": 11.313708498984761,
+        "passed": true,
+        "detected": true
+      }
+    ],
+    "labels": {
+      "requested": 9516,
+      "computed": 9516,
+      "stored": 9516,
+      "tasks": 1038,
+      "workers": 30,
+      "wall_s": 114.04424999514595,
+      "cache": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/bulk/v2-bulk-v1/a7/a7-3cf178b527650f8a.sqlite3",
+        "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+        "frames": 9516,
+        "accepted_centers": 3469320,
+        "bytes": 230891520
+      }
+    },
+    "target_fingerprints": {
+      "frames_csv": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/bulk/v2-bulk-v1/frames.csv",
+        "sha256": "501b748c848854f1c1b79a747d0481570aba82cdbbe56843ccf8aad4918e19bf"
+      },
+      "validation_frames_csv": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/bulk/v2-bulk-v1/validation_frames.csv",
+        "sha256": "9d6661050f21658d33208d56e49d0df3919108afe93fe9ca6c92beb181e8b5fa"
+      },
+      "target_weight": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/bulk/v2-bulk-v1/target_weight.json",
+        "sha256": "9767fbbb27bd2aa1ad3d0192b9847557acc77073a13545def0ce6625814669ad"
+      },
+      "pos_weight": 26.629033516851663,
+      "strength_edges": [
+        12.950990069408647,
+        44.295406420375755
+      ]
+    },
+    "rates": {
+      "v1": {
+        "basis": "v1",
+        "potential_s": 2.3271010281362883,
+        "stack_s": 0.5487018279982583,
+        "stack_bytes": 19933336.0,
+        "label_s": 0.18048401912662368,
+        "ssl_step_s": 0.36499699496198446,
+        "input_s": 0.0025,
+        "feature_s_4blocks": 0.000454190427526122,
+        "cache_bytes_per_frame_block": 393216.1219047619,
+        "head_update_s": 0.006345445057377219,
+        "scoring_s_per_decode": 0.018277532227185308,
+        "checkpoint_bytes": 554110989,
+        "snapshot_bytes": 88692463,
+        "export_bytes_per_frame": 68734.86666666667,
+        "meas_bytes_per_stack": 6553600,
+        "structure_s": null,
+        "stack_read_s": null,
+        "plane_read_s": null,
+        "job_overhead_h": 0.5
+      },
+      "smoke": {
+        "basis": "smoke",
+        "potential_s": 2.0863900666784807,
+        "stack_s": 0.563567601219337,
+        "stack_bytes": 19933336.0,
+        "label_s": 0.11550660755407686,
+        "ssl_step_s": 0.36499699496198446,
+        "input_s": 0.0025,
+        "feature_s_4blocks": 0.000454190427526122,
+        "cache_bytes_per_frame_block": 393216.1219047619,
+        "head_update_s": 0.006345445057377219,
+        "scoring_s_per_decode": 0.018277532227185308,
+        "checkpoint_bytes": 554110989,
+        "snapshot_bytes": 88692463,
+        "export_bytes_per_frame": 68734.86666666667,
+        "meas_bytes_per_stack": 6553600,
+        "structure_s": 0.32054289744701236,
+        "stack_read_s": 0.01788430952001363,
+        "plane_read_s": 0.11985338758677244,
+        "job_overhead_h": 0.002693847456636528
+      },
+      "bulk": {
+        "basis": "bulk",
+        "potential_s": 3.808770476377467,
+        "stack_s": 0.5376152685568787,
+        "stack_bytes": 19933336.0,
+        "label_s": 0.1094650491528834,
+        "ssl_step_s": 0.36499699496198446,
+        "input_s": 0.0025,
+        "feature_s_4blocks": 0.000454190427526122,
+        "cache_bytes_per_frame_block": 393216.1219047619,
+        "head_update_s": 0.006345445057377219,
+        "scoring_s_per_decode": 0.018277532227185308,
+        "checkpoint_bytes": 554110989,
+        "snapshot_bytes": 88692463,
+        "export_bytes_per_frame": 68734.86666666667,
+        "meas_bytes_per_stack": 6553600,
+        "structure_s": 0.39667710388170146,
+        "stack_read_s": 0.01799745240714401,
+        "plane_read_s": 0.11816103337332606,
+        "job_overhead_h": 0.026953499337929922
+      },
+      "planning": {
+        "basis": "planning",
+        "potential_s": 2.3271010281362883,
+        "stack_s": 0.5487018279982583,
+        "stack_bytes": 19933336.0,
+        "label_s": 0.18048401912662368,
+        "ssl_step_s": 0.39,
+        "input_s": 0.0025,
+        "feature_s_4blocks": 0.000454190427526122,
+        "cache_bytes_per_frame_block": 393216.1219047619,
+        "head_update_s": 0.006345445057377219,
+        "scoring_s_per_decode": 0.018277532227185308,
+        "checkpoint_bytes": 554110989,
+        "snapshot_bytes": 88692463,
+        "export_bytes_per_frame": 68734.86666666667,
+        "meas_bytes_per_stack": 6553600,
+        "structure_s": null,
+        "stack_read_s": null,
+        "plane_read_s": null,
+        "job_overhead_h": 0.5,
+        "data_wait_s": 0.049
+      }
+    },
+    "costs_totals": {
+      "bulk": {
+        "GPU-h": 0.6273842469370003,
+        "CPU-h": 0.28958294362984205,
+        "GB": 27.328603656
+      },
+      "smoke": {
+        "GPU-h": 0.43407192140370954,
+        "CPU-h": 0.3044490846152217,
+        "GB": 27.328603656
+      },
+      "v1": {
+        "GPU-h": 0.95072388630794,
+        "CPU-h": 0.49278824425336026,
+        "GB": 27.328603656
+      }
+    },
+    "bulk_scope_totals": {
+      "bulk": {
+        "CPU-h": 0.22572833162399344,
+        "GB": 25.654203432,
+        "GPU-h": 0.5852161202988484
+      },
+      "smoke": {
+        "CPU-h": 0.23707023020867685,
+        "GB": 25.654203432,
+        "GPU-h": 0.4046945324122035
+      },
+      "v1": {
+        "CPU-h": 0.3875058997628298,
+        "GB": 25.654203432,
+        "GPU-h": 0.919821168991365
+      }
+    },
+    "run_matrix": {
+      "total_gpu_h": 5.642095065983218,
+      "ssl_gpu_h": 5.295472222222223,
+      "cpu_h": 2.3989261048180714,
+      "patch_cost_factor": 1.13,
+      "ssl_step_s": 0.39,
+      "data_wait_s": 0.049,
+      "previous_total_gpu_h": {
+        "v1": 5.142277805344849,
+        "smoke": 5.142277805344849
+      }
+    },
+    "io": {
+      "first_read": {
+        "stack_read_s": 0.01799745240714401,
+        "plane_read_s": 0.11816103337332606,
+        "stacks": 6,
+        "planes": 6
+      },
+      "bulk_written": {
+        "stack_read_s": 0.015143398428335786,
+        "plane_read_s": 0.11698443291243166,
+        "stacks": 6,
+        "planes": 6
+      }
+    },
+    "tables": {
+      "bulk_checks": "947ade7b5b9a3cc092c6341bed7b7db5e663acf3d6f49eb244a02e28075d3fa6",
+      "digests": "c4106ba3d587557ef37dbda8d814006972458711178fb313d042df6441b9adc3",
+      "scope_checks": "376109360980a151491dcabfa8ed9e66bc1ba32333482c46617f2373150bef23",
+      "orientation_experiment": "42c6f9aa183cf61fdcbc31aee69da6021d37d23d99a97b60fb8c006ca1c5d89a",
+      "registration": "303c508a7c79012fb950b6b4d521c23aef74e90b35964d87d7127b8ea26ba62e",
+      "frames": "501b748c848854f1c1b79a747d0481570aba82cdbbe56843ccf8aad4918e19bf",
+      "validation_frames": "9d6661050f21658d33208d56e49d0df3919108afe93fe9ca6c92beb181e8b5fa",
+      "field_pairs": "0e00e1cb164b6ba103b62e21409a22f0d25a0a2b2925178719022ea9cf2cd9ec",
+      "peak_survival": "4ec1242378037ad35e54bccf95a1304353ce76f9e88cba20a88fe21f8baa8a5b",
+      "eligibility_effective_alpha": "c5158427b5eced3dcaa34be10fe090d501c964b378d0061ff702e1664b686a06",
+      "annulus_summary": "940b66b245dda77b9528cb101f4d96be03012620fcb6878a956775c738ca7aa2",
+      "constructed_annulus": "17e0dd8c826128d4ac34827563c6782c9db43ee4df329a54fe42adb2aab7f801",
+      "subset_views": "da51c8e00186e741ee063958b816b48c7663a6043fe3bf5423685f1a7b98ea33",
+      "retrieval": "71908a6db58ae16f1b63db22c2d0fe6c2596587824c2f855f34e9b0f5131a231",
+      "input_space_summary": "89441e1db022c8d9b23c2c1db44cfed265ac5180e360b724e094ae774caa40cc",
+      "hardness": "60e85581b625e346b448fec41b16b37ed01965161c3ce00037150e6f94c1c5b9",
+      "count_moments": "ed860813c715581f293c1ea0ec622eea2f03f97afe08b5734a579599f33ccc38",
+      "saturation": "29e056ae64ff8337a3535ef1e802dcb2246d100aca77f89ba27308cce85775be",
+      "orientation_distances": "d32e3e1af81822bf58b8fa81c73a9f1b2d6138d3ae38610a6a6e9b1614aa95a0",
+      "panels": "03a476a7ac29e73df4327bbebb91e47687a2c5b6a6d2dfb2fd87f54e881d1cb0",
+      "generation_costs": "0bf43774bd92aa763b6c24712f9234986abf83f241c4fb0f86a539227ee255c7",
+      "run_matrix": "0aa4e092d870040e11c30033b50ada040e97e57ce07e4b929c2bd47268c0b188"
+    },
+    "timing": {
+      "eligibility_s": 124.67659263103269,
+      "hardness_s": 296.1437603859231,
+      "prepare_wall_s": 741.3482664779294
+    },
+    "host": "nid001056",
+    "slurm_job_id": "62815247"
+  },
+  "decisions": {
+    "orientation_shortfall": "Iman, 2026-12-06 (option 1): accept the 41 zone axes v2-orient-v1 selected; mp-1027278 keeps its one qualifying axis [2 2 1]; the experiment has 62 pools over 21 families (20 x 3, mp-1027278 x 2)",
+    "planning_assumptions": "Iman, 2026-12-06: patch_cost_factor 1.3 -> 1.13; new keys ssl_step_s 0.39 and data_wait_s 0.049 (the previous plan used V1's 0.365 s step and no wait); seconds per update = ssl_step_s x patch factor (patch runs) + data_wait_s",
+    "stage5_loader": {
+      "workers_63_families": 12,
+      "workers_21_families": 8,
+      "cache_bytes_per_worker": 2500000000
+    }
+  },
+  "next": "verify the job snapshot (verify_stage03_bulk.py); then Stage 5 SSL on the 63-family set and the orientation experiment"
+}

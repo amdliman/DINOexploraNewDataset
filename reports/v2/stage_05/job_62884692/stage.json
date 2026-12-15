@@ -1,0 +1,35 @@
+{
+  "stage": 5,
+  "state": "complete",
+  "job": "62884692",
+  "attempt": "62884692-a2bbd1b29f56",
+  "run": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62884692",
+  "updated_utc": "2026-12-08T19:51:24+00:00",
+  "scope": [
+    "core-f63-p63-u2000-global-physical-s0",
+    "core-f63-p63-u2000-global-poisson_only-s0",
+    "core-f63-p63-u2000-global_patch-physical-s0",
+    "core-f63-p63-u2000-global_patch-poisson_only-s0",
+    "core-f63-p63-u2000-global-physical-s1",
+    "core-f63-p63-u2000-global-poisson_only-s1",
+    "core-f63-p63-u2000-global_patch-physical-s1",
+    "core-f63-p63-u2000-global_patch-poisson_only-s1"
+  ],
+  "smoke": false,
+  "plan_sha256": "06fe03f00410dbb353897cbcb5947da0ded0c039f132d9ce3ca9ce3b5c285f10",
+  "readout_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+  "scored": 33,
+  "checks": {
+    "V2-05A": "PASS",
+    "V2-05B": "PENDING"
+  },
+  "assessment": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage05-job-62884692/assessment",
+  "wall_s_this_attempt": 9763.767413924914,
+  "detail": "33 fits, 8 winners, 81 fixed frame replays; all assigned training pairs matched",
+  "pending": [
+    "fresh validation registration and selection",
+    "expanded-label experiment",
+    "orientation contrast",
+    "Stage 6 fresh-test lock"
+  ]
+}

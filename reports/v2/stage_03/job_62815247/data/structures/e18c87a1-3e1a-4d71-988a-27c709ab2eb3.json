@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0163806552262091,
+  "atoms": 50817,
+  "axis_xy_residual": 8.930714694408305e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.002348295517904095,
+  "lattice_rows_A": [
+   [
+    4.36560321665557,
+    2.888760472844138,
+    2.5030545232585033
+   ],
+   [
+    -3.617192999666487,
+    2.1496150079564313,
+    3.995470007630795
+   ],
+   [
+    1.4343913913387023,
+    -3.5939952443784997,
+    5.892440126679536
+   ]
+  ],
+  "nn_periodic_min_A": 0.7098261226627566,
+  "repeat_A": 22.27887479187917,
+  "rotation": [
+   [
+    0.9789230291938238,
+    0.09064073513780894,
+    0.183013551541042
+   ],
+   [
+    0.09064073513780894,
+    0.6102028635009094,
+    -0.7870430245602639
+   ],
+   [
+    -0.183013551541042,
+    0.7870430245602639,
+    0.589125892694733
+   ]
+  ],
+  "rotation_det": 0.9999999999999999,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   2,
+   2
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "d2f0ab659603008e309ef3d25da17468e1a9a9fe8379885204f97d5311a0ce60",
+  "orientation_uuid": "e18c87a1-3e1a-4d71-988a-27c709ab2eb3",
+  "parent_uuid": "15e31b5f-7bbb-4c94-a36a-88ae5aa2a693",
+  "parent_xyz_sha256": "94d996dcc6248c4e51372ff627e445d678eab9ef48adad2f6bf182f0304782d0",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   2,
+   2
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "15789b2442fc6eaa7567407b293aed8045d15064f65938a3528b82762a4c8b8b"
+}

@@ -1,0 +1,143 @@
+{
+  "stage": 7,
+  "title": "Matched pilot, selection and locked evaluation",
+  "written_utc": "2026-12-04T15:06:07+00:00",
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "PENDING": 3
+  },
+  "checks": [
+    {
+      "id": "S7-01",
+      "status": "PENDING",
+      "expected": "For every arm and seed: the arms of a seed share each update's logical IDs, signs and slot doses, and each epoch visits every identity once; the logged clock equals the plan and the frozen Stage 1 clock; every fresh head has 125 updates in the verified Stage 6 batch order under the run protocol; every committed cycle boundary reloads exactly (state digests, next batch, next loss without a step, EMA tokens) in the same process and in a later job",
+      "observed": "SSL updates committed: poisson_only/seed0 0, physical_fixed/seed0 0, poisson_only/seed1 0, physical_fixed/seed1 0 of 500 each. Matched inputs (seed x cycle x arm) 0/0; clock checks 9/9; fit checks 3/3; boundary checks 0/0, with a later-job restart for 0 of 4 runs.",
+      "inputs": {
+        "run_id": "pilot-v1",
+        "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2"
+      },
+      "evidence": [
+        "reports/stage_07/run_status.csv",
+        "reports/stage_07/matched_inputs.csv",
+        "reports/stage_07/clock_checks.csv",
+        "reports/stage_07/fit_checks.csv",
+        "reports/stage_07/restart_checks.csv"
+      ],
+      "notes": "poisson_only/seed0 at update 0 of 500; physical_fixed/seed0 at update 0 of 500; poisson_only/seed1 at update 0 of 500; physical_fixed/seed1 at update 0 of 500; no restart in a later job yet for poisson_only/seed0; no restart in a later job yet for physical_fixed/seed0; no restart in a later job yet for poisson_only/seed1; no restart in a later job yet for physical_fixed/seed1"
+    },
+    {
+      "id": "S7-02",
+      "status": "PENDING",
+      "expected": "For every arm and seed: the ranking recomputed from the saved milestone metrics names best; best/encoder.pt and best/head.pt equal the winner's EMA snapshot and fresh head (file and state digests, reloaded on CPU); every milestone's F1@0.5 and AP recompute from its Parquet exports; each head's mean-map floor and the patch-token change are saved; the reloaded snapshot reproduces the live teacher's features; the paired validation panels and the learning-and-selection plot exist",
+      "observed": "pretrained: F1 0.1621 [floor 0.1625], AP 0.0654 [floor 0.0636]. Winner reconstruction 0/0; snapshot reload/readback 0/0; panel counts equal to the tables 0/0; 1 figures.",
+      "inputs": {
+        "run_id": "pilot-v1"
+      },
+      "evidence": [
+        "reports/stage_07/milestone_metrics.csv",
+        "reports/stage_07/ranking.csv",
+        "reports/stage_07/winner_checks.csv",
+        "reports/stage_07/reload_checks.csv",
+        "reports/stage_07/panel_counts.csv",
+        "reports/stage_07/figures/validation_paired_seed0-1_allmilestones_aggregate_learning_selection.png"
+      ],
+      "notes": "poisson_only/seed0 not final; physical_fixed/seed0 not final; poisson_only/seed1 not final; physical_fixed/seed1 not final; paired panels seed 0 epoch005; paired panels seed 0 epoch010; paired panels seed 1 epoch005; paired panels seed 1 epoch010"
+    },
+    {
+      "id": "S7-03",
+      "status": "PENDING",
+      "expected": "selection_lock.json is written before the first test score; every model is scored on identical clean test inputs (frame IDs, input and target digests); the complete Parquet export, per-frame counts and seeded test panels exist for CPU review",
+      "observed": "not run: the selection lock and locked_test are Stage 7 unit 7b; no test frame has been opened",
+      "inputs": {
+        "run_id": "pilot-v1"
+      },
+      "evidence": [],
+      "notes": "locked_test is not implemented yet"
+    }
+  ],
+  "run_id": "pilot-v1",
+  "run_root": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1",
+  "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+  "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+  "baseline": {
+    "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+    "head_sha256": "efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9",
+    "encoder_state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "reused_stage6": true,
+    "validation_f1": 0.1621012008706651,
+    "validation_ap": 0.06540512426531526
+  },
+  "departures": [
+    "Allocation-specific preflight: every run job checks the allocation (GPU model, CPUs for the loader workers) and repeats the Stage 5 production preflight on disposable state before touching committed state, instead of a separate verify_model call (which stays the Stage 5 check)",
+    "A skipped SSL update (non-finite loss, gradient norm or diagnostic) stops the cycle without committing: the last committed boundary is preserved, so the matched arms never diverge in their logical stream or clock",
+    "The committed boundary is the atomic replacement of latest.json, which names a checkpoint file and its SHA-256; per-cycle logs, the EMA snapshot and the boundary probe are written before it. An interrupted cycle is re-run from the previous boundary",
+    "Each milestone is evaluated from its snapshot reloaded from disk; a pending evaluation of a committed milestone is completed by the next call (idempotent; metrics.json marks completion)",
+    "Training-QA quartets: physical_fixed quartets of every training specimen at the QA angle and depths, realized once with the QA seed and an off-schedule epoch key, identical for every arm and seed; patch tokens and CLS come from forward_features (equal to the probe grid, Stage 6 S6-03)",
+    "A run job uses Slurm --dependency=singleton, so two jobs never write one run at the same time"
+  ],
+  "tables": [
+    "reports/stage_07/run_status.csv",
+    "reports/stage_07/milestone_metrics.csv",
+    "reports/stage_07/ranking.csv",
+    "reports/stage_07/matched_inputs.csv",
+    "reports/stage_07/clock_checks.csv",
+    "reports/stage_07/fit_checks.csv",
+    "reports/stage_07/head_fit.csv",
+    "reports/stage_07/restart_checks.csv",
+    "reports/stage_07/reload_checks.csv",
+    "reports/stage_07/winner_checks.csv",
+    "reports/stage_07/panel_counts.csv",
+    "reports/stage_07/qa_change_summary.csv",
+    "reports/stage_07/qa_similarity_summary.csv",
+    "reports/stage_07/ssl_log.csv",
+    "reports/stage_07/jobs.csv",
+    "reports/stage_07/run_files.csv"
+  ],
+  "figures": [
+    "reports/stage_07/figures/validation_paired_seed0-1_allmilestones_aggregate_learning_selection.png"
+  ],
+  "winners": [],
+  "jobs": [
+    {
+      "job": "62608512",
+      "action": "resume",
+      "device": "cuda",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "cpus": 32,
+      "host": "nid001145",
+      "status": "stopped: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/poisson_only/seed0/latest.json: nothing committed to resume; use run_one_cycle",
+      "started_utc": "2026-12-04T15:04:34+00:00",
+      "ended_utc": "2026-12-04T15:05:59+00:00",
+      "wall_s": 89.58600330352783,
+      "runs": 0,
+      "preflight_s_per_update": 0.3242139935027808
+    }
+  ],
+  "estimate": {
+    "runs": 4,
+    "fresh_fits": 8,
+    "gpu_hours": {
+      "ssl": 0.1738666666666667,
+      "head_fits": 0.0017416666666666668,
+      "features": 0.0069825
+    },
+    "cpu_hours_scoring": 0.0359625,
+    "storage_gb": {
+      "latest": 2.4,
+      "snapshots_and_best": 1.038,
+      "validation_exports": 0.33429696299999995
+    },
+    "basis": "budget.assumptions (Stage 5 and Stage 6 measurements)"
+  },
+  "next_action": "resume the runs that are not complete (sbatch slurm/stage07_pilot.sbatch resume); after every run is final, Stage 7 unit 7b: the selection lock, then locked_test",
+  "sources_sha256": {
+    "pilot.py": "8e153dc83ef6be0bed25a3df983eeb0aaf06992f4f8e21681abdb2221f5ea7e0",
+    "stage07.py": "84cccd672cdb2123ce1952737dec7ee99f52f4cbaa92abe9f232e3895b2c8d45",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "ssl.py": "05b85ddea1177cac2692f3fdbb1ebb72da67868d96f7504fad92c040ead5e1de",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0"
+  }
+}

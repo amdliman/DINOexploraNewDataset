@@ -1,0 +1,32 @@
+{
+  "opened_utc": "2026-12-04T22:30:46.301036+00:00",
+  "lock_sha256": "a7e0160317dcd878bc8f2c88eb8fbe1f7e783df46689eeac9dbada346c153b61",
+  "job": "62631789",
+  "frames": 1050,
+  "specimens": 14,
+  "families": 14,
+  "frame_ids_sha256": "747fdd91b2863dbfc75694b9df99f50e336da427a05acf08b73667731a2c93dc",
+  "labels_sha256": "8299a249efe0ef98903c45530fccbd4c52ca336250aefa607beac313b644d604",
+  "targets_sha256": "464478c3afc2e2c1c60e147266f18e556bd4bf7aa6526e8a21eabb6d59d811e7",
+  "frames_file_sha256": "52c11885973684d833f44867767edfaa5c2e7b61d8faa1d231f32e850694d61b",
+  "panel_ids": [
+    "83f9edff-f496-471b-8d1c-9b60ca019e17/a1/d060",
+    "1171dfb8-5bc4-4ed9-b92f-6e3f2f21442f/a1/d120",
+    "b1181296-3e25-4b19-9142-b4ce2c7997f5/a1/d460",
+    "8a0b238b-b08b-4f1a-85df-6eaf138c5efc/a2/d060",
+    "2a877f10-ef5b-4564-9913-a10693944c01/a2/d140",
+    "1171dfb8-5bc4-4ed9-b92f-6e3f2f21442f/a2/d360",
+    "ef31555c-55ef-4520-ad95-cbe94a1b4345/a4/d040",
+    "eeca80f3-a81e-41a6-9223-9098c58adb57/a4/d200",
+    "aa65403e-8653-41a0-a0d7-95ca31e8780b/a4/d320"
+  ],
+  "a7_cache": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/locked_test/labels/a7-3cf178b527650f8a.sqlite3",
+    "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "frames": 1050,
+    "accepted_centers": 453056,
+    "bytes": 29360128
+  },
+  "seconds": 140.13259004615247,
+  "written_utc": "2026-12-04T22:33:06.433650+00:00"
+}

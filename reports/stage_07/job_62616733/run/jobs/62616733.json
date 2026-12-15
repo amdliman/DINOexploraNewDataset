@@ -1,0 +1,83 @@
+{
+  "job": "62616733",
+  "action": "resume",
+  "allocation": {
+    "job": "62616733",
+    "host": "nid001120",
+    "device": "cuda",
+    "cpus": 32,
+    "workers": 8,
+    "torch": "2.14.1+cu130",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_total_gb": 42.404806656
+  },
+  "plan_sha256": "dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2",
+  "started_utc": "2026-12-04T18:22:34+00:00",
+  "status": "complete",
+  "runs": [
+    {
+      "arm": "poisson_only",
+      "seed": 0,
+      "action": "resume",
+      "restart_passed": true,
+      "trained": true,
+      "update_index": 500,
+      "milestone": "epoch010",
+      "reload_passed": true,
+      "cycle_seconds": 125.52953147888184
+    },
+    {
+      "arm": "physical_fixed",
+      "seed": 0,
+      "action": "resume",
+      "restart_passed": true,
+      "trained": true,
+      "update_index": 500,
+      "milestone": "epoch010",
+      "reload_passed": true,
+      "cycle_seconds": 142.3075180053711
+    },
+    {
+      "arm": "poisson_only",
+      "seed": 1,
+      "action": "resume",
+      "restart_passed": true,
+      "trained": true,
+      "update_index": 500,
+      "milestone": "epoch010",
+      "reload_passed": true,
+      "cycle_seconds": 122.38221549987793
+    },
+    {
+      "arm": "physical_fixed",
+      "seed": 1,
+      "action": "resume",
+      "restart_passed": true,
+      "trained": true,
+      "update_index": 500,
+      "milestone": "epoch010",
+      "reload_passed": true,
+      "cycle_seconds": 140.28701210021973
+    }
+  ],
+  "preflight": {
+    "phase": "summary",
+    "device": "cuda",
+    "precision": "bf16",
+    "microbatch": 32.0,
+    "accumulation": 1.0,
+    "updates_timed": 4.0,
+    "seconds_per_update": 0.3336195770534687,
+    "data_seconds_cold": 3.070242073619738,
+    "data_seconds_warm": 0.8905085399746895,
+    "workers_to_match_warm": 3.0,
+    "workers_to_match_cold": 10.0,
+    "parameters_student_teacher": 88987904.0,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_total_gb": 42.404806656,
+    "peak_allocated_gb": 6.543003648,
+    "peak_reserved_gb": 7.520387072
+  },
+  "ended_utc": "2026-12-04T18:32:56+00:00",
+  "wall_s": 624.3180270195007
+}

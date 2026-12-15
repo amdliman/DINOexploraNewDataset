@@ -1,0 +1,55 @@
+{
+  "finding": "The interval for the primary comparison lies below the practical gain.",
+  "primary": {
+    "contrast": "SSL minus original",
+    "head": "spatial_early_late",
+    "epoch": 50,
+    "views": "physical",
+    "seed0": -0.010125419972206208,
+    "seed1": -0.009331164811477263,
+    "delta_ap": -0.009728292391841736,
+    "low_95": -0.01715200499871062,
+    "high_95": -0.0024860073465182964
+  },
+  "diagnostics": [
+    {
+      "comparison": "Extending the simple head on original DINO",
+      "direction": "uncertain",
+      "delta_ap": 0.004158587578795531,
+      "low_95": -0.001815529314049142,
+      "high_95": 0.008918953534427426
+    },
+    {
+      "comparison": "Extending the simple head on physical SSL",
+      "direction": "uncertain",
+      "delta_ap": 0.0050704820580732834,
+      "low_95": -0.00040789604411059575,
+      "high_95": 0.009920573352991376
+    },
+    {
+      "comparison": "Adding final-layer features to the spatial head on original DINO",
+      "direction": "decreased",
+      "delta_ap": -0.025976393285939092,
+      "low_95": -0.033097318348352,
+      "high_95": -0.01766581298986685
+    },
+    {
+      "comparison": "Adding final-layer features to the spatial head on physical SSL",
+      "direction": "decreased",
+      "delta_ap": -0.040899385553973905,
+      "low_95": -0.051457798397273644,
+      "high_95": -0.029403197463887004
+    },
+    {
+      "comparison": "Change in the physical SSL advantage with the richer head",
+      "direction": "decreased",
+      "delta_ap": -0.011258038612342144,
+      "low_95": -0.019354398254006505,
+      "high_95": -0.003345236677090721
+    }
+  ],
+  "gain_ap": 0.01,
+  "fits": 15,
+  "evaluations": 45,
+  "scope": "seven open development families"
+}

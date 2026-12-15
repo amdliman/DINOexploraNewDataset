@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9891370441584907,
+  "atoms": 60188,
+  "axis_xy_residual": 8.166068213520537e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.005615737356283679,
+  "lattice_rows_A": [
+   [
+    3.233720933333333,
+    -0.4619601333333333,
+    1.1549003333333332
+   ],
+   [
+    -0.4619601333333333,
+    2.5407807333333334,
+    2.3098006666666664
+   ],
+   [
+    -1.1549003333333332,
+    -2.3098006666666664,
+    2.309800666666667
+   ]
+  ],
+  "nn_periodic_min_A": 1.5548637722383458,
+  "repeat_A": 10.394103,
+  "rotation": [
+   [
+    0.9333333333333333,
+    -0.13333333333333333,
+    -0.3333333333333333
+   ],
+   [
+    -0.13333333333333333,
+    0.7333333333333334,
+    -0.6666666666666666
+   ],
+   [
+    0.3333333333333333,
+    0.6666666666666666,
+    0.6666666666666667
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 4.0091387000352874e-17,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   2,
+   2
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "8391247f0b504d10dbe66911bc81df016eaef324a6b3d02ad26d9f4f9d98b8d7",
+  "orientation_uuid": "96d0ff69-660c-4fa4-aa15-10761064148c",
+  "parent_uuid": "444c94bd-959a-4800-9041-77825c04ff9d",
+  "parent_xyz_sha256": "f4c05ac523daf4d50b96c82229806d900f7212296209ee8dba30cbae33318449",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   2,
+   2
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "bca678dd7db26e2274a80a378f3b754b9bb48a2bf38401ddb02401c4679155f5"
+}

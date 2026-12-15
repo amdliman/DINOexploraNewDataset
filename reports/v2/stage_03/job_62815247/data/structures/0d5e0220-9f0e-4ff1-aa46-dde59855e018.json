@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9972658920027341,
+  "atoms": 70032,
+  "axis_xy_residual": 1.3324290920028522e-16,
+  "column_fraction": 1.0,
+  "composition_l1": 0.003169979437971232,
+  "lattice_rows_A": [
+   [
+    -1.0382272576729146,
+    -1.7982626399075865,
+    3.596525139907628
+   ],
+   [
+    2.0764545153458283,
+    3.5965252798151734,
+    5.596304115224618e-07
+   ],
+   [
+    -4.15590105588198,
+    2.3994102199832463,
+    -1.0655523130509437e-15
+   ]
+  ],
+  "nn_periodic_min_A": 1.4050356034240654,
+  "repeat_A": 7.193050839445666,
+  "rotation": [
+   [
+    0.2499999416488471,
+    0.43301266820316037,
+    -0.8660254374734918
+   ],
+   [
+    0.43301266820316037,
+    0.7500000583511528,
+    0.4999999416488438
+   ],
+   [
+    0.8660254374734918,
+    -0.4999999416488438,
+    -2.220446049250313e-16
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 2.220446049250313e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   2,
+   1,
+   0
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "a9946f1bfcc87edc33e96cfe7344c3a8c5eb64e538cb599440e9b8105db124a0",
+  "orientation_uuid": "0d5e0220-9f0e-4ff1-aa46-dde59855e018",
+  "parent_uuid": "7673aad2-ad11-4737-9450-8b7ac8e8cd4a",
+  "parent_xyz_sha256": "f7078e89571f21ac9605d5f42845ddc77d41554a8353fdee8d227e3dffcea326",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   2,
+   1,
+   0
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "ffc3f71401556002e72cceeb5a20c374621c470f28423cece4b7a16b59944e97"
+}

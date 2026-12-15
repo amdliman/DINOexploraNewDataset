@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.990645202180251,
+  "atoms": 78152,
+  "axis_xy_residual": 1.0671715160646621e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0012846760159689746,
+  "lattice_rows_A": [
+   [
+    2.6870791997410985,
+    1.5063380309689434,
+    7.147925570418829
+   ],
+   [
+    -4.0520510565025205,
+    2.172468362915099,
+    6.280410201340499
+   ],
+   [
+    -1.3221073429796766,
+    -5.185144424852987,
+    6.289077766952497
+   ]
+  ],
+  "nn_periodic_min_A": 0.8730635261388968,
+  "repeat_A": 26.865339109130655,
+  "rotation": [
+   [
+    0.9870839733475809,
+    -0.0975684620749946,
+    -0.12706543498793244
+   ],
+   [
+    -0.0975684620749946,
+    0.2629618188425842,
+    -0.9598601341025266
+   ],
+   [
+    0.12706543498793244,
+    0.9598601341025266,
+    0.2500457921901651
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 1.4743924396441538e-17,
+  "seam_dropped": 0,
+  "uvw": [
+   2,
+   1,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "173f78789019e53b4a9b11cb3095193caf9e3f79f18b59f88096ae65a23ffa9c",
+  "orientation_uuid": "6ef731fe-bdc3-4921-a4d6-0197232d88f8",
+  "parent_uuid": "4e6cad0b-5093-45e9-a0c8-17ad75be318e",
+  "parent_xyz_sha256": "13451996254bd9b9ea7536e478a338d9e95f43e20dcfab2105c2661df11ec781",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   2,
+   1,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "550baf708e9ccea884e1506587fdb70f1863e8428665294f50b6a97307db6522"
+}

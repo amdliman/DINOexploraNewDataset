@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.0196923526465187,
+  "atoms": 97711,
+  "axis_xy_residual": 8.963463262016075e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 1.2792827829011255e-05,
+  "lattice_rows_A": [
+   [
+    4.436931618434114e-16,
+    -4.436931618434114e-16,
+    7.000384434777279
+   ],
+   [
+    3.14022825122909,
+    -3.14022825122909,
+    -5.411406036792784
+   ],
+   [
+    3.090553874385455,
+    6.230782125614545,
+    -0.7944891989922476
+   ]
+  ],
+  "nn_periodic_min_A": 0.8438979119733914,
+  "repeat_A": 7.0003844347772795,
+  "rotation": [
+   [
+    0.6684430349484821,
+    0.3315569650515179,
+    0.665773150521023
+   ],
+   [
+    0.3315569650515179,
+    0.6684430349484821,
+    -0.665773150521023
+   ],
+   [
+    -0.665773150521023,
+    0.665773150521023,
+    0.33688606989696424
+   ]
+  ],
+  "rotation_det": 0.9999999999999998,
+  "rotation_orthogonality": 1.1102230246251565e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   0,
+   0
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "22162c58f189e3a48f94975bc259370681e9c5a823b56ef675580d5e1e2ca71b",
+  "orientation_uuid": "56d4070b-aecb-4425-b6f5-048e78d0dfeb",
+  "parent_uuid": "054903ca-f968-4b39-b520-db2c2bf3c3a1",
+  "parent_xyz_sha256": "5c793c21f50e4957207a6d113ad9729b7d3b9c2d1b1d2c944025913302061460",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   0,
+   0
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "c282ed66b3ee9f802d19e3d4271a8a9964310ee308d2ff73c41f67bac6941105"
+}

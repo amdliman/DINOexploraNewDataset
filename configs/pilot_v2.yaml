@@ -1,0 +1,441 @@
+# V2: does self-supervised fine-tuning of DINOv3 improve Bragg-center localization on unseen materials?
+# Prompt: prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_V2_SSL_Localization_Staged_Agent_Prompt.md
+# Entry point: python -m dinoexplora_pilot.v2 ACTION --config configs/pilot_v2.yaml (each stage adds its action).
+#
+# V1 is read-only evidence: configs/pilot.yaml, reports/stage_*/, reports/stage_*.json, the V1 notebooks, the V1
+# dataset root ($PILOT) and outputs/runs/pilot-v1/. Every V2 write goes to v2.roots below; the package refuses any
+# other target (dinoexplora_pilot.v2.common.V2Roots.guard).
+
+# The same roots, environment and backbone as V1 (load_config needs them; Stage 0 checks they equal V1's).
+paths:
+  stem: /pscratch/sd/i/iman/5_4DSTEM
+  project: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+  prev: /pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora
+  sim: /pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM
+  data: /pscratch/sd/i/iman/1_datasets/simulated_Bragg
+  source: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated
+  xyz: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1
+  archive: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1
+  evidence: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness/robustness_v1/poisson_noise/analysis
+  pilot: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1  # V1 dataset (read-only)
+
+environment:
+  prefix: /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset
+  python_version: "3.12.12"
+  kernel_name: dinoexplora-newdataset
+  kernel_display_name: DINOexploraNewDataset
+  uv_cache_dir: /pscratch/sd/i/iman/.cache/uv
+
+backbone:
+  hub_entry: dinov3_vits16
+  weights: /pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  weights_sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+  dinov3_path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/third_party/dinov3
+  dinov3_repo: https://github.com/facebookresearch/dinov3.git
+  dinov3_commit: 6876159a11b4df116f30f667f8c9888617df0751
+
+# ---------------------------------------------------------------------------------------------------------------------
+# V2 write roots. Stage N writes reports/v2/stage_NN/ (checks.csv, stage.json and its tables); runs go to
+# outputs/runs/v2/<run_id>/; new simulations, derived labels, the family registry and split manifests go to the V2
+# dataset root. None of these may lie inside a V1 root (v1.read_only), nor contain one.
+v2:
+  roots:
+    reports: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2
+    runs: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2
+    data: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2
+
+# ---------------------------------------------------------------------------------------------------------------------
+# V1 evidence (read-only), pinned by path and digest.
+v1:
+  config: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot.yaml
+  config_sha256: 7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5
+  read_only:
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot.yaml
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_04
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_08
+    - /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1
+  run: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1
+  stage_reports: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports   # reports/stage_NN.json of V1
+  # Full recorded fingerprints (canonical-JSON SHA-256 of the record's content, V1 execution.fingerprint).
+  pins:
+    plan_sha256: dd3692ef6e37ce1fd0047f8afeec8e9e932b858a71b61bc106dc0b4fb5e9d3e2
+    protocol_sha256: 8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8
+    lock_sha256: a7e0160317dcd878bc8f2c88eb8fbe1f7e783df46689eeac9dbada346c153b61
+  # The frozen, agent-verified copies (each holds SHA256SUMS). Stage 0 re-verifies every one.
+  verified:
+    stage_00: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00/verified_job62375685
+    stage_01: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/verified_login31_20261201T211657Z
+    stage_02: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02/verified_job62507425
+    stage_03_audit: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/verified_login16_20261203T164059Z
+    stage_03_pilot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/verified_job62515410
+    stage_04: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_04/verified_login16_20261203T211842Z
+    stage_05: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/verified_job62560639
+    stage_06: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184
+    stage_06_probe_budget: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget/verified_job62573618
+    stage_07: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07/verified_job62631789
+    stage_08: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_08/verified_login36_20261206T005103Z
+  # The earlier Stage 7 job snapshots (read-only, SHA256SUMS): plan/protocol/baseline, cycle 1, restart/cycle 2.
+  jobs:
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07/job_62608512
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07/job_62613191
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07/job_62616733
+  # 17_DINOexplora's frame manifest: provenance of its formula-grouped split of all 1,000 legacy specimens.
+  prior_manifest: /pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/outputs/manifest/v1/frames.parquet
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 0: audit (CPU; python -m dinoexplora_pilot.v2 audit). Reconstructs V1 from identified files, the patch-offset
+# audit, a metadata-only family registry with frozen V2 roles, the precision/cost plan and the registered endpoints.
+audit:
+  patch: 16                     # ViT-S/16 patch: within-patch offset ID = 16 * (row mod 16) + (col mod 16)
+  top_offsets: 16               # frozen from Stage 6 pretrained training predictions (primary = score >= 0.5)
+  precision_at: 100             # P@100: ranked-matcher TP among the first 100 candidates of each frame / those candidates
+  threshold_sweep: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]   # primary (maximum-cardinality) matcher
+  tolerance: 1.0e-12            # recomputation from the same saved numbers (float64 sums in a different order)
+  # Values quoted in the V2 prompt, checked to half a unit of their last quoted digit.
+  anchors:
+    first_offsets: [176, 80, 91, 181]
+    top16_share_validation_pretrained: 0.543
+    top16_share_validation_physical: [0.459, 0.460]       # range over the two epoch-5 physical winners
+    top16_share_validation_references: 0.109
+    p_at_100_validation_pretrained: 0.215
+    p_at_100_validation_physical: [0.209, 0.210]
+    test_f1: {pretrained: 0.15878, physical_fixed_seed0: 0.16057, physical_fixed_seed1: 0.16054,
+              poisson_only_seed0: 0.16077, poisson_only_seed1: 0.16067}
+    contrast_physical_minus_pretrained: [0.00177, -0.00035, 0.00361]   # seed mean, 95% low, high
+    contrast_physical_minus_poisson: [-0.00017, -0.00037, 0.00001]
+    budget: {train_ap_e005: 0.0994, train_ap_e100: 0.1394, validation_ap_e005: 0.0654, validation_ap_e100: 0.0489,
+             validation_f1_e005: 0.1621, validation_f1_e100: 0.1547}
+    mean_map_f1_test: [0.1659, 0.1668]
+    patch_retrieval_pretrained: 0.766
+    patch_retrieval_physical_epoch005: 0.741
+    qa_change_median_physical_epoch005: 0.38
+
+# Metadata-only family registry and frozen V2 roles (written under v2.roots.data/registry and /splits).
+cohort:
+  version: v2-cohort-v1
+  seed: 0                       # keyed rank SHA-256(["v2-cohort-v1", seed, purpose, key]) for strata and selection
+  catalogs:
+    specimens: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl
+    orientations: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/1625776961_master_rotation_dataframe.pkl
+    xyz_manifest: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv
+  # A family is the transitive closure of catalog entities (specimens and orientations) sharing any value of these.
+  # parent_uuid joins every orientation to its unrotated parent specimen(s); aliases are nominal sim IDs and legacy names.
+  family_keys: [pretty_formula, mat_id, xyz_sha256, composition, parent_uuid, alias]
+  systems: [cubic, hexagonal, monoclinic, orthorhombic, tetragonal, triclinic, trigonal]
+  # New families per crystal system: 21 + 42 = 63 training families, 14 fresh validation and 28 fresh test.
+  per_system: {fresh_test: 4, fresh_validation: 2, train_expansion: 6}
+  # Directories scanned for actual prior use (uuid-named entries down to this depth): simulated, labelled or archived.
+  usage_roots:
+    archive_rho_grid_v1: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim
+    robustness_v1: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness
+    sensitivity: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity
+    sensitivity_thermal: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity_thermal
+    sensitivity_thermal_sigma055: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity_thermal_sigma055
+    corrected_smoke: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/smoke
+    gate4_throughput: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1_gate4
+    unrotated_pilot: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_unrotated_v1/pilot
+    unrotated_pilot_v3: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_unrotated_v1/pilot_v3
+    v1_clean: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/sim
+    v1_smoke: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/sim
+  usage_depth: 4
+
+# Planning values for the precision and cost plan (Stage 0 item 5). Measured V1 numbers are read from the evidence;
+# the rest are declared assumptions to be replaced by later preflights.
+planning:
+  smallest_useful_gain_ap: 0.01          # absolute pooled AP at 2 px; planning value until Iman sets another
+  bootstrap: {draws: 2000, seed: 0}      # development-family resamples for the precision estimate
+  power: {alpha: 0.05, power: 0.8}       # minimum detectable effect = (z_0.975 + z_0.8) x SE
+  training_families: [21, 63]
+  horizons: [500, 2000]
+  ssl_seeds: [0, 1]
+  objectives: [global, global_patch]
+  views: [poisson_only, physical]
+  batch: 32
+  exposures_per_family: 75               # 3 alpha x 25 depths at one probe position
+  stacks_per_training_family: 15         # 3 alpha x 5 roles/optics of the physical quartet (V1 archive recipe)
+  fields_per_training_family: 4
+  stacks_per_holdout_family: 3           # one native field, 3 alpha, nominal optics
+  # SSL planning (approved by Iman, 2026-12-06, after Stage 4): seconds per update = ssl_step_s x patch_cost_factor
+  # for global_patch runs (x 1 for global), then + data_wait_s once per update for every run (dataplan.run_matrix).
+  # ssl_step_s and data_wait_s are new keys; the previous plan (Stage 3) used V1's step time 0.365 s (Stage 0) and
+  # no wait.
+  assumptions:
+    patch_cost_factor: 1.13              # Stage 4: 1.127 [1.116, 1.137] (job 62784980, wall clock); was 1.3 (assumed)
+    ssl_step_s: 0.39                     # Stage 4: the V2 control's steady step, 0.3899 s [0.3835, 0.3957]
+    data_wait_s: 0.049                   # Stage 4: loader hand-off per update at hit rate 1.0 (12 workers at 63 families)
+    job_overhead_hours: 0.5              # start-up, imports and Lustre per GPU job (V1 jobs: 3-26 min)
+    decoder_head_factor: 20              # spatial decoder fit vs the affine head per update (Stage 2 measures it)
+    layers_cached: 4                     # blocks 2, 5, 8, 11 (Stage 2)
+    stage8_a100_hours: 3.0               # the live assessment notebook's target allocation
+  # Stage 5 loader (Iman, 2026-12-06, from Stage 4 question 2): the 63-family runs use 12 workers with V1's 2.5e9 B
+  # cache per worker (about 27 GB of worker memory in a 32-CPU shared job); the 21-family runs keep V1's 8 workers.
+  # Recorded here only: Stage 5 implements it and checks the first 63-family run's logged wait and step time.
+  loader: {workers_63_families: 12, workers_21_families: 8, cache_bytes_per_worker: 2500000000}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 1: controls (CPU; python -m dinoexplora_pilot.v2 controls). Image, target and scorer in detector coordinates on
+# the V1 train/validation probe frames (Stage 3 frames.parquet, A7 cache read-only, Stage 6 decode/match settings).
+# V2-01A: coordinate, translation, mismatch and oracle fixtures; V2-01B: the vacuum-probe template, the saved V1 heads,
+# their mean-map priors and the wrong-frame content control on the same 525 validation frames.
+controls:
+  # Hybrid correlation (py4DSTEM, Appendix B): C = FFT(dataMeas) conj(FFT(ifftshift(probe / sum(probe)))), response =
+  # real IFFT(C / max(|C|, tiny)^0.15), i.e. power 0.85; heatmap = 0.5 + atan(response)/pi (a ranking transform).
+  template: {magnitude_exponent: 0.15}
+  precision_at: 100
+  # The verified Stage 0 copy: its snapshots.csv identifies every saved mean map by SHA-256.
+  stage0_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/verified_login36_20261206T032610Z
+  # Wrong-frame control: frame (family, alpha, depth) takes the prediction of frame (donor family, alpha, depth). The
+  # donor is the next family in the keyed order SHA-256([cohort.version, seed, purpose, family]) (a cyclic derangement
+  # per split), shared by every model.
+  wrong_frame: {seed: 0, purpose: stage01-wrong-frame}
+  # Paired whole-family bootstrap of template AP (perturbed - correct labels) for the mismatch fixtures.
+  bootstrap: {draws: 2000, seed: 0, purpose: stage01-mismatch}
+  isolation_factor: 2.0          # a reference is isolated if no other lies within 2 x the disk radius (r_DB - 1 px)
+  trace_dose_quantile: 0.5       # the trace's count realization: p50 of views.dose_range (log-uniform)
+  fixtures:
+    alpha_mrad: 2.0              # geometric mask of the synthetic fixtures (r_DB 6.08 px)
+    disk_radius_px: 6.0
+    # Asymmetric lobe of every synthetic disk (row and col offset, radius, weight): heavy enough that convolving
+    # instead of correlating moves the peak ~11 px.
+    lobe: [5.0, 3.0, 4.0, 3.0]
+    # Known centers (integer and subpixel) and amplitudes of the synthetic Bragg disks (direct beam at 128, 128).
+    centers: [[60, 70], [60, 150.25], [190.25, 80.75], [200, 200], [100, 40], [40.5, 210.5], [170.75, 150]]
+    amplitudes: [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3]
+    translations_px: [1, 5, 8, 16]     # along rows and along columns
+    reference_shifts_px: [1, 3, 5, 8, 16]
+    subpixel_tolerance_px: 0.75        # template peak to a subpixel center (nearest pixel: <= sqrt(0.5))
+  anchors:                       # V2 prompt, validation (525 frames); |reproduced - quoted| <= tolerance
+    tolerance: 0.001
+    template_ap: 0.07534
+    template_p_at_100: 0.423
+    template_ap_by_alpha: {1: 0.172, 2: 0.078, 4: 0.025}
+    pretrained_ap: 0.06541
+    pretrained_p_at_100: 0.215
+    physical_p_at_100: [0.209, 0.210]          # the two epoch-5 physical heads
+    pretrained_mean_map: {f1: 0.1625, ap: 0.0636}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 2: probe (GPU fits, CPU scoring; python -m dinoexplora_pilot.v2 probe --phase design|snapshots). Two jobs:
+#   design    : the pretrained encoder only. Every readout below, fitted from its canonical start at each budget in
+#               `epochs`, scored on the 525 validation frames beside its mean-map prior and the Stage 1 wrong-frame
+#               control; shift and multi-peak fixtures; the selection rule; writes readout_protocol.json.
+#   snapshots : the frozen readout of a verified design job (--protocol .../job_<id>/readout_protocol.json), refitted
+#               from its canonical start on the pretrained encoder and the 8 V1 EMA snapshots; paired contrasts, MDE.
+# Feature caches go to v2.roots.runs/<run_id>/features/ (keyed by layers, normalization, weights, precision, batch,
+# frame order); reports to reports/v2/stage_02/.
+probe:
+  run_id: stage02-probe-v1
+  stage0_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/verified_login36_20261206T032610Z
+  stage1_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/verified_login36_20261206T145459Z
+  gpu_name: NVIDIA A100-SXM4-40GB   # V1 Stage 6 protocol GPU (sbatch gpu&hbm40g); the snapshot job must match the design
+  layers: [2, 5, 8, 11]             # zero-based blocks; normalized patch tokens (final LayerNorm), CLS/storage removed
+  epochs: [5, 20]                   # predeclared fit grid (125 and 500 updates at batch 64); one fit, read at each budget
+  # Comparison order (prompt item 2). `selectable: false` marks the image-only diagnostic (not a DINO readout).
+  readouts:
+    - {name: affine_b02, head: affine, layers: [2]}
+    - {name: affine_b05, head: affine, layers: [5]}
+    - {name: affine_b08, head: affine, layers: [8]}
+    - {name: affine_b11, head: affine, layers: [11]}              # the V1 last-block detector (control)
+    - {name: decoder_b11, head: decoder, layers: [11]}            # same block, spatial decoder
+    - {name: decoder_b02-05-08-11, head: decoder, layers: [2, 5, 8, 11]}   # early, middle and late tokens together
+    - {name: image_fcn, head: image_fcn, layers: [], selectable: false}
+  # Spatial decoder: per-layer 1x1 projection to `width`, 1x1 fusion of the concatenation (several layers), `token_convs`
+  # 3x3 conv + GELU on the 16x16 token grid, then four (nearest 2x upsample, 3x3 conv, GELU) stages to 256x256, and a
+  # 1x1 conv to one logit per detector pixel.
+  decoder: {width: 128, token_convs: 2, upsample_widths: [64, 32, 16, 8]}
+  # Image-only fully convolutional diagnostic on the encoder's own input (3 x 256 x 256): 3x3 dilated convs + GELU at
+  # full resolution (receptive field 67 px), then a 1x1 conv to one logit.
+  image_fcn: {width: 32, dilations: [1, 1, 2, 4, 8, 16, 1]}
+  # Development target (prompt item 5): pooled AP >= 0.01 above both the mean-map and wrong-frame controls, and a
+  # positive AP margin over both in a majority (>= 4) of the 7 development families. Selection among passing DINO
+  # readouts: higher pretrained validation AP, then P@100, then fewer parameters, then fewer updates.
+  content_target: {ap_margin: 0.01}
+  # Whole-family resamples shared by every readout and encoder (margin intervals, then the paired SSL contrasts).
+  bootstrap: {draws: 2000, seed: 0, purpose: stage02-margins}
+  # V1 control: affine_b11 must reproduce the verified Stage 6 head (5 epochs) and the probe-budget 20-epoch head.
+  v1_control:
+    stage06_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184
+    probe_budget_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget/verified_job62573618
+    head_sha256: {5: efce2bb689696e24942af2b296e89d83684834b1bcd3aa5e5ff6a9b780f2c3a9,
+                  20: 5aca0f5b3f6bb5ab384ff763ff6e023118722479b119a845b81dc4949e15bb25}
+    validation_ap: {5: 0.06540512426531526, 20: 0.05444324359894352}   # probe-budget budget_metrics.csv (exact)
+    tolerance: 0.001
+  shift: {max_px: 16}               # input translations 0..16 px along rows and columns, the 9 validation panel frames
+  diagnostics: {overfit_updates: 300}   # the selected readout on the 9 training panel frames; permuted labels: full fit
+  # Optional smoke subset (scratch configs only): keep frames at these nominal angles and depths.
+  subset: null
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3, revised cohort (Iman's decision 1 of 2026-12-06). v2-cohort-v1's seed, family keys, ranks, representatives,
+# per-system targets and V1 roles are kept; a family with any member in 17_DINOexplora's training split
+# (v1.prior_manifest) is ineligible for a fresh holdout (fresh validation and fresh test), and may still join the
+# training expansion. cohort.version stays v2-cohort-v1: it keys the Stage 1/2 wrong-frame derangement and names the
+# Stage 0 freeze. The revised registry and roles are written once under v2.roots.data/registry and /splits.
+cohort_v2:
+  version: v2-cohort-v2
+  base_version: v2-cohort-v1
+  # The Stage 0 freeze (read-only) and its digests from reports/v2/stage_00/verified_login36_20261206T032610Z.
+  base_files:
+    families: {path: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/families_v2-cohort-v1.csv,
+               sha256: 0fcfeed3640b38e553790adb44050179436774ae0bcd40a9fcceffb8b8f0c6eb}
+    entities: {path: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/entities_v2-cohort-v1.csv,
+               sha256: 6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4}
+    roles: {path: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/splits/v2-cohort-v1_roles.csv,
+            sha256: efebe87a43d46e47dc1e397975ce9abc0505f739d2e1912f3c9393058f0e432d}
+  members_sha256: 26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a
+  exclude_from_fresh_17_split: train
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3: plan_data (CPU), generate (GPU), prepare_probes (smoke checks; GPU job for the encoder-space distances).
+#   plan_data      : revised cohort, coverage, orientation plan, generation costs and run matrix (V1/Stage 2 rates).
+#   generate       : the training-only smoke (oriented structures, physical quartets) and its versioned manifest.
+#   prepare_probes : A7 labels of the smoke, provisional training target fingerprints, the Stage 3 item 3 checks, and
+#                    the costs again with smoke-measured rates.
+data_plan:
+  stage0_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_00/verified_login36_20261206T032610Z
+  stage2_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370
+  readout: {name: v2r1-affine_b02-e020, layers: [2], fit_updates: 500,
+            readout_sha256: d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745}
+  # Genuine beam orientations: catalogued zone axes [u v w] of a verified parent, rebuilt from its unit cell
+  # (src/dinoexplora_pilot/v2/orient.py). The experiment: one versus 1 + extra orientations per family, at the same
+  # families and SSL update count.
+  orientation:
+    legacy_root: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated   # shards
+    rotated_root: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/rotated_data/ml-ai-4dstem-main-rotated     # sim IDs
+    families: v1_train          # the experiment's fixed families: the 21 V1 SSL families (their unrotated data exist)
+    extra_orientations: 2       # zone axes per family besides the unrotated parent
+    distinct_deg: 5.0           # orientations closer than this under the lattice metric symmetry are the same
+    density_tol: 0.05           # oriented crop atom count vs the parent crop
+    seed: 0
+    updates: 500
+  # Reserved (Stage 6, after the lock): one native field (field 0, baseline) x 3 alpha per fresh-test family, sealed.
+  fresh_test: {field: 0, condition: baseline}
+  # Fresh validation, materialized with the bulk generation: the same recipe, labelled at generation.
+  fresh_validation: {field: 0, condition: baseline}
+  smoke:
+    version: v2-smoke-v1
+    families: 4                 # training-expansion families of v2-cohort-v2, keyed; the first with enough distinct
+    extra_orientations: 2       # zone axes is the orientation family (its parent + 2 zone axes)
+    seed: 0
+    depths_A: [60, 260, 500]    # labelled and compared depths (one per V1 depth band); generation writes all 25
+    gpu_name: NVIDIA A100-SXM4-40GB
+    moments: {replicas: 200, dose_quantile: 0.5, roles: [baseline, alpha105_E]}
+    match_radius_px: 2.0        # peak survival: one-to-one A7 matching radius (V1 labels.audit)
+    encoder_batch: 64
+  # Bulk generation (one GPU job: slurm/v2_stage03_bulk.sbatch; generate and prepare_probes with --scope bulk). Under
+  # v2.roots.data/bulk/<version>/ with one versioned manifest (column `scope`): the training expansion (42 families,
+  # physical quartets), the orientation experiment's extra zone axes (v2-orient-v1, quartets) and the fresh
+  # validation (14 families, the fresh_validation recipe, labelled at generation). The fresh test stays reserved and
+  # unmaterialized (Stage 6, sealed). V2-03B is re-run on the bulk data with the smoke's check settings above; the
+  # effective-angle A7 check covers every depth of every training pool. Reports go to reports/v2/stage_03/bulk/ and
+  # labels to labels/bulk/<version>/ (own A7 cache): the smoke's reports and A7 cache are not touched.
+  bulk:
+    version: v2-bulk-v1
+    plan_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_login24_20261206T214222Z
+    smoke_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_job62769760
+    # Iman, 2026-12-06 (option 1): accept the 41 extra orientations v2-orient-v1 selected. mp-1027278 keeps its one
+    # qualifying zone axis; the experiment has 62 pools over the 21 families (20 x 3, mp-1027278 x 2).
+    accepted_shortfall: {mp-1027278: ["2,2,1"]}
+    label_workers: 30           # A7 processes in prepare_probes --scope bulk (the job has 32 CPUs)
+    seed: 0                     # keyed display panels
+    subset: null                # CPU development runs only (scratch config): the pool uuids to generate and check
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 4: the SSL objective on the 21 cached V1 training families (python -m dinoexplora_pilot.v2 verify_ssl, one GPU
+# job: slurm/v2_stage04_ssl.sbatch). Global control = V1's update bit for bit (λ = 0: no patch head, no masked
+# forward); treatment L_global + λ L_patch, an iBOT-style same-view masked-patch loss (src/dinoexplora_pilot/v2/patch.py).
+# The job runs fixtures, V1 parity, gradient checks, the preflight, a 2 x 250-update pilot per arm with a checkpoint
+# restart between cycles (order: control c1, treatment c1, control c2, treatment c2), spatial QA at 0/250/500 and the
+# loader benchmarks. V1's model, optim, views and budget sections (configs/pilot.yaml) are used unchanged.
+ssl_v2:
+  run_id: stage04-verify-ssl-v1          # outputs/runs/v2/<run_id>/job_<id>/<arm>/seed0
+  v1_run: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed0
+  v1_schedules: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05/verified_job62560639/ssl_schedules.parquet
+  stage3_verified: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_03/verified_job62769760
+  arm: physical_fixed                    # V1's sampler arm: physical views, fixed optics (both objectives use it)
+  seed: 0
+  gpu_name: NVIDIA A100-SXM4-40GB
+  patch:
+    weight: 1.0                          # λ
+    mask_ratio: 0.3                      # of the eligible patch centres of the masked global slot
+    student_temp: 0.1
+    sinkhorn_iterations: 3
+    mask_token: frozen                   # the pretrained token (all zeros in the released ViT-S/16), ExPLoRA-frozen
+    head: {n_prototypes: 4096, hidden_dim: 2048, bottleneck_dim: 256, nlayers: 3}
+  pilot:
+    workers: 8                           # V1's DataLoader workers, one stack cache each
+    cache_bytes: 2.5e9                   # V1's views.cache_bytes
+    order: [global, global_patch]        # within each cycle
+  preflight: {steps: [0, 49], warm_updates: 5}   # batch 0 (full) and 49 (tail of 7), then warm updates 1..5
+  timing:
+    exclude_first_updates: 50            # first epoch of each cycle: cold caches and the first update after a restart
+    exclude_last_updates: 1              # the checkpoint / QA boundary update of each cycle
+    bootstrap: {draws: 2000, seed: 0}    # paired resamples of the steady epochs
+  # Loader-only benchmarks after the pilot (no GPU work), 8 workers: (a) V1's cap; (b) one third of it, the 63-family
+  # hit-rate regime on 21 families (2.06 GB of stacks vs 0.83 GB, as 6.19 GB vs 2.5 GB); (c) below one stack (every
+  # access a miss, page-cache reads); (c, Lustre) the same with each file's pages dropped before its read.
+  benchmarks:
+    - {label: "a: 2.5e9 B", cache_bytes: 2.5e9, updates: 150, warm_from: 50, evict_pages: false}
+    - {label: "b: 0.83e9 B", cache_bytes: 0.83e9, updates: 150, warm_from: 50, evict_pages: false}
+    - {label: "c: below one stack", cache_bytes: 1, updates: 100, warm_from: 10, evict_pages: false}
+    - {label: "c: below one stack, pages dropped", cache_bytes: 1, updates: 60, warm_from: 10, evict_pages: true}
+  page_cache_files: 24                   # stacks timed for the read / re-read / dropped-pages check
+  qa:
+    precision: tf32                      # V1's feature precision for QA tokens
+    layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    shifts: [1, 3]                       # column shifts in whole patches
+    shuffle_seed: 0
+    batch: 64
+    flags: {rank_floor: 0.5, position_rise: 0.05, prototype_floor: 0.5}   # floors relative to each arm's step 0
+  smoke: null                            # CPU development runs only (scratch config): fewer updates and QA frames
+
+# Stage 5. The verified matrix supplies the SSL rows. The detector training set and development split are fixed.
+compare:
+  bulk_verified: reports/v2/stage_03/verified_job62815247
+  trainer_verified: reports/v2/stage_04/verified_job62784980
+  short_schedule:
+    job: "62821461"
+    snapshot: reports/v2/stage_05/job_62821461
+    inventory_sha256: 4caa9b385f7044bc6c6ce752536b5003b5e7ee10458c71bfb52185f07973ec42
+  expanded_short_schedule:
+    job: "62879096"
+    snapshot: reports/v2/stage_05/job_62879096
+    inventory_sha256: b461dba77df887e4105f282d969218945610c3f0288dff3c374c9c8e294d47ac
+  original_long_schedule:
+    job: "62840463"
+    snapshot: reports/v2/stage_05/job_62840463
+    inventory_sha256: fc45af461bb839240b2d00aa3d3c3fefb949ee2631eb7495589f3e6174c31bb2
+  recovery_every: 50
+  restart_check_after: 27
+
+# Detector-only development experiment agreed on 2026-12-09. The original head read block 2;
+# the largest SSL changes were in block 11. Keep the frozen Stage 5 readout as the replay anchor.
+head_study:
+  source_job: job_62840463
+  epochs: [5, 20, 50]
+  residual_width: 64
+  primary: {head: spatial_early_late, epoch: 50, views: physical}
+
+# Decision after the head study: compare physical augmentation with the matched noise-only
+# control on physically perturbed development images. Both arms keep the prior global+patch SSL.
+physical_transfer:
+  seeds: [0, 1]
+  updates: 500
+  milestones: [250, 500]
+  head_epochs: 50
+  block: 2
+  local_weight: 1.0
+  local_temperature: 0.1
+  eval_dose_quantile: 0.10  # fixed low dose, same incident electron dose for every counted evaluation condition
+  eval_count_seed: 20261209
+  head_reference_job: job_62923659
+  practical_ap: 0.010

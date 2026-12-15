@@ -1,0 +1,7 @@
+{
+  "condition_id": "astig_D",
+  "description": "Optics of astig (C12 = 6000 / 1500 / 400 A at alpha = 1 / 2 / 4 mrad) with its own frozen-phonon snapshot (salt D; same-snapshot baseline fpD). phi12 is drawn per specimen from salt D, so it differs from astig's salt-A angle. Thermal-views pilot, 18_GenerateData/thermal_views_plan/PLAN.md.",
+  "fp_seed_salt": "D",
+  "aberrations": {"1": {"C12": 6000.0}, "2": {"C12": 1500.0}, "4": {"C12": 400.0}},
+  "random_azimuths": ["phi12"]
+}

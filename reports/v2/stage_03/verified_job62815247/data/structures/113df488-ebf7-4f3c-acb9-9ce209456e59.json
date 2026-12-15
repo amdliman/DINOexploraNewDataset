@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.001986381369332,
+  "atoms": 126107,
+  "axis_xy_residual": 1.1093120025886629e-16,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0012732951269273929,
+  "lattice_rows_A": [
+   [
+    3.2420652377388572,
+    -0.8687087622611428,
+    2.373356475477715
+   ],
+   [
+    -0.8687087622611428,
+    3.2420652377388572,
+    2.373356475477715
+   ],
+   [
+    -2.373356475477715,
+    -2.373356475477715,
+    2.3733564754777148
+   ]
+  ],
+  "nn_periodic_min_A": 1.0220410845812775,
+  "repeat_A": 7.120069426433144,
+  "rotation": [
+   [
+    0.7886751345948129,
+    -0.21132486540518713,
+    -0.5773502691896258
+   ],
+   [
+    -0.21132486540518713,
+    0.7886751345948129,
+    -0.5773502691896258
+   ],
+   [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896257
+   ]
+  ],
+  "rotation_det": 1.0,
+  "rotation_orthogonality": 2.220446049250313e-16,
+  "seam_dropped": 70,
+  "uvw": [
+   2,
+   2,
+   2
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "e49d21aad3057fb0227c23f94217fd8c0936d8087f3ecdfcd85569530d129c0a",
+  "orientation_uuid": "113df488-ebf7-4f3c-acb9-9ce209456e59",
+  "parent_uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+  "parent_xyz_sha256": "0a1008de842c15f9a04f883ae2fe66885678bffb39fb53f6dda23e6c19e6dca9",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   2,
+   2,
+   2
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "63266a22913288e9372bc7cc9ac141d881e36fc6480658e132fbe5f02a274b6c"
+}

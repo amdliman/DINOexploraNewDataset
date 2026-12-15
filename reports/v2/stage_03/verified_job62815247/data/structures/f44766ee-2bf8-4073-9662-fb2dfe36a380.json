@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 1.013740549621985,
+  "atoms": 50685,
+  "axis_xy_residual": 6.408308905352399e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0016441419223306997,
+  "lattice_rows_A": [
+   [
+    3.0256905020660496,
+    2.3995752995152273,
+    4.3308135296741535
+   ],
+   [
+    -4.339626882366794,
+    3.6972461417940026,
+    1.0801481148313967
+   ],
+   [
+    -3.0256905020660496,
+    -2.3995752995152273,
+    5.8976577125439125
+   ]
+  ],
+  "nn_periodic_min_A": 0.5219158899344577,
+  "repeat_A": 10.228471242218067,
+  "rotation": [
+   [
+    0.9032021624453863,
+    -0.15913219345655785,
+    -0.39862613908232686
+   ],
+   [
+    -0.15913219345655785,
+    0.7383923480727759,
+    -0.655327158992573
+   ],
+   [
+    0.39862613908232686,
+    0.655327158992573,
+    0.6415945105181622
+   ]
+  ],
+  "rotation_det": 0.9999999999999999,
+  "rotation_orthogonality": 2.220446049250313e-16,
+  "seam_dropped": 292,
+  "uvw": [
+   1,
+   0,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "d2f0ab659603008e309ef3d25da17468e1a9a9fe8379885204f97d5311a0ce60",
+  "orientation_uuid": "f44766ee-2bf8-4073-9662-fb2dfe36a380",
+  "parent_uuid": "15e31b5f-7bbb-4c94-a36a-88ae5aa2a693",
+  "parent_xyz_sha256": "94d996dcc6248c4e51372ff627e445d678eab9ef48adad2f6bf182f0304782d0",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   0,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "4988d982d172ef25ce5020f6fcc142b0402b675f68b3b2bdac0f49caa8b6e4c5"
+}

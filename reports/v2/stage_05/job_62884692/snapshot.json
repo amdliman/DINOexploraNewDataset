@@ -1,0 +1,14 @@
+{
+  "job": "62884692",
+  "worker_exit": 0,
+  "changed_sources": [],
+  "launcher": {
+    "file": "launcher.sbatch",
+    "executed_path": "/var/spool/slurmd/job62884692/slurm_script",
+    "sha256": "e2195cca84000b46499dc50f3e8e0a099d337b3481d595df497b1779e028db01"
+  },
+  "utc": "2026-12-08T19:59:30+00:00",
+  "verification": "PASS",
+  "run_id": "stage05-job-62884692",
+  "plan_sha256": "06fe03f00410dbb353897cbcb5947da0ded0c039f132d9ce3ca9ce3b5c285f10"
+}

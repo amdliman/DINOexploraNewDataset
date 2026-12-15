@@ -1,0 +1,991 @@
+{
+  "written_utc": "2026-12-06T03:26:10+00:00",
+  "cohort": {
+    "version": "v2-cohort-v1",
+    "seed": 0,
+    "family_keys": [
+      "pretty_formula",
+      "mat_id",
+      "xyz_sha256",
+      "composition",
+      "parent_uuid",
+      "alias"
+    ],
+    "rule": "union of catalog entities (1,000 unrotated specimens and their catalogued zone/free orientations) sharing any key; every depth, field, optics, position and replica inherits its specimen's family; family ID = V1 rule over the sorted specimen members",
+    "inputs": {
+      "specimens": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/master_simulation.pkl",
+        "sha256": "6bc0238abb0cc67f60ffc159cec67a37243754b61e1462edba76c35daed9d691"
+      },
+      "orientations": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/unrotated_data/ml-ai-4dstem-main-unrotated/1625776961_master_rotation_dataframe.pkl",
+        "sha256": "66c0204b84857cc673c36348740d448be6f5ee8f2636b66a14ea28af5da9f228"
+      },
+      "xyz_manifest": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/structures_corrected_v1/manifest.csv",
+        "sha256": "23934c416c5f013e809de8ed4271e023c2e70e8416d1cad120201db64c21f924"
+      },
+      "v1_specimens": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/verified_login31_20261201T211657Z/specimens.csv",
+        "sha256": "a0f2040f0fdc4c2735bf4b6161e6b856e746f15a21defe3479278ccdcea6134d"
+      },
+      "prior_17_manifest": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/outputs/manifest/v1/frames.parquet",
+        "sha256": "1022135c722dcd1f5bf2a20b46f1d05aa628ad4b3361f7bf4d85131cb42aa910"
+      }
+    },
+    "entities": {
+      "orientation": 10425,
+      "specimen": 1000
+    },
+    "families": 950,
+    "group_counts": {
+      "reserve_fresh": 778,
+      "train_expansion": 42,
+      "reserve_used": 37,
+      "fresh_test": 28,
+      "v1_train": 21,
+      "v1_test_retired": 14,
+      "fresh_validation": 14,
+      "ineligible": 9,
+      "v1_validation": 7
+    },
+    "per_system_target": {
+      "fresh_test": 4,
+      "fresh_validation": 2,
+      "train_expansion": 6
+    },
+    "strata": [
+      {
+        "system": "cubic",
+        "families": 173,
+        "fresh_eligible": 160,
+        "expansion_eligible": 167,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "hexagonal",
+        "families": 95,
+        "fresh_eligible": 85,
+        "expansion_eligible": 89,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "monoclinic",
+        "families": 148,
+        "fresh_eligible": 136,
+        "expansion_eligible": 142,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "orthorhombic",
+        "families": 208,
+        "fresh_eligible": 192,
+        "expansion_eligible": 202,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "tetragonal",
+        "families": 135,
+        "fresh_eligible": 124,
+        "expansion_eligible": 129,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "triclinic",
+        "families": 70,
+        "fresh_eligible": 63,
+        "expansion_eligible": 64,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      },
+      {
+        "system": "trigonal",
+        "families": 112,
+        "fresh_eligible": 102,
+        "expansion_eligible": 106,
+        "v1_train": 3,
+        "v1_validation": 1,
+        "v1_test_retired": 2,
+        "fresh_test": 4,
+        "fresh_validation": 2,
+        "train_expansion": 6,
+        "fresh_test_missing": 0,
+        "fresh_validation_missing": 0,
+        "train_expansion_missing": 0
+      }
+    ],
+    "design": {
+      "status": "full",
+      "training_families": [
+        21,
+        63
+      ],
+      "fresh_test": 28,
+      "fresh_validation": 14,
+      "train_expansion": 42
+    },
+    "digests": {
+      "roles_sha256": "efebe87a43d46e47dc1e397975ce9abc0505f739d2e1912f3c9393058f0e432d",
+      "members_sha256": "26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a",
+      "role_family_lists_sha256": {
+        "fresh_test": "3db08457af8ee66215b5e2377372f21f6c6bfc7a73c8d60923ac91afc0e3c413",
+        "fresh_validation": "735e2fceae9b8da23cf0dbd74bf688246f8ecf00a4830a65d7235086b5a878e7",
+        "ineligible": "6064ba949cd18d1dc9801f42d7699c2be4102244f1a0c8358c0978448f5f4cf6",
+        "reserve_fresh": "517189a2fc0d1b8171c5fdc64d04e64bd4ed4bd61a0b8b911d6bb18a231f1fa0",
+        "reserve_used": "5925eb2ffa79c44227453142629a220747bf78c6fda0af55ccf4988ccf3934f5",
+        "train_expansion": "786f38305618b25d9da53a4cd78f05693fa367c0d9d43c2e3a3537ff20174293",
+        "v1_test_retired": "98eb362cab3b9210a8f1cbc0f4d7e964b03580b793a1d8ef22c54121ccc70c43",
+        "v1_train": "cddf251604856d5ca38c4cffa5d2e2f91cdfd1f33169930095d62a301cfc2278",
+        "v1_validation": "a578ecaeb37d1b993a99ab695e90abed4494688854b757e2df764aff55fa2b37"
+      },
+      "encoding": "UTF-8 CSV, header, LF, no index, sorted by the first column"
+    },
+    "frozen_files": {
+      "families": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/families_v2-cohort-v1.csv",
+        "sha256": "0fcfeed3640b38e553790adb44050179436774ae0bcd40a9fcceffb8b8f0c6eb"
+      },
+      "entities": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/registry/entities_v2-cohort-v1.csv",
+        "sha256": "6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4"
+      },
+      "roles": {
+        "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/splits/v2-cohort-v1_roles.csv",
+        "sha256": "efebe87a43d46e47dc1e397975ce9abc0505f739d2e1912f3c9393058f0e432d"
+      }
+    },
+    "role_intersections": {
+      "rows": 70,
+      "shared": 0
+    },
+    "checks": [
+      {
+        "check": "V1 family ID of every specimen unchanged by the V2 keys",
+        "expected": 1000,
+        "observed": 1000,
+        "passed": true
+      },
+      {
+        "check": "V1 roles: train / validation / retired test families",
+        "expected": [
+          21,
+          7,
+          14
+        ],
+        "observed": [
+          21,
+          7,
+          14
+        ],
+        "passed": true
+      },
+      {
+        "check": "no family mixes V1 splits",
+        "expected": 0,
+        "observed": 0,
+        "passed": true
+      },
+      {
+        "check": "V1 clean manifest identity (pinned)",
+        "expected": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "observed": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+        "passed": true
+      },
+      {
+        "check": "V1 clean manifest family IDs = registry",
+        "expected": 42,
+        "observed": 42,
+        "passed": true
+      },
+      {
+        "check": "V1 frozen frames.csv family IDs = registry",
+        "expected": 42,
+        "observed": 42,
+        "passed": true
+      },
+      {
+        "check": "every orientation inherits a specimen family",
+        "expected": 10425,
+        "observed": 10425,
+        "passed": true
+      },
+      {
+        "check": "key values shared between role groups",
+        "expected": 0,
+        "observed": 0,
+        "passed": true
+      },
+      {
+        "check": "fresh holdouts with prior use, a V1 role or no eligible member",
+        "expected": 0,
+        "observed": 0,
+        "passed": true
+      },
+      {
+        "check": "role counts: fresh_test / fresh_validation / train_expansion",
+        "expected": [
+          28,
+          14,
+          42
+        ],
+        "observed": [
+          28,
+          14,
+          42
+        ],
+        "passed": true
+      },
+      {
+        "check": "training families (V1 train + expansion)",
+        "expected": 63,
+        "observed": 63,
+        "passed": true
+      }
+    ]
+  },
+  "usage_audit": {
+    "roots": {
+      "archive_rho_grid_v1": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim",
+      "robustness_v1": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal_robustness",
+      "sensitivity": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity",
+      "sensitivity_thermal": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity_thermal",
+      "sensitivity_thermal_sigma055": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/sensitivity_thermal_sigma055",
+      "corrected_smoke": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/smoke",
+      "gate4_throughput": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1_gate4",
+      "unrotated_pilot": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_unrotated_v1/pilot",
+      "unrotated_pilot_v3": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_unrotated_v1/pilot_v3",
+      "v1_clean": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/sim",
+      "v1_smoke": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/smoke/sim"
+    },
+    "depth": 4,
+    "families_by_root": [
+      {
+        "root": "archive_rho_grid_v1",
+        "families": 21
+      },
+      {
+        "root": "corrected_smoke",
+        "families": 21
+      },
+      {
+        "root": "dev_qa: archive cohort: sensitivity, rho grid and noise decision",
+        "families": 20
+      },
+      {
+        "root": "dev_qa: archive cohort: sensitivity, rho grid and noise decision; gate-4 throughput run (abtem_corrected_v1_gate4)",
+        "families": 1
+      },
+      {
+        "root": "dev_qa: gate-4 throughput run (abtem_corrected_v1_gate4)",
+        "families": 39
+      },
+      {
+        "root": "dev_qa: legacy A7 fixture P37236 (Mg(CoO2)2, 2 mrad, 240 A)",
+        "families": 1
+      },
+      {
+        "root": "dev_qa: legacy A7 fixture P46204 (VFeCoO4, 1 mrad, 100 A)",
+        "families": 1
+      },
+      {
+        "root": "gate4_throughput",
+        "families": 40
+      },
+      {
+        "root": "sensitivity",
+        "families": 21
+      },
+      {
+        "root": "sensitivity_thermal",
+        "families": 21
+      },
+      {
+        "root": "sensitivity_thermal_sigma055",
+        "families": 21
+      },
+      {
+        "root": "unrotated_pilot",
+        "families": 21
+      },
+      {
+        "root": "unrotated_pilot_v3",
+        "families": 21
+      },
+      {
+        "root": "v1_clean",
+        "families": 21
+      },
+      {
+        "root": "v1_smoke",
+        "families": 2
+      }
+    ],
+    "rule": "prior use = a uuid- or sim-ID-named folder or file in a generated data root, or a development/QA list entry; such families may join training (not a V1 test family) but never a fresh holdout",
+    "provenance_17_dinoexplora": {
+      "manifest": "/pscratch/sd/i/iman/5_4DSTEM/17_DINOexplora/outputs/manifest/v1/frames.parquet",
+      "fresh_holdout_families_by_17_split": {
+        "train": 31,
+        "test": 9,
+        "val": 2
+      },
+      "treatment": "recorded, not excluded: every catalog specimen appears in the 17_DINOexplora manifest and no 17_DINOexplora encoder or detector is carried into V2",
+      "fresh_eligible_without_17_train_by_system": {
+        "cubic": 48,
+        "hexagonal": 25,
+        "monoclinic": 40,
+        "orthorhombic": 59,
+        "tetragonal": 32,
+        "triclinic": 19,
+        "trigonal": 31
+      }
+    }
+  },
+  "precision": {
+    "basis": {
+      "families": [
+        "fam-43f09fd63cf1",
+        "fam-479e20b0bec6",
+        "fam-8a45b5b507ab",
+        "fam-8eb34b00cc10",
+        "fam-a7319c781628",
+        "fam-bc28f2a50bf9",
+        "fam-f62099b03c96"
+      ],
+      "frames": 525,
+      "models": {
+        "pretrained": "pretrained step0",
+        "physical_fixed_seed0": "physical_fixed_seed0 epoch005",
+        "physical_fixed_seed1": "physical_fixed_seed1 epoch005",
+        "poisson_only_seed0": "poisson_only_seed0 epoch005",
+        "poisson_only_seed1": "poisson_only_seed1 epoch005"
+      },
+      "draws": 2000,
+      "stream": "dinoexplora-v2:stage00-precision:0",
+      "matched_update": 250,
+      "note": "V1 contrasts use the 5-epoch affine probe at the content-free floor; a detector that reads frame content may vary more between families. Stage 2 re-estimates this with its chosen readout."
+    },
+    "smallest_useful_gain_ap": 0.01,
+    "mde_multiplier": 2.801585218112968,
+    "contrasts": {
+      "physical - pretrained": {
+        "ap": {
+          "point_seed_mean": -0.001169658493447162,
+          "per_seed": [
+            -0.0011978051901732345,
+            -0.0011415117967210897
+          ],
+          "bootstrap_sd": 0.0014360008511916755,
+          "interval_95": [
+            -0.004549413240832759,
+            0.0008917169883987525
+          ],
+          "per_family": {
+            "fam-43f09fd63cf1": 0.0013356973698309647,
+            "fam-479e20b0bec6": -0.0006437423115104243,
+            "fam-8a45b5b507ab": 0.0004390950461990832,
+            "fam-8eb34b00cc10": -0.007459764694985299,
+            "fam-a7319c781628": -0.0007652315183042518,
+            "fam-bc28f2a50bf9": 0.0004897740895518227,
+            "fam-f62099b03c96": 0.0035562523554105233
+          },
+          "projection": {
+            "development_7": {
+              "families": 7,
+              "se": 0.0014360008511916755,
+              "half_width_95": 0.0028145099501045456,
+              "mde": 0.004023078757896238,
+              "resolves_smallest_gain": true
+            },
+            "fresh_validation": {
+              "families": 14,
+              "se": 0.0010154059396672882,
+              "half_width_95": 0.001990159071435936,
+              "mde": 0.002844746270955983,
+              "resolves_smallest_gain": true
+            },
+            "fresh_test": {
+              "families": 28,
+              "se": 0.0007180004255958378,
+              "half_width_95": 0.0014072549750522728,
+              "mde": 0.002011539378948119,
+              "resolves_smallest_gain": true
+            }
+          }
+        },
+        "f1": {
+          "point_seed_mean": 0.0021507570638814727,
+          "per_seed": [
+            0.002079426842210963,
+            0.0022220872855519824
+          ],
+          "bootstrap_sd": 0.0019742227858196657,
+          "interval_95": [
+            -0.0010226666293665365,
+            0.006349265986084995
+          ],
+          "per_family": {
+            "fam-43f09fd63cf1": -0.001133176967423391,
+            "fam-479e20b0bec6": 0.0010616439715779927,
+            "fam-8a45b5b507ab": 0.0007916383868499868,
+            "fam-8eb34b00cc10": 0.014592198795937414,
+            "fam-a7319c781628": -0.0005614747897673134,
+            "fam-bc28f2a50bf9": 0.0007238181614648287,
+            "fam-f62099b03c96": -0.0018545936476988961
+          },
+          "projection": {
+            "development_7": {
+              "families": 7,
+              "se": 0.0019742227858196657,
+              "half_width_95": 0.0038694055576648776,
+              "mde": 0.005530953374014179
+            },
+            "fresh_validation": {
+              "families": 14,
+              "se": 0.0013959863194260827,
+              "half_width_95": 0.00273608290898575,
+              "mde": 0.0039109746371920415
+            },
+            "fresh_test": {
+              "families": 28,
+              "se": 0.0009871113929098329,
+              "half_width_95": 0.0019347027788324388,
+              "mde": 0.0027654766870070895
+            }
+          }
+        }
+      },
+      "physical - poisson": {
+        "ap": {
+          "point_seed_mean": 7.229932264159883e-05,
+          "per_seed": [
+            4.110239716573205e-05,
+            0.0001034962481174656
+          ],
+          "bootstrap_sd": 0.00018042234310104935,
+          "interval_95": [
+            -0.00017425891847390462,
+            0.00050136271700639
+          ],
+          "per_family": {
+            "fam-43f09fd63cf1": -0.00015772586869964092,
+            "fam-479e20b0bec6": 2.6425939171705742e-05,
+            "fam-8a45b5b507ab": 0.00014074883084113157,
+            "fam-8eb34b00cc10": -6.227909249821584e-05,
+            "fam-a7319c781628": 0.00012800555450761045,
+            "fam-bc28f2a50bf9": -0.0002106401387731785,
+            "fam-f62099b03c96": 0.0011772838177468506
+          },
+          "projection": {
+            "development_7": {
+              "families": 7,
+              "se": 0.00018042234310104935,
+              "half_width_95": 0.0003536212944843854,
+              "mde": 0.0005054685694492061,
+              "resolves_smallest_gain": true
+            },
+            "fresh_validation": {
+              "families": 14,
+              "se": 0.00012757786228431792,
+              "half_width_95": 0.00025004801530187403,
+              "mde": 0.00035742025313419704,
+              "resolves_smallest_gain": true
+            },
+            "fresh_test": {
+              "families": 28,
+              "se": 9.021117155052467e-05,
+              "half_width_95": 0.0001768106472421927,
+              "mde": 0.00025273428472460306,
+              "resolves_smallest_gain": true
+            }
+          }
+        },
+        "f1": {
+          "point_seed_mean": 7.004026394127894e-05,
+          "per_seed": [
+            6.02995741954826e-05,
+            7.978095368707527e-05
+          ],
+          "bootstrap_sd": 8.913787335100493e-05,
+          "interval_95": [
+            -0.0001076158511350428,
+            0.0002226243933093653
+          ],
+          "per_family": {
+            "fam-43f09fd63cf1": -2.710400392225143e-05,
+            "fam-479e20b0bec6": 4.05406076463069e-05,
+            "fam-8a45b5b507ab": -0.00011820782443711791,
+            "fam-8eb34b00cc10": 0.00026471256988563896,
+            "fam-a7319c781628": 0.0001587145618668767,
+            "fam-bc28f2a50bf9": -0.0002901333593680888,
+            "fam-f62099b03c96": 0.00032937752331231585
+          },
+          "projection": {
+            "development_7": {
+              "families": 7,
+              "se": 8.913787335100493e-05,
+              "half_width_95": 0.00017470702142646232,
+              "mde": 0.00024972734835420127
+            },
+            "fresh_validation": {
+              "families": 14,
+              "se": 6.302999470704324e-05,
+              "half_width_95": 0.000123536519571555,
+              "mde": 0.00017658390146899094
+            },
+            "fresh_test": {
+              "families": 28,
+              "se": 4.4568936675502465e-05,
+              "half_width_95": 8.735351071323116e-05,
+              "mde": 0.00012486367417710063
+            }
+          }
+        }
+      }
+    }
+  },
+  "scale": [
+    {
+      "families": 21,
+      "exposures": 1575,
+      "batch": 32,
+      "updates_per_epoch": 50,
+      "tail": 7,
+      "updates": 500,
+      "epochs": 10.0,
+      "visits_per_exposure": 10.158730158730158
+    },
+    {
+      "families": 21,
+      "exposures": 1575,
+      "batch": 32,
+      "updates_per_epoch": 50,
+      "tail": 7,
+      "updates": 2000,
+      "epochs": 40.0,
+      "visits_per_exposure": 40.63492063492063
+    },
+    {
+      "families": 63,
+      "exposures": 4725,
+      "batch": 32,
+      "updates_per_epoch": 148,
+      "tail": 21,
+      "updates": 500,
+      "epochs": 3.3783783783783785,
+      "visits_per_exposure": 3.386243386243386
+    },
+    {
+      "families": 63,
+      "exposures": 4725,
+      "batch": 32,
+      "updates_per_epoch": 148,
+      "tail": 21,
+      "updates": 2000,
+      "epochs": 13.513513513513514,
+      "visits_per_exposure": 13.544973544973544
+    }
+  ],
+  "measured_rates": {
+    "generation": {
+      "potential_s": 2.3271010281362883,
+      "stack_s": 0.5487018279982583,
+      "stack_bytes": 19933336.0,
+      "potentials": 21,
+      "stacks": 63
+    },
+    "label_s": 0.18048401912662368,
+    "ssl_step_s": 0.36499699496198446,
+    "feature_s": 0.0013299178526115915,
+    "input_s": 0.0025,
+    "head_update_s": 0.006272290119781128,
+    "scoring_s": 0.013650800613797314,
+    "checkpoint_bytes": 554110989,
+    "snapshot_bytes": 88692463,
+    "export_bytes_per_frame": 68734.86666666667,
+    "sources": {
+      "generation": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03/verified_job62515410/pilot_stacks.csv",
+      "labels": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03.json: prepare_probes wall_s over 1950 new A7 records",
+      "ssl": "V1 arm logs ssl_cycle{1,2}.csv (median step seconds)",
+      "features, head, scoring": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06/verified_job62568184/budget_measurements.csv",
+      "checkpoint, snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/arms/physical_fixed/seed0",
+      "exports": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1/exports/run=pilot-v1/split=validation/arm=pretrained/seed=none/milestone=step0/regime=clean"
+    }
+  },
+  "stage_budgets": [
+    {
+      "stage": "0",
+      "item": "V1 audit, registry and plan",
+      "quantity": 0.25,
+      "unit": "CPU-h",
+      "basis": "one login-node process; no GPU",
+      "cached": "all V1 evidence"
+    },
+    {
+      "stage": "1",
+      "item": "template, oracle and content controls on V1 train/validation",
+      "quantity": 0.2818518680988604,
+      "unit": "CPU-h",
+      "basis": "2100 frames x 4 scored maps x 0.0137 s + fixtures",
+      "cached": "V1 clean stacks, vacuum probes, A7 cache, validation exports; no new simulation"
+    },
+    {
+      "stage": "2",
+      "item": "features (all layers) for pretrained + 8 V1 snapshots",
+      "quantity": 0.020107068726210854,
+      "unit": "GPU-h",
+      "basis": "9 x 2100 frames x (0.00133 + 0.0025) s",
+      "cached": "pretrained weights, 8 V1 EMA snapshots (hashes in snapshots.csv), V1 labels"
+    },
+    {
+      "stage": "2",
+      "item": "detector fits (layer/decoder grid on pretrained, then 9 encoders)",
+      "quantity": 0.36588359032056583,
+      "unit": "GPU-h",
+      "basis": "(12 design + 9) fits x <=500 updates x 0.00627 s x decoder factor 20",
+      "cached": ""
+    },
+    {
+      "stage": "2",
+      "item": "feature cache (4 layers, float32)",
+      "quantity": 29.7271296,
+      "unit": "GB",
+      "basis": "frames x 256 tokens x 384 channels x layers x 4 B",
+      "cached": ""
+    },
+    {
+      "stage": "2",
+      "item": "job overhead",
+      "quantity": 0.5,
+      "unit": "GPU-h",
+      "basis": "assumption",
+      "cached": ""
+    },
+    {
+      "stage": "3",
+      "item": "new fields (potentials): training quartets + holdout nominal",
+      "quantity": 210.0,
+      "unit": "fields",
+      "basis": "42 x 4 + 42 x 1",
+      "cached": ""
+    },
+    {
+      "stage": "3",
+      "item": "new propagation stacks",
+      "quantity": 756.0,
+      "unit": "stacks",
+      "basis": "42 x 15 + 42 x 3",
+      "cached": ""
+    },
+    {
+      "stage": "3",
+      "item": "generation GPU time",
+      "quantity": 0.25097494385425106,
+      "unit": "GPU-h",
+      "basis": "V1 generate_pilot means: 2.33 s/potential incl. targets, 0.55 s/stack incl. write (A100-SXM4); fresh-test stacks are generated sealed (no target read before the Stage 6 lock), as in V1",
+      "cached": "21 V1 training quartets (archive) and 7 V1 validation stacks reused"
+    },
+    {
+      "stage": "3",
+      "item": "new stack storage",
+      "quantity": 15.069602016,
+      "unit": "GB",
+      "basis": "19933336 B per stack",
+      "cached": ""
+    },
+    {
+      "stage": "3",
+      "item": "A7 labels: expansion (expanded-label comparison) + fresh validation",
+      "quantity": 0.21056468898106095,
+      "unit": "CPU-h",
+      "basis": "4200 frames x 0.180 s (V1 prepare_probes)",
+      "cached": "2,100 V1 train/validation labels"
+    },
+    {
+      "stage": "3",
+      "item": "job overhead",
+      "quantity": 1.0,
+      "unit": "GPU-h",
+      "basis": "assumption: smoke + main generation jobs",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "21 families / 500 updates: 8 runs (4 reusable from V1)",
+      "quantity": 0.38691990318445246,
+      "unit": "GPU-h",
+      "basis": "0.365 s/update global (V1 logs) x patch factor 1.3 on half the runs; 2 milestone evaluations per run",
+      "cached": "V1 global runs only if the complete training identity matches"
+    },
+    {
+      "stage": "5",
+      "item": "21 families / 2000 updates: 8 runs (0 reusable from V1)",
+      "quantity": 2.1121621212295145,
+      "unit": "GPU-h",
+      "basis": "0.365 s/update global (V1 logs) x patch factor 1.3 on half the runs; 4 milestone evaluations per run",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "63 families / 500 updates: 8 runs (0 reusable from V1)",
+      "quantity": 0.5896960114966661,
+      "unit": "GPU-h",
+      "basis": "0.365 s/update global (V1 logs) x patch factor 1.3 on half the runs; 2 milestone evaluations per run",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "63 families / 2000 updates: 8 runs (0 reusable from V1)",
+      "quantity": 2.1121621212295145,
+      "unit": "GPU-h",
+      "basis": "0.365 s/update global (V1 logs) x patch factor 1.3 on half the runs; 4 milestone evaluations per run",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "SSL checkpoints and snapshots",
+      "quantity": 24.02958414,
+      "unit": "GB",
+      "basis": "28 latest checkpoints + 96 EMA snapshots (V1 file sizes)",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "milestone scoring",
+      "quantity": 0.5733336257794872,
+      "unit": "CPU-h",
+      "basis": "96 evaluations x 1575 V1 + fresh validation frames x 0.0137 s",
+      "cached": ""
+    },
+    {
+      "stage": "5",
+      "item": "job overhead",
+      "quantity": 2.0,
+      "unit": "GPU-h",
+      "basis": "assumption: one job per cell",
+      "cached": ""
+    },
+    {
+      "stage": "6",
+      "item": "A7 labels for the sealed fresh-test frames, after the lock",
+      "quantity": 0.10528234449053048,
+      "unit": "CPU-h",
+      "basis": "2100 frames x 0.180 s (V1 prepare_probes)",
+      "cached": "fresh-test stacks generated in Stage 3"
+    },
+    {
+      "stage": "6",
+      "item": "features + scoring, clean and 1e6 low dose",
+      "quantity": 0.04021413745242171,
+      "unit": "GPU-h",
+      "basis": "9 models x 2 regimes x 2100 frames",
+      "cached": ""
+    },
+    {
+      "stage": "6",
+      "item": "CPU scoring and exports",
+      "quantity": 0.1433334064448718,
+      "unit": "CPU-h",
+      "basis": "0.0137 s/frame",
+      "cached": ""
+    },
+    {
+      "stage": "6",
+      "item": "evaluation exports",
+      "quantity": 2.59817796,
+      "unit": "GB",
+      "basis": "68735 B/frame (V1 Parquet)",
+      "cached": ""
+    },
+    {
+      "stage": "7",
+      "item": "review and >= 2,000-draw family bootstrap",
+      "quantity": 0.5,
+      "unit": "CPU-h",
+      "basis": "V1 Stage 8 ran in 114 s; weighted AP adds more",
+      "cached": ""
+    },
+    {
+      "stage": "8",
+      "item": "live assessment notebook (few-hour preset)",
+      "quantity": 3.0,
+      "unit": "GPU-h",
+      "basis": "prompt target",
+      "cached": "Stage 5 trainer, prepared data and detector protocol"
+    }
+  ],
+  "stage_totals": [
+    {
+      "stage": "0",
+      "CPU-h": 0.25,
+      "GB": 0.0,
+      "GPU-h": 0.0
+    },
+    {
+      "stage": "1",
+      "CPU-h": 0.2818518680988604,
+      "GB": 0.0,
+      "GPU-h": 0.0
+    },
+    {
+      "stage": "2",
+      "CPU-h": 0.0,
+      "GB": 29.7271296,
+      "GPU-h": 0.8859906590467768
+    },
+    {
+      "stage": "3",
+      "CPU-h": 0.21056468898106095,
+      "GB": 15.069602016,
+      "GPU-h": 1.250974943854251
+    },
+    {
+      "stage": "5",
+      "CPU-h": 0.5733336257794872,
+      "GB": 24.02958414,
+      "GPU-h": 7.200940157140147
+    },
+    {
+      "stage": "6",
+      "CPU-h": 0.24861575093540228,
+      "GB": 2.59817796,
+      "GPU-h": 0.04021413745242171
+    },
+    {
+      "stage": "7",
+      "CPU-h": 0.5,
+      "GB": 0.0,
+      "GPU-h": 0.0
+    },
+    {
+      "stage": "8",
+      "CPU-h": 0.0,
+      "GB": 0.0,
+      "GPU-h": 3.0
+    }
+  ],
+  "cached_data": [
+    {
+      "work": "Stage 1 controls (template, oracle, wrong-frame, mean map)",
+      "uses": "V1 clean train/validation stacks, vacuum probes, A7 label cache (2,906 frames), Stage 6 and pilot-v1 validation exports"
+    },
+    {
+      "work": "Stage 2 probe of existing encoders",
+      "uses": "pretrained weights, the 8 V1 EMA snapshots and 4 latest checkpoints (snapshots.csv), Stage 6 probe-budget heads (5/20/50/100 epochs) for the GPU AP re-score"
+    },
+    {
+      "work": "Stage 3 data plan",
+      "uses": "this registry and role split; 21 V1 training quartets (archive) and the 7 V1 validation stacks need no regeneration"
+    },
+    {
+      "work": "Stage 5 global-only cells at 21 families / 500 updates",
+      "uses": "V1 pilot-v1 runs, only if the complete training identity (data, views, schedule, code) matches"
+    },
+    {
+      "work": "Stage 7 review",
+      "uses": "V1 group counts and contrasts as the historical reference only"
+    }
+  ],
+  "endpoints": {
+    "primary_endpoint": "pooled non-interpolated ranked AP at 2 px over all eligible post-NMS candidates (V1 ranked-AP definition: per frame descending score, ties row then col, nearest unmatched A7 center within 2 px, equal scores accumulated as one level, recall denominator = all accepted references)",
+    "primary_contrasts": [
+      "physical_patch - pretrained (total adaptation effect)",
+      "physical_patch - poisson_patch (physical-view benefit beyond Poisson-only SSL)"
+    ],
+    "regime": "clean nominal, fresh final-test families (fresh_test role), frozen readout and selection lock",
+    "secondary": [
+      "F1@0.5 with V1 maximum-cardinality matching (V1 operating-point endpoint)",
+      "precision",
+      "recall",
+      "detected and reference counts",
+      "false positives per frame",
+      "median matched distance",
+      "P@100 (ranked-matcher TP among each frame's first 100 candidates / those candidates)",
+      "full PR curves",
+      "validation-calibrated F1: threshold grid 0.05-0.95 step 0.05 fixed on fresh validation, highest threshold on ties"
+    ],
+    "secondary_regimes": [
+      "low dose: one reproducible realization at 1e6 incident electrons/frame shared across models, same clean target",
+      "held-out optics at matched dose if priced before the lock"
+    ],
+    "controls": [
+      "mean training heatmap of each model",
+      "wrong-frame map (fixed derangement at matched angle and depth)",
+      "calibrated vacuum-probe template (ranking transform; operating point calibrated on validation)",
+      "256-offset counts"
+    ],
+    "uncertainty": "whole-family bootstrap, >= 2,000 draws, fixed seed, the same resamples for every model and seed; pooled F1 from counts and pooled AP from ranked events with family multiplicities; seed differences averaged inside each resample; 95% percentile intervals, simultaneous 97.5% (Bonferroni over the two primary contrasts) for an individual confirmatory claim",
+    "selection": "each arm/seed milestone by highest clean validation micro-AP, then higher F1@0.5, then earlier update; every candidate retained",
+    "smallest_useful_gain_ap": 0.01,
+    "smallest_useful_gain_status": "planning value from the prompt; Iman may set another before Stage 6"
+  },
+  "offsets": {
+    "top16": [
+      176,
+      80,
+      91,
+      181,
+      187,
+      85,
+      0,
+      11,
+      5,
+      240,
+      16,
+      86,
+      186,
+      136,
+      182,
+      90
+    ],
+    "patch": 16,
+    "rank": "descending Stage 6 pretrained training-prediction count, then ascending offset ID"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "protocol_sha256": "8221c9bfb60f9e1452bacc83f1e9fd0f278f8764ee9631a193032544b38d36a8",
+  "fixed_utc": "2026-12-04T02:25:04+00:00",
+  "protocol": {
+    "version": "pilot-probe-protocol-v1",
+    "backbone": {
+      "hub_entry": "dinov3_vits16",
+      "weights_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+      "dinov3_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+      "rope_augmentation": null
+    },
+    "features": "final-block patch tokens after the final LayerNorm, CLS and storage tokens removed (get_intermediate_layers)",
+    "extraction": {
+      "backend": "cuda",
+      "batch": 64,
+      "precision": "tf32",
+      "layout": "frames sorted by frame ID per split, consecutive batches",
+      "dtype": "float32",
+      "matmul_fp32_precision": "tf32",
+      "conv_fp32_precision": "tf32",
+      "autocast": false,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "torch": "2.14.1+cu130",
+      "device_name": "NVIDIA A100-SXM4-40GB"
+    },
+    "preprocessing": {
+      "transform": "log window once on the clean linear dataMeas, 3 channels, ImageNet normalization",
+      "offset": 7.55e-05,
+      "ceiling": 2.02,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "head": {
+      "layer": "Conv2d(384, 256, kernel_size=1, bias=True) + pixel_shuffle(16) + sigmoid",
+      "trainable_parameters": 98560,
+      "init": "torch.manual_seed(int.from_bytes(SHA-256('pilot-probe-head-init-v1:<probe_seed>')[:8], 'little') >> 1) inside torch.random.fork_rng; torch.nn.Conv2d(384, 256, 1) default initialization on the CPU",
+      "canonical_sha256": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "precision": "fp32 (IEEE)",
+      "matmul_fp32_precision": "ieee",
+      "conv_fp32_precision": "ieee",
+      "autocast": false,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "schedule": "constant"
+    },
+    "budget": {
+      "epochs": 5,
+      "effective_batch": 64,
+      "microbatch": 64,
+      "accumulation": 1,
+      "tail": "include",
+      "train_frames": 1575,
+      "updates_per_epoch": 25,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        39
+      ],
+      "updates_per_fit": 125
+    },
+    "order": {
+      "scheme": "permutation of the sorted training frame IDs by stream_rng('order', order_seed, 0, 'probe-fit', epoch); the same for every fresh fit",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "epoch_sha256": [
+        "908ea85a57625a9081fe0e9b56d6ae8d592c86033e63c1a4e0f3b58935a54b91",
+        "a72b746338f304dc5732c1eb602ad55e266671197db6acd85f29fa28a54d06ce",
+        "623ce582be9c4830b58302b3762d0947486731ac85a7f8a3f405801ea2228ba9",
+        "29adfe5934138ab04802a35edcc4e7717a5edcfb1d562b76e22b7c26bbbca46f",
+        "748a4ad284297240d19d79b4f3d04fb0177196223d3917b09f721a8a50fd480e"
+      ]
+    },
+    "loss": "masked BCEWithLogitsLoss(pos_weight) summed over eligible pixels (A7 edge/beam cut at the view's effective alpha, minus the rejected-site mask) / eligible pixels of the update's batch",
+    "target": {
+      "sigma_px": 1.0,
+      "support_sigma": 3.0
+    },
+    "training_weight": {
+      "version": "probe-target-weight-v1",
+      "frames": 1575,
+      "training_ids_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+      "training_labels_sha256": "0d539e009a9cf3f0afff0fe5269b4b8d84a63ddbc32740a3e6835789b7871b2b",
+      "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+      "eligible_pixels": 95650132,
+      "positive_mass": 3570973.6844459483,
+      "negative_mass": 92079158.31555405,
+      "pos_weight": 25.785448578526985
+    },
+    "scoring": {
+      "score_threshold": 0.5,
+      "nms_radius_px": 3.0,
+      "match_radius_px": 2.0,
+      "coordinates": "(row,col) detector pixel centers, subpixel A7 references",
+      "geometry": "A7 geometric beam and edge cuts at the view's effective alpha before local maxima and NMS",
+      "maxima": "3x3, inclusive threshold, first row then column of each 8-connected maximum plateau",
+      "nms": "descending score then row then column, suppress strictly inside Euclidean radius",
+      "matching": "inclusive Euclidean gate, maximum cardinality then minimum total distance",
+      "candidates": "every eligible post-NMS local maximum (threshold 0); primary = score >= score_threshold",
+      "ranked_ap": "all eligible post-NMS local maxima, any score; per frame in descending score (ties: row, then col), each matched to the nearest unmatched A7 center within the match radius (equal distances: A7 order); events pooled over frames, equal scores accumulated as one level; AP = sum_j (R_j - R_{j-1}) P_j over descending score levels from R_0 = 0, recall denominator = all accepted references; 0 with references and no predictions, undefined without references"
+    },
+    "intensity_bins": {
+      "edges_I_G": [
+        10.503172558119442,
+        27.65226573271272,
+        73.97453103981715
+      ],
+      "rule": "bin = number of edges <= I_G (quantiles of all accepted training centers)"
+    },
+    "inputs": {
+      "probe_frames_sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+      "target_weight_sha256": "2f5281d28b24ed2590643ec3cd8ad5b7dac03f1482dc1be44702fb0df6aaa0b6",
+      "panels_sha256": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+      "plan_sha256": "7102502c3da40dde35acf3b85755297f1904d64be5f718cce51ac8ba31de8b22",
+      "frames_sha256": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+      "clean_manifest_sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+      "split_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69"
+    }
+  }
+}

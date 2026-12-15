@@ -1,0 +1,82 @@
+{
+ "facts": {
+  "atom_ratio_to_parent": 0.9993558720100275,
+  "atoms": 57405,
+  "axis_xy_residual": 3.112659233161101e-17,
+  "column_fraction": 1.0,
+  "composition_l1": 0.0,
+  "lattice_rows_A": [
+   [
+    4.180851181552779,
+    3.4531269242292977,
+    0.5957426865194755
+   ],
+   [
+    -3.3344178677791003,
+    1.4922850968776606,
+    1.566005850334637
+   ],
+   [
+    -0.8464333137736784,
+    -4.945412021106959,
+    7.645372225122719
+   ]
+  ],
+  "nn_periodic_min_A": 0.7676224309717989,
+  "repeat_A": 9.80712076197683,
+  "rotation": [
+   [
+    0.9886721473313008,
+    0.008230995813374749,
+    -0.1498653922666434
+   ],
+   [
+    0.008230995813374749,
+    0.994019229057684,
+    0.10889454977861757
+   ],
+   [
+    0.1498653922666434,
+    -0.10889454977861757,
+    0.9826913763889848
+   ]
+  ],
+  "rotation_det": 1.0000000000000002,
+  "rotation_orthogonality": 2.220446049250313e-16,
+  "seam_dropped": 0,
+  "uvw": [
+   1,
+   1,
+   1
+  ]
+ },
+ "identity": {
+  "box_A": [
+   50.0,
+   50.0,
+   500.0
+  ],
+  "builder": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/18_GenerateData/4D-MAKE-abTEM/scripts/build_structures.py",
+   "ported": [
+    "tile",
+    "seam_drops",
+    "write_xyz (text format)"
+   ],
+   "sha256": "f1fa0124c5aadd3784400c50f33b54691c38627197c2a63759d6d9f44778ae99"
+  },
+  "cell_sha256": "7d7edde6a4618a96e51cc6e800a2cc41eb47482f2b603f3bba04797d41aa7d98",
+  "orientation_uuid": "896e0a7a-b168-4a9f-b5f2-041d63a0829d",
+  "parent_uuid": "2f78012c-d29c-4801-aa91-aad75ac2c3ca",
+  "parent_xyz_sha256": "15d2cb60255ada2fb5d41c44766da63e8019580861b868dcfd34bc3855fabf2e",
+  "rotation": "minimal proper rotation taking d = [u v w] M to +z (Rodrigues; identity if d is +z, diag(1, -1, -1) if -z); lattice rows M' = M R^T; origin o' = anchor - f_site M' (the anchor atom stays in place)",
+  "sigma_A": 0.078,
+  "uvw": [
+   1,
+   1,
+   1
+  ],
+  "version": "v2-orient-v1"
+ },
+ "xyz_sha256": "0f5e01e9fadd1759efc2a5f3eed69c2f20ae03220655000c9a1fdeee58508928"
+}

@@ -1,0 +1,152 @@
+{
+  "stage": 1,
+  "title": "Frozen material groups, eligible views and budget",
+  "written_utc": "2026-12-01T21:16:57+00:00",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "S1-01",
+      "status": "PASS",
+      "expected": "0 shared pretty_formula/mat_id/xyz_sha256/composition/family values between splits; groups 21/7/14 and frames 1575/525/1050 (or a reported smaller complete cohort); selected XYZ bytes, atom counts and sigma match the structure manifest; catalog-archive joins hold; one panel frame per populated alpha x depth-band stratum per split",
+      "observed": "shared values 0; groups 21/7/14; frames 1575/525/1050; missing strata none; XYZ ok 42/42; failed joins none; panels populated {'train': '9/9', 'validation': '9/9', 'test': '9/9'}; split d769d3c092a5a342, frames 8a4fc1541ae63eff, panels 3d387013bc250301, sealed test panels 7b055c4f7dee5a7d",
+      "inputs": {
+        "plan": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/plan.json"
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/split.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/specimens.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/frames.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/panels.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/strata.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/leakage.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/xyz_verification.csv"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "S1-02",
+      "status": "PASS",
+      "expected": "python -m dinoexplora_pilot plan on /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python; all 567 archive quartet/audit files present with recorded sizes; full cohort reconciles with the prompt: {\"frames\": {\"train\": 1575, \"validation\": 525, \"test\": 1050}, \"new_potentials\": 21, \"new_stacks\": 63, \"ssl_updates_per_epoch\": 50, \"ssl_milestone_updates\": [250, 500], \"head_updates_per_fit\": 125, \"head_fits\": 9, \"head_updates_total\": 1125, \"frame_evaluations\": 9975}; SSL tail is not a singleton; export sizes estimated",
+      "observed": "failed parts none; python /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python; archive files 567/567; {\"frames\": {\"train\": 1575, \"validation\": 525, \"test\": 1050}, \"new_potentials\": 21, \"new_stacks\": 63, \"ssl_updates_per_epoch\": 50, \"ssl_milestone_updates\": [250, 500], \"head_updates_per_fit\": 125, \"head_fits\": 9, \"head_updates_total\": 1125, \"frame_evaluations\": 9975}; SSL 4 runs, milestones e5/u250, e10/u500, tail 7; generation 1.455 GB new incl. smoke, 0.041 GPU-h (mean); exports GB {'ap_events': 0.081, 'candidates': 0.197, 'matches': 0.046, 'pr_curve': 0.139, 'references': 0.179}; peak storage 7.62 GB",
+      "inputs": {
+        "config": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot.yaml",
+        "budget": {
+          "arms": [
+            "pretrained",
+            "poisson_only",
+            "physical_fixed"
+          ],
+          "ssl_seeds": [
+            0,
+            1
+          ],
+          "probe_seed": 17,
+          "order_seed": 29,
+          "ssl": {
+            "cycles": 2,
+            "epochs_per_cycle": 5,
+            "effective_batch": 32,
+            "microbatch": 32,
+            "accumulation": 1,
+            "tail": "include"
+          },
+          "probe": {
+            "epochs": 5,
+            "effective_batch": 64,
+            "microbatch": 64,
+            "accumulation": 1,
+            "tail": "include",
+            "precision": "fp32",
+            "extraction_batch": 64,
+            "feature_precision": "tf32"
+          },
+          "smoke": {
+            "specimens": 2,
+            "alphas_mrad": [
+              2
+            ],
+            "potentials_per_specimen": 4,
+            "stacks_per_specimen_alpha": 5
+          },
+          "stress_regime": false,
+          "assumptions": {
+            "ssl_seconds_per_example": 0.00978,
+            "feature_seconds_per_frame": 0.002,
+            "head_seconds_per_update": 0.05,
+            "scoring_seconds_per_frame": 0.05,
+            "candidates_per_frame": 1000,
+            "references_per_frame": 443,
+            "bytes_per_row": {
+              "candidates": 17,
+              "references": 35,
+              "matches": 9,
+              "ap_events": 7,
+              "pr_curve": 12
+            },
+            "checkpoint_bytes": 600000000,
+            "snapshot_bytes": 86500000
+          }
+        }
+      },
+      "evidence": [
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/costs.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/export_estimates.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/train_quartets.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/quartet_coverage.csv",
+        "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/plan.json"
+      ],
+      "notes": ""
+    }
+  ],
+  "state": "verified",
+  "written_by": "python -m dinoexplora_pilot plan",
+  "plan": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/plan.json",
+  "digests_sha256": {
+    "specimens": "a0f2040f0fdc4c2735bf4b6161e6b856e746f15a21defe3479278ccdcea6134d",
+    "split": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+    "frames": "8a4fc1541ae63eff67b85011404c9c31a941672025a8d95e625c4b4a889b6359",
+    "panels": "3d387013bc250301c67ff053b24274c995f271772495d5813f1595bef20b3f1b",
+    "test_panels_sealed": "7b055c4f7dee5a7d0098095cbe0c89226a186a87fcb2f901057583a56e6edcbd",
+    "strata": "2cbc730313d547862f7d3c9a2d1031b423e1c5ce97072fe6d7dd03b4ed490707",
+    "leakage": "4e6b87661087b4bc2c67f9c050b6104912b04444d6e3ed7145f59352d663ac53",
+    "train_quartets": "a16e1d89bba344bf8ca6c3ce30fd950b18fdcfbcdf97970986dca23ccf67b8f0",
+    "quartet_coverage": "8646fdafc428e94767c5620d0528ab1f35c38746dbd335bcabebe06ccaae5c59",
+    "xyz_verification": "5b38121533afd97588894ec0a1fbca6ab1cebf4abaa167b2a6a351b61a8c0baf",
+    "costs": "aebadeaa1dab46b0c5e151435a285d91501b8c88592228d18488723e5ddbb6ac",
+    "exports": "3c3e6e59c7f549a4268006081c568643012f8f33995ad2e3b58aabd2603ffa23"
+  },
+  "departures": [
+    "Known development/QA specimens = 17_DINOexplora/18_GenerateData pilot cohort (21), gate-4 throughput run (40) and the two legacy A7 fixture specimens (P46204, P37236); their families are excluded from the locked test only",
+    "Held-out candidates must have the same crystal system in the catalog and in the corrected-XYZ symmetry check; the 9 specimens that disagree have an ambiguous stratum and are ineligible as representatives",
+    "Generation GPU time uses the archive's A100-PCIE-40GB timings; project jobs run on A100-SXM4-80GB",
+    "Head-fit, scoring and export sizes use labelled assumptions (configs/pilot.yaml budget.assumptions) until the Stage 6 training-frame export replaces them",
+    "Smoke scope (2 specimens, 2 mrad, 4 fields, 5 stacks each) is an upper-bound assumption until Stage 2",
+    "Stage 1 checks archive file existence and size only; Stage 2 verifies the SHA-256 of every referenced file"
+  ],
+  "verification": {
+    "verdict": "verified",
+    "verified_utc": "2026-12-01T21:30:00+00:00",
+    "run": {
+      "host": "login31",
+      "written_utc": "2026-12-01T21:16:57+00:00",
+      "python": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python",
+      "command": "python -m dinoexplora_pilot plan --config configs/pilot.yaml"
+    },
+    "reviewed": [
+      "checks.csv and stage_01.json agree: S1-01 PASS, S1-02 PASS",
+      "all 12 recorded table digests equal the saved bytes; every table is byte-identical to the agent's dry run; all 8 inputs unchanged since the run",
+      "independent families (scipy connected components on raw catalog + XYZ manifest): 950 families, same partition as specimens.csv",
+      "leakage recomputed from raw key values over all family members: 0 shared pretty_formula, mat_id, xyz_sha256, composition between any two splits; every family in one split",
+      "62 dev/QA uuids, none in a test family; 21 train = archive cohort; 1 representative per family; 3/1/2 groups per system for train/validation/test; held-out representatives have matching catalog and XYZ crystal system",
+      "frames 1575/525/1050, unique IDs, full 3 alpha x 25 depth grid for all 42 specimens, sim IDs equal the catalog",
+      "18 train/validation panels each inside its alpha x depth-band stratum; sealed test panel only hashed (7b055c4f7dee5a7d), not opened",
+      "agent re-stat of 567/567 archive quartet/audit files at recorded size; agent re-hash of 42/42 selected XYZ files equal to the structure manifest",
+      "budget from first principles: 50 SSL updates/epoch, milestones 250/500, 125 head updates/fit, 9 fits, 1125 updates, 9975 frame evaluations, 63 stacks = 1.256 GB"
+    ],
+    "frozen_copy": "reports/stage_01/verified_login31_20261201T211657Z (read-only, SHA256SUMS inside)"
+  }
+}

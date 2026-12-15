@@ -1,0 +1,114 @@
+{
+  "a7_cache": {
+    "identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/labels/a7/a7-3cf178b527650f8a.sqlite3"
+  },
+  "frames_csv_sha256": "f69542b0089c1310233adb31c54cc9471eecab292690c3286a6431eff27812e3",
+  "panels": [
+    {
+      "band": "20-80",
+      "depth_A": 80,
+      "n_accepted": 124,
+      "nominal_alpha_mrad": 1,
+      "panel_id": "5fd68bcb-b321-4ea5-92a8-fc381a1fe93f/a1/d080",
+      "uuid": "5fd68bcb-b321-4ea5-92a8-fc381a1fe93f"
+    },
+    {
+      "band": "100-300",
+      "depth_A": 100,
+      "n_accepted": 322,
+      "nominal_alpha_mrad": 1,
+      "panel_id": "9f5fc3a6-00b7-49f3-833f-04ceeb31fb5f/a1/d100",
+      "uuid": "9f5fc3a6-00b7-49f3-833f-04ceeb31fb5f"
+    },
+    {
+      "band": "320-500",
+      "depth_A": 500,
+      "n_accepted": 648,
+      "nominal_alpha_mrad": 1,
+      "panel_id": "267f4f14-4ae0-4231-941c-3ff6c284f98e/a1/d500",
+      "uuid": "267f4f14-4ae0-4231-941c-3ff6c284f98e"
+    },
+    {
+      "band": "20-80",
+      "depth_A": 80,
+      "n_accepted": 124,
+      "nominal_alpha_mrad": 2,
+      "panel_id": "5fd68bcb-b321-4ea5-92a8-fc381a1fe93f/a2/d080",
+      "uuid": "5fd68bcb-b321-4ea5-92a8-fc381a1fe93f"
+    },
+    {
+      "band": "100-300",
+      "depth_A": 180,
+      "n_accepted": 218,
+      "nominal_alpha_mrad": 2,
+      "panel_id": "4c4f3296-af90-4c12-890f-bdf10ff23a91/a2/d180",
+      "uuid": "4c4f3296-af90-4c12-890f-bdf10ff23a91"
+    },
+    {
+      "band": "320-500",
+      "depth_A": 320,
+      "n_accepted": 220,
+      "nominal_alpha_mrad": 2,
+      "panel_id": "4c4f3296-af90-4c12-890f-bdf10ff23a91/a2/d320",
+      "uuid": "4c4f3296-af90-4c12-890f-bdf10ff23a91"
+    },
+    {
+      "band": "20-80",
+      "depth_A": 80,
+      "n_accepted": 315,
+      "nominal_alpha_mrad": 4,
+      "panel_id": "19a41403-22e0-41f5-851a-ce72b42eeb2f/a4/d080",
+      "uuid": "19a41403-22e0-41f5-851a-ce72b42eeb2f"
+    },
+    {
+      "band": "100-300",
+      "depth_A": 200,
+      "n_accepted": 301,
+      "nominal_alpha_mrad": 4,
+      "panel_id": "19a41403-22e0-41f5-851a-ce72b42eeb2f/a4/d200",
+      "uuid": "19a41403-22e0-41f5-851a-ce72b42eeb2f"
+    },
+    {
+      "band": "320-500",
+      "depth_A": 380,
+      "n_accepted": 288,
+      "nominal_alpha_mrad": 4,
+      "panel_id": "19a41403-22e0-41f5-851a-ce72b42eeb2f/a4/d380",
+      "uuid": "19a41403-22e0-41f5-851a-ce72b42eeb2f"
+    }
+  ],
+  "scope": "smoke training frames only (provisional; bulk re-run)",
+  "strength_bins": {
+    "I_G_edges": [
+      19.410496383509134,
+      63.14174707097101
+    ],
+    "names": [
+      "weak",
+      "middle",
+      "strong"
+    ],
+    "rule": "terciles of accepted training-frame I_G"
+  },
+  "target_weight": {
+    "a7_identity_key": "3cf178b527650f8ae39f6e9590b318bb9f0370a8fb46e9281fb791840bcc2f8b",
+    "accepted_training_peaks": 142668,
+    "eligible_pixels": 27295336,
+    "empty_frames": 0,
+    "frames": 450,
+    "negative_mass": 26411055.94601413,
+    "pos_weight": 29.867298065773333,
+    "positive_mass": 884280.0539858704,
+    "scope": "full_training_split",
+    "target": {
+      "sigma_px": 1.0,
+      "support_sigma": 3.0
+    },
+    "training_ids_sha256": "941d7afb7adcfe6dd3604893df1b9ac0ec7f537cbc1d3f5773b58ea946b84d70",
+    "training_labels_sha256": "5cda856ec1ae40aec22a77fa2fbd18669de4f68820aa784bf4f7c7d6a9c3c92b",
+    "training_mean_I_G": 93.30565056705782,
+    "version": "probe-target-weight-v1"
+  },
+  "version": "v2-smoke-v1"
+}
