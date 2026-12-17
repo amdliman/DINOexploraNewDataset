@@ -1,0 +1,90 @@
+{
+  "chain": {
+    "transform": "log window once on the clean linear dataMeas, 3 channels, ImageNet normalization",
+    "offset": 7.55e-05,
+    "ceiling": 2.02,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "normalization": "get_intermediate_layers(n=blocks, reshape=True, norm=True): the final LayerNorm applied to each block's tokens, CLS and storage tokens removed, [B, 384, H/16, W/16]",
+  "window": "w = clip(log1p(I / offset) / log1p(ceiling / offset), 0, 1), on the clean linear dataMeas or the counted intensity C / s; then (w - mean_c) / std_c for three identical channels",
+  "input_shape": [
+    3,
+    256,
+    256
+  ],
+  "dtype": "float32",
+  "resize": "none (native 256 x 256 detector pixels)",
+  "patch_px": 16,
+  "tokens": [
+    16,
+    16
+  ],
+  "q_step_inv_A": 0.02,
+  "q_per_token_inv_A": 0.32,
+  "q_extent_inv_A": [
+    -2.56,
+    2.54
+  ],
+  "disk_radius_px": {
+    "1": 2.5396840690977487,
+    "2": 5.079368138195497,
+    "4": 10.158736276390995
+  },
+  "disk_diameter_tokens": {
+    "1": 0.3174605086372186,
+    "2": 0.6349210172744372,
+    "4": 1.2698420345488743
+  },
+  "channel_replication_max_abs_diff": 1.1873245231441842e-07,
+  "share_ceiling_eligible": {
+    "clean|1": 0.0,
+    "clean|2": 0.0,
+    "clean|4": 0.0,
+    "nominal_counted|1": 0.0,
+    "nominal_counted|2": 0.0,
+    "nominal_counted|4": 0.0,
+    "defocus_p_B|1": 0.0,
+    "defocus_p_B|2": 0.0,
+    "defocus_p_B|4": 0.0,
+    "defocus_m_C|1": 0.0,
+    "defocus_m_C|2": 0.0,
+    "defocus_m_C|4": 0.0,
+    "astig_D|1": 0.0,
+    "astig_D|2": 0.0,
+    "astig_D|4": 0.0,
+    "alpha105_E|1": 0.0,
+    "alpha105_E|2": 0.0,
+    "alpha105_E|4": 0.0
+  },
+  "share_floor_eligible": {
+    "clean|1": 0.005433014682545935,
+    "clean|2": 0.004798608184577802,
+    "clean|4": 0.004440048615653425,
+    "nominal_counted|1": 0.24353245443638877,
+    "nominal_counted|2": 0.23350597313273402,
+    "nominal_counted|4": 0.23220809672432796,
+    "defocus_p_B|1": 0.24253936241331264,
+    "defocus_p_B|2": 0.23258569828524553,
+    "defocus_p_B|4": 0.23143785095273553,
+    "defocus_m_C|1": 0.2429525355133939,
+    "defocus_m_C|2": 0.23275228344717705,
+    "defocus_m_C|4": 0.2314631093648505,
+    "astig_D|1": 0.24317789447384355,
+    "astig_D|2": 0.23345143632376836,
+    "astig_D|4": 0.23287223905864884,
+    "alpha105_E|1": 0.2422953853219064,
+    "alpha105_E|2": 0.23108932093547477,
+    "alpha105_E|4": 0.23166434516731782
+  },
+  "image_fcn_input": "the V2 image-only FCN reads the same preprocessed model input (V2 readouts.ImageFCN)",
+  "proposal": "none in Stage 2B: a bounded training-only transform comparison is proposed only if this audit shows severe information loss (Stage 2C decides)"
+}

@@ -1,0 +1,60 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "encoders/original/train_offsets.csv": "c28288da3952bf7ee0c6e9f6f372d57c43ce03d55090ee2348d66a393d1958b6",
+    "encoders/original/token_stats.parquet": "735cb7e9d1b9f28bd0ad611181360eece7e10a3972a24ceef0f2d86d47f1418b",
+    "encoders/original/translation/base.parquet": "22aa8f29d50ba5fbb267e17f976b3af679bd07aeee5d8971b3168329454e884a",
+    "encoders/original/translation/row_1.parquet": "bcf1e1ff3808d9a6518dfb6b48b672867c75ac27aa319a7625cf0d00477d1c54",
+    "encoders/original/translation/row_5.parquet": "df8d07a71a8147381755342b2eb31eb15f4b6ea2861e033829cd85fa9196b5df",
+    "encoders/original/translation/row_8.parquet": "da27bff22183d6740e82ba6a31eb2b85dd1442e88e685ef54edc2dc728656d9a",
+    "encoders/original/translation/row_16.parquet": "1613a1a3558eb50cc65d6c3f8f20bb08e1e1cfdb8cf3cd805057269bbbfe0e9f",
+    "encoders/original/translation/col_1.parquet": "a83eda73c8bbbc97168aced3de75b32334e65bbfb8b31aed714587a807e16681",
+    "encoders/original/translation/col_5.parquet": "ca413b3e31dd588b6236a8f97882105b47b822a9a16c61d401151766e7e567df",
+    "encoders/original/translation/col_8.parquet": "f3c1cbac6c3b23a90f6ea03c72689a421bdefeff646886d3c117d00c9ad7638a",
+    "encoders/original/translation/col_16.parquet": "3c07dc2bc43f0b88feb796bd28357d4ab430148103a4e8b6c017d8915f697059",
+    "encoders/original/translation/response.csv": "043f532b421f85b2b86fc861828bd71f13018218f8fddf93b6b4b0fc4aa17ece",
+    "encoders/original/feature_frames.parquet": "4f87ca7f54a7d0427266bf5ab3da0fb5a1722e6848068ef1eaed25c2040468b7",
+    "encoders/original/panel_tokens.parquet": "535dd13785cee5ef0601e560f4018a9d026f7a654ddd424843d5c212852e631c",
+    "encoders/original/panel_grids_b02.npz": "5800bd844f3a142a0bae786614f41692fcec90ac309f17a8eb6e8f869fbfa597",
+    "encoders/original/panel_grids_b11.npz": "67261307a1513dbdf071ab1a372d7b8255c93387570574f7b6abbeef61bb5040"
+  },
+  "record": {
+    "model": "original",
+    "parity": [
+      {
+        "model": "original",
+        "condition": "clean",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      },
+      {
+        "model": "original",
+        "condition": "nominal_counted",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      }
+    ],
+    "top16": [
+      0,
+      5,
+      11,
+      15,
+      80,
+      85,
+      86,
+      91,
+      95,
+      176,
+      181,
+      182,
+      186,
+      187,
+      191,
+      240
+    ],
+    "seconds": 87.17803130799439,
+    "identity_s_match_min": 1.0
+  }
+}

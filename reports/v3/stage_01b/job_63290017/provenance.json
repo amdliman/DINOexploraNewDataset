@@ -1,0 +1,32 @@
+{
+  "git": {
+    "commit": "28ccdd4698c1bbb797eb1cb3c8c2675276971f98",
+    "dirty": [
+      " D prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_Staged_Agent_Prompt.md",
+      " D prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_V2_SSL_Localization_Staged_Agent_Prompt.md",
+      " D prompts/v2_stage03_session_prompt.md",
+      " D prompts/v2_stage04_session_prompt.md",
+      " D prompts/v2_stage05_session_prompt.md",
+      "?? V3_STAGE_STATUS.md",
+      "?? configs/pilot_v3.yaml",
+      "?? notebooks/v3/",
+      "?? prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+      "?? prompts/v3_stage01_session_prompt.md",
+      "?? prompts/v3_stage01b_session_prompt.md",
+      "?? reports/v3/",
+      "?? slurm/v3_stage01_reevaluate.sbatch",
+      "?? slurm/v3_stage01b_rescore.sbatch",
+      "?? src/dinoexplora_pilot/v3/",
+      "?? tests/test_v3_metrics.py",
+      "?? tests/test_v3_stage01b.py",
+      "?? verification/"
+    ]
+  },
+  "host": "nid001061",
+  "python": "3.12.12",
+  "config": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot_v3.yaml",
+  "config_sha256": "811974b570943180f35b9c3cf112fd6ee1de84ea43ce3bb317be1b0645e975ac",
+  "plan_sha256": "1906bcd8c39673daf4f8fd8e9cd217121c750744a8e80532bd5efd8ec119d555",
+  "base_snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+  "workers": 16
+}

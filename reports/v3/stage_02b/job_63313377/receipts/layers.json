@@ -1,0 +1,102 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "layers/b02/clean.parquet": "7dec39064eb400714c7c8fc22a2319e36d817f0f4da645e51783e2784d0193a9",
+    "layers/b05/clean.parquet": "2c3839b30223283a460c5b6a88d38bee1b582e1f16b0bead590bc29a4e438f21",
+    "layers/b08/clean.parquet": "cb8924a9132d9e9230e566de57f789802d514cefc483e376929cbc09854f9366",
+    "layers/b11/clean.parquet": "12f521f24ac2abce6cbdf23f7642f976e4e8b2a0b5c4160cfc22370fd079139f",
+    "layers/b02/nominal_counted.parquet": "f1512db23d7b3321ffba6b7a90c2af1f06e969c84c143eee2e40c0048ce5cac8",
+    "layers/b05/nominal_counted.parquet": "2e6fd76e8af4baf5b07adf0aff076782f69d0c4569e5a8de11e89491c36848d8",
+    "layers/b08/nominal_counted.parquet": "908a50b91b974736a49bb9209eb15d546ed6cff1539ccb094f5843bc3a0c6d8c",
+    "layers/b11/nominal_counted.parquet": "a6dae4c1ce4a651abfbca84bf3b336b29affd1fbba7665e18141072e20ed22b1",
+    "layers/b02/defocus_p_B.parquet": "e2ee9796448f1173009fdfe1cc7c40b6277163c29a075d1aa89a3bcf91beff9c",
+    "layers/b05/defocus_p_B.parquet": "68e1862ce3712770b44526991172c5481db1bf33517a53a9a22c7a4784050148",
+    "layers/b08/defocus_p_B.parquet": "20115f3707b02c7719b5d5a74bcda87f12a06edd2c90cf7f9207c0fbb879e661",
+    "layers/b11/defocus_p_B.parquet": "5560c057f27aa28250a53109f60165da901fe31b0aaaac401d6bf5265dadb6de",
+    "layers/b02/defocus_m_C.parquet": "b9c9066ff4472df182be7e66f49d777dc0203380f5299a00683d2cd3adce632d",
+    "layers/b05/defocus_m_C.parquet": "b8bac7a1700bf3df0efcf82c9a8e4c209b0288f634ac993d53c1eaefaf30482f",
+    "layers/b08/defocus_m_C.parquet": "9ed41a994a2cf17cab105ed4a0b81afbf03e53ac59212250423a6bb1e150d52b",
+    "layers/b11/defocus_m_C.parquet": "1178a1f3212cf4c4d3c993b60aaff1bd0a5da7e172c24bb76f2b399454508046",
+    "layers/b02/astig_D.parquet": "8b046324406aa723e74b667dbfae0e2477ecb6a9a0dd7e489874df26e37dd1bc",
+    "layers/b05/astig_D.parquet": "e16edab63e81f3833fd61f5d0d37b68bbaf8d7bd56656975b5bdfce79dd3efa0",
+    "layers/b08/astig_D.parquet": "e5f9efacfe06d11d549352ce54ea99c6f9a24a0d32709c088d03044cffa52039",
+    "layers/b11/astig_D.parquet": "522e8d0ad0302d94a03a63664f734dce711006c31e54a0eb3de53636b6c53815",
+    "layers/b02/alpha105_E.parquet": "6302eb2294cd4e410f952a5edc1fb7db28cec276624f4602b25ccb09ee78ba11",
+    "layers/b05/alpha105_E.parquet": "1351e3265650c8e4bf0181667868027d285989cb05f6ff98f047442b04273398",
+    "layers/b08/alpha105_E.parquet": "fd87137aac5e857310ef0b6fa522ee7ae20057d1d845823fe74844d552729d12",
+    "layers/b11/alpha105_E.parquet": "edbfa881744570fb3ffd418e25ae063f896fedb7025ad1027ae65a35fb040efa",
+    "layers/b02/mean_map_candidates.parquet": "6e0c29c11b1387a383330f8f63b964d38ff9b332259004a2bddbdbdff12f2f04",
+    "layers/b02/mean_maps.npz": "a225ba60fdd15cf15ec6b4ce568c9ab80aee4f8e4649d0c38a904d7abd9a2b29",
+    "layers/b05/mean_map_candidates.parquet": "aa42243b73c71e0b97a4eae49256d5088a9eaf23aacf7f7a4797da1f24b59858",
+    "layers/b05/mean_maps.npz": "9ec784111d4f8f5f44e60b2804a7a7d566a081aaef4db083159a06ef463a3ced",
+    "layers/b08/mean_map_candidates.parquet": "10c74c1b544e057220efa8dcb2ab1c265c7c3b8f28e01d3a2f26043da3d5f5b9",
+    "layers/b08/mean_maps.npz": "e006b0ab4efdaf3b86f621cac0e0aeadac722b36ff8d871b5ac48d96de2d7fea",
+    "layers/b11/mean_map_candidates.parquet": "57a26d38c233ad225b26bbad4b08de9b2bf14a8366fd54d7ce0b56bd4fa766a9",
+    "layers/b11/mean_maps.npz": "585645fe32f60a29ae23fe27783a953fefd352603e5b643505d1f1d16645e6e8"
+  },
+  "identity": [
+    {
+      "check": "block 2 tokens equal the V2 feature cache (clean, 525 frames)",
+      "block": 2,
+      "value": 0.0,
+      "detail": "bitwise equal frames 525/525",
+      "ok": true
+    },
+    {
+      "check": "block 2 head candidates equal the V2 export (clean)",
+      "block": 2,
+      "value": 525.0,
+      "detail": "525/525 frames",
+      "ok": true
+    },
+    {
+      "check": "block 5 tokens equal the V2 feature cache (clean, 525 frames)",
+      "block": 5,
+      "value": 0.0,
+      "detail": "bitwise equal frames 525/525",
+      "ok": true
+    },
+    {
+      "check": "block 8 tokens equal the V2 feature cache (clean, 525 frames)",
+      "block": 8,
+      "value": 0.0,
+      "detail": "bitwise equal frames 525/525",
+      "ok": true
+    },
+    {
+      "check": "block 11 tokens equal the V2 feature cache (clean, 525 frames)",
+      "block": 11,
+      "value": 0.0,
+      "detail": "bitwise equal frames 525/525",
+      "ok": true
+    },
+    {
+      "check": "block 2 head: mean training heatmap equals V2's saved mean map",
+      "block": 2,
+      "value": 0.0,
+      "detail": "max |diff| over 256 x 256",
+      "ok": true
+    },
+    {
+      "check": "block 5 head: mean training heatmap equals V2's saved mean map",
+      "block": 5,
+      "value": 0.0,
+      "detail": "max |diff| over 256 x 256",
+      "ok": true
+    },
+    {
+      "check": "block 8 head: mean training heatmap equals V2's saved mean map",
+      "block": 8,
+      "value": 0.0,
+      "detail": "max |diff| over 256 x 256",
+      "ok": true
+    },
+    {
+      "check": "block 11 head: mean training heatmap equals V2's saved mean map",
+      "block": 11,
+      "value": 0.0,
+      "detail": "max |diff| over 256 x 256",
+      "ok": true
+    }
+  ]
+}

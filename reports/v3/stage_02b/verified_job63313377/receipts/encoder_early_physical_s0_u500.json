@@ -1,0 +1,59 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "encoders/early_physical_s0_u500/train_offsets.csv": "19926c7c6fcbfbe0a5c197995497314b0c5f7cd5fb83d419803eda5a9a4509ad",
+    "encoders/early_physical_s0_u500/token_stats.parquet": "64bca9cf5089197fce237f6a5194cec57c5bd4b01d666509974819517300fe60",
+    "encoders/early_physical_s0_u500/translation/base.parquet": "943e2711fdc6765f204689d9b2a71f497cc8c866d199e962680903f12a0c1525",
+    "encoders/early_physical_s0_u500/translation/row_1.parquet": "46816e45ede747e71dcbcb9c0092c1ebc02c8a6c34b80f8c1c8510b970a1fc1b",
+    "encoders/early_physical_s0_u500/translation/row_5.parquet": "0d906c7f96e1e4ed4314c5d4fbfacc1dec50d5832472deea523678fd188b35f4",
+    "encoders/early_physical_s0_u500/translation/row_8.parquet": "809f33105ff2d088accf2613e0fd32cb52cce443314ff783a6f6df39cddfc313",
+    "encoders/early_physical_s0_u500/translation/row_16.parquet": "04bf35015124ffe004b3ab6bf84e70046429a9e99d06ad82de4e17b1fa802303",
+    "encoders/early_physical_s0_u500/translation/col_1.parquet": "497a8643b9d015dde333238ea860fefe2cb4f282da1720fe7caeacd33beb2161",
+    "encoders/early_physical_s0_u500/translation/col_5.parquet": "912aed8ca99ad8f5177c7311590edbdb407ad48aca70ea2f61e6da00cc18b871",
+    "encoders/early_physical_s0_u500/translation/col_8.parquet": "965ab2d6e6208efd18fc97e7b13ec82e6664d595fb5332bf043503264abe3f04",
+    "encoders/early_physical_s0_u500/translation/col_16.parquet": "7962e4bd80c9637d1306c011e885ef70e1d4521c09ba89b050259cd04e7c3ba5",
+    "encoders/early_physical_s0_u500/translation/response.csv": "0e51c74528aef44d976750d3c2a49c3ae52016feec3da1b5bcecd01e361b8e54",
+    "encoders/early_physical_s0_u500/feature_frames.parquet": "65f9393eebe404ff3d765f292e9f5f0541dcf0c18b0383ddd457dfa08add8ef1",
+    "encoders/early_physical_s0_u500/panel_tokens.parquet": "2c8b32144c42171e2785ca1bfde8dc0c9670c0c61edbb0f85a565ba72d340d20",
+    "encoders/early_physical_s0_u500/panel_grids_b02.npz": "5996b975c0517158bcc0869fbf569e550e8171c84e7f58378527b0066c3a07ca"
+  },
+  "record": {
+    "model": "early_physical_s0_u500",
+    "parity": [
+      {
+        "model": "early_physical_s0_u500",
+        "condition": "clean",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      },
+      {
+        "model": "early_physical_s0_u500",
+        "condition": "nominal_counted",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      }
+    ],
+    "top16": [
+      0,
+      5,
+      11,
+      15,
+      80,
+      85,
+      86,
+      90,
+      91,
+      95,
+      176,
+      181,
+      182,
+      187,
+      191,
+      240
+    ],
+    "seconds": 56.81621145000099,
+    "identity_s_match_min": 1.0
+  }
+}

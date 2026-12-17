@@ -1,0 +1,426 @@
+{
+  "stage": "2B",
+  "run_id": "job_63313377",
+  "settings": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "stage02a": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208",
+      "sha256sums_sha256": "deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415"
+    },
+    "models": [
+      "original",
+      "early_physical_s0_u500",
+      "early_physical_s1_u500",
+      "early_poisson_only_s0_u500",
+      "early_poisson_only_s1_u500"
+    ],
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "angles": [
+      1,
+      2,
+      4
+    ],
+    "blocks": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "layer_heads": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370",
+      "sha256sums_sha256": "77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a",
+      "protocol_sha256": "d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745",
+      "epochs": 20,
+      "heads": [
+        {
+          "block": 2,
+          "path": "design/heads/affine_b02_e020.pt",
+          "state_sha256": "65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8"
+        },
+        {
+          "block": 5,
+          "path": "design/heads/affine_b05_e020.pt",
+          "state_sha256": "ac384ae1cd736a73600c698e4951242966cc4061675ad13f77c302031141b85e"
+        },
+        {
+          "block": 8,
+          "path": "design/heads/affine_b08_e020.pt",
+          "state_sha256": "8f6f363d211d7756d682c59c5aec2bc566f2a27a03d2ba33a0db26823d7af906"
+        },
+        {
+          "block": 11,
+          "path": "design/heads/affine_b11_e020.pt",
+          "state_sha256": "5aca0f5b3f6bb5ab384ff763ff6e023118722479b119a845b81dc4949e15bb25"
+        }
+      ],
+      "control_metrics": "design/control_metrics.csv",
+      "export_b02": "design/exports/model=pretrained_affine_b02_e020/split=validation",
+      "feature_cache": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f",
+      "feature_cache_key": "d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10"
+    },
+    "translation": {
+      "shifts_px": [
+        1,
+        5,
+        8,
+        16
+      ],
+      "follow_px": 1.0,
+      "first_k": 100
+    },
+    "features": {
+      "second_count_purpose": "v3-stage02b-second-count",
+      "derangement_purpose": "v3-stage02b-token-derangement",
+      "shuffle_seed": 0,
+      "panel_depth_A": 260,
+      "token_panel": {
+        "angle": 4,
+        "saved": [
+          [
+            "original",
+            2
+          ],
+          [
+            "original",
+            11
+          ],
+          [
+            "early_physical_s0_u500",
+            2
+          ]
+        ]
+      },
+      "frame_chunk": 64
+    },
+    "patch": {
+      "top_k": 16,
+      "first_k": 100,
+      "v2_top16": [
+        176,
+        80,
+        91,
+        181,
+        187,
+        85,
+        0,
+        11,
+        5,
+        240,
+        16,
+        86,
+        186,
+        136,
+        182,
+        90
+      ],
+      "boundary_bins_px": [
+        0.0,
+        0.5,
+        1.5,
+        3.5,
+        8.01
+      ]
+    },
+    "preprocessing": {
+      "conditions": [
+        "clean",
+        "nominal_counted"
+      ],
+      "quantiles": [
+        0.001,
+        0.01,
+        0.05,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "histogram_bins": 50
+    }
+  },
+  "representation_version": "v3-representation-1",
+  "diagnostics_version": "v3-diagnostics-1",
+  "metric_spec_sha256": "4b2ac82ce8e78a8ffbbc05424dd7d967cfe3a49cc3362996a998160096bd0efe",
+  "diag_settings": {
+    "visibility": {
+      "aperture_px": 1.5,
+      "annulus_gap_px": 1.0,
+      "annulus_width_px": 2.0,
+      "min_annulus_pixels": 3,
+      "snr_min": 5.0,
+      "template_peak_px": 2.0,
+      "template_peak_z_min": 3.0,
+      "template_z_window_px": 1
+    },
+    "categories": {
+      "looser_tolerance_px": 3.0,
+      "competing_reference_px": 4.0,
+      "near_beam_px": 2.0,
+      "near_edge_px": 4.0,
+      "patch_size_px": 16,
+      "patch_boundary_px": 1.0
+    }
+  },
+  "physical_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "pairs": [
+    {
+      "pair": "identity",
+      "query": "nominal_clean",
+      "target": "nominal_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "sanity",
+      "note": "Q = T: s_match = 1; s_donor is the different-structure similarity at fixed coordinates"
+    },
+    {
+      "pair": "optics_same_field",
+      "query": "defocus_p_B_clean",
+      "target": "defocus_m_C_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "same structure and thermal field (field1), defocus C10 of opposite sign; clean planes"
+    },
+    {
+      "pair": "field_optics_defocus_p_B",
+      "query": "nominal_clean",
+      "target": "defocus_p_B_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "same structure, correlated thermal field (rho 0.95) and changed optics; clean planes"
+    },
+    {
+      "pair": "field_optics_defocus_m_C",
+      "query": "nominal_clean",
+      "target": "defocus_m_C_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "same structure, correlated thermal field (rho 0.95) and changed optics; clean planes"
+    },
+    {
+      "pair": "field_optics_astig_D",
+      "query": "nominal_clean",
+      "target": "astig_D_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "same structure, correlated thermal field (rho 0.95) and changed optics; clean planes"
+    },
+    {
+      "pair": "field_optics_alpha105_E",
+      "query": "nominal_clean",
+      "target": "alpha105_E_clean",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "same structure, correlated thermal field (rho 0.95) and changed optics; clean planes"
+    },
+    {
+      "pair": "poisson",
+      "query": "nominal_count_r1",
+      "target": "nominal_count_r2",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "two independent keyed Poisson realizations of the nominal frame at the evaluation dose"
+    },
+    {
+      "pair": "counting",
+      "query": "nominal_clean",
+      "target": "nominal_count_r1",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "nuisance",
+      "note": "clean nominal frame versus its Stage 1A counted input"
+    },
+    {
+      "pair": "stay_row_1",
+      "query": "nominal_clean",
+      "target": "row_1",
+      "corr": "same",
+      "k": 1,
+      "axis": 0,
+      "group": "position",
+      "note": "content moved 1 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_row_5",
+      "query": "nominal_clean",
+      "target": "row_5",
+      "corr": "same",
+      "k": 5,
+      "axis": 0,
+      "group": "position",
+      "note": "content moved 5 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_row_8",
+      "query": "nominal_clean",
+      "target": "row_8",
+      "corr": "same",
+      "k": 8,
+      "axis": 0,
+      "group": "position",
+      "note": "content moved 8 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_row_16",
+      "query": "nominal_clean",
+      "target": "row_16",
+      "corr": "same",
+      "k": 16,
+      "axis": 0,
+      "group": "position",
+      "note": "content moved 16 px; the token at the same detector position"
+    },
+    {
+      "pair": "translate_row_16",
+      "query": "nominal_clean",
+      "target": "row_16",
+      "corr": "follow",
+      "k": 16,
+      "axis": 0,
+      "group": "geometric",
+      "note": "content moved 16 px = 1 token(s); the token that holds it"
+    },
+    {
+      "pair": "stay_col_1",
+      "query": "nominal_clean",
+      "target": "col_1",
+      "corr": "same",
+      "k": 1,
+      "axis": 1,
+      "group": "position",
+      "note": "content moved 1 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_col_5",
+      "query": "nominal_clean",
+      "target": "col_5",
+      "corr": "same",
+      "k": 5,
+      "axis": 1,
+      "group": "position",
+      "note": "content moved 5 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_col_8",
+      "query": "nominal_clean",
+      "target": "col_8",
+      "corr": "same",
+      "k": 8,
+      "axis": 1,
+      "group": "position",
+      "note": "content moved 8 px; the token at the same detector position"
+    },
+    {
+      "pair": "stay_col_16",
+      "query": "nominal_clean",
+      "target": "col_16",
+      "corr": "same",
+      "k": 16,
+      "axis": 1,
+      "group": "position",
+      "note": "content moved 16 px; the token at the same detector position"
+    },
+    {
+      "pair": "translate_col_16",
+      "query": "nominal_clean",
+      "target": "col_16",
+      "corr": "follow",
+      "k": 16,
+      "axis": 1,
+      "group": "geometric",
+      "note": "content moved 16 px = 1 token(s); the token that holds it"
+    },
+    {
+      "pair": "shuffled_content",
+      "query": "nominal_clean",
+      "target": "shuffled",
+      "corr": "permuted",
+      "k": 0,
+      "axis": 0,
+      "group": "position",
+      "note": "V2 block shuffle; the token that holds the same 16 px patch"
+    },
+    {
+      "pair": "shuffled_position",
+      "query": "nominal_clean",
+      "target": "shuffled",
+      "corr": "same",
+      "k": 0,
+      "axis": 0,
+      "group": "position",
+      "note": "V2 block shuffle; the token at the same position"
+    }
+  ],
+  "code": {
+    "v3/__init__.py": "9736df0cc37678a852345803cf63e39bf259446c890085aba37d8ee57cfb0ea1",
+    "v3/__main__.py": "820a39dafa7a69461379d9460d6fbd53afb3300d9bcff29e809464b8289381ce",
+    "v3/common.py": "fe577fcdbac8ce26cb5ff0feac9955abacf06d910d61a4593225b58c68d5af64",
+    "v3/diagnostics.py": "7a645f33068c8b187eda65cd8b8fe50a780b55c7f752bed1d30e71fe0b89b15a",
+    "v3/fixtures.py": "d126e1c54e00b21496426a6fd6918b8598cbe2793165a2302ea77b4acca4f251",
+    "v3/fixtures02.py": "02a7bfcc10519492fd3186253151cb9370c4499de5d3ceba39622005860fb93f",
+    "v3/fixtures02b.py": "85c9342ebcf72eebe0d9f296c294a21d65c2e5a09974bcbdf99d744db04ce31e",
+    "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+    "v3/report.py": "0f1d821477fa7912e47536c7ce4c359c8653ed2aa0facff58eb9e08a1db0694f",
+    "v3/representation.py": "a6b47b6872d70479dc72d8eefb15625d513249f3c293c86c2a9151f76109a8b0",
+    "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+    "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+    "v3/stage01b.py": "273e9162637579157abd0f995ec5c73e7f31299f386cbae6f0a7521edb82c114",
+    "v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+    "v3/stage02b.py": "e4512c752fc6e1f494329faf0ec2a03d26edd33979cf9a702888f077092fe902",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+    "v2/physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+    "v2/controls.py": "da5a674a8886c6d11a3836fa1622f60149575b7fd547907f63eca7f6c0bcf21d",
+    "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0",
+    "v2/ssl_qa.py": "edc1a4b9af28e84181b845744f606cd9f54fd467e30f0d7314196c203e653448",
+    "v2/readouts.py": "43ee7a8ec08b02a775dbd54d938c9b384eac2069fea0cbe151f724e5fb53c53b"
+  },
+  "v2_config_sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+  "resources": {
+    "request": "1 A100 40 GB, 32 CPUs, 2 h 30 min (shared QOS)",
+    "estimate": "~5 min inputs (with training frames and the extra views); per encoder ~1 min GPU and ~4 min CPU decoding (5); layer heads ~4 min; offsets ~3 min; scoring ~4 min; summary ~3 min; notebook ~3 min; checker ~10 min: 55-75 min",
+    "storage_estimate_GB": 1.0
+  }
+}

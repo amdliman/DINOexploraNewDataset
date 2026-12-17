@@ -1,0 +1,67 @@
+{
+  "plan_sha256": "1906bcd8c39673daf4f8fd8e9cd217121c750744a8e80532bd5efd8ec119d555",
+  "files": {
+    "metrics.json": "46b995c0dc1b4816fab35acfbeaa6bf6df053c92dfc6b7ce6bb942fbda49e947",
+    "draws.npz": "55f0a24af7fc07af946c83a10faaabf9747f612ae1809a9d56a425b82fc05366",
+    "families.csv": "0221ca998caf9f0c6370e868571b8a4a99afd84944a2a1e990685e675d4aea31",
+    "strata.csv": "7acc4aa82366b48a634e126197bcc1e63fd47e795546f25c8054a51f70f707d3",
+    "curve.csv": "b4573dc2f25046b022c532c81f82177ae1941d87aa55fb0ef2e95a3f61628482",
+    "localization.csv": "2026bca1cd54f35fc164b579f7ed95ec207341cfc52346565648513b8d7dcfef",
+    "panel_heatmaps.npz": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "parity": {
+    "key": "head_study/poisson_only_s0/spatial_early/e020",
+    "archive": "head_study",
+    "frames": 525,
+    "n_events": 990780,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ranked_ordinals": true,
+    "ranked_distances": true,
+    "operating_matches": true,
+    "frame_counts": true,
+    "ap_archived": 0.09814218120550665,
+    "ap_replay": 0.09814218120550666,
+    "ap_point": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals": true,
+    "failed": "",
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "head_study/poisson_only_s0/spatial_early/e020",
+      "condition": "clean",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/poisson_only_s0/spatial_early/e020/candidates.parquet",
+      "rows": 990780,
+      "bytes": 8330937,
+      "sha256": "aad20ee0b90ae9da803477366f5f32a5047517c4b55dbb52b8566ef0e54f02b2",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "head_study/poisson_only_s0/spatial_early/e020",
+      "condition": "clean",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/poisson_only_s0/spatial_early/e020/matches.parquet",
+      "rows": 479231,
+      "bytes": 4860313,
+      "sha256": "5c60a1b67e9be89511961ba27f09bd757c1066efdfa73ab0839e3e5b8469c0a5",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "head_study/poisson_only_s0/spatial_early/e020",
+      "condition": "clean",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/poisson_only_s0/spatial_early/e020/frames.parquet",
+      "rows": 525,
+      "bytes": 59683,
+      "sha256": "d320c52f36049f53c00adc127eb066d51d0b4e90df72cc568960d4ba0983e824",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

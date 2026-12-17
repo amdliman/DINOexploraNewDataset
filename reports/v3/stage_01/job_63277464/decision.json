@@ -1,0 +1,6 @@
+{
+  "stage": "1A",
+  "engineering": "FAIL",
+  "scientific_decision": "PENDING",
+  "reason": "retrospective metrics are exploratory; the agent verifies the evidence before any decision"
+}

@@ -1,0 +1,66 @@
+{
+  "plan_sha256": "4dd13b80d8dca47c2cb30063cc8bc4a3057943a6023b44ecb8a3b55f6218c191",
+  "files": {
+    "metrics.json": "572a24bcdb5c9efeca1b68827dfbdef91cb3d211421e81e5e9a8e646064be14a",
+    "draws.npz": "e3b1d78fe6131c20c3ddcf8260c18aab8f76517031379658099ebcea40a0d330",
+    "families.csv": "1726f838b081ff76e3c90ade243fd1864deb80d085113bfe42443ec776637386",
+    "strata.csv": "9ac7c477f524528f85c0bcbc624ddb584eff457d30d7777f96c9c1c987be7a03",
+    "curve.csv": "5f47c2e4da789e444668d06af796022e171c96110ffb38037e1c8275ed97a3e2",
+    "localization.csv": "e3f6f665ba41cf259a9c09c6d672fed71573c46387e9cb9637374867752d983a",
+    "panel_heatmaps.npz": "ccca41c643833d15e6c02d4e7fba0390ac421377e531a85d22595a86f7f8cf2d"
+  },
+  "parity": {
+    "model": "early_physical_s1_u250",
+    "condition": "astig_D",
+    "frames": 525,
+    "frame_order": true,
+    "frame_counts": true,
+    "n_events": 1047635,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ap_result_json": 0.10680560446500328,
+    "ap_archived_events": 0.10680560446500328,
+    "ap_replay": 0.10680560446500328,
+    "ap_archived_vs_result": true,
+    "ap_replay_vs_result": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals_vs_result": true,
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "early_physical_s1_u250",
+      "condition": "astig_D",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_physical_s1_u250/astig_D/candidates.parquet",
+      "rows": 1047635,
+      "bytes": 9675325,
+      "sha256": "935b7e14043a39452992416f038b82b3192a687459cff4ef5ffd2ca056aaa9fb",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "early_physical_s1_u250",
+      "condition": "astig_D",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_physical_s1_u250/astig_D/matches.parquet",
+      "rows": 480796,
+      "bytes": 4902917,
+      "sha256": "ac72c3bbf3e906259ae1ea0de967fdb31bcf0d4a3e6f3011f8b38388db4b3cae",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "early_physical_s1_u250",
+      "condition": "astig_D",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_physical_s1_u250/astig_D/frames.parquet",
+      "rows": 525,
+      "bytes": 59621,
+      "sha256": "af79315f16686fd5a6652253b821851ac2792940933be39bc7f759a22b3a8444",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

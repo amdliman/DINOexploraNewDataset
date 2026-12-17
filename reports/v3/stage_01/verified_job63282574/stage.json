@@ -1,0 +1,66 @@
+{
+  "stage": "1A",
+  "title": "Stage 1A: intensity-aware rescoring of the latest physical-transfer encoders (job 62941819)",
+  "run_id": "job_63282574",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-01A-fixtures",
+      "status": "PASS",
+      "expected": "every hand-computed fixture",
+      "observed": "95/95",
+      "evidence": "metric_fixtures.csv"
+    },
+    {
+      "id": "V3-01A-inputs",
+      "status": "PASS",
+      "expected": "plan, encoder states, head fits, challenge manifest, family draws, dose and labels match the archive",
+      "observed": "primary recoverable: True; 31,104,362 archived candidates",
+      "evidence": "archive_inventory.csv, provenance.json"
+    },
+    {
+      "id": "V3-01A-calibration",
+      "status": "PASS",
+      "expected": "row->qx, col->qy, origin 128, 0.02 /A per px in files and manifests",
+      "observed": "18/18 files",
+      "evidence": "calibration.csv"
+    },
+    {
+      "id": "V3-01A-parity",
+      "status": "PASS",
+      "expected": "30 primary partitions: frame order and counts, float32 scores, ranked flags, AP and draws",
+      "observed": "78/78 partitions pass",
+      "evidence": "historical_parity.csv"
+    },
+    {
+      "id": "V3-01A-crosscheck",
+      "status": "PASS",
+      "expected": "head digest, frames, candidate coordinates, ranked ordinals, matches, references equal",
+      "observed": "head_state=True, frames=True, candidate_coordinates=True, ranked_ordinals=True, operating_matches=True, references=True",
+      "evidence": "head_study_crosscheck.json"
+    },
+    {
+      "id": "V3-01A-integrity",
+      "status": "PASS",
+      "expected": "unique candidate/match keys, ordinals inside each frame, no reference matched twice",
+      "observed": "78 partitions clean",
+      "evidence": "evidence/MANIFEST.csv"
+    },
+    {
+      "id": "V3-01A-consistency",
+      "status": "PASS",
+      "expected": "raw equal-weight IR-AP = V2 AP and raw equal R_I = count recall (|diff| <= 1e-9)",
+      "observed": "max |IR-AP - AP| 0.00e+00, max |R_I - recall| 0.00e+00",
+      "evidence": "scores.csv"
+    },
+    {
+      "id": "V3-01A-contrasts",
+      "status": "PASS",
+      "expected": "three planned paired contrasts on the composite with 2,000 defined AP draws",
+      "observed": "['early loss effect, physical', 'early loss effect, poisson_only', 'physical minus original', 'physical minus poisson_only', 'poisson_only minus original']",
+      "evidence": "contrasts.csv"
+    }
+  ],
+  "failure": ""
+}

@@ -1,0 +1,183 @@
+{
+  "stage": "2A",
+  "run_id": "job_63305208",
+  "settings": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "base": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+      "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"
+    },
+    "v2_exports": {
+      "template": {
+        "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/verified_login36_20261206T145459Z",
+        "sha256sums_sha256": "f2112fec8d8433b631404d80601fc35afe2f4e5523ec808bab332c000b973d41",
+        "exports": "exports/control=template/split=validation"
+      },
+      "image_fcn": {
+        "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370",
+        "sha256sums_sha256": "77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a",
+        "exports": "design/exports/model=pretrained_image_fcn_e020/split=validation"
+      }
+    },
+    "models": [
+      "original",
+      "early_physical_s0_u500",
+      "early_physical_s1_u500",
+      "early_poisson_only_s0_u500",
+      "early_poisson_only_s1_u500"
+    ],
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "angles": [
+      1,
+      2,
+      4
+    ],
+    "decoder": {
+      "nms_radii_px": [
+        0.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "oracle_nms_radii_px": [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        8.0
+      ],
+      "tolerances_px": [
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "visibility": {
+      "aperture_px": 1.5,
+      "annulus_gap_px": 1.0,
+      "annulus_width_px": 2.0,
+      "min_annulus_pixels": 3,
+      "snr_min": 5.0,
+      "template_peak_px": 2.0,
+      "template_peak_z_min": 3.0,
+      "template_z_window_px": 1
+    },
+    "categories": {
+      "looser_tolerance_px": 3.0,
+      "competing_reference_px": 4.0,
+      "near_beam_px": 2.0,
+      "near_edge_px": 4.0,
+      "patch_size_px": 16,
+      "patch_boundary_px": 1.0
+    },
+    "misalignment": {
+      "shifts_px": [
+        3,
+        5,
+        8,
+        16
+      ],
+      "depth_offset_index": 12,
+      "required": [
+        "shift",
+        "swap",
+        "wrong_family"
+      ]
+    },
+    "survival_radius_px": 1.0,
+    "factors": {
+      "nn_spacing_px": [
+        0.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        12.0,
+        1000.0
+      ],
+      "overlap_ratio": [
+        0.0,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        1000.0
+      ],
+      "depth_A": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "template_z": [
+        -1000.0,
+        0.0,
+        1.0,
+        3.0,
+        5.0,
+        10.0,
+        1000.0
+      ]
+    }
+  },
+  "diagnostics_version": "v3-diagnostics-1",
+  "metric_spec_sha256": "4b2ac82ce8e78a8ffbbc05424dd7d967cfe3a49cc3362996a998160096bd0efe",
+  "physical_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "code": {
+    "v3/__init__.py": "9736df0cc37678a852345803cf63e39bf259446c890085aba37d8ee57cfb0ea1",
+    "v3/__main__.py": "b87f9bfe36c84958b64963de1b2f58b8b131ba7394e1602ecb6c27219f8861f4",
+    "v3/common.py": "fe577fcdbac8ce26cb5ff0feac9955abacf06d910d61a4593225b58c68d5af64",
+    "v3/diagnostics.py": "7a645f33068c8b187eda65cd8b8fe50a780b55c7f752bed1d30e71fe0b89b15a",
+    "v3/fixtures.py": "d126e1c54e00b21496426a6fd6918b8598cbe2793165a2302ea77b4acca4f251",
+    "v3/fixtures02.py": "02a7bfcc10519492fd3186253151cb9370c4499de5d3ceba39622005860fb93f",
+    "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+    "v3/report.py": "6826e962fb0aad05ba038c9ec5421b4dad9afa65bcd31e5383ba141f3e306282",
+    "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+    "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+    "v3/stage01b.py": "273e9162637579157abd0f995ec5c73e7f31299f386cbae6f0a7521edb82c114",
+    "v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+    "v2/physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+    "v2/controls.py": "da5a674a8886c6d11a3836fa1622f60149575b7fd547907f63eca7f6c0bcf21d",
+    "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0"
+  },
+  "v2_config_sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+  "resources": {
+    "request": "1 A100 40 GB, 32 CPUs, 2 h (shared QOS)",
+    "estimate": "~4 min inputs (with 1,575 training frames); ~2 min replay per model (5); ~4 min measurement; ~8 min controls; ~3 min summary; notebook ~3 min; checker ~5 min: 35-50 min",
+    "storage_estimate_GB": 0.5
+  }
+}

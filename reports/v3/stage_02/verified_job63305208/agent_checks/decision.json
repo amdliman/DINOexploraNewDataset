@@ -1,0 +1,45 @@
+{
+  "stage": "2A",
+  "job": "job_63305208",
+  "verified_by": "agent, 2026-12-15",
+  "engineering": "PASS (verified): 10/10 production checks, 29/29 independent checks, 6/6 agent spot checks, 240/240 sealed digests",
+  "scientific_decision": "NO_REPAIR_NEEDED",
+  "decision_meaning": "Alignment, matcher, calibration and oracle ceilings pass in every condition, so nothing must be repaired before neural comparisons. The bottlenecks are ranked below by measured evidence. All numbers are for the original head on clean frames unless noted. Intervals are 95% family intervals; k/7 counts single-family draws above zero.",
+  "summary": "The leading gap is missing frame-specific content at 4 mrad, together with low measured evidence for most references. The decoder, matcher and targets are not limiting. IR-AP of head minus max(wrong frame, mean map) falls from +0.345 [+0.251, +0.459] 7/7 at 1 mrad to +0.131 [+0.076, +0.194] 7/7 at 2 mrad and +0.001 [-0.025, +0.025] 3/7 at 4 mrad. Operating-point recall falls the same way: own minus wrong-frame donor is +0.185, +0.073 and +0.006 [-0.035, +0.050]. 69.4% [63.8%, 72.6%] of references are low evidence under the diagnostics. On them the head's recall equals the donor frame's (0.330 vs 0.318, +0.012 [-0.014, +0.034] 4/7), so its frame-specific recall comes from the 31% of references with some measured evidence. At 4 mrad the disks overlap heavily: the median spacing is 8.3 px against a 20.3 px disk diameter, and 82% of references sit closer than one disk radius. There, only 10.9% of the strongest-I_ref group carries evidence (73.5% at 1 mrad). The four SSL heads match 0.003 [0.001, 0.006] fewer references than the original and change no bottleneck.",
+  "ranked_bottlenecks": [
+    {
+      "rank": 1,
+      "bottleneck": "no frame-specific content at 4 mrad, reduced at 2 mrad",
+      "evidence": "IR-AP of head minus max(wrong frame, mean map), clean: 1 mrad +0.3446 [+0.2513, +0.4592] 7/7; 2 mrad +0.1307 [+0.0759, +0.1943] 7/7; 4 mrad +0.0012 [-0.0248, +0.0248] 3/7. Physical mean at 4 mrad: -0.0016 [-0.0172, +0.0140] 2/7. The four SSL heads are within 0.0075 of the original in every cell. Matched share, own minus wrong-frame donor: 1 mrad +0.185 [+0.144, +0.249]; 2 mrad +0.073 [+0.048, +0.099]; 4 mrad +0.006 [-0.035, +0.050] 3/7 (84,433 references). The 4 mrad candidates still depend on the input: per frame, a median of 26% of primary candidates share a pixel with the mean map and 13% with the donor's candidates. The clean-only image FCN beats its own wrong frame at 4 mrad by +0.087 [+0.040, +0.146] 7/7 IR-AP. Against the head's controls it is +0.041 [-0.028, +0.114] 4/7, which is unresolved.",
+      "why_4_mrad": "Disk overlap: the median spacing is 8.33 px at every angle, while the disk diameter is 5.1, 10.2 and 20.3 px. Spacing is below the diameter for 82% of references at 2 mrad and 97% at 4 mrad, and below the radius for 82% at 4 mrad. The evidence share collapses to 0.024 [0.015, 0.039] at 4 mrad from 0.247 [0.205, 0.321] at 1 mrad. Spearman(I_ref, measured contrast) is 0.07 at 4 mrad and 0.40 at 1 mrad. The disk template falls below the mean map (IR-AP 0.048 vs 0.079). The chance level rises: the mean map's operating weighted recall is 0.470 at 4 mrad vs 0.390 at 1 mrad."
+    },
+    {
+      "rank": 2,
+      "bottleneck": "low measured evidence for most references; strength inversion at 4 mrad",
+      "evidence": "Low-evidence share: 0.694 [0.638, 0.726] of 253,815 references (1/2/4 mrad: 0.579, 0.742, 0.762); evidence 0.122 [0.099, 0.167]; mixed 0.184. Recall, own vs wrong-frame donor: evidence 0.786 vs 0.339, +0.448 [+0.380, +0.495] 7/7; mixed 0.482 vs 0.344, +0.138 [+0.112, +0.168] 7/7; low evidence 0.330 vs 0.318, +0.012 [-0.014, +0.034] 4/7. In the strongest-I_ref group the evidence share is 0.735 at 1 mrad, 0.409 at 2 mrad and 0.109 at 4 mrad (4 mrad family median 0.134, range 0.059-0.320). Its low-evidence share is 0.094, 0.386 and 0.446 (4 mrad range 0.215-0.535). Top 10 per frame at 4 mrad: 20.5% evidence, 32.1% low evidence. In the hand-checked frames, I_ref and reference positions are identical at 1, 2 and 4 mrad (potential-derived labels), while the measured pattern changes."
+    },
+    {
+      "rank": 3,
+      "bottleneck": "a permissive operating point makes recall@0.5 mostly chance coverage",
+      "evidence": "At threshold 0.5 there are 1,395 [1,321, 1,462] false positives per frame and precision is 0.125 [0.097, 0.158]. The wrong-frame donor's candidates match 32.5% of references (own 41.4%). The 2-3 px coordinate category holds 30.8% of references (28.1% of I_ref) and sits at or below chance: own minus wrong is -0.025 [-0.042, -0.007]. It is therefore not a near-miss localization signal. Below threshold: 3.6%."
+    },
+    {
+      "rank": 4,
+      "bottleneck": "token-grid bias in the head's maxima (secondary)",
+      "evidence": "On token-boundary pixels (row or column within 0.5 px of a 16 px edge) lie 45.2% of false-positive and 50.8% of true-positive primary candidates, against 22.4% of eligible pixels. FP enrichment is 2.0 at every angle. Frame-specific recall (own minus wrong) is +0.066 [+0.038, +0.115] within 1 px of a boundary and +0.098 [+0.068, +0.130] away from one; at 1 mrad +0.150 vs +0.201. FPs are not enriched near the beam (1.1) or edge (0.6), nor at template-evidence sites (0.8-1.1)."
+    },
+    {
+      "rank": 5,
+      "bottleneck": "decoder, NMS and matching: not limiting",
+      "evidence": "The exact, exact-rounded (at 1 px), raster (3 px NMS) and offset oracles give AP = recall = 1 at 2 px in all six conditions. The raster ceiling at 4/5/6 px NMS is 0.9999/0.9993/0.9977, and at 8 px it is 0.874 (0.42 for spacing below 6 px, 0.48 for 6-7 px). Head decoder sweep, clean IR-AP: 0.2183 at 0 and 2 px, 0.2212 at 3 px, 0.2159 at 4 px, 0.2061 at 5 px; attainable recall at 0 px is 0.022 above 3 px. NMS-suppressed references: 0.76% [0.67%, 0.84%]; competed: 0.01% [0.00%, 0.03%]."
+    },
+    {
+      "rank": 6,
+      "bottleneck": "targets across optics and alignment: not limiting",
+      "evidence": "97% of clean references survive in every physical view (median shift 0.018 px, Spearman of I 0.999). Shift, swap and wrong-family misalignments were detected 60/60. The wrong-depth swap changes template AP by +0.0001, as expected because positions do not depend on depth."
+    }
+  ],
+  "ssl_heads": "Matched share, SSL minus original: -0.003 [-0.006, -0.001] overall (1 of 7 families positive); 2 mrad -0.007 [-0.011, -0.003]; 4 mrad +0.002 [-0.002, +0.006]. IR-AP content margins (head minus max(wrong frame, mean map)) of all four SSL heads are within 0.0075 of the original's at every angle and condition. At 4 mrad they are 0.001-0.008 lower, and over every margin comparison the bound is 0.0101 (head minus template, defocus_m_C, 1 mrad).",
+  "stage_2b_proposal": "Proposal only. (1) Readout layers 2/5/8/11 and the bounded input-representation inventory, scored at 2 and 4 mrad by the content margin (head minus max(wrong frame, mean map)) and split by evidence tag. Pair this with two-view test (c), different structures at the same detector coordinates. Together they test whether any layer or transform carries 4 mrad content that block 2 lacks. (2) Patch-grid audit with padded 1/5/8/16 px translations: do maxima follow the content or stay on token-boundary pixels? (3) Defer decoder and NMS changes. For 2C, keep the all-eligible-reference results and add predeclared evidence-stratified results (master prompt 6.4).",
+  "caveats": "Retrospective diagnostics on the seven open development families that also selected the encoders; one dose (3.78e6 electrons per frame). Visibility tags mean 'low evidence under this diagnostic'. The aperture and annulus proxies weaken under disk overlap, because the annulus includes neighbouring disks. The 4 mrad low-evidence share is therefore partly a property of the diagnostic. The image FCN's 4 mrad margin over its own wrong frame shows the image holds information the template proxy misses. I_ref is a potential-derived peak height, not calibrated intensity. recall@0.5 is at the historical threshold. The wrong-frame donor and the mean map are chance controls at matched angle and depth. Spacing and overlap bins that are dominated by one or two families have intervals that reflect family membership more than the factor."
+}

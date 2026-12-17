@@ -1,0 +1,67 @@
+{
+  "plan_sha256": "1906bcd8c39673daf4f8fd8e9cd217121c750744a8e80532bd5efd8ec119d555",
+  "files": {
+    "metrics.json": "ef81109870d8e2811ebd217ea06a68e108b0500f4e5396114aeec30cc30daab7",
+    "draws.npz": "71f4bbd34dbfe0260a30b47b0f98c65cad19bccb1963671553eda9b049c34139",
+    "families.csv": "0b55c68b822b3db7c53f3300b2bf565887e9436efa6d01ea01c9598d1f383b4e",
+    "strata.csv": "5ad016826824427dd4a1847676cd459a60731c2e7f64e79e135e3dcba0c311b4",
+    "curve.csv": "047558ef25220e0b19abf5cdab530337d88cccd49668c24651daf0f7f6bf98cb",
+    "localization.csv": "bdeaf7a875105c27fdd4141ee765418d863591dcd4645e5690c7d3048227a2f0",
+    "panel_heatmaps.npz": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "parity": {
+    "key": "stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500",
+    "archive": "stage_05",
+    "frames": 525,
+    "n_events": 1031807,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ranked_ordinals": true,
+    "ranked_distances": true,
+    "operating_matches": true,
+    "frame_counts": true,
+    "ap_archived": 0.10873319803199853,
+    "ap_replay": 0.10873319803199855,
+    "ap_point": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals": true,
+    "failed": "",
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500",
+      "condition": "clean",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500/candidates.parquet",
+      "rows": 1031807,
+      "bytes": 8751654,
+      "sha256": "9876cc828b533722674bfcb2dea4fd65b24210d03a6054df35ff087ac033fdca",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500",
+      "condition": "clean",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500/matches.parquet",
+      "rows": 501147,
+      "bytes": 5151491,
+      "sha256": "2f3bfe279aa66e47a35da3a5ba349eaaf21161cdc7643f9a5187f500240ec8c8",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500",
+      "condition": "clean",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500/frames.parquet",
+      "rows": 525,
+      "bytes": 59565,
+      "sha256": "eb9954cde31761ef54852ac534b5832ae38dabc6c4cfed37c5799e8d9f58e8ce",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

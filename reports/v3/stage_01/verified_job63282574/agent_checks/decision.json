@@ -1,0 +1,19 @@
+{
+  "stage": "1A",
+  "job": "job_63282574",
+  "verified_by": "agent, 2026-12-15",
+  "engineering": "PASS (verified)",
+  "scientific_decision": "NO_MEANINGFUL_GAIN",
+  "protocol": "H0 block-2 50-epoch heads; early u500 encoders (2 seeds) vs original; 7 open development families; physical-challenge composite (1/6, 1/6, 1/3, 1/3); 2 px; frame-balanced linear IR-AP",
+  "primary": {"contrast": "physical minus original", "metric": "irap_px2__frame_balanced__linear",
+              "estimate": 0.00021, "low_95": -0.00257, "high_95": 0.00165, "seeds": [0.00044, -0.00002],
+              "planning_delta": 0.010, "reading": "interval entirely below +0.010"},
+  "guards": {"ap_px2": "+0.00080 [-0.00060, +0.00158], no AP degradation",
+             "recall_weakest_group_op_px2": "-0.00668 [-0.01087, -0.00218], below zero but inside the -0.03 margin",
+             "wrecall_op_px2__frame_balanced__linear": "-0.00344 [-0.00842, +0.00005], no intensity-recall gain (planning +0.03)",
+             "fp_per_frame_op_px2": "-20.0 [-36.1, -2.2] of ~1,384",
+             "precision_op_px2": "+0.00049 [-0.00059, +0.00132]"},
+  "physical_minus_poisson_only": {"irap_px2__frame_balanced__linear": "-0.00012 [-0.00060, +0.00028]",
+                                  "reading": "no added value of physical views over matched Poisson"},
+  "caveats": "retrospective metrics defined after the V2 result (exploratory); I_ref is a potential-derived peak height, not calibrated intensity; intervals conditional on 2 training seeds and 7 families; H0 readout only"
+}

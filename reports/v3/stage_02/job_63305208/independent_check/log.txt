@@ -1,0 +1,30 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 10/10; failing []
+[PASS] production diagnostic fixtures: 113/113
+[PASS] step receipts: 7 receipts, 190 files, problems []
+[PASS] locked Stage 2A settings: as registered
+[PASS] pinned inputs: 158 1A files; problems []
+[PASS] references per frame: 525 frames x 6
+[PASS] frame identities and recorded self-checks: problems []; recorded flags True; donors True
+[PASS] replay parity and suppression: parity rows 30/30; problems []
+[PASS] panel pre-NMS maxima: 90 panel frames; mismatches []
+[PASS] sampled views: raw identities, template, visibility proxies and tags: 36 views (15,122 references): identities 36, template 36, proxies 36, tags 36; max probe offset 0.000 px; see independent_check/views.csv
+[PASS] error categories: every head, own candidates: 30/30; 
+[PASS] error categories: wrong-frame donor (original head): 6/6; 
+[PASS] NMS sweep (10 frames per condition): clean: 0 diffs, parity True; nominal_counted: 0 diffs, parity True; defocus_p_B: 0 diffs, parity True; defocus_m_C: 0 diffs, parity True; astig_D: 0 diffs, parity True; alpha105_E: 0 diffs, parity True
+[PASS] rasterized-oracle ceiling (clean, astig_D): max |diff| 0.0e+00; clean AP 1.0000 R 1.0000; astig_D AP 1.0000 R 1.0000
+[PASS] control AP and IR-AP draws (clean; all and 4 mrad): head 3.3e-15; wrong_frame 8.1e-16; mean_map 2.3e-15; template 1.6e-15
+[PASS] exact oracle: 6 rows
+[PASS] mean-map candidates (original head): 75 cells; 0 differing lists
+[PASS] template misalignment (clean): max |diff| 6.9e-18; swap dAP -0.0327
+[PASS] template parity with V2: 509,323 candidates
+[PASS] head draws versus 1A: max |diff| 0.0e+00
+[PASS] control_scores.csv rebuilt: 4104 rows; 0 differ; max |diff| 0.0e+00
+[PASS] control_margins.csv rebuilt: 2336 rows; 0 differ; max |diff| 0.0e+00
+[PASS] failure_summary.csv rebuilt: 1344 rows; 0 differ; max |diff| 2.8e-16
+[PASS] executed notebook: 29 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook rendered from this job: named
+[PASS] Stage 2A figures exported: missing []
+[PASS] production package still not imported: absent
+independent check PASS in 137 s

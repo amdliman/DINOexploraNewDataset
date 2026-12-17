@@ -1,0 +1,9 @@
+{
+  "scoring_minutes": 41.15140995256661,
+  "budget_minutes": 80.0,
+  "workers": 16,
+  "peak_gpu_memory_GB": 0.862637056,
+  "peak_host_memory_GB": 7.39792,
+  "evidence_GB": 1.342444263,
+  "partition_seconds_median": 30.129491455532843
+}

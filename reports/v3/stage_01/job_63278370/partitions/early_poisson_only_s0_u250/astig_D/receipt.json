@@ -1,0 +1,66 @@
+{
+  "plan_sha256": "7ab3bd89f85d4e5b05be9282327c320aeadd36a30766be22f555ee94ff6ff049",
+  "files": {
+    "metrics.json": "8eb0ce9751eec5e66439de179e59bce1efa031f980fe54cbcaac898a3e51c879",
+    "draws.npz": "fbf043ba53e47769e102e98ebe1f0e85b42511d96058a415a42b38e32ccfae23",
+    "families.csv": "5f2c123715977b88e19f8c49f7fa7156cafecba2a78141263b6d28049cd78207",
+    "strata.csv": "aed335c0e801ca56f61c40152d7071e74c75d487d2c064810ade7170ae0948b8",
+    "curve.csv": "103e4f0c63c59987c4078bdbc73aa49ca7dc908e62d1141f422e7b3bee1c1f0d",
+    "localization.csv": "7ab8a5ec6cf16d24adeda184a26cdf801b014bbfeeaac9e7ce6f9a3379a120df",
+    "panel_heatmaps.npz": "26a9edfb332e71d3b4e106044b7d8f9f690222df8356120f72f602a5e33c1abc"
+  },
+  "parity": {
+    "model": "early_poisson_only_s0_u250",
+    "condition": "astig_D",
+    "frames": 525,
+    "frame_order": true,
+    "frame_counts": true,
+    "n_events": 1047788,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ap_result_json": 0.10709677170724603,
+    "ap_archived_events": 0.10709677170724603,
+    "ap_replay": 0.10709677170724603,
+    "ap_archived_vs_result": true,
+    "ap_replay_vs_result": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals_vs_result": true,
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "early_poisson_only_s0_u250",
+      "condition": "astig_D",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63278370/evidence/early_poisson_only_s0_u250/astig_D/candidates.parquet",
+      "rows": 1047788,
+      "bytes": 9667748,
+      "sha256": "aa2df4e68678e1c463db3349499f81db2b066d275e436f7b3d184ef6cfc7a4ca",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "early_poisson_only_s0_u250",
+      "condition": "astig_D",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63278370/evidence/early_poisson_only_s0_u250/astig_D/matches.parquet",
+      "rows": 481450,
+      "bytes": 4906006,
+      "sha256": "7be2f6fa45a4b553d87bfa5c240ac17458b7032cc183393c10a38d9543b40f56",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "early_poisson_only_s0_u250",
+      "condition": "astig_D",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63278370/evidence/early_poisson_only_s0_u250/astig_D/frames.parquet",
+      "rows": 525,
+      "bytes": 59676,
+      "sha256": "93e9e4137a151f21a0abb6fdb75b8a84480c38a355765525d02cf9ba80865c7d",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

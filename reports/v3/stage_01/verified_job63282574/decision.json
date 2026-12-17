@@ -1,0 +1,43 @@
+{
+  "stage": "1A",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "reason": "retrospective metrics are exploratory; the agent verifies the evidence before any decision",
+  "primary_contrasts": {
+    "physical minus original": {
+      "estimate": 0.00021010288738820826,
+      "low_95": -0.0025722334211339543,
+      "high_95": 0.0016466648795999406,
+      "interval_vs_zero": "includes zero",
+      "interval_vs_planning_delta": "upper bound below planning delta"
+    },
+    "poisson_only minus original": {
+      "estimate": 0.00033276615021575473,
+      "low_95": -0.0027273530251997603,
+      "high_95": 0.0020181660505035888,
+      "interval_vs_zero": "includes zero",
+      "interval_vs_planning_delta": "upper bound below planning delta"
+    },
+    "physical minus poisson_only": {
+      "estimate": -0.00012266326282754647,
+      "low_95": -0.0006009912499780328,
+      "high_95": 0.0002797362493074801,
+      "interval_vs_zero": "includes zero",
+      "interval_vs_planning_delta": "upper bound below planning delta"
+    },
+    "early loss effect, physical": {
+      "estimate": -0.001018563667550751,
+      "low_95": -0.0038009911463743537,
+      "high_95": 0.0018857576838247536,
+      "interval_vs_zero": "includes zero",
+      "interval_vs_planning_delta": "upper bound below planning delta"
+    },
+    "early loss effect, poisson_only": {
+      "estimate": -0.0005844676487295336,
+      "low_95": -0.0036975148280952996,
+      "high_95": 0.0023999763405617982,
+      "interval_vs_zero": "includes zero",
+      "interval_vs_planning_delta": "upper bound below planning delta"
+    }
+  }
+}

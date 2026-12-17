@@ -1,0 +1,66 @@
+{
+  "stage": "1B",
+  "title": "Stage 1B: intensity-aware rescoring of the archived head-study and Stage 5 exports (clean frames)",
+  "run_id": "job_63290017",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-01B-fixtures",
+      "status": "PASS",
+      "expected": "every hand-computed fixture",
+      "observed": "95/95",
+      "evidence": "metric_fixtures.csv"
+    },
+    {
+      "id": "V3-01B-inputs",
+      "status": "PASS",
+      "expected": "verified 1A snapshot digest; 45 head-study + 100 Stage 5 rows recoverable; family draws and I_G edges equal the base",
+      "observed": "rows {'head_study': 45, 'stage_05': 100}; recoverable 145/145; family draws True; head-study families/edges True",
+      "evidence": "archive_inventory.csv"
+    },
+    {
+      "id": "V3-01B-references",
+      "status": "PASS",
+      "expected": "every archive's frames and references equal the verified 1A clean references (order, counts, subpixel coordinates, I_G, bins)",
+      "observed": "145 rows; 1 distinct reference files checked",
+      "evidence": "archive_inventory.csv"
+    },
+    {
+      "id": "V3-01B-parity",
+      "status": "PASS",
+      "expected": "float64 scores and coordinates, ranked flags/ordinals/distances, operating matches, frame counts, AP and AP draws equal the archive",
+      "observed": "145/145 partitions pass",
+      "evidence": "archive_parity.csv"
+    },
+    {
+      "id": "V3-01B-identity",
+      "status": "PASS",
+      "expected": "the same fit gives identical point metrics wherever it appears (incl. the 1A original/clean row)",
+      "observed": "5/5 pairs equal over 88 metrics; max |diff| 0.00e+00",
+      "evidence": "identity_checks.csv"
+    },
+    {
+      "id": "V3-01B-integrity",
+      "status": "PASS",
+      "expected": "unique candidate/match keys, ordinals inside each frame, no reference matched twice",
+      "observed": "145 partitions clean",
+      "evidence": "evidence/MANIFEST.csv"
+    },
+    {
+      "id": "V3-01B-consistency",
+      "status": "PASS",
+      "expected": "raw equal-weight IR-AP = AP and raw equal R_I = count recall (|diff| <= 1e-9)",
+      "observed": "max |IR-AP - AP| 0.00e+00, max |R_I - recall| 0.00e+00",
+      "evidence": "scores.csv"
+    },
+    {
+      "id": "V3-01B-contrast-parity",
+      "status": "PASS",
+      "expected": "255 registered contrasts rebuilt; their AP rows equal the archived tables (atol 1e-9)",
+      "observed": "255/255 equal; max |diff| 6.94e-18",
+      "evidence": "contrast_parity.csv"
+    }
+  ],
+  "failure": ""
+}

@@ -1,0 +1,170 @@
+[PASS] production package not imported: absent
+[PASS] hand AP with a tied level: 0.555555555556
+[PASS] hand IR-AP frame-balanced: 0.366666666667
+[PASS] hand R_I frame-balanced vs raw: 0.250000000000, 0.009803921569
+[PASS] hand family multiplicities: 0.500000000000
+[PASS] hand maximum-cardinality assignment: 2 pairs, 2.5
+[PASS] hand ranked greedy matcher: [0, -1]
+[PASS] hand inclusive radius: 1
+[PASS] hand strength rank ties: [0, 1, 2]
+[PASS] hand percentile interval: 1.075, 3.925
+[PASS] job engineering status: PASS
+[PASS] production metric fixtures: 95/95
+[PASS] pinned Stage 1A snapshot: bbaa7ee62814ec19
+[PASS] file digests: 1450 files, 0 mismatches []
+[PASS] inventory enumerated from the archive folders: 45 + 100; planned 145; same keys True
+[PASS] references and family draws: job/snapshot True; 1 distinct archive reference files equal True; family draws True
+[1/145] head_study/pretrained/linear_early/e005
+[2/145] head_study/pretrained/linear_early/e020
+[3/145] head_study/pretrained/linear_early/e050
+[4/145] head_study/pretrained/spatial_early/e005
+[5/145] head_study/pretrained/spatial_early/e020
+[6/145] head_study/pretrained/spatial_early/e050
+[7/145] head_study/pretrained/spatial_early_late/e005
+[8/145] head_study/pretrained/spatial_early_late/e020
+[9/145] head_study/pretrained/spatial_early_late/e050
+[10/145] head_study/physical_s0/linear_early/e005
+[11/145] head_study/physical_s0/linear_early/e020
+[12/145] head_study/physical_s0/linear_early/e050
+[13/145] head_study/physical_s0/spatial_early/e005
+[14/145] head_study/physical_s0/spatial_early/e020
+[15/145] head_study/physical_s0/spatial_early/e050
+[16/145] head_study/physical_s0/spatial_early_late/e005
+[17/145] head_study/physical_s0/spatial_early_late/e020
+[18/145] head_study/physical_s0/spatial_early_late/e050
+[19/145] head_study/physical_s1/linear_early/e005
+[20/145] head_study/physical_s1/linear_early/e020
+[21/145] head_study/physical_s1/linear_early/e050
+[22/145] head_study/physical_s1/spatial_early/e005
+[23/145] head_study/physical_s1/spatial_early/e020
+[24/145] head_study/physical_s1/spatial_early/e050
+[25/145] head_study/physical_s1/spatial_early_late/e005
+[26/145] head_study/physical_s1/spatial_early_late/e020
+[27/145] head_study/physical_s1/spatial_early_late/e050
+[28/145] head_study/poisson_only_s0/linear_early/e005
+[29/145] head_study/poisson_only_s0/linear_early/e020
+[30/145] head_study/poisson_only_s0/linear_early/e050
+[31/145] head_study/poisson_only_s0/spatial_early/e005
+[32/145] head_study/poisson_only_s0/spatial_early/e020
+[33/145] head_study/poisson_only_s0/spatial_early/e050
+[34/145] head_study/poisson_only_s0/spatial_early_late/e005
+[35/145] head_study/poisson_only_s0/spatial_early_late/e020
+[36/145] head_study/poisson_only_s0/spatial_early_late/e050
+[37/145] head_study/poisson_only_s1/linear_early/e005
+[38/145] head_study/poisson_only_s1/linear_early/e020
+[39/145] head_study/poisson_only_s1/linear_early/e050
+[40/145] head_study/poisson_only_s1/spatial_early/e005
+[41/145] head_study/poisson_only_s1/spatial_early/e020
+[42/145] head_study/poisson_only_s1/spatial_early/e050
+[43/145] head_study/poisson_only_s1/spatial_early_late/e005
+[44/145] head_study/poisson_only_s1/spatial_early_late/e020
+[45/145] head_study/poisson_only_s1/spatial_early_late/e050
+[46/145] stage_05/job_62821461/core-f21-p21-u500-global-physical-s0/u000250
+[47/145] stage_05/job_62821461/core-f21-p21-u500-global-physical-s0/u000500
+[48/145] stage_05/job_62821461/core-f21-p21-u500-global-physical-s1/u000250
+[49/145] stage_05/job_62821461/core-f21-p21-u500-global-physical-s1/u000500
+[50/145] stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s0/u000250
+[51/145] stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s0/u000500
+[52/145] stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000250
+[53/145] stage_05/job_62821461/core-f21-p21-u500-global-poisson_only-s1/u000500
+[54/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-physical-s0/u000250
+[55/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-physical-s0/u000500
+[56/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-physical-s1/u000250
+[57/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-physical-s1/u000500
+[58/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-poisson_only-s0/u000250
+[59/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-poisson_only-s0/u000500
+[60/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-poisson_only-s1/u000250
+[61/145] stage_05/job_62821461/core-f21-p21-u500-global_patch-poisson_only-s1/u000500
+[62/145] stage_05/job_62821461/pretrained/u000000
+[63/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s0/u000250
+[64/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s0/u000500
+[65/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s0/u001000
+[66/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s0/u002000
+[67/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s1/u000250
+[68/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s1/u000500
+[69/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s1/u001000
+[70/145] stage_05/job_62840463/core-f21-p21-u2000-global-physical-s1/u002000
+[71/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s0/u000250
+[72/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s0/u000500
+[73/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s0/u001000
+[74/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s0/u002000
+[75/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s1/u000250
+[76/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s1/u000500
+[77/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s1/u001000
+[78/145] stage_05/job_62840463/core-f21-p21-u2000-global-poisson_only-s1/u002000
+[79/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250
+[80/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000500
+[81/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u001000
+[82/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u002000
+[83/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s1/u000250
+[84/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s1/u000500
+[85/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s1/u001000
+[86/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s1/u002000
+[87/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s0/u000250
+[88/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s0/u000500
+[89/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s0/u001000
+[90/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s0/u002000
+[91/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s1/u000250
+[92/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s1/u000500
+[93/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s1/u001000
+[94/145] stage_05/job_62840463/core-f21-p21-u2000-global_patch-poisson_only-s1/u002000
+[95/145] stage_05/job_62840463/pretrained/u000000
+[96/145] stage_05/job_62879096/core-f63-p63-u500-global-physical-s0/u000250
+[97/145] stage_05/job_62879096/core-f63-p63-u500-global-physical-s0/u000500
+[98/145] stage_05/job_62879096/core-f63-p63-u500-global-physical-s1/u000250
+[99/145] stage_05/job_62879096/core-f63-p63-u500-global-physical-s1/u000500
+[100/145] stage_05/job_62879096/core-f63-p63-u500-global-poisson_only-s0/u000250
+[101/145] stage_05/job_62879096/core-f63-p63-u500-global-poisson_only-s0/u000500
+[102/145] stage_05/job_62879096/core-f63-p63-u500-global-poisson_only-s1/u000250
+[103/145] stage_05/job_62879096/core-f63-p63-u500-global-poisson_only-s1/u000500
+[104/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-physical-s0/u000250
+[105/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-physical-s0/u000500
+[106/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-physical-s1/u000250
+[107/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-physical-s1/u000500
+[108/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-poisson_only-s0/u000250
+[109/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-poisson_only-s0/u000500
+[110/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-poisson_only-s1/u000250
+[111/145] stage_05/job_62879096/core-f63-p63-u500-global_patch-poisson_only-s1/u000500
+[112/145] stage_05/job_62879096/pretrained/u000000
+[113/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s0/u000250
+[114/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s0/u000500
+[115/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s0/u001000
+[116/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s0/u002000
+[117/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s1/u000250
+[118/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s1/u000500
+[119/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s1/u001000
+[120/145] stage_05/job_62884692/core-f63-p63-u2000-global-physical-s1/u002000
+[121/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s0/u000250
+[122/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s0/u000500
+[123/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s0/u001000
+[124/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s0/u002000
+[125/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s1/u000250
+[126/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s1/u000500
+[127/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s1/u001000
+[128/145] stage_05/job_62884692/core-f63-p63-u2000-global-poisson_only-s1/u002000
+[129/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s0/u000250
+[130/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s0/u000500
+[131/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s0/u001000
+[132/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s0/u002000
+[133/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s1/u000250
+[134/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s1/u000500
+[135/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s1/u001000
+[136/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-physical-s1/u002000
+[137/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s0/u000250
+[138/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s0/u000500
+[139/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s0/u001000
+[140/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s0/u002000
+[141/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s1/u000250
+[142/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s1/u000500
+[143/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s1/u001000
+[144/145] stage_05/job_62884692/core-f63-p63-u2000-global_patch-poisson_only-s1/u002000
+[145/145] stage_05/job_62884692/pretrained/u000000
+[PASS] every fit: archive parity, integrity, reconstruction, rematch: 145/145; see independent_check/partitions.csv
+[PASS] registered contrast count: 255
+[PASS] contrasts: pairing, rebuild, archive AP: 255/255 contrasts, 17340 rows, metrics per contrast [68], terms differ 0, selection differs 0, max |rebuild diff| 0.00e+00, max |AP - archive| 6.94e-18
+[PASS] identities: 5 pairs over 88 metrics, max |diff| 0.00e+00
+[PASS] raw equal-weight IR-AP = AP and R_I = recall: 0.00e+00
+[PASS] conclusion changes and rankings: changed readings 782 (saved 782), 21 ranking groups (saved 21), max |tau diff| 0.00e+00
+[PASS] executed notebook and figures: 21 code cells, 0 unexecuted, 0 error outputs; rendered from this job True; missing figures []
+[PASS] production package still not imported: absent
+independent check PASS in 674 s

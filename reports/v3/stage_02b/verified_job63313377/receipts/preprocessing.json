@@ -1,0 +1,14 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "preprocessing_audit.json": "db6223fcf456144c078f76ebae03ed8ed1feadf70a079463ab1e18bf26c86d38",
+    "preprocessing_stats.csv": "f3ba02b5bb7656d756e45e4f615f84de7eb0bc7d971ac0b751d5bbdbad3db936",
+    "preprocessing_hist.csv": "b38f91e1bbd93c1e420194a455ae864493a5bc6fa7e1978856133883d9a68546",
+    "preprocessing_contrast.csv": "0deabecd5e0895df0b50e87cd35d7e34551717cc0460c09d350cb3edb17d444b",
+    "reference_window.parquet": "47d8a3137bdb5aab4c43af29b963ed87ac35fd707672d1fc72ab1fb7a950dfb6"
+  },
+  "info": {
+    "replication": 1.1873245231441842e-07,
+    "ok": true
+  }
+}

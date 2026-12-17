@@ -1,0 +1,14 @@
+{
+  "minutes": 0.5152256807666465,
+  "workers": 16,
+  "peak_gpu_memory_GB": 0.0,
+  "peak_host_memory_GB": 1.719604,
+  "encoder_seconds": {
+    "original": 87.17803130799439,
+    "early_physical_s0_u500": 56.81621145000099,
+    "early_physical_s1_u500": 56.96450847099186,
+    "early_poisson_only_s0_u500": 56.86062927800231,
+    "early_poisson_only_s1_u500": 57.192989297996974
+  },
+  "evidence_GB": 0.853777717
+}

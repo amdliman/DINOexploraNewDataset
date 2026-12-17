@@ -1,0 +1,66 @@
+{
+  "plan_sha256": "4dd13b80d8dca47c2cb30063cc8bc4a3057943a6023b44ecb8a3b55f6218c191",
+  "files": {
+    "metrics.json": "c9e6cf299c4e1db78506e8fc66dc8ce6919b6de81b4879f5ab8e07d18a4d0fb0",
+    "draws.npz": "a19ccc8bf480a9d1110096d52ff13c0d8f570c20d1b1905e6de87831335eacd1",
+    "families.csv": "3beaa85e65c49224988f2da8a08dc3d0d88ee3c1d6727ad63f1f08c005f32cca",
+    "strata.csv": "a164848960ac8a383103355de0bba6513acceb9ac69e576354452e2304ae5b1d",
+    "curve.csv": "246a7d3c6969d9e24fe423319c7b06e8ff592f73dc605e14b2de46bfffd5e4b5",
+    "localization.csv": "71eb3dbbde548b3e6aa15e920092c87b9cdab837fe9565af746c9f795c370231",
+    "panel_heatmaps.npz": "17cf23483204d42300bae8143ae9090bae926051ec85d2f3b42730cebfa4e639"
+  },
+  "parity": {
+    "model": "early_poisson_only_s0_u500",
+    "condition": "defocus_p_B",
+    "frames": 525,
+    "frame_order": true,
+    "frame_counts": true,
+    "n_events": 1046180,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ap_result_json": 0.11010566208635936,
+    "ap_archived_events": 0.11010566208635936,
+    "ap_replay": 0.11010566208635936,
+    "ap_archived_vs_result": true,
+    "ap_replay_vs_result": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals_vs_result": true,
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "early_poisson_only_s0_u500",
+      "condition": "defocus_p_B",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_poisson_only_s0_u500/defocus_p_B/candidates.parquet",
+      "rows": 1046180,
+      "bytes": 9678997,
+      "sha256": "53beadac955ec9f25d6b89d08cccdd4eff6f46bcd479d0a69aa70df730d412cb",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "early_poisson_only_s0_u500",
+      "condition": "defocus_p_B",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_poisson_only_s0_u500/defocus_p_B/matches.parquet",
+      "rows": 483028,
+      "bytes": 4923379,
+      "sha256": "e189df645fdbbc6c76367a9661dac9ac12dd21f77fc88457b5ca2c2719fdcc53",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "early_poisson_only_s0_u500",
+      "condition": "defocus_p_B",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/early_poisson_only_s0_u500/defocus_p_B/frames.parquet",
+      "rows": 525,
+      "bytes": 59173,
+      "sha256": "c65847f4a2de8d1c3ac8a223471c46321d4a205c2ee9bdea9dbaa4a1bc256548",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

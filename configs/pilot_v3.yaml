@@ -1,0 +1,253 @@
+# V3: intensity-aware, physics-guided assessment of DINOv3 + ExPLoRA for Bragg-center localization.
+# Prompt: prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md
+# Entry point: python -m dinoexplora_pilot.v3 ACTION --config configs/pilot_v3.yaml
+#
+# V1 and V2 code, configurations, reports, runs and datasets are read-only evidence. Every V3 write goes to v3.roots;
+# dinoexplora_pilot.v3.common.V3Roots.guard refuses any other target (after resolving symlinks).
+
+paths:
+  project: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+  # The V2 configuration the replay loads its verified inputs through, pinned by digest.
+  v2_config: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot_v2.yaml
+  v2_config_sha256: 3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713
+
+environment:
+  prefix: /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset
+  kernel_name: dinoexplora-newdataset
+
+backbone:
+  weights: /pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+  weights_sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+
+v3:
+  roots:
+    reports: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3
+    runs: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v3
+    data: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v3
+  # V1 and V2 roots. V3 refuses to write inside any of them.
+  read_only:
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot.yaml
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot_v2.yaml
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/pilot-v1
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_00
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_02
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_03
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_04
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_05
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_06_probe_budget
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_07
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_08
+    - /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2
+    - /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1
+    - /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 1A: read-only replay and intensity-aware rescoring of V2 physical-transfer job 62941819 (inference only).
+stage01:
+  gpu_name: NVIDIA A100-SXM4-40GB        # the GPU type of the archived run; float32 score parity needs the same one
+  source:
+    job: job_62941819
+    reports: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819
+    data: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v2/physical_transfer/job_62941819
+    # Head-study export of the same original encoder and 50-epoch head on the clean frames, with coordinates.
+    head_study_export: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/head_study/job_62923659/pretrained/linear_early/e050/exports/head
+    head_study_result: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/head_study/job_62923659/pretrained/linear_early/result.json
+  # The primary matrix: shared step-0 original plus both arms and both seeds at 500 updates, each with its own head.
+  primary_models: [original, early_physical_s0_u500, early_physical_s1_u500, early_poisson_only_s0_u500,
+                   early_poisson_only_s1_u500]
+  # Scored only if the measured rate leaves room inside the scoring budget after the primary matrix (cost rule).
+  optional_models: [early_physical_s0_u250, early_physical_s1_u250, early_poisson_only_s0_u250,
+                    early_poisson_only_s1_u250, archived_physical_s0, archived_physical_s1, archived_poisson_only_s0,
+                    archived_poisson_only_s1]
+  seeds: [0, 1]
+  arms: [physical, poisson_only]
+  conditions: [clean, nominal_counted, defocus_p_B, defocus_m_C, astig_D, alpha105_E]
+  # Physical-challenge composite, applied inside every paired draw (equal to the archived plan's weights).
+  physical_weights: {defocus_p_B: 0.16666666666666666, defocus_m_C: 0.16666666666666666, astig_D: 0.3333333333333333,
+                     alpha105_E: 0.3333333333333333}
+  expected:
+    frames_per_condition: 525
+    families: 7
+    draws: 2000
+    post_nms_candidates_primary: 31104362   # sum of n_candidates over the 30 primary frames.csv files
+  metrics:
+    operating_threshold: 0.5        # the historical operating point, kept for parity
+    tolerance_px: 2.0               # historical anchor
+    tolerance_q_inv_A: 0.05         # Munshi et al. tolerance, on calibrated (qx, qy) in cycles per Angstrom
+    sweep_px: [0.5, 1.0, 2.0, 3.0, 5.0]
+    sweep_q_inv_A: [0.025, 0.05, 0.075]
+    strongest_k: [5, 10, 20]
+    precision_targets: [0.25, 0.5]
+    precision_at_k: 100
+    relative_strength_edges: [0.0, 0.01, 0.03, 0.1, 0.3, 1.0]   # I_ref / frame maximum; last bin closed
+    rank_bins: 10                   # within-frame strength-rank deciles, strongest first
+    strongest_group_max_percentile: 0.10   # within-frame rank percentile <= 0.10
+    weakest_group_min_percentile: 0.75     # within-frame rank percentile > 0.75 (weakest quarter)
+    primary_estimand: frame_balanced__linear
+    threshold_grid: 512             # fixed score grid for exported curves (exact cumulative counts)
+    planning_delta: 0.010           # planning value for a practically meaningful IR-AP change (Stage 4 gate)
+  panels:
+    depth_A: 260                    # one fixed depth per nominal angle, chosen before any model is ranked
+    purpose: v3-stage01-panels      # keyed hash that picks the panel family
+    conditions: [clean, nominal_counted, astig_D, alpha105_E]
+    shown_models: [original, early_physical_s0_u500, early_poisson_only_s0_u500]
+    roi: [150, 214, 150, 214]       # zoom rows [r0, r1) and cols [c0, c1), fixed before scoring
+  budget:
+    scoring_minutes: 80             # replay + scoring + summary; the launcher keeps the rest for notebook and checker
+    optional_safety_factor: 1.5     # optional rows run only if measured time x this fits in the remaining budget
+  workers: 16                       # CPU processes for decoding and matching
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 1B: CPU rescoring of the archived clean-frame exports (no replay, no GPU work). Every archive row has its
+# candidates with coordinates, ranked AP events with A7 ordinals, operating matches, references and AP draws.
+stage01b:
+  # Verified Stage 1A snapshot: the clean frames (order, families, calibration), the canonical clean references with
+  # strata, and the absolute I_G edges. Each archive's frames and references must equal it exactly.
+  base:
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574
+    sha256sums_sha256: bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766
+    family_weights: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/family_weights.npz
+  archives:
+    # 5 encoders x 3 readouts x 3 epochs; encoders are Stage 5 job 62840463 development-selected checkpoints.
+    head_study: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/head_study/job_62923659
+    # Stage 5 core cells: 21/63 families x 500/2000-update schedules, global / global+patch, physical / Poisson,
+    # seeds 0 and 1, every milestone, plus the shared pretrained row in each job.
+    stage_05: [/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62821461,
+               /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62840463,
+               /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62879096,
+               /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_05/job_62884692]
+  expected:
+    head_study_rows: 45
+    stage_05_rows: 100
+    head_study_contrasts: 75        # registered rows of contrasts.csv (AP)
+    stage_05_contrasts: 180         # registered (job, comparison, contrast) rows of paired_contrasts.csv
+  # Fits that must rescore identically wherever they appear (same head digest, same candidates).
+  identities:
+    - [head_study/pretrained/linear_early/e050, "1A:original/clean"]
+    - [head_study/pretrained/linear_early/e020, stage_05/job_62821461/pretrained/u000000,
+       stage_05/job_62840463/pretrained/u000000, stage_05/job_62879096/pretrained/u000000,
+       stage_05/job_62884692/pretrained/u000000]
+  workers: 16                       # CPU processes for matching
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 2A: measurement, visibility, matching, oracle and decoder diagnosis of the Stage 1A partitions. One GPU pass
+# replays the five primary heads (pre-NMS maxima, mean training maps); everything else is CPU work on the verified 1A
+# evidence and the raw stacks. Every definition, threshold and bin below is fixed before any diagnostic is read.
+stage02:
+  gpu_name: NVIDIA A100-SXM4-40GB   # the 1A replay GPU: replayed candidates must equal the 1A evidence bitwise
+  base:
+    # Verified Stage 1A snapshot: frames, references, candidates, matches, partition draws and panel frames.
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574
+    sha256sums_sha256: bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766
+  v2_exports:
+    # Verified V2 clean development exports, rescored as controls. Each is pinned by its snapshot's SHA256SUMS.
+    template:
+      snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/verified_login36_20261206T145459Z
+      sha256sums_sha256: f2112fec8d8433b631404d80601fc35afe2f4e5523ec808bab332c000b973d41
+      exports: exports/control=template/split=validation
+    image_fcn:
+      snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370
+      sha256sums_sha256: 77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a
+      exports: design/exports/model=pretrained_image_fcn_e020/split=validation
+  models: [original, early_physical_s0_u500, early_physical_s1_u500, early_poisson_only_s0_u500,
+           early_poisson_only_s1_u500]
+  conditions: [clean, nominal_counted, defocus_p_B, defocus_m_C, astig_D, alpha105_E]
+  angles: [1, 2, 4]                 # nominal semiangles (mrad); every table also has an "all" row
+  decoder:
+    nms_radii_px: [0.0, 2.0, 3.0, 4.0, 5.0]          # actual heatmaps of the original head; 3 = historical, 0 = none
+    oracle_nms_radii_px: [3.0, 4.0, 5.0, 6.0, 8.0]   # rasterized-oracle ceiling versus suppression radius
+    tolerances_px: [0.5, 1.0, 2.0]                   # integer-pixel versus subpixel-offset oracle
+  visibility:
+    # Proxies of measured evidence at each accepted reference (retrospective diagnostics only).
+    aperture_px: 1.5                # signal: detector pixels within 1.5 px of the subpixel center
+    annulus_gap_px: 1.0             # background: eligible pixels at r_disk + 1 ... r_disk + 3 px
+    annulus_width_px: 2.0
+    min_annulus_pixels: 3           # fewer eligible annulus pixels: proxy undefined (NaN)
+    snr_min: 5.0                    # expected Poisson SNR at the evaluation dose (Rose criterion)
+    template_peak_px: 2.0           # a significant template post-NMS maximum within 2 px resolves the reference
+    template_peak_z_min: 3.0        # significant = robust z >= 3 (the template has ~500-2,000 maxima per frame,
+                                    # most at noise level; set from three frames' template only, before any
+                                    # model outcome was read)
+    template_z_window_px: 1         # template z = robust z of the best response within this Chebyshev radius
+    # Tag: evidence = both proxies pass; low_evidence = neither; mixed = one. "low evidence under this diagnostic",
+    # never "invisible".
+  categories:
+    # First matching category wins, in this order (prompt Section 6.1.3; "competed" added after "matched"):
+    # matched, competed, below_threshold, coordinate, nms_suppressed, no_max_low_evidence, no_max_mixed,
+    # no_max_visible.
+    looser_tolerance_px: 3.0        # = NMS radius, below half the 5th-percentile reference spacing (6.4 px)
+    competing_reference_px: 4.0     # flag: another reference within twice the 2 px tolerance
+    near_beam_px: 2.0               # flag: within 2 px outside the A7 beam cut
+    near_edge_px: 4.0               # flag: within 4 px of the detector edge
+    patch_size_px: 16
+    patch_boundary_px: 1.0          # flag: within 1 px of a 16-pixel token boundary
+  misalignment:
+    shifts_px: [3, 5, 8, 16]        # references translated along each axis
+    depth_offset_index: 12          # wrong depth: index (t + 12) mod 25 of the same view series
+    required: [shift, swap, wrong_family]   # must lower template AP (97.5% upper bound below 0) in every condition
+  survival_radius_px: 1.0           # target survival: one-to-one partner within 1 px between condition and clean
+  factors:
+    nn_spacing_px: [0.0, 6.0, 7.0, 8.0, 9.0, 10.0, 12.0, 1000.0]
+    overlap_ratio: [0.0, 0.5, 0.75, 1.0, 1.5, 2.0, 1000.0]
+    depth_A: [0, 100, 200, 300, 400, 500]
+    template_z: [-1000.0, 0.0, 1.0, 3.0, 5.0, 10.0, 1000.0]
+  workers: 16
+stage02b:
+  # Stage 2B: inference-only representation diagnostics of the Stage 1A encoders (no head fit, no training).
+  gpu_name: NVIDIA A100-SXM4-40GB   # H0 on block 2 of the 4-block extraction must reproduce the 1A candidates bitwise
+  stage02a:
+    # Verified Stage 2A snapshot: evidence tags (strata), failure categories and token-boundary distances.
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208
+    sha256sums_sha256: deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415
+  models: [original, early_physical_s0_u500, early_physical_s1_u500, early_poisson_only_s0_u500,
+           early_poisson_only_s1_u500]
+  conditions: [clean, nominal_counted, defocus_p_B, defocus_m_C, astig_D, alpha105_E]
+  angles: [1, 2, 4]
+  blocks: [2, 5, 8, 11]             # readout layers (0-based ViT-S/16 blocks, V2 Stage 2 convention)
+  layer_heads:
+    # V2 Stage 2's archived affine heads (1x1 conv + pixel shuffle, 20 epochs) on the pretrained encoder's blocks.
+    # Used as-is: no new head fit in Stage 2B.
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370
+    sha256sums_sha256: 77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a
+    protocol_sha256: d58c9473840bf7759ba8e63be0df68e4e8800b52df5cfb1e9a21c3bff9912745
+    epochs: 20
+    heads:
+      - {block: 2, path: design/heads/affine_b02_e020.pt,
+         state_sha256: 65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8}
+      - {block: 5, path: design/heads/affine_b05_e020.pt,
+         state_sha256: ac384ae1cd736a73600c698e4951242966cc4061675ad13f77c302031141b85e}
+      - {block: 8, path: design/heads/affine_b08_e020.pt,
+         state_sha256: 8f6f363d211d7756d682c59c5aec2bc566f2a27a03d2ba33a0db26823d7af906}
+      - {block: 11, path: design/heads/affine_b11_e020.pt,
+         state_sha256: 5aca0f5b3f6bb5ab384ff763ff6e023118722479b119a845b81dc4949e15bb25}
+    control_metrics: design/control_metrics.csv        # V2 clean AP per head (identity check, 1e-6)
+    export_b02: design/exports/model=pretrained_affine_b02_e020/split=validation   # candidates (bitwise identity)
+    # V2's cached pretrained tokens of the same 525 frames (identity of the 4-block extraction, max |diff| 1e-4).
+    feature_cache: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f
+    feature_cache_key: d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10
+  translation:
+    shifts_px: [1, 5, 8, 16]        # clean input moved along rows and columns, padded with preprocess(0), never wrapped
+    follow_px: 1.0                  # a traced maximum follows content if a shifted maximum lies within 1 px of c + k
+    first_k: 100                    # traced: the first 100 primary candidates of the unshifted map (common support)
+  features:
+    second_count_purpose: v3-stage02b-second-count     # key of the second Poisson realization (same seed and dose)
+    derangement_purpose: v3-stage02b-token-derangement # within-frame position-mismatch baseline
+    shuffle_seed: 0                 # V2 ssl_qa block permutation
+    panel_depth_A: 260              # the 1A panel depth: per-token rows for its 21 frames
+    token_panel:
+      angle: 4                      # raw token grids of the 7 frames at 4 mrad, 260 A (independent checker)
+      saved: [[original, 2], [original, 11], [early_physical_s0_u500, 2]]
+    frame_chunk: 64
+  patch:
+    top_k: 16                       # favoured sub-patch offsets of each H0 head, from its training-frame candidates
+    first_k: 100
+    v2_top16: [176, 80, 91, 181, 187, 85, 0, 11, 5, 240, 16, 86, 186, 136, 182, 90]   # V2 Stage 2's frozen top 16
+    boundary_bins_px: [0.0, 0.5, 1.5, 3.5, 8.01]      # reference distance to the nearest 16 px token boundary
+  preprocessing:
+    conditions: [clean, nominal_counted]   # reference window-contrast table
+    quantiles: [0.001, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 0.999]
+    histogram_bins: 50
+  workers: 16

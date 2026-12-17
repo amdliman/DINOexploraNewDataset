@@ -1,0 +1,6 @@
+{
+  "stage": "2B",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "reason": "diagnostic evidence; the agent verifies it, ranks the representation and readout bottlenecks and proposes the Stage 2C design"
+}

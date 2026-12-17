@@ -1,0 +1,66 @@
+{
+  "plan_sha256": "4dd13b80d8dca47c2cb30063cc8bc4a3057943a6023b44ecb8a3b55f6218c191",
+  "files": {
+    "metrics.json": "0c2b2c6c66e9d290aa54f6764e5b9cfe80d44f6b531b9f09911b9dfe357ec527",
+    "draws.npz": "d820d578d6f5d2aaa19196254697cd2aa894aa0b40711b4daf9267aca1ebd172",
+    "families.csv": "c6714ac0ff8792a3fa8bbe75176f9feae8ed3e1bc6b8b95668df7152f2293ffc",
+    "strata.csv": "340716096795b90b3e4fab0f46892f0cf700c9f0289b9af16e1ba41a5fa28f3a",
+    "curve.csv": "3defad82e1876f5c59370b4bd477f8882f5bd8ede57187126822deb0ed290b71",
+    "localization.csv": "14e24eea4bdb58564ea4835fee925c0210f84e2aa8b4c7734ad6f6063fb130a0",
+    "panel_heatmaps.npz": "94bd0226f4bb0ab0bcfe120c8fe6c738e79570f50911c81c31e8fdd4a4cc72b2"
+  },
+  "parity": {
+    "model": "archived_poisson_only_s0",
+    "condition": "nominal_counted",
+    "frames": 525,
+    "frame_order": true,
+    "frame_counts": true,
+    "n_events": 1042864,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ap_result_json": 0.10924240890893014,
+    "ap_archived_events": 0.10924240890893014,
+    "ap_replay": 0.10924240890893014,
+    "ap_archived_vs_result": true,
+    "ap_replay_vs_result": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals_vs_result": true,
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "archived_poisson_only_s0",
+      "condition": "nominal_counted",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/archived_poisson_only_s0/nominal_counted/candidates.parquet",
+      "rows": 1042864,
+      "bytes": 9624162,
+      "sha256": "8e3d65e251a11a42ae7bf1ca43fe0d3ec5b159375ea7163d01f470ab1e981404",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "archived_poisson_only_s0",
+      "condition": "nominal_counted",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/archived_poisson_only_s0/nominal_counted/matches.parquet",
+      "rows": 481104,
+      "bytes": 4919038,
+      "sha256": "d80a1b8ec285dde367ab61d46d3c5c7e32fadf43174a39208397ca1c667b4bff",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "archived_poisson_only_s0",
+      "condition": "nominal_counted",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/job_63282574/evidence/archived_poisson_only_s0/nominal_counted/frames.parquet",
+      "rows": 525,
+      "bytes": 59793,
+      "sha256": "913c84a399ed2d2d639d5ba50ca854c139b8111b983e045ba0c43dcbe867c8a9",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

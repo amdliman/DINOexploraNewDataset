@@ -1,0 +1,67 @@
+{
+  "plan_sha256": "1906bcd8c39673daf4f8fd8e9cd217121c750744a8e80532bd5efd8ec119d555",
+  "files": {
+    "metrics.json": "4b04d560a42e1b3de0fb86bb06aa45f151987200caa2f458caf8057442aa1617",
+    "draws.npz": "35874427dc48801090ae19326efbe37d788528d68838d40213dc2c0eec8d7ec7",
+    "families.csv": "90949cdc5036594b5ebcec8f867b6008624cc03d22a091dafb6ffb6d35bd3f69",
+    "strata.csv": "9d75f463a280829be5d351dc35cb525ceb9b9e96ed922e1b7e8b15064b0ce882",
+    "curve.csv": "0271ea925cff2ba5009b98b6827e727fae81b4db9b68025877fe8ac9cdaed069",
+    "localization.csv": "df0497f83dcc66fc4d5b9b1003eeb45132b3bd27af1e7aaaf637b6932565a9d7",
+    "panel_heatmaps.npz": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "parity": {
+    "key": "head_study/pretrained/linear_early/e005",
+    "archive": "head_study",
+    "frames": 525,
+    "n_events": 1286669,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ranked_ordinals": true,
+    "ranked_distances": true,
+    "operating_matches": true,
+    "frame_counts": true,
+    "ap_archived": 0.08276568003278986,
+    "ap_replay": 0.08276568003278986,
+    "ap_point": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals": true,
+    "failed": "",
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "head_study/pretrained/linear_early/e005",
+      "condition": "clean",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/pretrained/linear_early/e005/candidates.parquet",
+      "rows": 1286669,
+      "bytes": 10244024,
+      "sha256": "e00e4d4a582ea0814163b4689f4c237ec518c88cf90527f231db6b7a7c8764a3",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "head_study/pretrained/linear_early/e005",
+      "condition": "clean",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/pretrained/linear_early/e005/matches.parquet",
+      "rows": 579301,
+      "bytes": 5696969,
+      "sha256": "0452f92284dc0e9149ff6658e488ce10b8aa4685a5d09ec3d75a5d44c89880a7",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "head_study/pretrained/linear_early/e005",
+      "condition": "clean",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/head_study/pretrained/linear_early/e005/frames.parquet",
+      "rows": 525,
+      "bytes": 59338,
+      "sha256": "4e161b3360ea4fa0689361e08e8d6a336a9eb7613f62ab993c6d909af2b278eb",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

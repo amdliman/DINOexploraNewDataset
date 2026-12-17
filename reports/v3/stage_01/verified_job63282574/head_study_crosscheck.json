@@ -1,0 +1,10 @@
+{
+  "export": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/head_study/job_62923659/pretrained/linear_early/e050/exports/head",
+  "head_state": true,
+  "frames": true,
+  "candidate_coordinates": true,
+  "ranked_ordinals": true,
+  "operating_matches": true,
+  "references": true,
+  "status": "PASS"
+}

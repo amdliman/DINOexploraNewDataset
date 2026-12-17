@@ -1,0 +1,37 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 8/8; failing []
+[PASS] production fixtures: 145/145; 2B 32
+[PASS] step receipts: 9 receipts, 232 files, problems []
+[PASS] pinned inputs: problems []
+[PASS] nominal views equal the 2A inputs: max |diff| 0.0e+00; 16 views
+[PASS] sampled views rebuilt from the raw stacks: 90 views; mismatches []
+[PASS] reference window contrast rebuilt: max |diff| 6.3e-08
+[PASS] replay parity rows: 10/10
+[PASS] layer identities (production): 13/13; rows {'feature cache': 4, 'export': 1, 'mean map': 4, 'control_metrics': 4}; max token |diff| 0.0e+00
+[PASS] layer block 2 versus the V2 export: 1,032,089 candidates
+[PASS] layer AP versus V2: max |diff| 0.0e+00
+[PASS] layer draws rebuilt (clean): 12 sources; max |diff| 5.5e-15
+[PASS] layer recall by tag rebuilt: 16 partitions; 0 rows differ
+[PASS] translation supports: 0 outside
+[PASS] translation tracing rebuilt: 21000 frame rows; 0 differ
+[PASS] translation draws rebuilt (original): 9 sources; max |diff| 8.4e-15
+[PASS] translation TP counts: 0 frame rows differ
+[PASS] token panel recomputed: 1,033,599 values; max |diff| 4.9e-08; 0 flag flips, 0 near-tie flips
+[PASS] feature aggregates rebuilt: 33600 frame-stratum rows; max |diff| 3.0e-08
+[PASS] token statistics recomputed: max relative |diff| 2.4e-14
+[PASS] patch offsets rebuilt: 0 count vectors differ
+[PASS] boundary recall rebuilt: 0 rows missing or miscounted; max |diff| 0.0e+00
+[PASS] preprocessing audit: 507,630 reference rows; replication 1.2e-07
+[PASS] layer_scores.csv rebuilt: 3024 rows; 0 differ; max |diff| 0.0e+00
+[PASS] layer_margins.csv rebuilt: 1680 rows; 0 differ; max |diff| 0.0e+00
+[PASS] translation tables rebuilt: 1260 / 2016 rows; 0 differ; max |diff| 0.0e+00
+[PASS] translation_response.csv rebuilt: 1520 rows; 0 differ; max |diff| 0.0e+00
+[PASS] feature tables rebuilt: 70400 / 30720 rows; 0 differ; max |diff| 0.0e+00
+[PASS] feature_stats.csv rebuilt: 320 rows; 0 differ; max |diff| 0.0e+00
+[PASS] identity pair: max |s - 1| 0.0e+00
+[PASS] executed notebook: 36 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook rendered from this job: named
+[PASS] Stage 2B figures exported: missing []
+[PASS] production package still not imported: absent
+independent check PASS in 240 s

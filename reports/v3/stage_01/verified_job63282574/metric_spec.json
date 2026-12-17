@@ -1,0 +1,99 @@
+{
+  "version": "v3-metrics-1",
+  "settings": {
+    "operating_threshold": 0.5,
+    "tolerance_px": 2.0,
+    "tolerance_q_inv_A": 0.05,
+    "sweep_px": [
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "sweep_q_inv_A": [
+      0.025,
+      0.05,
+      0.075
+    ],
+    "strongest_k": [
+      5,
+      10,
+      20
+    ],
+    "precision_targets": [
+      0.25,
+      0.5
+    ],
+    "precision_at_k": 100,
+    "relative_strength_edges": [
+      0.0,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "rank_bins": 10,
+    "strongest_group_max_percentile": 0.1,
+    "weakest_group_min_percentile": 0.75,
+    "primary_estimand": "frame_balanced__linear",
+    "threshold_grid": 512,
+    "planning_delta": 0.01
+  },
+  "strength": {
+    "I_ref": "A7 I_G: max(0, bilinear(B, r, c) - median of the 3..7 px ring) on B = gaussian(dataPots, 0.5). dataPots = fftshift(sum over qz of |FFT(Tukey-windowed potential slices)| x Gaussian qz filter), a linear amplitude (not squared) whose scale grows with the number of slices, i.e. with thickness. A potential-derived peak height, not a calibrated scattered intensity.",
+    "units": "arbitrary (dataPots amplitude units)",
+    "I_pred": "unavailable: the H0 head predicts center probability only",
+    "I_meas": "not measured in Stage 1A (visibility diagnostics are Stage 2)",
+    "score": "sigmoid detector confidence; never used as strength"
+  },
+  "estimands": {
+    "names": [
+      "frame_balanced__linear",
+      "frame_balanced__sqrt",
+      "frame_balanced__equal",
+      "raw_pooled__linear",
+      "raw_pooled__sqrt",
+      "raw_pooled__equal"
+    ],
+    "primary": "frame_balanced__linear",
+    "frame_balanced": "weight (t(I_g)/S_i)/n_f over eligible frames (S_i > 0)",
+    "raw_pooled": "weight t(I_g); exploratory sensitivity, because I_G scale depends on thickness and is not calibrated across frames",
+    "transforms": [
+      "linear",
+      "sqrt",
+      "equal"
+    ]
+  },
+  "precision_policy": "ordinary pooled count precision over every geometrically scored frame, including frames with no eligible strength; only weighted recall uses strength eligibility",
+  "matching": {
+    "ranked": "V2 ranked matcher: candidates by descending score (ties row, col) each take the nearest unmatched reference within the inclusive radius (ties: A7 order); defines AP and IR-AP",
+    "operating": "V2 maximum-cardinality then minimum-total-distance assignment at score >= threshold",
+    "paper_inspired_v1": "all pairs within the inclusive radius by distance, then candidate rank, then A7 ordinal; each endpoint used once; at score >= threshold",
+    "units": {
+      "px": "detector pixels",
+      "q": "1/Angstrom (cycles per Angstrom) from per-frame q0 and dq"
+    }
+  },
+  "metrics": {
+    "ap": "V2 pooled non-interpolated ranked AP (count based)",
+    "irap": "sum_j P_j (R_j - R_{j-1}) over descending score levels, count precision, weighted recall",
+    "wrecall_op": "matched weight / total weight at the operating point (maximum-cardinality matches)",
+    "missed_fraction": "1 - wrecall_op",
+    "recall_at_p": "descriptive maximum ranked weighted recall among score levels with count precision >= target and positive recall; unavailable when no level reaches it",
+    "final_recall": "ranked weighted recall after every post-NMS candidate (attainable maximum)",
+    "strongest_k": "operating-point recall of the min(K, |G|) strongest references per frame, pooled counts",
+    "strata": "operating-point outcomes against all references, then stratified (never rematched): within-frame rank deciles, relative strength bins, training absolute I_G quartiles",
+    "localization": "operating-point matches at 2 px; unweighted and primary-estimand weighted RMSE/MAE/median/p90 in px and 1/Angstrom",
+    "a_int": "NOT_APPLICABLE for H0 (no predicted strength); fn_int of the paper_inspired_v1 matcher reported",
+    "p_at_100": "V3-derived from the ranked events (not archived for job 62941819)"
+  },
+  "aggregation": {
+    "bootstrap": "historical whole-family multiplicities (rows 1..2000); row 0 = point estimate",
+    "interval": "2.5th and 97.5th percentiles of defined draws",
+    "composite": "physical challenge = weighted sum of per-condition metrics inside each draw",
+    "seeds": "paired seed differences averaged inside each draw; shared original"
+  },
+  "undefined": "NaN with a reason; no zero or one substituted"
+}

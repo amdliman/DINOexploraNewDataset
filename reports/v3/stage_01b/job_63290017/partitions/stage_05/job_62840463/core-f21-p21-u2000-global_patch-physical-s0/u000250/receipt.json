@@ -1,0 +1,67 @@
+{
+  "plan_sha256": "1906bcd8c39673daf4f8fd8e9cd217121c750744a8e80532bd5efd8ec119d555",
+  "files": {
+    "metrics.json": "93c16b9c5db43cb92898da10cb92adf04729db3ac3fe25d8cb2fe174afa57926",
+    "draws.npz": "3acf66dd7c80e2d4bf71acf2b8f1dd66f3aa559ca373745cdd8f63fde43fbef8",
+    "families.csv": "69e079499c735153a49ff811454dbd2180cf54b6e82a28e1750a5c8a05729829",
+    "strata.csv": "50687de37029c9ea6329fb419295f29637424f67f869430a0d1da624eaf191d5",
+    "curve.csv": "9de828ec34b4a744134c56897eb6d0ea0c7d77b9422221dafecb3619f217cef5",
+    "localization.csv": "9a57df3cc688845298ce6ef6015b6bc8b20d5560bf53a0c3df99192c6eb5d117",
+    "panel_heatmaps.npz": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "parity": {
+    "key": "stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250",
+    "archive": "stage_05",
+    "frames": 525,
+    "n_events": 1032114,
+    "scores_bitwise": true,
+    "ranked_flags": true,
+    "ranked_ordinals": true,
+    "ranked_distances": true,
+    "operating_matches": true,
+    "frame_counts": true,
+    "ap_archived": 0.10961403267182264,
+    "ap_replay": 0.10961403267182263,
+    "ap_point": true,
+    "ap_draws_max_abs_difference": 0.0,
+    "ap_draws": true,
+    "totals": true,
+    "failed": "",
+    "status": "PASS"
+  },
+  "evidence": [
+    {
+      "model": "stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250",
+      "condition": "clean",
+      "table": "candidates",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250/candidates.parquet",
+      "rows": 1032114,
+      "bytes": 8756213,
+      "sha256": "f5842c831e17235cd3d51345a632541cccf61846043bc27426ee42ad4a058c9d",
+      "keys": "logical_id, rank",
+      "roles": "candidates and ranked AP events (all post-NMS candidates)"
+    },
+    {
+      "model": "stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250",
+      "condition": "clean",
+      "table": "matches",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250/matches.parquet",
+      "rows": 502024,
+      "bytes": 5170736,
+      "sha256": "69c630d6f95a8e0afba7364afc07bb00ccc0ce428ba1ff66925454b0044d7cd3",
+      "keys": "protocol, logical_id, rank | logical_id, ordinal",
+      "roles": "matches"
+    },
+    {
+      "model": "stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250",
+      "condition": "clean",
+      "table": "frames",
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/job_63290017/evidence/stage_05/job_62840463/core-f21-p21-u2000-global_patch-physical-s0/u000250/frames.parquet",
+      "rows": 525,
+      "bytes": 59544,
+      "sha256": "190c52068f99c896f21d96ed3e63c6f71f2cdfb66747ffb2b029be802c463a8c",
+      "keys": "condition, logical_id, view_id",
+      "roles": "frames"
+    }
+  ]
+}

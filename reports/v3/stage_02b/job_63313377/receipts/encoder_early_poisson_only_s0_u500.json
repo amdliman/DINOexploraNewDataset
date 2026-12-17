@@ -1,0 +1,58 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "encoders/early_poisson_only_s0_u500/train_offsets.csv": "918775e7ea29dfeb8d3587446852e7ff0c95d82768153e93435f90900cc7ebf3",
+    "encoders/early_poisson_only_s0_u500/token_stats.parquet": "f39757f1f26aae8ff583a6aefcb069baf3bd19adce10fe16e9a550bea341ffb5",
+    "encoders/early_poisson_only_s0_u500/translation/base.parquet": "54e66a86a2b4af1c7a17a068eef9c75416024c8f908298c06500c3737b469eaf",
+    "encoders/early_poisson_only_s0_u500/translation/row_1.parquet": "eaec2d3cbe3ca8c426e7f7caf19aa217867d8e54624b66275122d4643b0d0c45",
+    "encoders/early_poisson_only_s0_u500/translation/row_5.parquet": "497fda476ed596f48592700a36a15c30160b07e7bd0f9d95b4cbd7b9e0e71e42",
+    "encoders/early_poisson_only_s0_u500/translation/row_8.parquet": "8d38afacab69892f28ca731c47d9961bf58a574c0db41addcccbdb1347e4ab4e",
+    "encoders/early_poisson_only_s0_u500/translation/row_16.parquet": "1788c6376a1d961a48c6540cf4820cf15d3c2138e4d3d80d4db79383fe7da08a",
+    "encoders/early_poisson_only_s0_u500/translation/col_1.parquet": "25d191661c70734e301e95fa7f6ca341d8c46f772018e3ee4ddf489de606f2a0",
+    "encoders/early_poisson_only_s0_u500/translation/col_5.parquet": "d9d353dc6b034929462c6f35a9bdd06ca0c2a17ee1ca99bdf9da16e14ea403c1",
+    "encoders/early_poisson_only_s0_u500/translation/col_8.parquet": "26a9cddf61b9c513c761e56b626bf2b803b8160ecf0e05f6c2c754181a0674e0",
+    "encoders/early_poisson_only_s0_u500/translation/col_16.parquet": "809363fd54fe95b3fa3f1da0134fd57f82f3b0d8aea6d53f47c8409a1bf04186",
+    "encoders/early_poisson_only_s0_u500/translation/response.csv": "7087cd6746eb640325d47387bee1e6fdd6c28aa28165de085e384e18673af4e6",
+    "encoders/early_poisson_only_s0_u500/feature_frames.parquet": "0e17b77bbc9d9bd5106cf06edc05f37ab98d200a76ae98a5856e05948092a90d",
+    "encoders/early_poisson_only_s0_u500/panel_tokens.parquet": "59ebab7ff2b3e0bfaac8833efa415d366de37f4de732ec153863fb5ddc166823"
+  },
+  "record": {
+    "model": "early_poisson_only_s0_u500",
+    "parity": [
+      {
+        "model": "early_poisson_only_s0_u500",
+        "condition": "clean",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      },
+      {
+        "model": "early_poisson_only_s0_u500",
+        "condition": "nominal_counted",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      }
+    ],
+    "top16": [
+      0,
+      5,
+      11,
+      15,
+      80,
+      85,
+      86,
+      90,
+      91,
+      95,
+      176,
+      181,
+      182,
+      187,
+      191,
+      240
+    ],
+    "seconds": 56.86062927800231,
+    "identity_s_match_min": 1.0
+  }
+}

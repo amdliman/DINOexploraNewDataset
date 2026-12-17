@@ -1,0 +1,58 @@
+{
+  "plan_sha256": "e64e7dbde8d1f730240e351ac2eee75c966395613d49173232bc0ab5ca86cc7d",
+  "files": {
+    "encoders/early_physical_s1_u500/train_offsets.csv": "be9dea80e97745377907c2f3aaeb9c3dab05488009ded2514c57328ec22a67cb",
+    "encoders/early_physical_s1_u500/token_stats.parquet": "36e464b494d466e67a7b7f6a864c8fb9865dc957a7d740b4acbf29e6b9b7d3a9",
+    "encoders/early_physical_s1_u500/translation/base.parquet": "808a5a5950ecc4e773d545de293bd7b2ff15e93aaf406aa8bb8ce6d1756e9248",
+    "encoders/early_physical_s1_u500/translation/row_1.parquet": "b249abfc7f5d9e404bbe0089d80b07cc1ea990241bd42549d5c27010012453d1",
+    "encoders/early_physical_s1_u500/translation/row_5.parquet": "4b0070784d4de33f719bba43f3663287e3cee6f2926b5fdd83c957204c8addca",
+    "encoders/early_physical_s1_u500/translation/row_8.parquet": "c8cdcafe476ac49adbe03a12ab066474444e4a9a194485c7c461b1320297873c",
+    "encoders/early_physical_s1_u500/translation/row_16.parquet": "e84406dd0f1ad84e97247bad506d5fd6c097b409f1d0f28da4a0e42be0877686",
+    "encoders/early_physical_s1_u500/translation/col_1.parquet": "09fbdcdd1303b916e955906778ef022edb8c89b66aad42e6cde6f13924152b95",
+    "encoders/early_physical_s1_u500/translation/col_5.parquet": "d5ebc816a272a736a3b5335245fba1184d64c009994a4f313902428de1dece1f",
+    "encoders/early_physical_s1_u500/translation/col_8.parquet": "538f2eee678cdb46b55c2e619b8bd31ea9f1c5b5cc6626ee4acdbc3b282fc07c",
+    "encoders/early_physical_s1_u500/translation/col_16.parquet": "56558729af2a236e8761e1bd1af4729dd2676955ef4a9f17b3fc27e1e968c14d",
+    "encoders/early_physical_s1_u500/translation/response.csv": "03280230c754a1da3e90468fe664e1d92bc7b7377b6d9a44aa68f66124cc0ccc",
+    "encoders/early_physical_s1_u500/feature_frames.parquet": "a16168ead8de6380b27dec068d4fc1e4226082fa2b66e51de59e890b500b8e11",
+    "encoders/early_physical_s1_u500/panel_tokens.parquet": "ae41edcebe0de1ef242102de183d91773fb3c84e32dfa47401d2b274caafd833"
+  },
+  "record": {
+    "model": "early_physical_s1_u500",
+    "parity": [
+      {
+        "model": "early_physical_s1_u500",
+        "condition": "clean",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      },
+      {
+        "model": "early_physical_s1_u500",
+        "condition": "nominal_counted",
+        "frames": 525,
+        "frames_equal": 525,
+        "status": "PASS"
+      }
+    ],
+    "top16": [
+      0,
+      5,
+      11,
+      15,
+      80,
+      85,
+      86,
+      90,
+      91,
+      95,
+      176,
+      181,
+      182,
+      187,
+      191,
+      240
+    ],
+    "seconds": 56.96450847099186,
+    "identity_s_match_min": 1.0
+  }
+}

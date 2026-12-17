@@ -1,0 +1,66 @@
+{
+  "stage": "2B",
+  "title": "Stage 2B: readout layers, patch grid, input representation and two-view features of the Stage 1A encoders",
+  "run_id": "job_63313377",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-2B-fixtures",
+      "status": "PASS",
+      "expected": "every hand-computed fixture",
+      "observed": "145/145",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-2B-inputs",
+      "status": "PASS",
+      "expected": "pinned identities (resumed run; inputs not reloaded)",
+      "observed": "140 pinned files",
+      "evidence": "provenance.json, views.parquet"
+    },
+    {
+      "id": "V3-2B-preprocessing",
+      "status": "PASS",
+      "expected": "three identical channels (<= 1e-6), window in [0, 1], one window row per reference",
+      "observed": "channel max |diff| 1.2e-07",
+      "evidence": "preprocessing_audit.json"
+    },
+    {
+      "id": "V3-2B-replay",
+      "status": "PASS",
+      "expected": "10 partitions: H0 on block 2 of the 4-block extraction decodes to the 1A candidates",
+      "observed": "10/10",
+      "evidence": "replay_parity.csv"
+    },
+    {
+      "id": "V3-2B-layers",
+      "status": "PASS",
+      "expected": "V2 cache tokens (<= 1e-4), V2 AP (<= 1e-6), V2 mean maps (<= 1e-5), block-2 export candidates",
+      "observed": "13/13",
+      "evidence": "layer_identity.csv"
+    },
+    {
+      "id": "V3-2B-translation",
+      "status": "PASS",
+      "expected": "every shifted candidate inside the shifted common support; references kept on the support",
+      "observed": "0 candidates outside; 229,800/253,815 clean references on the support",
+      "evidence": "translation_scores.csv, translation_response.csv"
+    },
+    {
+      "id": "V3-2B-features",
+      "status": "PASS",
+      "expected": "identity pair s_match = 1; finite similarity and retrieval for every encoder, block, pair and angle",
+      "observed": "identity |s_match - 1| <= 0.00e+00; finite True",
+      "evidence": "feature_diagnostics.csv"
+    },
+    {
+      "id": "V3-2B-integrity",
+      "status": "PASS",
+      "expected": "feature rows, translation and layer candidate files, scoring draws",
+      "observed": "complete",
+      "evidence": "encoders/, layers/, scoring/"
+    }
+  ],
+  "failure": ""
+}

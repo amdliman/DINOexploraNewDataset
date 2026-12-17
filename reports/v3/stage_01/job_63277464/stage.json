@@ -1,0 +1,66 @@
+{
+  "stage": "1A",
+  "title": "Stage 1A: intensity-aware rescoring of the latest physical-transfer encoders (job 62941819)",
+  "run_id": "job_63277464",
+  "engineering": "FAIL",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-01A-fixtures",
+      "status": "PASS",
+      "expected": "every hand-computed fixture",
+      "observed": "95/95",
+      "evidence": "metric_fixtures.csv"
+    },
+    {
+      "id": "V3-01A-inputs",
+      "status": "PASS",
+      "expected": "plan, encoder states, head fits, challenge manifest, family draws, dose and labels match the archive",
+      "observed": "primary recoverable: True; 31,104,362 archived candidates",
+      "evidence": "archive_inventory.csv, provenance.json"
+    },
+    {
+      "id": "V3-01A-calibration",
+      "status": "FAIL",
+      "expected": "row->qx, col->qy, origin 128, 0.02 /A per px in files and manifests",
+      "observed": "0/18 files",
+      "evidence": "calibration.csv"
+    },
+    {
+      "id": "V3-01A-parity",
+      "status": "PENDING",
+      "expected": "historical parity",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-01A-crosscheck",
+      "status": "PENDING",
+      "expected": "head-study coordinates",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-01A-integrity",
+      "status": "PENDING",
+      "expected": "canonical keys",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-01A-consistency",
+      "status": "PENDING",
+      "expected": "equal-weight identities",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-01A-contrasts",
+      "status": "PENDING",
+      "expected": "paired contrasts",
+      "observed": "not run",
+      "evidence": ""
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/stage01.py\", line 864, in reevaluate\n    summary = _execute(cfg, Path(config), roots, out, checks, budget_minutes, workers)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/stage01.py\", line 947, in _execute\n    require(calibration.ok.all(), \"reciprocal calibration differs from the archive convention\")\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/common.py\", line 51, in require\n    raise ValueError(message)\nValueError: reciprocal calibration differs from the archive convention\n"
+}

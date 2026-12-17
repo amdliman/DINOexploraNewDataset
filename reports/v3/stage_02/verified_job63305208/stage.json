@@ -1,0 +1,80 @@
+{
+  "stage": "2A",
+  "title": "Stage 2A: measurement, visibility, matching, oracle and decoder limits of the Stage 1A partitions",
+  "run_id": "job_63305208",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-02A-fixtures",
+      "status": "PASS",
+      "expected": "every hand-computed fixture",
+      "observed": "113/113",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-02A-inputs",
+      "status": "PASS",
+      "expected": "1A snapshot, V2 exports, frames, label digests, references, dose, donors",
+      "observed": "128 pinned 1A files; 3150 condition views",
+      "evidence": "provenance.json, inputs.parquet"
+    },
+    {
+      "id": "V3-02A-replay",
+      "status": "PASS",
+      "expected": "30 partitions: pre-NMS maxima + 3 px NMS equal the 1A candidates bitwise; token grid 384x16x16, heatmap 256x256",
+      "observed": "30/30",
+      "evidence": "replay_parity.csv"
+    },
+    {
+      "id": "V3-02A-labels",
+      "status": "PASS",
+      "expected": "A7 recomputed from dataPots equals every label digest; every rebuilt model input equals the replay",
+      "observed": "A7 3150/3150; inputs 3150/3150 (3150 bitwise); targets 3150/3150",
+      "evidence": "measurement/frames.parquet"
+    },
+    {
+      "id": "V3-02A-alignment",
+      "status": "PASS",
+      "expected": "shift, swap and wrong-family references lower template AP in every condition; probes centered; template and FCN reproduce V2",
+      "observed": "90/90 rows pass",
+      "evidence": "alignment_checks.csv"
+    },
+    {
+      "id": "V3-02A-oracles",
+      "status": "PASS",
+      "expected": "exact-coordinate oracle: AP = recall = 1 at 2 px in every condition (matcher and calibration)",
+      "observed": "clean AP 1.0000 R 1.0000; nominal_counted AP 1.0000 R 1.0000; defocus_p_B AP 1.0000 R 1.0000; defocus_m_C AP 1.0000 R 1.0000; astig_D AP 1.0000 R 1.0000; alpha105_E AP 1.0000 R 1.0000",
+      "evidence": "oracle_limits.csv"
+    },
+    {
+      "id": "V3-02B-visibility",
+      "status": "PASS",
+      "expected": "one proxy row and a tag per reference (1523671)",
+      "observed": "1523671 rows; NaN SNR 0",
+      "evidence": "visibility.parquet"
+    },
+    {
+      "id": "V3-02B-controls",
+      "status": "PASS",
+      "expected": "head light metrics (all frames) equal the 1A draws (|diff| <= 1e-9); 2,000 defined draws",
+      "observed": "max |diff| 0.00e+00; min defined 2000",
+      "evidence": "controls/, control_scores.csv"
+    },
+    {
+      "id": "V3-02B-categories",
+      "status": "PASS",
+      "expected": "one category per reference and source; matched counts equal 1A tp_op_px2 per frame",
+      "observed": "36 source/condition tables",
+      "evidence": "failure_categories.parquet"
+    },
+    {
+      "id": "V3-02B-integrity",
+      "status": "PASS",
+      "expected": "unique (condition, frame, ordinal) and (frame, row, col) keys",
+      "observed": "clean",
+      "evidence": "visibility.parquet, failure_categories.parquet, replay/"
+    }
+  ],
+  "failure": ""
+}

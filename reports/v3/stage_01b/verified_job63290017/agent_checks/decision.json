@@ -1,0 +1,20 @@
+{
+  "stage": "1B",
+  "job": "job_63290017",
+  "verified_by": "agent, 2026-12-15",
+  "engineering": "PASS (verified): 8/8 production checks, 24/24 independent checks, 32/32 agent spot checks, 1638/1638 sealed digests",
+  "coverage": "145/145 archived fits rescored (head study job 62923659: 45; Stage 5 jobs 62821461, 62840463, 62879096, 62884692: 100); 255/255 registered contrasts; no row skipped",
+  "scientific_decision": "NO_MEANINGFUL_GAIN",
+  "summary": "Rescoring every archived head-study fit and Stage 5 milestone with frame-balanced linear IR-AP and R_I leaves the 1A conclusion unchanged: no archived SSL encoder shows a +0.010 IR-AP gain over original DINOv3 on the clean development frames. Under H0 (linear_early) SSL minus original is +0.0009 to +0.0047 IR-AP at 5/20/50 epochs, every upper bound <= +0.0083, while operating-point R_I@0.5 is slightly lower (-0.0011 to -0.0035). The head study's registered primary (spatial_early_late, 50 epochs, physical) is -0.0117 [-0.0373, +0.0028]. All 48 fixed-update Stage 5 IR-AP cells (physical minus pretrained and physical minus Poisson; global and global+patch; 21 and 63 families; 500- and 2000-update schedules) have upper bounds below +0.010 (largest +0.0053); physical global minus pretrained is negative in all 12 cells. Physical views carry a small, consistent IR-AP edge over matched Poisson under H0 (+0.0013 to +0.0018, both seeds positive, intervals above zero) and at late 2000-update Stage 5 milestones (+0.0010 to +0.0019), far below the planning delta. Intensity weighting never reverses an AP sign: 60 of 255 IR-AP readings differ from AP, mostly toward SSL (21 includes zero -> above zero, 34 below zero -> includes zero).",
+  "primary_h0": {
+    "contrast": "SSL minus original, linear_early, metric irap_px2__frame_balanced__linear",
+    "physical": {"e5": "+0.0039 [+0.0013, +0.0079]", "e20": "+0.0025 [-0.0000, +0.0051]", "e50": "+0.0047 [+0.0012, +0.0083]"},
+    "poisson_only": {"e5": "+0.0026 [+0.0008, +0.0054]", "e20": "+0.0009 [-0.0014, +0.0031]", "e50": "+0.0029 [+0.0001, +0.0055]"},
+    "physical_minus_poisson": {"e5": "+0.0013 [+0.0004, +0.0026]", "e20": "+0.0016 [+0.0007, +0.0024]", "e50": "+0.0018 [+0.0004, +0.0034]"},
+    "reading": "every interval entirely below +0.010"
+  },
+  "head_study_registered_primary": "spatial_early_late e50 physical: AP -0.0097 [-0.0172, -0.0025], IR-AP -0.0117 [-0.0373, +0.0028], R_I@0.5 -0.0334 [-0.0561, -0.0093]",
+  "inconclusive_cells": "8 of 18 head-study SSL-minus-original IR-AP cells with spatial readouts have intervals that span +0.010; none has an estimate >= +0.010 with an interval above zero. These readouts reach IR-AP 0.086-0.177 against 0.221 for original H0 at 50 epochs, and the encoders were selected on the same frames, so no further 1B comparison is proposed; readout choice belongs to Stage 3. spatial_early e50 physical minus Poisson is +0.0113 [+0.0011, +0.0212], but its physical minus original step is not met (+0.0081 [-0.0009, +0.0184]).",
+  "rankings": "same top fit by AP and IR-AP in 13 of 21 groups, median Kendall tau 0.89; at 1000 and 2000 updates of the 63-family 2000-update schedule AP ranks the pretrained encoder first and IR-AP ranks global+patch physical seed 1 first (0.2107 vs 0.2087)",
+  "caveats": "retrospective and exploratory (metrics defined after the V2 results); clean development frames only, no physical-condition evaluations in these archives; seven open development families and two training seeds; head-study encoders are development-selected Stage 5 checkpoints, so the head study is not independent evidence; R_I@0.5 is at the historical fixed score threshold, not matched precision; I_ref is a potential-derived peak height, not calibrated intensity"
+}
