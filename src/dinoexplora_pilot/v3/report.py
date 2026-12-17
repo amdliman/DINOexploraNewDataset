@@ -1349,3 +1349,281 @@ def fig_2b_window_contrast(folder: Path | str, folder_1a: Path | str,
     fig.colorbar(hb, ax=axes, shrink=0.8, label="references (log)")
     fig.suptitle("Is reference strength preserved by the model-input window?", fontsize=9, color=INK)
     return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3A: frozen-encoder readout study (freeze r2)
+# ---------------------------------------------------------------------------------------------------------------------
+
+TABLES_3A = {"checks": "checks.csv", "fixtures": "fixtures.csv", "decoder_fixtures": "decoder_fixtures.csv",
+             "parity": "h0_parity.csv", "identity": "identity_checks.csv", "head_fits": "head_fits.csv",
+             "parameters": "head_parameter_audit.csv", "curves": "learning_curves.csv",
+             "gradient": "task_gradient_audit.csv", "targets": "target_audit.csv", "scores": "scores.csv",
+             "contrasts": "contrasts.csv", "margins": "content_margins.csv", "strength": "strength_scores.csv",
+             "strength_calibration": "strength_calibration.csv", "score_calibration": "score_calibration.csv",
+             "mechanism": "mechanism.csv", "grid": "grid_offsets.csv", "collisions": "offset_collision_audit.csv",
+             "families": "family_scores.csv", "tags": "recall_by_tag.csv", "predictions": "prediction_audit.csv"}
+# Heads take categorical slots 1-7 in the registered head order (identity is also written on every axis).
+HEAD_ORDER = ("H0", "H1", "H2", "H3c", "H3", "H3m", "IMG")
+HEAD_COLORS = dict(zip(HEAD_ORDER, ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"),
+                       strict=True))
+# Budgets (two series) take slots 1 and 2; loss components slots 1-4.
+BUDGET_COLORS = {20: "#257de0", 50: "#f47230"}
+COMPONENT_COLORS = {"center": "#257de0", "offset": "#f47230", "strength_pos": "#00b894", "strength_bg": "#f2a600"}
+
+
+def load_job_3a(folder: Path | str) -> dict[str, Any]:
+    """Every saved Stage 3A table and record in ``folder`` (partitions and candidates are read on demand).
+
+    .. code-block:: python
+
+        job3a = load_job_3a(os.environ["V3_REPORT_DIR_3A"])
+        job3a["selection"]["detector"]["selected"]
+    """
+    folder = Path(folder)
+    job: dict[str, Any] = {"folder": folder}
+    for key, name in TABLES_3A.items():
+        if (folder / name).exists():
+            job[key] = pd.read_csv(folder / name, dtype={"angle": str}) \
+                if (folder / name).stat().st_size > 1 else pd.DataFrame()
+    for key, name in (("stage", "stage.json"), ("decision", "decision.json"), ("plan", "plan.json"),
+                      ("provenance", "provenance.json"), ("resources", "resources.json"), ("inputs", "inputs.json"),
+                      ("gate", "imbalance_gate.json"), ("selection", "head_selection.json"),
+                      ("protocol", "head_protocol.json")):
+        if (folder / name).exists():
+            job[key] = json.loads((folder / name).read_text())
+    return job
+
+
+def _segments(ax: Any, pos: Sequence[float], g: pd.DataFrame, color: str, horizontal: bool = False,
+              filled: bool = True, label: str | None = None) -> None:
+    """Point estimates with their 95% family intervals as plain segments (a point outside its percentile interval
+    stays visible; NaN rows are skipped)."""
+    for p, r in zip(pos, g.itertuples(index=False), strict=True):
+        if not np.isfinite(r.estimate):
+            continue
+        lo, hi = (r.low_95, r.high_95) if np.isfinite(r.low_95) and np.isfinite(r.high_95) else (r.estimate,) * 2
+        line = ([lo, hi], [p, p]) if horizontal else ([p, p], [lo, hi])
+        ax.plot(*line, color=color, linewidth=1.6, solid_capstyle="round")
+        point = ([r.estimate], [p]) if horizontal else ([p], [r.estimate])
+        ax.plot(*point, "o", ms=6, color=color, mfc=color if filled else "white", mew=1.6, label=label)
+        label = None
+
+
+def _forest(ax: Any, labels: Sequence[str], g: pd.DataFrame, offset: float, color: str, filled: bool = True,
+            label: str | None = None) -> None:
+    """Horizontal estimates with 95% family intervals, one row per label (missing rows skipped)."""
+    rows = [(i + offset, g[g.label == lab].iloc[0]) for i, lab in enumerate(labels) if (g.label == lab).any()]
+    if rows:
+        _segments(ax, [y for y, _ in rows], pd.DataFrame([r for _, r in rows]), color, True, filled, label)
+
+
+def fig_3a_candidates(contrasts: pd.DataFrame, selection: Mapping[str, Any]) -> Figure:
+    """Composite IR-AP and AP of every selectable candidate against H0 e050 (decoded, paired 95% family intervals);
+    open markers fail a gate (named), the selected detector is marked.
+
+    .. code-block:: python
+
+        fig_3a_candidates(job3a["contrasts"], job3a["selection"])
+    """
+    c = contrasts[contrasts.contrast.str.endswith(" - H0/e050") & (contrasts.condition == "physical_mean")].copy()
+    c["label"] = c.contrast.str.replace(" - H0/e050", "", regex=False)
+    cands = {d["id"]: d for d in selection["candidates"]}
+    labels = [cid for cid in cands if cid in set(c.label)]
+    fig = Figure(figsize=(10, 0.42 * len(labels) + 1.6), layout="constrained")
+    axes = fig.subplots(1, 2, sharey=True)
+    for ax, metric, title in zip(axes, ("irap_px2__frame_balanced__linear", "ap_px2"),
+                                 ("composite IR-AP @ 2 px - H0 e050", "composite AP @ 2 px - H0 e050"), strict=True):
+        g = c[c.metric == metric]
+        for b in (20, 50):
+            for passed in (True, False):
+                ids = [cid for cid in labels if cands[cid]["budget"] == b and all(cands[cid]["gates"].values())
+                       == passed]
+                _forest(ax, labels, g[g.label.isin(ids)], 0.0, BUDGET_COLORS[b], passed,
+                        f"{b} epochs, " + ("passes G1-G4" if passed else "fails a gate"))
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        if metric == "ap_px2":
+            ax.axvline(float(selection["rules"]["ap_noninferiority"]), color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(title, fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(labels)))
+    names = []
+    for cid in labels:
+        failing = [k for k, v in cands[cid]["gates"].items() if not v]
+        mark = "  <- H*" if cid == selection["detector"]["selected"] else ""
+        names.append(f"{cid}{' (fails ' + ','.join(failing) + ')' if failing else ''}{mark}")
+    axes[0].set_yticklabels(names, fontsize=8)
+    axes[0].invert_yaxis()
+    handles, labs = axes[0].get_legend_handles_labels()
+    keep = dict(zip(labs, handles, strict=True))
+    fig.legend(keep.values(), keep.keys(), loc="outside lower center", ncol=4, frameon=False, fontsize=8)
+    fig.suptitle("Stage 3A candidates against H0 e050 (original DINOv3, decoded, physical composite)", fontsize=9,
+                 color=INK)
+    return fig
+
+
+def fig_3a_content_margins(margins: pd.DataFrame, metric: str = "irap_px2", mode: str = "anchor") -> Figure:
+    """Content margin (head - max(wrong frame, mean training map)) by head and angle, clean frames, both budgets.
+
+    .. code-block:: python
+
+        fig_3a_content_margins(job3a["margins"])
+    """
+    m = margins[(margins.control == "max") & (margins.metric == metric) & (margins["mode"] == mode)]
+    heads = [h for h in HEAD_ORDER if h in set(m["head"])]
+    fig = Figure(figsize=(11, 3.4), layout="constrained")
+    axes = fig.subplots(1, 4, sharey=True)
+    for ax, angle in zip(axes, ("all", "1", "2", "4"), strict=True):
+        for k, b in enumerate((20, 50)):
+            g = m[(m.angle == angle) & (m.budget == b)].set_index("head").reindex(heads).reset_index()
+            _segments(ax, np.arange(len(heads)) + 0.15 * (2 * k - 1), g, BUDGET_COLORS[b], label=f"{b} epochs")
+        ax.axhline(0, color=MUTED, linewidth=0.8)
+        ax.set_xticks(range(len(heads)))
+        ax.set_xticklabels(heads, fontsize=8)
+        ax.set_title("all angles" if angle == "all" else f"{angle} mrad", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_ylabel(f"{metric}: head - max(wrong frame, mean map)", fontsize=8, color=INK)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"Content gate G2 and the 4 mrad mechanism endpoint (clean, {mode} coordinates; H1/H2 = H0's "
+                 "centre map)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3a_contrasts(contrasts: pd.DataFrame, budget: int = 50,
+                     metric: str = "irap_px2__frame_balanced__linear") -> Figure:
+    """The registered paired contrasts at one budget: clean and physical composite (decoded rows use the full
+    metric; integer-anchor rows the light IR-AP).
+
+    .. code-block:: python
+
+        fig_3a_contrasts(job3a["contrasts"], 50)
+    """
+    reg = contrasts[~contrasts.contrast.str.endswith(" - H0/e050") & (contrasts.angle == "all")
+                    & (contrasts.budget == budget)].copy()
+    reg = reg[((reg["mode"] == "decoded") & (reg.metric == metric)) | ((reg["mode"] == "anchor")
+                                                                       & (reg.metric == "irap_px2"))]
+    reg["label"] = reg.contrast + " (" + reg["mode"] + ")"
+    labels = list(dict.fromkeys(reg.label))
+    fig = Figure(figsize=(7.5, 0.4 * len(labels) + 1.6), layout="constrained")
+    ax = fig.subplots()
+    for k, cond in enumerate(("clean", "physical_mean")):
+        _forest(ax, labels, reg[reg.condition == cond], 0.18 * (2 * k - 1), ("#257de0", "#f47230")[k], label=cond)
+    ax.axvline(0, color=MUTED, linewidth=0.8)
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlabel("paired difference in IR-AP @ 2 px (95% family interval)", fontsize=8, color=INK)
+    _style(ax)
+    fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"Registered Stage 3A contrasts ({budget} epochs; H0-SA at 50 epochs, clean common support)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3a_learning_curves(curves: pd.DataFrame) -> Figure:
+    """Training (mean of updates, dashed) and clean-development (solid) loss of every component and head per epoch;
+    recorded only, never used to stop or select.
+
+    .. code-block:: python
+
+        fig_3a_learning_curves(job3a["curves"])
+    """
+    heads = [h for h in HEAD_ORDER if h in set(curves["head"])]
+    fig = Figure(figsize=(12, 5.6), layout="constrained")
+    grid = fig.subplots(2, 4, sharex=True).ravel()
+    for ax in grid[len(heads):]:
+        ax.set_visible(False)
+    axes = grid[:len(heads)]
+    for ax, h in zip(axes, heads, strict=True):
+        g = curves[curves["head"] == h]
+        for comp, color in COMPONENT_COLORS.items():
+            for split, style in (("development_clean", "-"), ("train_mean_of_updates", "--")):
+                s = g[(g.component == comp) & (g.split == split)].sort_values("epoch")
+                if len(s):
+                    ax.plot(s.epoch, s.loss, style, color=color, linewidth=2 if style == "-" else 1.2,
+                            label=f"{comp} ({'development' if style == '-' else 'training'})")
+        for b in (20, 50):
+            ax.axvline(b, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_yscale("log")
+        ax.set_title(h, fontsize=9, color=INK)
+        ax.set_xlabel("epoch", fontsize=8, color=INK)
+        _style(ax)
+    for ax in axes[::4]:
+        ax.set_ylabel("loss (log scale)", fontsize=8, color=INK)
+    # Panels above a hidden slot keep their own epoch labels.
+    for ax in axes[max(0, len(heads) - 4):]:
+        ax.tick_params(labelbottom=True)
+    labels: dict[str, Any] = {}
+    for ax in axes:
+        for hd, lb in zip(*ax.get_legend_handles_labels(), strict=True):
+            labels.setdefault(lb, hd)
+    fig.legend(labels.values(), labels.keys(), loc="outside lower center", ncol=4, frameon=False, fontsize=8)
+    fig.suptitle("Learning curves (recorded after the imbalance gate; budgets 20 and 50 marked)", fontsize=9,
+                 color=INK)
+    return fig
+
+
+def fig_3a_grid_offsets(grid: pd.DataFrame, budget: int = 50, kind: str = "anchor_primary") -> Figure:
+    """16 x 16 sub-token offsets of primary candidates on clean frames: log2 of each offset's share x 256 (0 =
+    uniform over offsets; the eligible-pixel shares are in mechanism.csv).
+
+    .. code-block:: python
+
+        fig_3a_grid_offsets(job3a["grid"], 50, "refined_primary")
+    """
+    g = grid[(grid.budget == budget) & (grid.kind == kind)]
+    heads = [h for h in HEAD_ORDER if h in set(g["head"])]
+    fig = Figure(figsize=(2.3 * len(heads) + 1, 2.6), layout="constrained")
+    axes = np.atleast_1d(fig.subplots(1, len(heads)))
+    im = None
+    for ax, h in zip(axes, heads, strict=True):
+        c = g[g["head"] == h].sort_values("offset")["count"].to_numpy(np.float64)
+        with np.errstate(divide="ignore"):
+            z = np.log2(c / c.sum() * 256).reshape(16, 16)
+        im = ax.imshow(np.clip(z, -3, 3), cmap=_cmap(DIVERGING), vmin=-3, vmax=3)
+        ax.set_title(h, fontsize=9, color=INK)
+        ax.set_xticks([0, 15])
+        ax.set_yticks([0, 15])
+        ax.tick_params(labelsize=7, colors=MUTED, labelcolor=INK)
+    if im is not None:
+        fig.colorbar(im, ax=axes, shrink=0.8, label="log2(share x 256)")
+    fig.suptitle(f"Where primary candidates fall inside the 16 x 16 px token ({kind.replace('_', ' ')}, "
+                 f"{budget} epochs, clean)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3a_strength_calibration(calibration: pd.DataFrame, condition: str = "clean") -> Figure:
+    """Mean reference strength against mean predicted strength per predicted-strength decile of the operating-point
+    matches; the dashed line is perfect calibration.
+
+    .. code-block:: python
+
+        fig_3a_strength_calibration(job3a["strength_calibration"])
+    """
+    c = calibration[calibration.condition == condition]
+    heads = [h for h in HEAD_ORDER if h in set(c["head"])]
+    fig = Figure(figsize=(3.0 * max(len(heads), 1) + 0.5, 3.1), layout="constrained")
+    axes = np.atleast_1d(fig.subplots(1, max(len(heads), 1), sharey=True))
+    for ax, h in zip(axes, heads, strict=False):
+        values = []
+        for b in (20, 50):
+            g = c[(c["head"] == h) & (c.budget == b)].sort_values("decile")
+            ax.plot(g.mean_predicted, g.mean_reference, "o-", color=BUDGET_COLORS[b], linewidth=2, ms=5,
+                    label=f"{b} epochs")
+            values += g[["mean_predicted", "mean_reference"]].to_numpy(np.float64).ravel().tolist()
+        # Strength spans orders of magnitude: log axes, the identity line over the positive range.
+        pos = [v for v in values if np.isfinite(v) and v > 0]
+        if pos:
+            ax.plot([min(pos), max(pos)], [min(pos), max(pos)], "--", color=MUTED, linewidth=0.8)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_title(h + (" (reference, not selectable)" if h == "IMG" else ""), fontsize=9, color=INK)
+        ax.set_xlabel("mean predicted I", fontsize=8, color=INK)
+        _style(ax)
+    axes[0].set_ylabel("mean reference I_ref", fontsize=8, color=INK)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"Strength calibration by predicted decile ({condition}, decoded op_px2 matches)", fontsize=9,
+                 color=INK)
+    return fig

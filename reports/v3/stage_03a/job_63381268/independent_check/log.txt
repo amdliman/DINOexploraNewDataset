@@ -1,0 +1,28 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 11/11; failing []
+[PASS] production fixtures: 149/149; CPU 51, GPU 3
+[PASS] step receipts: 84 receipts, 1326 files, problems []
+[PASS] freeze r2: 7 sealed files; problems []
+[PASS] pinned snapshots: problems []
+[PASS] training inputs: cache max |diff| 0.0e+00; S mismatch 0/0; s_train 27.6523; real-frame offsets max 1.9e-08 px, reached 2012/2012
+[PASS] H0 fit parity with V1: 1250 updates; problems none
+[PASS] H0 equals Stage 1A: max |draw diff| 0.0e+00; problems none
+[PASS] branch identities: problems none
+[PASS] head fits: valid ['H0', 'H1', 'H2', 'H3c', 'H3', 'H3m', 'IMG']; problems none
+[PASS] learning curves: problems none
+[PASS] imbalance gate: 22 flags (0 raised); severe none; decision PROCEED (rebuilt PROCEED)
+[PASS] AP / IR-AP rebuilt from the saved candidates: max |diff| 6.8e-15; failing none; errors none
+[PASS] strength endpoint rebuilt from the saved matches: max |diff| 3.0e-13; matches [108985, 37978, 26030, 95934, 107031, 13346]; failing none
+[PASS] scores.csv rebuilt: 11466 rows; 0 differ; max |diff| 0.0e+00
+[PASS] contrasts.csv rebuilt: 5040 rows; 0 differ; max |diff| 0.0e+00
+[PASS] content_margins.csv rebuilt: 864 rows; 0 differ; max |diff| 0.0e+00
+[PASS] strength_scores.csv rebuilt: 336 rows; 0 differ; max |diff| 0.0e+00
+[PASS] 4 mrad mechanism rows rebuilt: 130 rows; 0 differ; max |diff| 0.0e+00
+[PASS] gates and selections rebuilt: H* H1/e020; H_I H2/e020 (PROVISIONAL); problems none
+[PASS] decision record: PENDING; H* H1/e020; H_I H2/e020
+[PASS] executed notebook: 44 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook rendered from this job: named
+[PASS] Stage 3A figures exported: missing []
+[PASS] production package still not imported: absent
+independent check PASS in 55 s

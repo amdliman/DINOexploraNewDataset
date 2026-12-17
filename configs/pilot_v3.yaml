@@ -251,3 +251,71 @@ stage02b:
     quantiles: [0.001, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 0.999]
     histogram_bins: 50
   workers: 16
+stage03a:
+  # Stage 3A: frozen-encoder readout study on the original DINOv3 encoder, as frozen in freeze r2 (V3.3 amendment).
+  # Supervised heads on frozen features only: no SSL, no encoder gradient, no fresh validation or test frames.
+  gpu_name: NVIDIA A100-SXM4-40GB   # H0 must reproduce V1's fits and the 1A candidates bitwise on the A100
+  freeze:
+    folder: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r2
+    sha256sums_sha256: 8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1
+    proposal_sha256: 00f588d67eaaa2fdd9665246a0a3596ec53c7988043cc8530f71b33dd76ee56e
+  stage02a:
+    # Verified Stage 2A snapshot: evidence tags of every reference (strata of the content controls).
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208
+    sha256sums_sha256: deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415
+  stage02b:
+    # Verified Stage 2B snapshot: H0's 16 training-defined sub-token offsets (mechanism endpoint, not selection).
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02b/verified_job63313377
+    sha256sums_sha256: 0d6ba4cb63bd3829c3e0d5538009f887e2adddb64391cec2a41237d30bc1a553
+    train_offsets: encoders/original/train_offsets.csv
+  conditions: [clean, nominal_counted, defocus_p_B, defocus_m_C, astig_D, alpha105_E]
+  angles: [1, 2, 4]
+  blocks: [2, 5, 8, 11]
+  heads: [H0, H1, H2, H3c, H3, H3m, IMG]
+  budgets_epochs: [20, 50]          # one fit to 50 epochs; the 20-epoch head is its exact prefix
+  feature_cache:
+    # V2's cached pretrained tokens of the same 1,575 training frames: the 3A training tokens must equal them.
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f
+    key: d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10
+    max_abs_diff: 1.0e-4
+  h0_parity:
+    # V2 head study (job 62923659, pretrained linear_early) and the physical-transfer fit (job 62941819, original).
+    initial_state: fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a
+    e020: {head_state: 65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8,
+           batch_order: e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58, updates: 500,
+           clean_ap: 0.10931151035965064}
+    e050: {head_state: 34efa344f59a73c9f3e678e4258bbaf6b4d62a6867a8459d5a7d3774a153ba56,
+           batch_order: 36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3, updates: 1250,
+           clean_ap: 0.11347009793844619}
+    ap_tolerance: 1.0e-9
+    fit_history: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/evaluation/original/fit_history.csv
+  targets:
+    support_px: 3.0                 # S: eligible pixels within 3 px of an accepted reference (V1 target > 0)
+    offset_bound_px: 3.0            # 3 tanh
+  loss_coefficients: {offset: 1.0, strength_pos: 1.0, strength_bg: 1.0}   # locked for the first comparison
+  gradient_audit:
+    heads: [H3c, H3, H3m, IMG]      # H3c: centre component only (reference)
+    milestones: [0, 25, 125, 500, 1000, 1250]   # updates completed
+    batches: 2
+    batch_frames: 32
+    purpose: v3-stage03a-gradient-audit          # stream_rng('order', 29, 0, purpose, 0) of the sorted training IDs
+    groups: [body, projection]
+    high_ratio: 10.0
+    low_ratio: 0.1
+    inactive_loss_ratio: 0.9
+    from_update: 125
+  h0_sa:
+    shifts: [[0, 0], [0, 8], [8, 0], [8, 8]]   # padded input shifts (rows, cols) with preprocess(0); clean frames
+  selection:
+    candidates: [H0, H1, H2, H3c, H3, H3m]
+    primary: irap_px2__frame_balanced__linear
+    ap_noninferiority: -0.010
+    content_families_min: 4
+    tie_break: recall_at_p0.25_px2__frame_balanced__linear
+    tie_break_window: 0.005
+    baseline: [H0, 50]
+  strength:
+    heads: [H2, H3, H3m]            # H_I candidates; IMG is the measurement-input reference
+    relative_error_floor_quantile: 0.01   # training I_ref quantile below which relative error is not computed
+    calibration_bins: 10
+  workers: 16

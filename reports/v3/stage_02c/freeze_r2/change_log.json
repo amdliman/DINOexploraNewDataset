@@ -1,0 +1,841 @@
+{
+ "revision": "r2",
+ "parent_SHA256SUMS_sha256": "d03991cd1c77d04ef1cc6471fd12ef56a29b7fe5fdc58122bad7ab78b2fb33e1",
+ "changes": [
+  {
+   "path": "revision",
+   "amendment_section": "7.0",
+   "reason": "freeze revision",
+   "r1": "r1",
+   "r2": "r2"
+  },
+  {
+   "path": "written_utc",
+   "amendment_section": "7.0",
+   "reason": "time of this build",
+   "r1": "2026-12-17T15:46:34Z",
+   "r2": "2026-12-17T17:13:36Z"
+  },
+  {
+   "path": "acceptance",
+   "amendment_section": "7.0",
+   "reason": "r2 acceptance",
+   "r1": {
+    "V3-02C": "PASS: Stage 3 detector design, training budget, comparison set and selection criteria frozen from verified evidence, without new SSL and without a new allocation.",
+    "review": "Iman reviews this freeze before Stage 3A is implemented. A change becomes a new sealed folder freeze_r2; r1 is never edited."
+   },
+   "r2": {
+    "V3-02C": "PASS (r2): the r1 design revised by the V3.3 amendment's scoped changes only; every other r1 specification carried forward; no new GPU evidence.",
+    "review": "r1 stays sealed and unchanged. Stage 3A implements r2. A further change needs freeze_r3 and Iman's approval."
+   }
+  },
+  {
+   "path": "parent",
+   "amendment_section": "7.0",
+   "reason": "the r1 seal this revision descends from",
+   "r1": "absent",
+   "r2": {
+    "revision": "r1",
+    "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r1",
+    "SHA256SUMS_sha256": "d03991cd1c77d04ef1cc6471fd12ef56a29b7fe5fdc58122bad7ab78b2fb33e1",
+    "readout_proposal_sha256": "f1dee4d40138a938b67ba39858be90ca36772dc1ceb1594a59e02d62082d8059",
+    "rule": "every r1 specification not listed in change_log.json is carried forward unchanged"
+   }
+  },
+  {
+   "path": "identity",
+   "amendment_section": "7.0",
+   "reason": "r2 build identities",
+   "r1": {
+    "git_head": "28ccdd4698c1bbb797eb1cb3c8c2675276971f98",
+    "config_pilot_v3_sha256": "a94a6dc1ab6086a209ddc3c231e7fe869422d63b397593200884ab1aa03ef0d7",
+    "metric_version": "v3-metrics-1",
+    "metric_spec_fingerprint_prefix": "4b2ac82c",
+    "primary_estimand": "frame_balanced__linear",
+    "evidence_table": "design_evidence.csv (built by design_evidence.py)",
+    "sources": "design_sources.json: digests of every file read and of each verified snapshot's SHA256SUMS"
+   },
+   "r2": {
+    "git_head": "13094876264cec69936810600f450c8cfc5fdb4c",
+    "config_pilot_v3_sha256": "a94a6dc1ab6086a209ddc3c231e7fe869422d63b397593200884ab1aa03ef0d7",
+    "metric_version": "v3-metrics-1",
+    "metric_spec_fingerprint_prefix": "4b2ac82c",
+    "primary_estimand": "frame_balanced__linear",
+    "evidence_table": "r1 design_evidence.csv (re-derived and checked by build_freeze_r2.py)",
+    "sources": "sources.json",
+    "worktree_dirty_files": [
+     " M prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+     "?? prompts/V3_3_Master_Prompt_Amendment.md"
+    ],
+    "config_note": "the config at freeze time; its stage03a section, added afterwards, pins this folder's SHA256SUMS",
+    "amendment": {
+     "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_3_Master_Prompt_Amendment.md",
+     "sha256": "ef502f27bb45532a8be447c3f3a73ff72cfa72df4f7719c95cc8276fe7215964"
+    },
+    "master_prompt": {
+     "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+     "sha256": "dbd50059730349d4c5e3944d3d1f812220fc72cd414612df850cfa3a1e7e285d",
+     "revision": "V3.3"
+    }
+   }
+  },
+  {
+   "path": "stage_3a.question",
+   "amendment_section": "7.1/7.3",
+   "reason": "adds the separate strength question",
+   "r1": "On the frozen original DINOv3 encoder, which readout recovers the most reference strength (composite IR-AP), and does a pixel-resolution readout of the tokens remove the 4 mrad content loss and the grid tying?",
+   "r2": "On the frozen original DINOv3 encoder, which readout recovers the most reference strength (composite IR-AP), does a pixel-resolution readout of the tokens remove the 4 mrad content loss and the grid tying, and is a strength readout (H_I) established separately?"
+  },
+  {
+   "path": "stage_3a.heads",
+   "amendment_section": "7.1",
+   "reason": "adds H3c and renumbers the complexity ranks",
+   "r1": [
+    {
+     "id": "H0",
+     "role": "baseline and candidate",
+     "complexity_rank": 0,
+     "architecture": "V1 Detector: 1 x 1 conv 384 -> 256 on block-2 tokens, pixel_shuffle(16); centre logit only",
+     "parameters": 98560,
+     "start": "V1 canonical_head(probe_seed 17)",
+     "parity": "e020 and e050 must reproduce the head-study fits: head_state 65cabfdf... (e020) and 34efa344... (e050); clean AP 0.10931151035965064 and 0.11347009793844617; e050 candidates equal the 1A candidates bitwise on all 6 conditions",
+     "evidence": [
+      "EHS-linear_early-e020-ap",
+      "EHS-linear_early-e050-ap",
+      "E1A-clean-ap"
+     ]
+    },
+    {
+     "id": "H1",
+     "role": "candidate",
+     "complexity_rank": 1,
+     "architecture": "H0 plus a separate offset branch: 1 x 1 conv 384 -> 512 on block-2 tokens, pixel_shuffle(16), 3 * tanh -> (delta_row, delta_col) in px",
+     "parameters": 295680,
+     "start": "centre branch = H0's canonical start; offset branch keyed start",
+     "identity": "the branches share no parameter and AdamW is per parameter, so H1's centre map must equal H0's bitwise at every budget (checked); H1 differs from H0 only by coordinates"
+    },
+    {
+     "id": "H2",
+     "role": "candidate",
+     "complexity_rank": 2,
+     "architecture": "H1 plus a separate dense strength branch: 1 x 1 conv 384 -> 256 on block-2 tokens, pixel_shuffle(16), softplus -> predicted log1p(I / s_train) at every pixel",
+     "parameters": 394240,
+     "start": "centre and offset branches as H1; strength branch keyed start",
+     "identity": "centre map equals H0 and offsets equal H1, bitwise (checked)",
+     "strength_choice": "the dense map (master prompt 7.2, the cheap alternative), not a conditional branch trained at positive anchors only: the background term constrains strength at false-positive locations"
+    },
+    {
+     "id": "H3",
+     "role": "candidate",
+     "complexity_rank": 3,
+     "architecture": "token FCN on block 2: four 1 x 1 projections 384 -> 8 of the inputs [2, 2, 2, 2], concatenated to 32 channels on the 16 x 16 token grid; fixed separable bilinear upsampling x16 to 256 x 256 (token centres at 16 h + 7.5 px, edges clamped; two matrix products, so forward and backward are deterministic); then V2's ImageFCN body unchanged (7 x [dilated 3 x 3 conv width 32 + GELU], dilations 1, 1, 2, 4, 8, 16, 1; receptive field 67 px); 1 x 1 conv 32 -> 4: centre logit, delta_row and delta_col (3 * tanh), strength (softplus). Same outputs and losses as H2.",
+     "parameters": 77188,
+     "start": "keyed start from the architecture without its input list, so H3 and H3m start bitwise equal (checked)",
+     "why": "D2-D5 place the limit in the per-token readout; D6 rules out the earlier spatial designs under this protocol; D7 shows the FCN body learns from this label budget at pixel resolution with no grid tying. H3 keeps that body and replaces the image by projected, interpolated tokens: weights are shared across the 256 sub-token offsets, so the head cannot learn a per-offset prior. It is a pure frozen-embedding probe (no image skip).",
+     "contrasts": "H3 - H2 isolates the trunk (per-token affine vs pixel FCN) at identical outputs and losses; H3 - IMG isolates the input (tokens vs image) at an identical body",
+     "evidence": [
+      "EV2-image_fcn-params",
+      "EV2-image_fcn-e020-top16",
+      "E2B-primary-top16_train-all"
+     ]
+    },
+    {
+     "id": "H3m",
+     "role": "candidate",
+     "complexity_rank": 4,
+     "architecture": "H3 with inputs [2, 5, 8, 11] (one 384 -> 8 projection per block)",
+     "parameters": 77188,
+     "start": "bitwise equal to H3's start",
+     "why": "D5: deeper blocks hold more token content than block 2. Capacity and start are held fixed, so H3m - H3 measures only the later blocks (the paired design of the V2 head study).",
+     "evidence": [
+      "E2B-re12",
+      "E2B-re18",
+      "E2B-re24",
+      "E2B-re30"
+     ]
+    },
+    {
+     "id": "IMG",
+     "role": "measurement-information control, not selectable",
+     "complexity_rank": null,
+     "architecture": "V2 ImageFCN body on the encoder's own model input [3, 256, 256], with H3's 4-channel output layer and H2's losses",
+     "parameters": 56516,
+     "start": "keyed start",
+     "why": "master prompt 7.2: a compact supervised image-only CNN with the same outputs and label budget. It measures the information in the measurement and the targets, not SSL representation quality."
+    },
+    {
+     "id": "H0-SA",
+     "role": "no-training diagnostic of grid tying, not selectable",
+     "complexity_rank": null,
+     "architecture": "H0 e050 heatmaps of the clean frames under padded input shifts (0, 0), (0, 8), (8, 0) and (8, 8) px (fill = the model input of zero intensity, never wrapped, as in 2B); each map is shifted back and the sigmoid maps are averaged on the common support (pixels eligible in all four), then decoded by the historical decoder",
+     "comparison": "H0 e050 unshifted on the same common support and references",
+     "cost": "three extra encoder passes over the 525 clean frames"
+    }
+   ],
+   "r2": [
+    {
+     "id": "H0",
+     "role": "baseline and candidate",
+     "complexity_rank": 0,
+     "architecture": "V1 Detector: 1 x 1 conv 384 -> 256 on block-2 tokens, pixel_shuffle(16); centre logit only",
+     "parameters": 98560,
+     "start": "V1 canonical_head(probe_seed 17)",
+     "parity": "e020 and e050 must reproduce the head-study fits: head_state 65cabfdf... (e020) and 34efa344... (e050); clean AP 0.10931151035965064 and 0.11347009793844617; e050 candidates equal the 1A candidates bitwise on all 6 conditions",
+     "evidence": [
+      "EHS-linear_early-e020-ap",
+      "EHS-linear_early-e050-ap",
+      "E1A-clean-ap"
+     ]
+    },
+    {
+     "id": "H1",
+     "role": "candidate",
+     "complexity_rank": 1,
+     "architecture": "H0 plus a separate offset branch: 1 x 1 conv 384 -> 512 on block-2 tokens, pixel_shuffle(16), 3 * tanh -> (delta_row, delta_col) in px",
+     "parameters": 295680,
+     "start": "centre branch = H0's canonical start; offset branch keyed start",
+     "identity": "the branches share no parameter and AdamW is per parameter, so H1's centre map must equal H0's bitwise at every budget (checked); H1 differs from H0 only by coordinates"
+    },
+    {
+     "id": "H2",
+     "role": "candidate (detector) and strength candidate",
+     "complexity_rank": 2,
+     "architecture": "H1 plus a separate dense strength branch: 1 x 1 conv 384 -> 256 on block-2 tokens, pixel_shuffle(16), softplus -> predicted log1p(I / s_train) at every pixel",
+     "parameters": 394240,
+     "start": "centre and offset branches as H1; strength branch keyed start",
+     "identity": "centre map equals H0 and offsets equal H1, bitwise (checked)",
+     "strength_choice": "the dense map (master prompt 7.2, the cheap alternative), not a conditional branch trained at positive anchors only: the background term constrains strength at false-positive locations"
+    },
+    {
+     "id": "H3c",
+     "role": "candidate (centre-only control of H3)",
+     "complexity_rank": 3,
+     "architecture": "H3's token FCN unchanged: four 1 x 1 projections 384 -> 8 of block-2 tokens [2, 2, 2, 2], the fixed bilinear x16 matrices, V2's ImageFCN body and the 1 x 1 conv 32 -> 4 output tensor. Trained on L_center only. Output channels 1-3 (offsets, strength) are ignored for decoding, metrics and selection.",
+     "parameters": 77188,
+     "active_parameters": 77089,
+     "inactive_parameters": "99: the offset and strength rows of the final 1 x 1 conv (3 x (32 weights + 1 bias)). They receive zero gradient, so AdamW with weight decay 0 leaves them at their start (checked bitwise at e020 and e050).",
+     "start": "H3's keyed start: bitwise equal to H3 and H3m (checked)",
+     "unused_outputs": "every offset, strength and A_int metric of H3c is NOT_APPLICABLE",
+     "why": "V3.3 amendment 7.1: H3c - H0 measures the new centre-only spatial architecture under the fixed recipe; H3 - H3c measures auxiliary supervision at identical architecture, start, batches and budget.",
+     "evidence": [
+      "EV2-image_fcn-params",
+      "E2B-primary-top16_train-all"
+     ]
+    },
+    {
+     "id": "H3",
+     "role": "candidate",
+     "complexity_rank": 4,
+     "architecture": "token FCN on block 2: four 1 x 1 projections 384 -> 8 of the inputs [2, 2, 2, 2], concatenated to 32 channels on the 16 x 16 token grid; fixed separable bilinear upsampling x16 to 256 x 256 (token centres at 16 h + 7.5 px, edges clamped; two matrix products, so forward and backward are deterministic); then V2's ImageFCN body unchanged (7 x [dilated 3 x 3 conv width 32 + GELU], dilations 1, 1, 2, 4, 8, 16, 1; receptive field 67 px); 1 x 1 conv 32 -> 4: centre logit, delta_row and delta_col (3 * tanh), strength (softplus). Same outputs and losses as H2.",
+     "parameters": 77188,
+     "start": "keyed start from the architecture without its input list, so H3 and H3m start bitwise equal (checked)",
+     "why": "D2-D5 place the limit in the per-token readout; D6 rules out the earlier spatial designs under this protocol; D7 shows the FCN body learns from this label budget at pixel resolution with no grid tying. H3 keeps that body and replaces the image by projected, interpolated tokens: weights are shared across the 256 sub-token offsets, so the head cannot learn a per-offset prior. It is a pure frozen-embedding probe (no image skip).",
+     "contrasts": "H3 - H3c isolates auxiliary supervision (integer anchor) and adds the offset refinement (decoded); H3 - H2 compares the complete readout designs; H3 - IMG is the token-vs-measurement diagnostic (stage_3a.contrasts)",
+     "evidence": [
+      "EV2-image_fcn-params",
+      "EV2-image_fcn-e020-top16",
+      "E2B-primary-top16_train-all"
+     ],
+     "active_parameters": 77188
+    },
+    {
+     "id": "H3m",
+     "role": "candidate",
+     "complexity_rank": 5,
+     "architecture": "H3 with inputs [2, 5, 8, 11] (one 384 -> 8 projection per block)",
+     "parameters": 77188,
+     "start": "bitwise equal to H3's and H3c's start",
+     "why": "D5: deeper blocks hold more token content than block 2. Capacity and start are held fixed, so H3m - H3 measures only the later blocks (the paired design of the V2 head study).",
+     "evidence": [
+      "E2B-re12",
+      "E2B-re18",
+      "E2B-re24",
+      "E2B-re30"
+     ],
+     "active_parameters": 77188
+    },
+    {
+     "id": "IMG",
+     "role": "measurement-information control, not selectable",
+     "complexity_rank": null,
+     "architecture": "V2 ImageFCN body on the encoder's own model input [3, 256, 256], with H3's 4-channel output layer and H2's losses",
+     "parameters": 56516,
+     "start": "keyed start",
+     "why": "master prompt 7.2: a compact supervised image-only CNN with the same outputs and label budget. It measures the information in the measurement and the targets, not SSL representation quality."
+    },
+    {
+     "id": "H0-SA",
+     "role": "no-training diagnostic of grid tying, not selectable",
+     "complexity_rank": null,
+     "architecture": "H0 e050 heatmaps of the clean frames under padded input shifts (0, 0), (0, 8), (8, 0) and (8, 8) px (fill = the model input of zero intensity, never wrapped, as in 2B); each map is shifted back and the sigmoid maps are averaged on the common support (pixels eligible in all four), then decoded by the historical decoder",
+     "comparison": "H0 e050 unshifted on the same common support and references",
+     "cost": "three extra encoder passes over the 525 clean frames"
+    }
+   ]
+  },
+  {
+   "path": "stage_3a.contrasts",
+   "amendment_section": "7.1",
+   "reason": "the required paired contrasts",
+   "r1": "absent",
+   "r2": {
+    "pairing": "every contrast is paired: same budget (e020 with e020, e050 with e050), same frames, masks, references and the same 2,001 whole-family draws; composite and each of the 6 conditions; point estimate, 95% family interval and the number of families with a positive difference",
+    "rows": [
+     {
+      "contrast": "H3c - H0",
+      "coordinates": "integer (both centre-only)",
+      "reading": "the new centre-only spatial architecture under the fixed recipe"
+     },
+     {
+      "contrast": "H3 - H3c (integer anchor)",
+      "coordinates": "H3's integer anchors vs H3c",
+      "reading": "auxiliary supervision on the centre maps, through the same decoder; the only difference is the offset and strength losses"
+     },
+     {
+      "contrast": "H3 - H3c (decoded)",
+      "coordinates": "H3 refined vs H3c integer",
+      "reading": "includes the offset refinement; not attributed only to shared multitask features (the integer-anchor row separates the two)"
+     },
+     {
+      "contrast": "H3m - H3",
+      "coordinates": "decoded and integer anchor",
+      "reading": "multi-layer instead of repeated block-2 inputs at fixed capacity and start"
+     },
+     {
+      "contrast": "H1 - H0",
+      "coordinates": "H1 refined vs H0 integer",
+      "reading": "offset refinement only (H1's centre map equals H0's bitwise)"
+     },
+     {
+      "contrast": "H2 - H1",
+      "coordinates": "decoded",
+      "reading": "strength availability only: detection is identical by construction (difference exactly 0, checked); not a centre-detection effect"
+     },
+     {
+      "contrast": "H3 - H2",
+      "coordinates": "decoded",
+      "reading": "complete readout design (trunk, sharing and capacity differ), not an isolated trunk effect"
+     },
+     {
+      "contrast": "H3m - H2",
+      "coordinates": "decoded",
+      "reading": "complete readout design, as H3 - H2"
+     },
+     {
+      "contrast": "H3 - IMG",
+      "coordinates": "decoded and integer anchor",
+      "reading": "token input vs measurement input at an identical body: a diagnostic, not an exactly parameter-matched test and not proof of representation sufficiency"
+     },
+     {
+      "contrast": "H0-SA - H0",
+      "coordinates": "integer, clean, common support",
+      "reading": "grid-phase sensitivity on identical support"
+     }
+    ],
+    "limits": "H3 compresses 384 channels to 32 projected channels and interpolates bilinearly, so it can discard sub-token information. More pixels do not create physical information; shared convolution weights do not guarantee equivariance or remove grid bias. Negative results are read accordingly."
+   }
+  },
+  {
+   "path": "stage_3a.targets",
+   "amendment_section": "7.1",
+   "reason": "adds bounds, zero sets, s_train rule and the collision audit",
+   "r1": {
+    "pixel_convention": "pixel (i, j) has its centre at coordinate (i, j), as in probe_targets.build_target; references are the accepted subpixel A7 centres",
+    "centre": "unchanged V1 target: unit Gaussians (sigma 1 px, support 3 sigma), pointwise maximum, zero outside the V1 eligibility mask; V1 pos_weight measured on the training frames",
+    "supervised_set_S": "eligible pixels where the centre target is above zero (within 3 px of an accepted reference)",
+    "assignment": "each pixel of S belongs to its nearest reference (Euclidean distance from the pixel centre); exact ties go to the lower reference index of the frame's label table",
+    "offset": "(row_k - i, col_k - j) for the assigned reference k; |offset| <= 3 px by construction. Dense within S rather than only at the nearest-integer anchor, because decoded maxima often lie 1-2 px from the reference (median matched error 1.22 px), where an anchor-only offset would be untrained.",
+    "strength": "log1p(I_k / s_train) on S for the same k; 0 on the eligible background B = eligible minus S. s_train = median I_ref of the accepted references of the 1,575 training frames (training only; recorded).",
+    "recorded_counts": "pixels with two or more references within 3 px; references that own no pixel; references whose nearest-integer pixel belongs to another reference; per angle",
+    "evidence": [
+     "E1A-clean-median-error"
+    ]
+   },
+   "r2": {
+    "pixel_convention": "pixel (i, j) has its centre at coordinate (i, j), as in probe_targets.build_target; references are the accepted subpixel A7 centres",
+    "centre": "unchanged V1 target: unit Gaussians (sigma 1 px, support 3 sigma), pointwise maximum, zero outside the V1 eligibility mask; V1 pos_weight measured on the training frames",
+    "supervised_set_S": "eligible pixels where the centre target is above zero (within 3 px of an accepted reference)",
+    "assignment": "each pixel of S belongs to its nearest reference (Euclidean distance from the pixel centre); exact ties go to the lower reference index of the frame's label table",
+    "offset": "(row_k - i, col_k - j) for the assigned reference k; |offset| <= 3 px by construction. Dense within S rather than only at the nearest-integer anchor, because decoded maxima often lie 1-2 px from the reference (median matched error 1.22 px), where an anchor-only offset would be untrained.",
+    "strength": "log1p(I_k / s_train) on S for the same k; 0 on the eligible background B = eligible minus S. s_train = median I_ref of the accepted references of the 1,575 training frames (training only; recorded).",
+    "recorded_counts": "by nominal angle, family, nearest-reference separation (Stage 2A bins 0, 6, 7, 8, 9, 10, 12 px and beyond) and within-frame strength-rank quarter: contested pixels (two or more references within 3 px), unowned references, anchor collisions (a reference's nearest-integer pixel is owned by another reference), ineligible anchors, and tie-broken pixels. Training frames (the supervised targets) and clean development references (diagnostic). Output target_audit.csv.",
+    "evidence": [
+     "E1A-clean-median-error"
+    ],
+    "offset_bound": "each component is at most 3 px by construction (Euclidean assignment within 3 px); the output 3 * tanh represents offsets strictly inside (-3, 3) px",
+    "zero_sets": "a batch with |S| = 0 gives L_off = L_I = 0 with zero gradient, and |B| = 0 gives L_I_bg = 0 (counts recorded); frames without references stay in their batch",
+    "s_train_rule": "median of the accepted A7 I_G over the 1,575 training frames (float64), recorded; training frames only, never development or holdout labels",
+    "scope": "I_ref is potential-derived A7 peak strength, not calibrated measured diffraction intensity; confidence (centre sigmoid) and strength are separate outputs; candidates are ranked by confidence"
+   }
+  },
+  {
+   "path": "stage_3a.losses.per_head",
+   "amendment_section": "7.2",
+   "reason": "H3c is centre-only",
+   "r1": {
+    "H0": "L_center",
+    "H1": "L_center + L_off",
+    "H2, H3, H3m, IMG": "all four terms"
+   },
+   "r2": {
+    "H0, H3c": "L_center",
+    "H1": "L_center + L_off",
+    "H2, H3, H3m, IMG": "all four terms"
+   }
+  },
+  {
+   "path": "stage_3a.losses.weights_rule",
+   "amendment_section": "7.2",
+   "reason": "equal weights locked",
+   "r1": "no weight grid in 3A. Each component is in its natural unit (px or log1p units) and is expected at the same order as L_center at the start. Every update records each component, |S|, |B| and the gradient norm of each branch, so the balance is visible.",
+   "r2": "lambda_off = lambda_I = lambda_bg = 1, locked for the first comparison; the shared-task gradient audit is diagnostic (stage_3a.gradient_audit); no weight grid, no development-driven change"
+  },
+  {
+   "path": "stage_3a.losses.shared_learning",
+   "amendment_section": "7.2",
+   "reason": "interpretation",
+   "r1": "absent",
+   "r2": "independent H1/H2 branches do not constitute shared multitask feature learning"
+  },
+  {
+   "path": "stage_3a.training.development_loss",
+   "amendment_section": "7.2",
+   "reason": "keeps the gate training-only",
+   "r1": "pooled development loss after every epoch, recorded and plotted, never used for stopping or selection",
+   "r2": "pooled development loss of every component after every epoch, computed after the imbalance gate from the saved per-epoch head states (identical values to an in-loop pass); recorded and plotted, never used for stopping or selection"
+  },
+  {
+   "path": "stage_3a.training.precision",
+   "amendment_section": "7.2",
+   "reason": "original precision",
+   "r1": "absent",
+   "r2": "FP32 IEEE head scope (V1 head_scope: deterministic cuDNN, autocast off); the features as extracted (TF32, as in V2)"
+  },
+  {
+   "path": "stage_3a.gradient_audit",
+   "amendment_section": "7.2",
+   "reason": "new training-only gradient audit",
+   "r1": "absent",
+   "r2": {
+    "heads": "H3, H3m and IMG (shared FCN body); H3c is audited for its centre component as the centre-only reference",
+    "parameters": "group 'body': every weight and bias of the seven dilated 3 x 3 convolutions (body.0, body.2, ..., body.12), the same names in every audited head; group 'projection' (H3c, H3, H3m): the four 1 x 1 projections, reported separately; the final 1 x 1 conv is task-specific and not audited",
+    "components": "center, offset, strength_pos and strength_bg, unweighted; weighted norm = coefficient x norm (every coefficient is 1 in this revision)",
+    "milestones_updates_completed": [
+     0,
+     25,
+     125,
+     500,
+     1000,
+     1250
+    ],
+    "milestones_note": "states before updates 1, 26, 126, 501 and 1001, and after the last update (1,250)",
+    "batches": "two fixed training-only audit batches of 32 frames: the first 64 frames of the keyed permutation stream_rng('order', 29, 0, 'v3-stage03a-gradient-audit', 0) of the sorted training frame IDs, split in order; their IDs and digests are recorded",
+    "method": "torch.autograd.grad of each component loss of one audit batch at the current parameters (retain_graph), inside the V1 head scope (IEEE FP32, deterministic cuDNN), without writing .grad, the optimizer, buffers, the RNG, the batch order or checkpoints. Norms, ratios and dot products are reported per audit batch and for the mean gradient of the two batches (equal weights).",
+    "recorded": "per head, milestone and audit batch (and the two-batch mean): update count, frame IDs digest, eligible, |S| and |B| pixel counts, every component loss, per-parameter and per-group gradient norms, weighted norms, the ratio to the centre norm, pairwise dot products and cosines (undefined when a norm is 0)",
+    "side_effect_check": "preflight fixture on the allocated GPU: a 3-update fit with and without audits gives bitwise-equal parameters and AdamW moments",
+    "identity_check": "at 0 updates H3c's centre-gradient norm on the body equals H3's bitwise (equal starts)",
+    "per_update_logging": "every update keeps the ordinary record: each component loss, |eligible|, |S|, |B|, the gradient norm of each parameter group and in total, batch and state digests",
+    "flags": {
+     "nonfinite": "any nonfinite component loss, gradient norm or dot product at a milestone: validity failure of that head (gate G1)",
+     "high": "two-batch mean group-body ratio ||g_aux|| / ||g_center|| above 10 at every milestone from 125 updates on (125, 500, 1000, 1250)",
+     "low": "that ratio below 0.1 at every milestone from 125 updates on, together with a near-inactive task: the component's two-batch mean audit loss at 1,250 updates is at least 0.9 times its value at 0",
+     "severe_imbalance": "any 'high' or 'low' flag for H3, H3m or IMG",
+     "negative_cosine": "reported; a negative cosine alone is not evidence of harm and raises no flag"
+    },
+    "rule": "Diagnostics, never automatic reweighting; the equal weights stay locked for the first comparison. If severe imbalance is flagged, the job HOLDS after the fit unit, before any development quantity is computed (development loss, predictions, scoring): it writes a training-only report and exits with a distinct status. The agent then proposes one deterministic training-only correction from that evidence alone; Iman approves it, a new sealed revision applies it to every matched arm, and a new job runs. Iman may instead approve finishing the registered equal-weight run: the approval text is recorded (imbalance_gate.json) and the resume reuses the sealed fits. Without a flag the registered equal-weight run finishes if valid. No development-driven weight change, weight search or silent change."
+   }
+  },
+  {
+   "path": "stage_3a.decoding",
+   "amendment_section": "7.1",
+   "reason": "coordinate modes, frozen boundary/collision policy and decode audit",
+   "r1": {
+    "centre": "unchanged historical decoder on the centre map: every eligible local maximum, 3 px NMS, ranked by centre score; operating threshold 0.5",
+    "coordinates": "offset heads: integer anchor plus the predicted offset at the anchor. Candidate exports keep the int anchor and float32 row/col (V3 schema; V2's int16 export is not used for these heads); scoring.match_frame already matches float64 coordinates",
+    "strength": "predicted strength at a candidate = s_train * expm1(map value at its anchor)",
+    "unchanged": "preprocessing, decoder, NMS radius, matcher, tolerances (2 px; 0.05 A^-1) and the 0.5 threshold"
+   },
+   "r2": {
+    "centre": "unchanged historical decoder on the centre map: every eligible local maximum, 3 px NMS, ranked by centre score (ties by row, then column); operating threshold 0.5",
+    "anchors": "the integer pixels the decoder returns; offsets and strength are read at the anchor",
+    "coordinates": "offset heads: refined row/col = anchor + predicted offset at the anchor, computed and stored as float32 next to the int16 anchor (V3 schema; V2's int16 export is not used for these heads). Matching reads the stored float32 values exactly (as float64), so the saved evidence reconstructs every match.",
+    "modes": "'anchor': integer anchors of every head; 'decoded': refined coordinates for offset heads (H1, H2, H3, H3m, IMG) and the anchors for H0 and H3c. Selection uses the decoded mode; the content gate uses the anchor mode for every head.",
+    "strength": "predicted strength at a candidate = s_train * expm1(map value at its anchor)",
+    "policy": "frozen before inference: refined coordinates are matched as predicted, without clamping to the detector or the eligible mask, without a second NMS and without deduplication. Problems are audited, not repaired; a decoding change needs a new version and Iman's approval.",
+    "audit": {
+     "exact_duplicates": "pairs of candidates of one frame with identical float32 refined (row, col)",
+     "new_close_pairs": "pairs of primary candidates whose refined coordinates are closer than the 3 px NMS radius (distance < 3 px, the NMS suppression rule), although their decoded anchors, like every pair of decoded anchors, are at least 3 px apart",
+     "out_of_bounds": "refined row or column outside [0, 255]",
+     "out_of_mask": "inside the bounds, but the condition's geometric mask is False at the rounded refined pixel",
+     "consequences": "for each flagged set: TP and FP counts at op_px2 and ranked px2, and the references matched at the anchor but not after refinement (and the reverse)",
+     "denominators": "primary candidates, all candidates, references and frames per head, budget and condition",
+     "output": "offset_collision_audit.csv"
+    },
+    "inference": "candidates are ranked by centre confidence; no ground-truth strength, coordinates or label-dependent scaling enter inference (s_train is a fixed training constant)",
+    "unchanged": "preprocessing, decoder, NMS radius, matcher, tolerances (2 px; 0.05 A^-1) and the 0.5 threshold"
+   }
+  },
+  {
+   "path": "stage_3a.evaluation.localization",
+   "amendment_section": "7.3",
+   "reason": "coverage and unconditional recall",
+   "r1": "absent",
+   "r2": "decoded operating-point matches at 2 px: median and 90th-percentile error, coverage (op_px2 recall), conditional error, and unconditional reference recall at 0.5, 1 and 2 px and 0.05 A^-1 (Stage 1 sweep)"
+  },
+  {
+   "path": "stage_3a.evaluation.refined_controls",
+   "amendment_section": "7.3",
+   "reason": "refined-coordinate content controls",
+   "r1": "absent",
+   "r2": "refined content controls, reported for every offset head and not gating: the wrong-frame donor's own decoded candidates (its anchors plus its own offsets) and the per-cell mean training centre and offset maps (means of the head's training-frame predictions), decoded with the same rule; no target information enters either"
+  },
+  {
+   "path": "stage_3a.evaluation.reporting",
+   "amendment_section": "7.3",
+   "reason": "reporting list",
+   "r1": "absent",
+   "r2": "every Stage 1 metric for all six conditions and the composite, angle strata, confidence (score) and strength calibration, matched log and linear MAE with the small-value exclusion policy, Spearman, coverage, conditional localization, A_int where valid, false and missed peak plots and representative isolated and overlapping patterns"
+  },
+  {
+   "path": "stage_3a.evaluation.mechanism_endpoints",
+   "amendment_section": "7.3",
+   "reason": "mechanism diagnostics, not selection",
+   "r1": "reported, not used for selection: the 4 mrad clean content margin (with evidence-tag recall); shares of primary candidates on token-boundary pixels and on H0's 16 training-defined offsets; H0-SA against H0 on the common support",
+   "r2": {
+    "reported_not_selected": [
+     "4 mrad clean content margin and its paired improvement over H0 (same budget and H0 e050)",
+     "own, wrong-frame and mean-map scores by family and by the 2A evidence tag (evidence, mixed, low_evidence)",
+     "16 x 16 grid-offset histograms of primary candidates (anchors and rounded refined coordinates)",
+     "top-16 concentration on H0's training-defined offsets (2B) against the eligible-pixel uniform share",
+     "token-boundary share; H0-SA common-support shift response",
+     "strongest-10% and weakest-quarter recall; FP/frame, precision, collision and coverage audits"
+    ],
+    "recovery_rule": "a positive paired 4 mrad content margin and a positive paired improvement over H0 at 4 mrad (both intervals above 0) support recovery; report magnitudes and uncertainty, not practical adequacy; if H* improves the composite but not 4 mrad, state that the mechanism remains unresolved; reduced grid bias is distinguished from content recovery",
+    "strata": "all-eligible results first; visibility strata are diagnostics; no hard label is removed"
+   }
+  },
+  {
+   "path": "stage_3a.selection",
+   "amendment_section": "7.3",
+   "reason": "12 candidates, complexity order with H3c, explicit tie hierarchy",
+   "r1": {
+    "candidates": "(head, budget) for head in H0, H1, H2, H3, H3m and budget in 20, 50 epochs: 10 candidates. IMG and H0-SA are not selectable.",
+    "gates": {
+     "G1_validity": "all 3A fixtures pass; H0 parity; H1/H2 centre identity with H0; H3/H3m equal starts; encoder unchanged; finite losses and gradients",
+     "G2_content": "clean, all angles: IR-AP margin over max(wrong frame, mean map) with its 95% family interval above 0 and at least 4 of 7 families positive",
+     "G3_ap_noninferiority": "composite AP, paired contrast candidate - H0 e050: lower 95% bound above -0.010",
+     "G4_localization": "composite median matched error at 2 px not above H0 e050's"
+    },
+    "primary": "highest composite IR-AP@2px (frame-balanced linear) point estimate among candidates passing G1-G4: the top candidate",
+    "tie_set": "the top candidate and every passing candidate whose paired contrast top - candidate in composite IR-AP has a 95% family interval that includes 0",
+    "tie_break_1": "highest composite weighted recall at precision 0.25 (recall_at_p0.25_px2__frame_balanced__linear) within the tie set",
+    "tie_break_2": "if the two best tie-break-1 values differ by less than 0.005: the lower complexity_rank, then the shorter budget",
+    "fallback": "if no candidate passes, H0 e050 remains the readout and the intensity-prediction endpoint stays exploratory",
+    "not_used": "strength results, SSL encoders, the 4 mrad margin and FP/frame do not enter selection",
+    "output": "head_selection.json with every gate value, contrast and the decision; Stage 3B reads it from the sealed 3A job",
+    "baseline_values": "H0 e050 original, from 1A",
+    "evidence": [
+     "E1A-composite-ap",
+     "E1A-composite-irap",
+     "E1A-composite-rp25",
+     "E1A-clean-irap"
+    ]
+   },
+   "r2": {
+    "candidates": "(head, budget) for head in H0, H1, H2, H3c, H3, H3m and budget in 20, 50 epochs: 12 candidates. IMG and H0-SA are not selectable.",
+    "complexity_order": [
+     "H0",
+     "H1",
+     "H2",
+     "H3c",
+     "H3",
+     "H3m"
+    ],
+    "complexity_note": "architecture order, not parameter count",
+    "gates": {
+     "G1_validity": "all 3A fixtures pass; H0 parity (states, scores, candidates); H1/H2 centre identity with H0 and H2 offset identity with H1; H3c/H3/H3m bitwise-equal starts; H3c's unused rows unchanged; encoder state and buffers unchanged; finite losses, gradients, gradient audit and predictions; verified evidence",
+     "G2_content": "clean, all angles, integer-anchor centre maps through the historical decoder: IR-AP margin over max(wrong frame, mean training map) with its paired 95% family interval above 0 and at least 4 of 7 families positive",
+     "G3_ap_noninferiority": "composite AP (decoded), paired contrast candidate - H0 e050: lower 95% bound above -0.010",
+     "G4_localization": "composite median matched error at 2 px (decoded, op_px2) not above H0 e050's"
+    },
+    "localization_flag": "reported, not a gate: a candidate whose composite median error is below H0 e050's while its composite op_px2 recall is below H0 e050's is flagged 'median improved with lost coverage', and no claim of better localization is made for it",
+    "primary": "highest composite IR-AP@2px (frame-balanced linear, decoded) point estimate among passing candidates",
+    "tie_set": "the top candidate and every passing candidate whose paired contrast top - candidate in composite IR-AP has a 95% family interval that includes 0 (a pragmatic tie, not equivalence)",
+    "tie_break": "within the tie set: b = the highest composite weighted recall at precision 0.25 (recall_at_p0.25_px2__frame_balanced__linear; an unattainable value counts as -inf); keep the candidates within 0.005 of b (all of the tie set if every value is unattainable); among them the lowest complexity rank wins, then the shorter budget",
+    "h1_h2": "H1 beats H2 in a detection tie at the same budget (they detect identically; complexity order)",
+    "fallback": "if no candidate passes, H0 e050 remains the readout (reported as fallback)",
+    "not_used": "strength results, 4 mrad-only performance, FP/frame, IMG, H0-SA and the SSL encoders",
+    "order": "selection on original DINO only, before any adapted-encoder comparison (Stage 3B)",
+    "output": "head_selection.json: H* (detector) and H_I (strength) as separate records with their identities, budgets, gate values, tie sets and decision reasons; Stage 3B reads it from the sealed 3A job",
+    "baseline_values": "H0 e050 original, from 1A (reproduced bitwise in 3A)",
+    "evidence": [
+     "E1A-composite-ap",
+     "E1A-composite-irap",
+     "E1A-composite-rp25",
+     "E1A-clean-irap"
+    ]
+   }
+  },
+  {
+   "path": "stage_3a.strength_endpoint",
+   "amendment_section": "7.3",
+   "reason": "separate strength-capable H_I selection",
+   "r1": {
+    "heads": "H2, H3, H3m (IMG as reference)",
+    "measures": "on operating-point matches (op_px2): matched log-MAE in log1p(I / s_train) units, MAE in I units, relative error excluding references below the training 1st percentile of I_ref (excluded count reported), Spearman(predicted, I_ref), coverage; predicted strength of FPs (median, share above s_train) against TPs, with FP/frame; A_int via metrics.intensity_accuracy",
+    "baseline": "the constant predictor s_train for every candidate",
+    "established_if": "all three: (a) matched log-MAE below the constant baseline, paired 95% family interval of (baseline - head) above 0; (b) matched Spearman interval above 0; (c) median FP predicted strength below median TP predicted strength. Otherwise LIMITED, reported as exploratory.",
+    "scope": "I_ref is a potential-derived peak height (A7 I_G), not calibrated intensity"
+   },
+   "r2": {
+    "eligible": "H2, H3 and H3m at 20 and 50 epochs (6 candidates) that pass the detector gates G1-G4",
+    "measures": "on decoded operating-point matches (op_px2), per condition and the composite: matched log-MAE in log1p(I / s_train) units, MAE in I units, relative error excluding references below the training 1st percentile of I_ref (excluded count reported), Spearman(predicted, I_ref), coverage (op recall); predicted strength of FPs (median, share above s_train) against TPs, FP counts and FP/frame; missing or zero predicted strengths; calibration by predicted-strength decile; A_int components (metrics.intensity_accuracy, paper_inspired_v1: distance-ordered matching at 0.05 A^-1, and the 2 px variant separately; per frame, family macro and pooled)",
+    "baseline": "the constant predictor s_train for every candidate (log1p(1) in log units)",
+    "gates": {
+     "S1": "matched log-MAE improvement over the constant baseline, baseline - head, composite: paired 95% family interval above 0",
+     "S2": "matched Spearman, composite (the weighted mean of the per-condition values, each recomputed in every draw with the family multiplicities as frequency weights and mid-ranks): 95% family interval above 0",
+     "S3": "composite of (median TP - median FP predicted strength), per condition at op_px2: above 0 (point estimate); a vanishing FP strength cannot excuse many false centres, so FP counts are reported beside it"
+    },
+    "selection": "among strength-eligible heads passing S1-S3, the H* ranking and tie hierarchy restricted to those heads (composite IR-AP, tie set, weighted recall at precision 0.25 within 0.005, complexity, budget). H2 is not discarded because its detection equals H1's.",
+    "status": {
+     "PROVISIONAL": "H_I selected; passing strength gates on open development is provisional",
+     "LIMITED": "H_I null: strength-eligible heads pass the detector gates, but none passes S1-S3",
+     "NOT_ESTABLISHED": "H_I null: no strength head passes the detector gates"
+    },
+    "not_applicable": "A_int and strength metrics for H0, H1 and H3c (no predicted strength)",
+    "reference": "IMG's strength metrics are reported as the measurement-input reference; IMG is not selectable",
+    "scope": "I_ref is a potential-derived peak height (A7 I_G), not calibrated intensity; one dose"
+   }
+  },
+  {
+   "path": "stage_3a.interpretation",
+   "amendment_section": "7.0",
+   "reason": "cautious interpretation",
+   "r1": "absent",
+   "r2": [
+    "The readout is a leading hypothesis, not the established exclusive bottleneck. Frame discrimination does not prove that exact Bragg centres or strengths are encoded and accessible; retrieval can exploit other image attributes.",
+    "Raster-oracle success tests the decoder under ideal input, not every neural prediction failure mode.",
+    "Neither a negative H3 result nor successful new-head training alone establishes a conclusion about SSL representation quality.",
+    "Independent H1/H2 branches do not constitute shared multitask feature learning."
+   ]
+  },
+  {
+   "path": "stage_3a.fixtures",
+   "amendment_section": "7.1",
+   "reason": "adds the V3.3 fixtures",
+   "r1": [
+    "offset encode/decode: a perfect offset map decodes to the references within 1e-6 px (synthetic frames and 3 real training frames)",
+    "serialization: an offset that moves a candidate across the 2 px tolerance survives export and rematching",
+    "assignment: tie convention and the contested/unowned counts on a hand case",
+    "strength: a high-confidence low-strength false peak and a low-confidence high-strength true peak keep distinct score and strength through decode and export",
+    "upsampling: the fixed bilinear matrices equal torch bilinear (align_corners False) within 1e-6; two backward passes are bitwise equal",
+    "starts and sizes: H3/H3m starts bitwise equal; every parameter count equals this proposal"
+   ],
+   "r2": [
+    "offset encode/decode: a perfect offset map decodes to the references within 1e-6 px (synthetic frames and 3 real training frames)",
+    "serialization: an offset that moves a candidate across the 2 px tolerance survives export and rematching",
+    "assignment: tie convention and the contested/unowned counts on a hand case",
+    "strength: a high-confidence low-strength false peak and a low-confidence high-strength true peak keep distinct score and strength through decode and export",
+    "upsampling: the fixed bilinear matrices equal torch bilinear (align_corners False) within 1e-6; two backward passes are bitwise equal",
+    "starts and sizes: H3/H3m starts bitwise equal; every parameter count equals this proposal",
+    "H3c: parameter counts (77,188 total, 77,089 active); its unused output rows keep their start after updates",
+    "perfect representable offsets (strictly inside (-3, 3) px) decode to the references within 1e-6 px",
+    "assignment: collisions, exact ties to the lower reference index, contested and unowned counts on a hand case",
+    "serialization in pixel and q space: float32 refined coordinates survive export and rematching at 2 px and 0.05 A^-1, including a refinement that crosses the 2 px tolerance",
+    "zero-positive and zero-background sets: zero loss, zero gradient, recorded counts",
+    "decode audit hand case: an exact duplicate, a new close pair, an out-of-mask and an out-of-bounds refined point",
+    "refined content control: donor offsets applied to the donor's anchors, scored on the target references",
+    "weighted Spearman with integer frequency weights equals Spearman of the expanded sample (mid-ranks)",
+    "selection hand cases: gates, tie set, the 0.005 rule, H1 over H2, fallback to H0 e050, H_I statuses",
+    "gradient audit side effects (allocated GPU): 3 updates with and without audits are bitwise equal"
+   ]
+  },
+  {
+   "path": "stage_3a.checks",
+   "amendment_section": "7.4",
+   "reason": "adds the gradient, audit and selection checks",
+   "r1": [
+    "V3-03A-fixtures",
+    "V3-03A-inputs",
+    "V3-03A-parity",
+    "V3-03A-identity",
+    "V3-03A-encoder",
+    "V3-03A-fits",
+    "V3-03A-integrity",
+    "V3-03A-consistency",
+    "independent checker verification/v3_check_stage03a.py (no production imports)"
+   ],
+   "r2": [
+    "V3-03A-fixtures",
+    "V3-03A-inputs",
+    "V3-03A-parity",
+    "V3-03A-identity",
+    "V3-03A-encoder",
+    "V3-03A-fits",
+    "V3-03A-integrity",
+    "V3-03A-consistency",
+    "V3-03A-gradient",
+    "V3-03A-audits",
+    "V3-03A-selection",
+    "independent checker verification/v3_check_stage03a.py (no production imports)"
+   ]
+  },
+  {
+   "path": "stage_3a.outputs",
+   "amendment_section": "7.4",
+   "reason": "adds the V3.3 outputs",
+   "r1": [
+    "head_protocol.json",
+    "head_fits.csv",
+    "learning_curves.csv",
+    "head_parameter_audit.csv",
+    "target_audit.csv",
+    "score_calibration.csv",
+    "strength_calibration.csv",
+    "decoder_fixtures.csv",
+    "scores.csv",
+    "contrasts.csv",
+    "content_margins.csv",
+    "mechanism.csv",
+    "head_selection.json",
+    "heads/ (frozen weights with digests)",
+    "partitions/ (raw candidate, match and reference tables)",
+    "figures/",
+    "executed master notebook (Section 6)",
+    "REPORT.md",
+    "SHA256SUMS"
+   ],
+   "r2": [
+    "head_protocol.json",
+    "head_fits.csv",
+    "learning_curves.csv",
+    "head_parameter_audit.csv",
+    "target_audit.csv",
+    "score_calibration.csv",
+    "strength_calibration.csv",
+    "decoder_fixtures.csv",
+    "scores.csv",
+    "contrasts.csv",
+    "content_margins.csv",
+    "mechanism.csv",
+    "head_selection.json",
+    "heads/ (frozen weights with digests)",
+    "partitions/ (raw candidate, match and reference tables)",
+    "figures/",
+    "executed master notebook (Section 6)",
+    "REPORT.md",
+    "task_gradient_audit.csv",
+    "offset_collision_audit.csv",
+    "imbalance_gate.json",
+    "SHA256SUMS"
+   ]
+  },
+  {
+   "path": "stage_3a.budget_estimate",
+   "amendment_section": "7.2",
+   "reason": "revised cost",
+   "r1": {
+    "basis": "V3 estimate from measured rates: V2 Stage 2 head update times (affine 0.0063 s/update; image FCN x63) and feature rates; Stage 1A scoring (78 partitions in 41 min with 16 workers)",
+    "inputs_and_features": "about 10 min (1A inputs, 1,575 training frames, 2A tags; 4 blocks for 1,575 + 3,150 + 1,575 shifted frames)",
+    "fits": "H0/H1/H2 about 1 min together; H3, H3m and IMG about 9-12 min each (1,250 updates at about 0.4 s plus 50 development-loss passes): about 30-35 min",
+    "scoring": "6 heads x 2 budgets x 6 conditions = 72 partitions at about 32 s: about 40 min; controls 5-8 min; H0-SA about 2 min",
+    "summary_notebook_checker": "about 3 + 3 + 10-15 min",
+    "total": "about 1.7-2.1 h on one A100 40 GB (about 1.7-2.1 A100-h); 3 h limit",
+    "evidence_size": "about 1.3-1.6 GB",
+    "gpu_memory": "H3 at batch 64: about 0.54 GB per saved 32-channel 256 x 256 activation, about 15 GB in training; the same body ran at batch 64 in V2"
+   },
+   "r2": {
+    "basis": "V3 estimate from measured rates: V2 Stage 2 head update times (affine 0.0063 s/update; image FCN x63, about 0.4 s/update at batch 64), Stage 1A scoring (78 full partitions in 41 min with 16 workers, 30 s median), Stage 2B light scoring (117 tasks in 11.7 min) and feature passes (87 s per encoder for 4 blocks)",
+    "inputs_and_features": "about 10-12 min (1A/2A/2B inputs, 1,575 training frames and dense targets; 4 blocks)",
+    "fits": "H0/H1/H2 about 1-2 min together; H3c, H3, H3m and IMG about 9-12 min each including the gradient audits (6 milestones x 2 batches x at most 4 components): about 40-50 min",
+    "development_loss": "after the gate, from the saved per-epoch states: about 4-6 min",
+    "predictions": "7 heads x 2 budgets x 3,150 development frames, plus 1,575 training frames for mean maps: ~5 min",
+    "scoring": "72 full Stage 1 partitions (H0, H1, H3c, H3, H3m, IMG decoded x 2 budgets x 6 conditions) at 25-32 s: 30-40 min; about 90 light tasks (anchor modes, content controls, H0-SA): 8-10 min",
+    "summary_notebook_checker": "about 5 + 5 + 15-20 min",
+    "total": "about 2.2-2.8 h on one A100 40 GB (about 2.2-2.8 A100-h); request 4 h, shared QOS, 32 CPUs. r1's 1.7-2.1 A100-h estimate is historical only.",
+    "work_units": "registered resumable steps inside the one allocation (inputs, 7 fits, imbalance gate, development loss, predictions, scoring, controls, summary), each with a receipt bound to the plan fingerprint. A timeout resumes the same plan in a new allocation; no partial development outcome changes the remaining work.",
+    "evidence_size": "about 2.5-3.5 GB (float candidate tables with strength, per-epoch head states ~0.2 GB)",
+    "gpu_memory": "H3 at batch 64: about 15 GB in training (as r1); features and targets about 6 GB"
+   }
+  },
+  {
+   "path": "stage_3b",
+   "amendment_section": "7.4",
+   "reason": "five encoders, H0 e020 diagnostic, H_I separately approved",
+   "r1": {
+    "after": "3A is verified and Iman says continue",
+    "readouts": "H0 and the selected H* (if different) at the selected budget, refitted from the same canonical starts with the same batch order",
+    "encoders": "the five Stage 1A encoders: original, physical s0/s1 and Poisson s0/s1 at 500 updates (job 62941819)",
+    "conditions": "the 6 Stage 1A conditions and the composite",
+    "contrasts": "the Stage 1 locked hierarchy for each readout: physical - original, Poisson - original, physical - Poisson; composite IR-AP primary against the +0.010 planning delta; AP guard; weakest-quarter recall guard -0.03; plus H* - H0 within each encoder",
+    "lock": "3B reads head_selection.json from the sealed 3A job; no 3B result can change H*"
+   },
+   "r2": {
+    "after": "3A is verified (evidence and both selections) and Iman says continue",
+    "encoders": "the five archived Stage 1A encoders: original; physical seeds 0/1; Poisson seeds 0/1 (500 updates, job 62941819)",
+    "readouts": "H0 e050 on every encoder; the locked H* refitted at its selected budget from the same starts, batch order, labels, optimizer and precision for every encoder; if H* is e020, also H0 e020 as a matched-budget diagnostic (reusing exact verified fits where identical)",
+    "conditions": "the 6 Stage 1A conditions and the composite",
+    "contrasts": "the Stage 1 locked hierarchy for each readout: physical - original, Poisson - original, physical - Poisson; composite IR-AP primary against the +0.010 planning delta; AP guard; weakest-quarter recall guard -0.03; plus within-encoder head effects (H* - H0)",
+    "strength": "if a distinct H_I is valid, propose a separately approved, budgeted matched comparison on all five encoders, reusing exact fits where possible; never substitute H_I for H* or compare unmatched arms; if deferred or unavailable, mark it explicitly",
+    "lock": "3B reads head_selection.json from the sealed 3A job; no 3B result can change either selection; no SSL"
+   }
+  },
+  {
+   "path": "stage_3c",
+   "amendment_section": "7.4",
+   "reason": "lock and reading for Stage 4",
+   "r1": "absent",
+   "r2": {
+    "lock": "lock H0/H* for Stage 4; record the separate strength status and protocol; distinguish head improvement from representation improvement",
+    "negative": "negative evidence means no meaningful gain under these tested recipes and readouts, not proof that all SSL or embeddings are inadequate; if no usable head exists, document the limitation and seek a bounded decision before more SSL",
+    "later": "Stage 4/5 keep H* as the sole primary readout; a distinct H_I is secondary, predeclared, matched and separately approved and budgeted; Stage 5 confirms generalization without tuning on holdouts"
+   }
+  },
+  {
+   "path": "deferred",
+   "amendment_section": "7.1",
+   "reason": "adds the V3.3 exclusions",
+   "r1": [
+    "capped strength-weighted centre loss; focal or other centre losses",
+    "registered train-family optical/dose training mix; translation augmentation",
+    "raw-image or dataProbe skips (hybrid models)",
+    "decoder, NMS, threshold or preprocessing changes; higher input resolution",
+    "other checkpoints (u250, Stage 5 archives) unless a later plan registers them",
+    "teacher-student agreement; any SSL training (Stage 4)"
+   ],
+   "r2": [
+    "capped strength-weighted centre loss; focal or other centre losses",
+    "registered train-family optical/dose training mix; translation augmentation",
+    "raw-image or dataProbe skips (hybrid models)",
+    "decoder, NMS, threshold or preprocessing changes; higher input resolution",
+    "other checkpoints (u250, Stage 5 archives) unless a later plan registers them",
+    "teacher-student agreement; any SSL training (Stage 4)",
+    "in 3A without separate approval: any additional decoder, image or probe skip, higher resolution, translation augmentation or end-to-end encoder training (V3.3 amendment 7.1)",
+    "Stage 3B and 3C implementation; any SSL (Stage 4)"
+   ]
+  },
+  {
+   "path": "caveats",
+   "amendment_section": "7.3",
+   "reason": "adds the V3.3 caveats",
+   "r1": [
+    "Design, diagnosis and selection all use the same 7 open development families, which also selected the encoders; 10 candidates are compared, so the selected readout's development score is optimistic. Independence comes only in Stage 5.",
+    "No hyperparameter search: the V1 optimizer serves every head, so H3/H3m may still overfit.",
+    "Offsets are bounded at 3 px and the 2-3 px category is at chance, so offsets are expected to change AP@2px little.",
+    "I_ref is a potential-derived peak height, not calibrated intensity; one dose.",
+    "IMG is image-only and not a frozen-embedding probe; it is a control, never a selectable readout.",
+    "H0-SA changes the support near the edges; it is compared with H0 on the same common support only."
+   ],
+   "r2": [
+    "Design, diagnosis and selection all use the same 7 open development families, which also selected the encoders; 12 candidates are compared, so the selected readout's development score is optimistic. Family-level intervals and multiple candidates do not establish independent confirmation; independence comes only in Stage 5.",
+    "No hyperparameter search: the V1 optimizer serves every head, so H3/H3m may still overfit.",
+    "Offsets are bounded at 3 px and the 2-3 px category is at chance, so offsets are expected to change AP@2px little.",
+    "I_ref is a potential-derived peak height, not calibrated intensity; one dose.",
+    "IMG is image-only and not a frozen-embedding probe; it is a control, never a selectable readout.",
+    "H0-SA changes the support near the edges; it is compared with H0 on the same common support only.",
+    "Passing the strength gates on development is provisional.",
+    "One dose: no generalization beyond the tested dose is implied."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "r1": {
+  "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r1",
+  "SHA256SUMS_sha256": "d03991cd1c77d04ef1cc6471fd12ef56a29b7fe5fdc58122bad7ab78b2fb33e1",
+  "files": 6
+ },
+ "snapshots": {
+  "1A": {
+   "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+   "job": "job 63282574",
+   "SHA256SUMS_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "files": 923
+  },
+  "1B": {
+   "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01b/verified_job63290017",
+   "job": "job 63290017",
+   "SHA256SUMS_sha256": "e089a642b712637c721406a190b765fcd0bbc144f0bb2e600e0ce458cc7e51ce",
+   "files": 1644
+  },
+  "2A": {
+   "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208",
+   "job": "job 63305208",
+   "SHA256SUMS_sha256": "deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415",
+   "files": 247
+  },
+  "2B": {
+   "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02b/verified_job63313377",
+   "job": "job 63313377 (sealed by resume 63316669)",
+   "SHA256SUMS_sha256": "0d6ba4cb63bd3829c3e0d5538009f887e2adddb64391cec2a41237d30bc1a553",
+   "files": 291
+  },
+  "V2S2": {
+   "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370",
+   "job": "V2 Stage 2 job 62758370",
+   "SHA256SUMS_sha256": "77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a",
+   "files": 98
+  }
+ },
+ "r1_design_sources": {
+  "1A:SHA256SUMS": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+  "1A:localization.csv": "109a913925203f0cf1109bc55b3602fd339d289bf3fd78ce9eda9d6923c3870b",
+  "1A:scores.csv": "5b8ffd1d230a3b348b67d0cd60586daefd71ea400f11bb0b3961fd02247eee07",
+  "1B:SHA256SUMS": "e089a642b712637c721406a190b765fcd0bbc144f0bb2e600e0ce458cc7e51ce",
+  "1B:archive_inventory.csv": "f3c585f4c32abf126a65d599f5fd0e628283a131733521299878d65bae091ff6",
+  "1B:scores.csv": "0a516692c16f94593c850c1ea1107fc53eb197bd244ac0a0cf41a1e5be00ce02",
+  "2A:SHA256SUMS": "deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415",
+  "2A:control_margins.csv": "e176119f18f4eb1fa4210eb980aceeacd646f66789849a45af3e9803f15054d7",
+  "2A:failure_summary.csv": "32ec34460464c8c45926252bda06b3a4b5bb627fe0b372a08d24b016234143a5",
+  "2A:oracle_limits.csv": "566e6a55ac279a42c4dddf5fff28fc50e0e9cdf4941b596611b34e9ba131a1cf",
+  "2B:SHA256SUMS": "0d6ba4cb63bd3829c3e0d5538009f887e2adddb64391cec2a41237d30bc1a553",
+  "2B:patch_offset_shares.csv": "d7937cb4c9d6f5bc73b33741beeefa3431f4ef1b076ae7473badb8d0c15397f4",
+  "2B:representation_evidence.csv": "f555d545480f3ac2ffcba5ec03fde8c34e441e2735ad64b3d50390654564e3a0",
+  "2B:translation_response.csv": "ef7bc8828ed0e58c5ce411363831991c723d4465e7ac90b73849ad6f813ff44b",
+  "V2HS:loss_curves.csv": "43e4cffdf4a2b367028c83388d4b9c77fc41f0dfeea979c0bc339ac03e0539cd",
+  "V2HS:scores.csv": "6edff0d2b0b4a3ca0208a38b030ccd8e327f306250a8e5012bba83804b6f1723",
+  "V2S2:SHA256SUMS": "77f6e72919afb06f96f9ff148825f4d371050bcc7b5caa00de00c1eeb745396a",
+  "V2S2:design/fit_curves.csv": "60ff2796f1f0fc0701ce005007128dd390cc73660bf67f28f3f17f8afa05afa5",
+  "V2S2:probe_matrix.csv": "540a8993aacbc2619217ec46ef85191063c386cba6f1b37c9abdb7022f207edc"
+ },
+ "amendment_sha256": "ef502f27bb45532a8be447c3f3a73ff72cfa72df4f7719c95cc8276fe7215964",
+ "master_prompt_sha256": "dbd50059730349d4c5e3944d3d1f812220fc72cd414612df850cfa3a1e7e285d"
+}

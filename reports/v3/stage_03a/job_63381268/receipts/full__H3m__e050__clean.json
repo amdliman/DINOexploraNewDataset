@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "4e1f416e125010eb3fe9d7ca2d4fadca81d625c643bf1f950480a874ed00ce7d",
+  "files": {
+    "partitions/H3m/e050/clean/metrics.json": "fa0aea7493f3a646c13fe0bf22d40c36afc75c79aef85c8616cd6b6b59f32682",
+    "partitions/H3m/e050/clean/draws.npz": "dc355ae6c04e33ff3020dddf15a9f4ff386394a079cadafbb7d61d6680ac2441",
+    "partitions/H3m/e050/clean/light.npz": "660cbb499c7b7d013499c72976bfc91944f105325ee814d7b40581f13ae22da3",
+    "partitions/H3m/e050/clean/families.csv": "a4ae7022a9984d047370c611cb6d5cf05636666193dcd939356b256b2ecdbc13",
+    "partitions/H3m/e050/clean/strata.csv": "a8711de3f219f0823baf551122a85c9e2f4496b99811131e9874c6551ad72eee",
+    "partitions/H3m/e050/clean/curve.csv": "2de8f5e9e547d23fabbeb497c35384974394f507b0c50f821ecf511e96be43aa",
+    "partitions/H3m/e050/clean/localization.csv": "2ed511e6d8c6315b8ba7d74560cdf08057ea076ef21c4efad83476532a2c41db",
+    "partitions/H3m/e050/clean/events.parquet": "dc889c9d30d3aff6bd65f81680058db9b9abae7a5211b90f1f085b8995976a3a",
+    "partitions/H3m/e050/clean/matches.parquet": "a5481af9ec42a73431030b9f6334368cbde75ba007467b2ba63ff40c45c36255",
+    "partitions/H3m/e050/clean/strength_H3m.npz": "fce9b028b54811aa900b61f3e49d1646839625783727ca66ef8fa83b3115f33a",
+    "partitions/H3m/e050/clean/extras.json": "6bb06ef3fc47710676e5c60cfc9edc292ab903ef3732deeef6eb9ae7fe7262f6"
+  }
+}

@@ -1,0 +1,1498 @@
+{
+  "plan_sha256": "4e1f416e125010eb3fe9d7ca2d4fadca81d625c643bf1f950480a874ed00ce7d",
+  "files": {
+    "candidates/H0/e020/clean.parquet": "d85c3dd392e239dbc481c01321c2e622718c7612a4354949d9da7878ab073fc8",
+    "candidates/H0/e050/clean.parquet": "1caab3ce3d49b7bc7d6e9469d2b8f624b0db93bc1fc9bd257f49fa2b992160dc",
+    "candidates/H1/e020/clean.parquet": "613794901caeceb226ad36b123b2353953021d0c8222ad0b182a17a7ee0f2029",
+    "candidates/H1/e050/clean.parquet": "7472b4286cbf69c62a758e0057871d9cb850bec9f297eea4ca85411d2edd1eba",
+    "candidates/H2/e020/clean.parquet": "0ed7fba699a7cda6a8de8f0b5eb3d5477c93fd697b6a2033cba34192aa377285",
+    "candidates/H2/e050/clean.parquet": "f54fd6d02f05f055de6c3dbd0a1146dee6aa1ae1eb793d448d52a7c694518756",
+    "candidates/H3c/e020/clean.parquet": "276609c363eb47a1cdc11f07a910fa8d4cd8621f061136ce6952ad1716b01411",
+    "candidates/H3c/e050/clean.parquet": "a03814d2c8dc522ff5bdb636d6d9ed1e209209c9bacf13ce59c2d5d661e98d24",
+    "candidates/H3/e020/clean.parquet": "9c98a532c58f0a68acef8a0a21663240f09d3e0658808f00b090734a1ece78bc",
+    "candidates/H3/e050/clean.parquet": "0858b04f15c49a2737a719a8bcfd1351ad9f492374de6dfef07a15b46e823d16",
+    "candidates/H3m/e020/clean.parquet": "b0500078dd1566caac6cb58fe7ec041e38623d58572c05c36a636fd2c517ec04",
+    "candidates/H3m/e050/clean.parquet": "299c712ad6290a3ca2977f8df5ce5bbdab47eaa2ba913053a862964cecb2c3cd",
+    "candidates/IMG/e020/clean.parquet": "864737a5977ac1c4b192f06f75136d9d2640b807dca4e9c29b93e82136ce345c",
+    "candidates/IMG/e050/clean.parquet": "6bf2a982e8abb0212dae1e1f9327dd41e0013c77172d7f724f3705a631ea8d18",
+    "candidates/H0/e020/nominal_counted.parquet": "d8f41c3b784dc53052e0b365473c778da890377869ed5a0df9ffa6aecbdc1268",
+    "candidates/H0/e050/nominal_counted.parquet": "d726b31c45f8e25ab1e26a40b3bd1f1690055d5c8f121780d0dfa5abe058156a",
+    "candidates/H1/e020/nominal_counted.parquet": "53c34e3f05f4088e0e37abfba816bc81ab518f44c2989768ee1eaf7941072cb7",
+    "candidates/H1/e050/nominal_counted.parquet": "75bf45caa0622d8cf4a43bf3cc112d55267d5d022fec4f98c35a82feb6b22250",
+    "candidates/H2/e020/nominal_counted.parquet": "c20bbd1be053dbf0eaed63b64569527402761f056fe31bb4b737d66d85b6ff66",
+    "candidates/H2/e050/nominal_counted.parquet": "0a2e01dab8533d15f7d2f02ffd2692a40a23552ac4e5750db907741db71dcdbd",
+    "candidates/H3c/e020/nominal_counted.parquet": "2790dd1f84f3755b64b6c2ed35aae56108cd0a611325f7073540e6778e85a499",
+    "candidates/H3c/e050/nominal_counted.parquet": "15a1ccb1af4336d00f1b93d170945bab046b7068d16c319e59b359667a0eb7dc",
+    "candidates/H3/e020/nominal_counted.parquet": "7c3b83b86816b1c6e3d3dd424ebb475fda9cc52de2cef33aedea89888f25dbe9",
+    "candidates/H3/e050/nominal_counted.parquet": "9bcb29ff73ae25fde2166b96d92d4a42504d12b624398a8db4e4eb5e73353df3",
+    "candidates/H3m/e020/nominal_counted.parquet": "c2c4c209dce8cafa95b7a47ede36e028c4775304c748ce5da83a94cc5cbe4f3f",
+    "candidates/H3m/e050/nominal_counted.parquet": "5ca2fd9278e72c4945f6e3e254c1d293eaa9498a3ae08e13632810a4c7aabd63",
+    "candidates/IMG/e020/nominal_counted.parquet": "568f8ddf847f0326e3e0cae5ee34aa2a332ed156183e6cae688e864242be686d",
+    "candidates/IMG/e050/nominal_counted.parquet": "551304f4a18bc67b1573683184fe4293cc66de3f4c6e0efb90378c2e9038473b",
+    "candidates/H0/e020/defocus_p_B.parquet": "5516fbed3009bd70087862087058e7264e6f262c5d83c766fd1491b94ef979fa",
+    "candidates/H0/e050/defocus_p_B.parquet": "87db8fb703240df6643a8337c32e9c47e86816a5c10e9a295c98da1ff94288c1",
+    "candidates/H1/e020/defocus_p_B.parquet": "70c9986a338e1e050347e09eb0dbe8aa5d2492e7e9050f098022c6d8b75a5531",
+    "candidates/H1/e050/defocus_p_B.parquet": "2cec136e1f5d080c4b082c96047ba13f96ad1014dc9df5b7c8dd8ee6efb6278c",
+    "candidates/H2/e020/defocus_p_B.parquet": "e23d1f4cd5e5737ecb266a059ad021225f941e2b7339b2da9aa05c2248dff322",
+    "candidates/H2/e050/defocus_p_B.parquet": "1ea2eadcd9e4bb0c08e056fd3635c793e852850b0b82c2afd625ae4f5f608d5a",
+    "candidates/H3c/e020/defocus_p_B.parquet": "fd66664e3d9d1bffb867b26c44469bf51049303ac8b45891bc9e6da131c67880",
+    "candidates/H3c/e050/defocus_p_B.parquet": "4e0df8ba7642dfbce8d5bf0e0b0b57984ca965963a3a52646abfb8de3dee686d",
+    "candidates/H3/e020/defocus_p_B.parquet": "9674494811970c527b51f8605bda1c87be7e5a6ab15ee76552e59295884c5762",
+    "candidates/H3/e050/defocus_p_B.parquet": "fce3458625ba05ca12509b2ebcee1ea676a23120cf4cf4a16cb4e7f7d9250f99",
+    "candidates/H3m/e020/defocus_p_B.parquet": "35691582175e1c78761c266f12dc6593e0e62f9f088a50695eec90cdc0d34d15",
+    "candidates/H3m/e050/defocus_p_B.parquet": "d419cfbaf9c861743f7fe3386c7a5885ef17d88bbce40e87e54694d5c6e1e57f",
+    "candidates/IMG/e020/defocus_p_B.parquet": "0c15f128b45f79c2694bfad1f41c18b3f3e83fa19ca301b883ad800ff68bf4c4",
+    "candidates/IMG/e050/defocus_p_B.parquet": "568ad84d127b8610991a96ce00c683a89973701fba934b6827a02c7746cadc16",
+    "candidates/H0/e020/defocus_m_C.parquet": "95d1b3660742505ebac61bfe37bb4a81e8815094b5da00c82b7174312f3c4037",
+    "candidates/H0/e050/defocus_m_C.parquet": "5235c228bfd8e33e112fe992a5edfa63b606c6867a03a6e63a431e08c4378f29",
+    "candidates/H1/e020/defocus_m_C.parquet": "be8a9d3fe8614d3a3bd9921b29f64f2f972471697fd3f276718c17d679ad6df7",
+    "candidates/H1/e050/defocus_m_C.parquet": "c1982caa4c4a7e2470cd4e26c045ae3d0a59cc2a8c04a85290642dfbf7e1d734",
+    "candidates/H2/e020/defocus_m_C.parquet": "2fc12da32e14d4ad41756d0dcfe9d406760757901798a72f8dcf4458cdf94baf",
+    "candidates/H2/e050/defocus_m_C.parquet": "004d8f37c6df64ec0a5fad8f7912b52f0350c6c0121251e4f28366a2fba08067",
+    "candidates/H3c/e020/defocus_m_C.parquet": "abda37f5441fe29be30c81763809f58126e61ee2760475857b389117d7583c97",
+    "candidates/H3c/e050/defocus_m_C.parquet": "e011d66278d99b05de7376ae0e6136a85de94ed19c1b71cad8cf1fe88c806113",
+    "candidates/H3/e020/defocus_m_C.parquet": "3ae3b9598d84f38bd3ee4c74394b7e6cf2ab16e85aea465877053a5d3093f1fa",
+    "candidates/H3/e050/defocus_m_C.parquet": "43ba931576b73879aaad4d4eb529cf717123559cc1bb1b8e2eb3b506dd629fbf",
+    "candidates/H3m/e020/defocus_m_C.parquet": "3b86f4501d5e1a877af6d1f7b7a01fbf64b4f218832620db5a0f5b0e5371e0dc",
+    "candidates/H3m/e050/defocus_m_C.parquet": "a5e4a19c0f78a4e5c5778a497f2b2024909089368aa5c4bba313f77c94465e3e",
+    "candidates/IMG/e020/defocus_m_C.parquet": "4387025b7927a8190e1773070b23f8605b70cc6338d87290087e2d0f8c576007",
+    "candidates/IMG/e050/defocus_m_C.parquet": "2468d886a4a18323ef052397b09483105697cf6761e2368aad3d30efe662f93e",
+    "candidates/H0/e020/astig_D.parquet": "75eddacf72b395aa24c20c2d413aead6c15a6d67af8f4e15729027493d5dad2e",
+    "candidates/H0/e050/astig_D.parquet": "4e09d950418cfce5d2cab06b9d04c87ee3d81dcfa664c487710806a2b8066915",
+    "candidates/H1/e020/astig_D.parquet": "b4969b86e1685c196f8cbec26466049ffddef4c86e5390bf6c2f8d38dc926ccb",
+    "candidates/H1/e050/astig_D.parquet": "28ef96befa34202ace85b0d2b859977e9d23c80a1d93984e344c91abe8e6f95c",
+    "candidates/H2/e020/astig_D.parquet": "7c61113a0cfa7c24d4486289fae1f701756a0dda50e59598cccb3272143d17cc",
+    "candidates/H2/e050/astig_D.parquet": "cb8aae21289fad61c294e88afdc4a4d50fc9fd1d7d54ef0b5705c28cd1a9e626",
+    "candidates/H3c/e020/astig_D.parquet": "6e7a1ccb5b15788c1fea352da9a0fae23df4666312e59e2db91fcb2b7f7cda64",
+    "candidates/H3c/e050/astig_D.parquet": "74b98c4dfb39e5edef19c427fab6ffebf9a423f168e0bd4a23ac5b69c0faf446",
+    "candidates/H3/e020/astig_D.parquet": "df1c93b159f5906b2de230d99deece32c2e33e6d0c629b33bb6b3e3e45c91a40",
+    "candidates/H3/e050/astig_D.parquet": "99ab8011924e1907c0bcde65dbc96a38407f5aafa3e87e7a85da25c7a8a1370e",
+    "candidates/H3m/e020/astig_D.parquet": "6ef3ca4a0b8b03151dfbbfed478d6aa474a6be7b6ba95a72db30514a91443fdc",
+    "candidates/H3m/e050/astig_D.parquet": "9ecdbeb04aacde7b92b99afd73ecb22353a3bb9b1122450b5f3bee3640ee3549",
+    "candidates/IMG/e020/astig_D.parquet": "39ee9c09fce3f9eefe54b883df09dd080b42d29124b83e1cbe592da11a647393",
+    "candidates/IMG/e050/astig_D.parquet": "6f8ba040cac776b850bbce306208c6be622180d84397995b18bf10253acdf365",
+    "candidates/H0/e020/alpha105_E.parquet": "7524d681ffa60fae1adb8770b1f01e6945e460d5ce2ea2bf8241db06f13d0e7c",
+    "candidates/H0/e050/alpha105_E.parquet": "25404382ead50e097cd6fabbd7b74a9ee5693440dd2541995f45d231206e2bf5",
+    "candidates/H1/e020/alpha105_E.parquet": "e25bb3bfd71c9e787859a139d85b2225f7e4f698d04cc5ccb703cd5f72b64138",
+    "candidates/H1/e050/alpha105_E.parquet": "50d056c5e7f951270352406f223f1b4e7acde7035fe5191827387595e4a54de8",
+    "candidates/H2/e020/alpha105_E.parquet": "2638a67c43fb1cccc18de2fe398044f68195f258ed7a9f42dfb72dc38932cc64",
+    "candidates/H2/e050/alpha105_E.parquet": "3d100b792f0afc660d94dcbc140ae1bead52141c5951293e210b4f4f70c9e151",
+    "candidates/H3c/e020/alpha105_E.parquet": "cfb3bfe7579078779c7452f0b0fbe28e0ad9718ca5f20c71255e451f3479cf31",
+    "candidates/H3c/e050/alpha105_E.parquet": "a59e8c59930d1cc3fcfd3c78bdb44afe603e70db111fb3c67cb2fe2ee4ed86f6",
+    "candidates/H3/e020/alpha105_E.parquet": "189ca3144f15aebf567acd7b32ed127ca5eddeec652dd098e9e16e468cc881bf",
+    "candidates/H3/e050/alpha105_E.parquet": "2a82eec37869236f05cb61452c06dd4a4e019720d384a192eb02b037ef372fe9",
+    "candidates/H3m/e020/alpha105_E.parquet": "5794b3b1dcd821a028970c234dfe7269c5e06a6c82f9b077fa66fdc0a0686397",
+    "candidates/H3m/e050/alpha105_E.parquet": "b8bb57f71faa465b2433ce1381b7f5a34d51e66c715d3288ddef90097a23a740",
+    "candidates/IMG/e020/alpha105_E.parquet": "9c19ed0ee707b5c3b228f76dd108b62ac098cf4bfb9a2f9a234fe55c853a946b",
+    "candidates/IMG/e050/alpha105_E.parquet": "9f944e162b1bb26d299f84a485f5093a51615fb6733f0b58cc165ca5c09b7039",
+    "candidates/H0/e020/mean_map.parquet": "a84aa695964854a42e6d97c5becc797d394dda9b599082be5a3c199d8a7be535",
+    "candidates/H0/e050/mean_map.parquet": "7fb9479bb676cc83c7fb4e646cc8bf3847437d3fbe43c4a2a01c0ef2e664ffa8",
+    "candidates/H1/e020/mean_map.parquet": "94a73f0ac4dbd300bf4f87e692bfbed61e1c0eb7d482354cd49a7e69ac8f669e",
+    "candidates/H1/e050/mean_map.parquet": "32c761b991416dc380df762d444f4258a6623a3b6c4b14f7b654d80d22fb43ed",
+    "candidates/H2/e020/mean_map.parquet": "94a73f0ac4dbd300bf4f87e692bfbed61e1c0eb7d482354cd49a7e69ac8f669e",
+    "candidates/H2/e050/mean_map.parquet": "32c761b991416dc380df762d444f4258a6623a3b6c4b14f7b654d80d22fb43ed",
+    "candidates/H3c/e020/mean_map.parquet": "8515ef27c5c636d4972e55790f8997c5043ff844a0f91f1ec4e451f4a925bf16",
+    "candidates/H3c/e050/mean_map.parquet": "31733267ac9dfcf5f74f31ba2354a31ac9a6ec1e5fc6447c642f941240ac2d1e",
+    "candidates/H3/e020/mean_map.parquet": "07817b6cb554fd80aae1f7dfd831e97aba83c3b45092ba09c740cf4158f559ab",
+    "candidates/H3/e050/mean_map.parquet": "5879d87776066ba713ae9239dedb2a1d4f3df6b711fc81267ff1d4b6089218b0",
+    "candidates/H3m/e020/mean_map.parquet": "012588130195c1a39aca324b225f55b9d71c2d132035f319a8c23334cdb698a9",
+    "candidates/H3m/e050/mean_map.parquet": "94d114750d7befef31b416004d83abdbb09092969fd3a24fe2c210c6b153a2a9",
+    "candidates/IMG/e020/mean_map.parquet": "3a7b2dff0267dfb62369e0c55ea92b66e88166f2cbb51b906f510d6bc402026c",
+    "candidates/IMG/e050/mean_map.parquet": "37c374eadec45072c10d149c3880cc75ed7388977004ebddc4b242476db36f5b",
+    "candidates/H0-SA/avg.parquet": "22ad2863a73f0d214bd2272d790dd562ea1dee1f03d80853c15d4f71026d1c16",
+    "candidates/H0-SA/base.parquet": "0db146a8b4506b95381938b9720b19d996fb5556b26a0ff2f874c753854ebd15",
+    "prediction_audit.csv": "7835a11ff375f5d13b6c3fdf8a31f66d559b75f91f0d3841ce7e08ac1cc39f1c"
+  },
+  "record": {
+    "maps": [
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 1032089,
+        "primary": 858782,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "81badea9ee56a3453f67a514e4580bb6b430181666fdab774d60294b52aee63c",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 992241,
+        "primary": 837303,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7dea19332f93ebefc0933b988fe6da79329297a34025f711b0e929877072ed48",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 1032089,
+        "primary": 858782,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "81badea9ee56a3453f67a514e4580bb6b430181666fdab774d60294b52aee63c",
+        "offset_sha256": "d65374ae54957f5777378da74c0d274f88bc52f7d497692a33f36a0e7ed9dcde",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 992241,
+        "primary": 837303,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7dea19332f93ebefc0933b988fe6da79329297a34025f711b0e929877072ed48",
+        "offset_sha256": "de4c0d16137fc88dc7dff624a0ae4e441bc7a45d0695808ff11775aafb0bf574",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 1032089,
+        "primary": 858782,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "81badea9ee56a3453f67a514e4580bb6b430181666fdab774d60294b52aee63c",
+        "offset_sha256": "d65374ae54957f5777378da74c0d274f88bc52f7d497692a33f36a0e7ed9dcde",
+        "strength_sha256": "8a2d3b2a7ec509decb08a785a70b8b489a01d6c08a5b4d67b6da8479f88716e3"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 992241,
+        "primary": 837303,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7dea19332f93ebefc0933b988fe6da79329297a34025f711b0e929877072ed48",
+        "offset_sha256": "de4c0d16137fc88dc7dff624a0ae4e441bc7a45d0695808ff11775aafb0bf574",
+        "strength_sha256": "a3d068a33b6e3b681c34500cbff1711a54ac3163b56860690fdf14a86986c57f"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 145353,
+        "primary": 95360,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "1e81aa7c30445ea7a63b39b60ba722539cf9ad1c7f6142c70c23429ba04a637f",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 406566,
+        "primary": 322314,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "6eb7d968674b83448d8eeae9056245a42686b938bbcfbf628d9601f505ad7f97",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 173746,
+        "primary": 125929,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "e04abdb05b49acaa4da5ed082245c129cd6a567e7b7e5d39557004c728ab35f0",
+        "offset_sha256": "23d3a222c53ea9ddb3f0ae3d79f514e9031f9b7e6b4a00f809c4ee1282fbc775",
+        "strength_sha256": "99a1ceeea636ca1c148cf24b86271114cd439bbc0d7efcb033568c254ab3433d"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 412838,
+        "primary": 333601,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "3adaa5efff33a02efb6ba0dedbc25af512b467ef3f804b9b4ff13da93f45e4c7",
+        "offset_sha256": "e5980eb91c6c02961b144f28c794dda67645a64bd9b457f97755f44599b086ca",
+        "strength_sha256": "b624e19ba7f53ded430836c12dd359376873763aed7766deb1989db4bf658757"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 100494,
+        "primary": 53271,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "0e011a0fc04407977dcada754bb2006b86c23c99d30d8df23499b57a7ef48e88",
+        "offset_sha256": "ed54d4be70ae27278cb3498756ad1fb8b5de11aba4b6cb6b9155baf1e631760e",
+        "strength_sha256": "2eb63e1a6d688346fdd0c0583f0e16c8e77429735ce5801227220151aadb24fc"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 336764,
+        "primary": 257336,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "5f619b503f3a381b7793132c32db2df127d8efa46d58816c7a249df7f4fead54",
+        "offset_sha256": "6431adbdb5a5f008d0208d54f7746a9b05d807d2d798cab51d491dee1b511445",
+        "strength_sha256": "a69cebf1e2d4d0e1b7999181b23cb0c087c3c4dbb5e5f48a1748ca81588e324f"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "clean",
+        "candidates": 615001,
+        "primary": 516125,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "2e46ea4f26371505fa0b5a629da39d6343d33fb1e2e3c2e02cf810693079a6ed",
+        "offset_sha256": "ac58107745faecb5e129f069ae086d385e23141051fbe441353434019a81579b",
+        "strength_sha256": "e04c3b39ae4e67ae2529779553ca81a32d39c3168f98f497f95ffd1a61e0b21b"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "clean",
+        "candidates": 770883,
+        "primary": 506783,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c4304d0286d166fc86a43235892b41b2cbd7290e8817c017426b654c65e55cef",
+        "offset_sha256": "2ddf95a0161318aca32279750c69b6e809efe2c68902440259a23e344a8f9ee9",
+        "strength_sha256": "7f115b94ee0c56e985da26069e24e97bfe85897a65322abe33d7cdceeb5a9dc5"
+      },
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 1078915,
+        "primary": 837062,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "bea160c8907ef082767bc4584689ec4887f8c8d314780bb14e1540f76f9c6137",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 1043832,
+        "primary": 821450,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "6b34809d82abd903f347d67b7cc9c3a35313b2850e3b60a2e10505720ce73402",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 1078915,
+        "primary": 837062,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "bea160c8907ef082767bc4584689ec4887f8c8d314780bb14e1540f76f9c6137",
+        "offset_sha256": "5377dbb67fe35824d6ed8b43a5eadfb58677558672671a7a10cc9b041071885b",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 1043832,
+        "primary": 821450,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "6b34809d82abd903f347d67b7cc9c3a35313b2850e3b60a2e10505720ce73402",
+        "offset_sha256": "df2f9eaad60208683a6ace216b2eaa2bb55bc2fd059781f7f1dcee20ed0aa27b",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 1078915,
+        "primary": 837062,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "bea160c8907ef082767bc4584689ec4887f8c8d314780bb14e1540f76f9c6137",
+        "offset_sha256": "5377dbb67fe35824d6ed8b43a5eadfb58677558672671a7a10cc9b041071885b",
+        "strength_sha256": "1fcff6e7406f904d26c73693c23e8735b2498e87357c50e3daba460128d86b6e"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 1043832,
+        "primary": 821450,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "6b34809d82abd903f347d67b7cc9c3a35313b2850e3b60a2e10505720ce73402",
+        "offset_sha256": "df2f9eaad60208683a6ace216b2eaa2bb55bc2fd059781f7f1dcee20ed0aa27b",
+        "strength_sha256": "d4cdb565fd9c8803d60d34fc05d3332070be4e229f5cb7dfc65c741da64e9a20"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 147427,
+        "primary": 69260,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "9dc507e92ffa5c387ae83e0fcb9317c3618e4acbec368481c5b271362a313772",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 374283,
+        "primary": 261757,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d52b18b90dcc88fcb8eaf0c2a3e1811216bcde114fefcc4325796e931d0a987f",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 189256,
+        "primary": 117432,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "8a00e1e453e1d583a4644abc807afb0d7b57040dabe1d2708d665399190f7181",
+        "offset_sha256": "240a3c867b1a3eaee30fc6c1c5f0df96d97240526f84b73f8b5ddb6c58d40151",
+        "strength_sha256": "f3f3e18c2105cf5df1ebc8f4b52b38d971d449702667f760c83c55b8b9aebc7e"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 383863,
+        "primary": 275306,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "1cf1a5b68d9ff5af4ce472e24cec9806563826a3415ec6df9276ce87be74b5b9",
+        "offset_sha256": "141d0c906b853ee7ff954c5d3bf0c0f548a65e62ac6c2d10242af3ce3e8d987c",
+        "strength_sha256": "308c3ca96eea667b6a5a1316467896ebb48a3fd883db0744bc1008a1747cda05"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 108436,
+        "primary": 59620,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "80613172599f430e1d598f8c5e1306abd11baf60d54de29dc8de2acfc2c9568b",
+        "offset_sha256": "bff4f2b106ce0d35515642304dd6f402cf1fe3af74112437dd0c93df5533a0af",
+        "strength_sha256": "fb7090d8eb93c48ab95c9707d0d0fc1e6ed2db11e923e7c2589b96b52beb2338"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 336284,
+        "primary": 261426,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "712c125d7b547c3558ea7ebc398228303659df0063711c1af7c3c80d0096d884",
+        "offset_sha256": "d114627c5fbbe1d34ed4d8c6426f7458bfabab0f233d710435928512557806ca",
+        "strength_sha256": "98c82a42f7951a6f837c6435631e5c5001481255a740dfb73449d80e8d36279f"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "nominal_counted",
+        "candidates": 623554,
+        "primary": 520021,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "95786336471a99ac9e4f8c58e3e3fde9573360a4d610a06990af8f0b9ad6be5d",
+        "offset_sha256": "0e6575e06641aa5ce5276e52b89bc699903733ba5a56763d95ea5fbf7f8b6d08",
+        "strength_sha256": "2b0a85dc0723ddc769c2ce878b02f89bd4674907aaffe14dbeb1856b670ab6af"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "nominal_counted",
+        "candidates": 806206,
+        "primary": 515524,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "4f3c288d006eee7707ec19bf52ac96d160d7f037b1ca6237ffea404056ab464e",
+        "offset_sha256": "1cf6a7d558e573611fd4a1abe0c6b2e2b08c91f4916eae7ed5edbac28f527bfd",
+        "strength_sha256": "8f4349aecba259d04e4a6df776b222e63ae2f1451397b02e0e071994502a6eab"
+      },
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 1085389,
+        "primary": 837746,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "20d60097d2874050d0425ce4747861e2d87eb919b675b675f1cfdfb90447fc78",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 1052100,
+        "primary": 826039,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7ac9a7ae0c5797f26ba14f53c6d23fb296af06a18ef2f7851719227600c96422",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 1085389,
+        "primary": 837746,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "20d60097d2874050d0425ce4747861e2d87eb919b675b675f1cfdfb90447fc78",
+        "offset_sha256": "511a0f7aa0cbfb1fbc099eeac5ce7ae155e7a473948967f012bb63f0b2d95e74",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 1052100,
+        "primary": 826039,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7ac9a7ae0c5797f26ba14f53c6d23fb296af06a18ef2f7851719227600c96422",
+        "offset_sha256": "f37cc9e7310f4c8aa8e36370665174cddee7f87df69f31f4537dba42912f5a23",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 1085389,
+        "primary": 837746,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "20d60097d2874050d0425ce4747861e2d87eb919b675b675f1cfdfb90447fc78",
+        "offset_sha256": "511a0f7aa0cbfb1fbc099eeac5ce7ae155e7a473948967f012bb63f0b2d95e74",
+        "strength_sha256": "5ce14498686dbb087fe9464b3a1cdf9f88810b4e7ac3a902c847264584a9af37"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 1052100,
+        "primary": 826039,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7ac9a7ae0c5797f26ba14f53c6d23fb296af06a18ef2f7851719227600c96422",
+        "offset_sha256": "f37cc9e7310f4c8aa8e36370665174cddee7f87df69f31f4537dba42912f5a23",
+        "strength_sha256": "9a19a02f839d5a07cdee64f43c77e21bdff14fcbe6caec8d26c22257e8be5bcf"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 147366,
+        "primary": 69023,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "253f82590a98ded9bedc9dbf26e06c91f9763810490645e2c2afda5129d033a8",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 375366,
+        "primary": 262417,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "18ee47c1a90d45d431409cbfb2a1e5803af902ff2cb685099f38fa13b0936aed",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 188978,
+        "primary": 115921,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "5e415bf2c8e335add9c74f0a23d75ca70133078d86e769ee6011ffa73383e1b4",
+        "offset_sha256": "118b75e2ddc4588db8bb46a8048f6128c370066bf725ae314db59b1720815f93",
+        "strength_sha256": "a00a8025e1cad34c86f8a2a06f5857d9dbdb79c026e432405e4e24866e274ea2"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 382582,
+        "primary": 275192,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "4d2e5a99e4b1ab6a5950da9e2cc6b3d1fe00831486de950d359d1b84e4e6cfbb",
+        "offset_sha256": "f35d268b0d63b3bf3176744d6d9edb508a51a05050bcfba30a78b83699dafba4",
+        "strength_sha256": "f9b4037e0d36474377f8a6bbba574e33b99394fc31e4adc1e5dfef035f98abdf"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 109025,
+        "primary": 61456,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "eea9e4ef4d9e8e253b96f94b667a9f8268c7b397e35c66f06ab43516377463e8",
+        "offset_sha256": "fab331d7a64670ef68ece2a66115ea7ec31a47e66351ab7f86d92387c9e787fd",
+        "strength_sha256": "f128252349a01071acfff258d865f6a7db432e2292a97cced55ef828f2e8339e"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 336044,
+        "primary": 264462,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "5b916b2d1df0208226f02fabecd764d6c9f7c3a295e9359919542e73c9509aa0",
+        "offset_sha256": "093d88f91b727cff36602608d5c942616f6c5acab4c4638a405285ba72e6d007",
+        "strength_sha256": "7d0cddcab1a7b4a003597a4c7fb48a05e85f7656e1e691f859b856475f241732"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "defocus_p_B",
+        "candidates": 628792,
+        "primary": 524368,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "97cc04d66ee3f14e2cf7944e699155a698be64e6da1fad5e9adad1b14890690a",
+        "offset_sha256": "52a8f25a37f63144cd792a7b7c0f24175e049120710e2db33c3514fac9d456cc",
+        "strength_sha256": "a81115c530eee394bc6d87c441a80901a62bbd02b87e168af89f58c4ad3d3c26"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "defocus_p_B",
+        "candidates": 812547,
+        "primary": 515205,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "ed6a2d59edf445eabb23ff7e883d2d96bf9322e41e00050b9488f5f1f6b9aa68",
+        "offset_sha256": "2026e168098f32a13b709cfc8ce0514f6327d0ec8a8b075b2df0d5081b443ec0",
+        "strength_sha256": "4646c5f24589a55c812bc854b5866e10b34445f2e325e0ce1e55043cd1b8d8fe"
+      },
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 1086957,
+        "primary": 840976,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "23ae103f0510600ac177a4f034e57f6263b70b6b9dd52e6fc596df7d25ec3664",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 1053910,
+        "primary": 829974,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d720ad9d8b6cff26db63df1d011a9b2fba6adbfdb842d28631b2d763ba98f629",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 1086957,
+        "primary": 840976,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "23ae103f0510600ac177a4f034e57f6263b70b6b9dd52e6fc596df7d25ec3664",
+        "offset_sha256": "22cfa464f63444bd9cbd7c50553c870406bc8f371670093ac4cd7e46fe6153a8",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 1053910,
+        "primary": 829974,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d720ad9d8b6cff26db63df1d011a9b2fba6adbfdb842d28631b2d763ba98f629",
+        "offset_sha256": "45197889d98c73f66153f6d22a69b78c43e2763a3790388faeda6e2a37ca01be",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 1086957,
+        "primary": 840976,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "23ae103f0510600ac177a4f034e57f6263b70b6b9dd52e6fc596df7d25ec3664",
+        "offset_sha256": "22cfa464f63444bd9cbd7c50553c870406bc8f371670093ac4cd7e46fe6153a8",
+        "strength_sha256": "5252c5d3b196120c8a319f8ba19edf41ede44f10f6db3f0776e93399ea6fbf82"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 1053910,
+        "primary": 829974,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d720ad9d8b6cff26db63df1d011a9b2fba6adbfdb842d28631b2d763ba98f629",
+        "offset_sha256": "45197889d98c73f66153f6d22a69b78c43e2763a3790388faeda6e2a37ca01be",
+        "strength_sha256": "0aa852693cb0e706c04ee0fb297fb460e5ecd76a383b0b42741cd87940b210f6"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 147521,
+        "primary": 69795,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "e2c602f450c0c98a8badee9963ed9a0df90673c57a69fcdcbf3935a8383525fa",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 378207,
+        "primary": 265945,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "90aed50d665c10901e084e26d56c700dba06e6874dabf4c6077b93da04cd50de",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 188396,
+        "primary": 116727,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "83279615117c46b58bd99f9a5b6ca6e93016cceab50c2c6132d37b7ca97fcbb1",
+        "offset_sha256": "93afe8ab01026ca7bdcc8bab5d7ae17902911ed52aaf9fd902f64e9774661c4e",
+        "strength_sha256": "650de65ad6e4ef4dbb20c2044e6f7ea0439cd1d6dd66cd0469aeedfe4abb082c"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 384695,
+        "primary": 279067,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "4aa0b86683753334353ae058970c879b9b33f6d3868a1fbb22a04b48ded089bf",
+        "offset_sha256": "db53a63745a11bbb0e5c1d8cd4a3131482d731d09bcd7befaeac50afd0bddeb0",
+        "strength_sha256": "692bd36bab417e70732e8f30ba4984d26b9f5c46d381dbd7f9182d735b4b70e6"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 111890,
+        "primary": 61945,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7e28af64bd383fd4a13ad96418eb672a128f65f2bec50ebcc3fe6538bb8793f4",
+        "offset_sha256": "4fd6b07c9c1f5beb8a02f9eb54fb636e1f5c4e57fb86fb922d715ccb773ae22c",
+        "strength_sha256": "6fb1301983ffd1fce79c66bac1045c416fafafab3fc62b14916213dd59aa23c8"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 337762,
+        "primary": 264486,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "cedbe880a3a1773a0c613219d8146b2829535306a9a82cdae17e82c7e637a6a8",
+        "offset_sha256": "489026f8338d36ebd1abc61f69eebc256776e03a4e14a732cbb6261f73349275",
+        "strength_sha256": "05914cfd7172aab082cb22cad8180ed014894c2505a421ced3e3cd78da366169"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "defocus_m_C",
+        "candidates": 628997,
+        "primary": 525228,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "129fcdb98230c92a67301612b6fcece8d2bf4e3be6a28b79edf429f9bb76bc56",
+        "offset_sha256": "dd11ff246acf6bb8da248c5f8cf02260f350f19639db2a528bb7d298e2d808ed",
+        "strength_sha256": "1daf88753972ebeb08bf6053e09da0d48083475fabfb659cc2c64513bf0a2ba0"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "defocus_m_C",
+        "candidates": 812723,
+        "primary": 515030,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "6117cdc53cdda9a7d689c4a79047de127943d1548a95afee7fee70d7db7a6ad5",
+        "offset_sha256": "934ba222ce8898764007c489a7b3714e4f394fe3dad6eb2086c7909c7dc0f99f",
+        "strength_sha256": "461c2d5b4e3f4c5537185eaffcd9ad0077fca3cbe0404250277ee744343edf2f"
+      },
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 1085814,
+        "primary": 840150,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c62d46b2588842537a9de7a7697ee617c91b8fc4adcc73c586536d28b28c5778",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 1051762,
+        "primary": 827195,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "58ccd3388b069f849a16bf31e0c4a2e0e27ec54aada0c43bf64edcd59c48360b",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 1085814,
+        "primary": 840150,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c62d46b2588842537a9de7a7697ee617c91b8fc4adcc73c586536d28b28c5778",
+        "offset_sha256": "ca7cbe4dd3abcc54f5c251e566b44b73eff364a445cfd99ac7932fef4439c0cb",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 1051762,
+        "primary": 827195,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "58ccd3388b069f849a16bf31e0c4a2e0e27ec54aada0c43bf64edcd59c48360b",
+        "offset_sha256": "3a60bcf7349f45053970edb41dffe5bfbe0117c8330e244104a70ff9250a4aee",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 1085814,
+        "primary": 840150,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c62d46b2588842537a9de7a7697ee617c91b8fc4adcc73c586536d28b28c5778",
+        "offset_sha256": "ca7cbe4dd3abcc54f5c251e566b44b73eff364a445cfd99ac7932fef4439c0cb",
+        "strength_sha256": "693059f559cbc08416d811d879f9efca53ef167cb789b8f8bd66f7f1b42b31aa"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 1051762,
+        "primary": 827195,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "58ccd3388b069f849a16bf31e0c4a2e0e27ec54aada0c43bf64edcd59c48360b",
+        "offset_sha256": "3a60bcf7349f45053970edb41dffe5bfbe0117c8330e244104a70ff9250a4aee",
+        "strength_sha256": "90ef831472c7444866bf1888306fed129e2109f6ad9e4fd52ba311ce02e6a3f0"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 146463,
+        "primary": 68849,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "5c449dc985c6c8a129b99d56b72b7b8b94c5f07144026cdeed10c995f2aaa659",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 374384,
+        "primary": 262329,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d71dcd986e0a2207894d1c39ba0576981632c45cdbd934323b90e670c8728a6e",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 188450,
+        "primary": 116436,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "1a2becf6126734abdf0e08235660e449ec5d451ae174ea503b0dcbea98d0ac56",
+        "offset_sha256": "73fbfadf02a38fa16d91600b668d9d2a55eed923ea274a64c071909c7cbc1f6d",
+        "strength_sha256": "5705a2890fce0be7f915ec45c1593b2b3a2de886c181aa52eb68540d76b85733"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 382588,
+        "primary": 274035,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c057cdf546f5f4f31afa21340ecc8a4ec7c37759607a5cbca226be38340544b7",
+        "offset_sha256": "a5b8b8aa06ade1128a554e3e9b437f1c36fa07f9298151721f6228bc8d9411c5",
+        "strength_sha256": "3beea842d749a4ed8ab16ac6a60be37802b640dffb4c2070928ad6c373f212b5"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 108945,
+        "primary": 60498,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c4548558d4d61425c3e6f3f6bbe20f06ba777756fcff8fe460851516e162e118",
+        "offset_sha256": "015e958a87256fa48d715db9ce0ace483c85b09d96b5375af5f42fb4aa958cb6",
+        "strength_sha256": "580db751028ad34cbdd11947fe877ec860c428888b34e7cbb04b5d8abf02e77b"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 334121,
+        "primary": 262729,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "554c36a70fd5c3dd7c996896498f2a20debee49c1034536e07bb7c08dc509df7",
+        "offset_sha256": "d5bea1e4b699bc6e10eec8ff91118438e7acd38422d58bc9bbbe1a26480ed17c",
+        "strength_sha256": "38e099e86d7b35f29495c56364656a3cffbcf6c69b27682380641a15c9382d03"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "astig_D",
+        "candidates": 627708,
+        "primary": 524167,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "d45da8646ad90e1b0c404f12795446496da2126f21e71fa0d33af1c9696cafdb",
+        "offset_sha256": "9d4c3e38fe8660fdd1a53d110e911b163b011b1f46fab9672d2df2c616577265",
+        "strength_sha256": "c785a08ebe44f9c255d2cf49972745ff4ef7d1051ef72ba6b66d4086e92ab96b"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "astig_D",
+        "candidates": 811269,
+        "primary": 517758,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "8e316592e9793853bf349b80ee2b1c03bbe44cf6376f2e526c416044d8637162",
+        "offset_sha256": "fc81e65a10cb77367d8234c7c7197463116d5bdcdd5f4cd7eeab224c7d057dcd",
+        "strength_sha256": "dba797143aee2edec2800b4acf8d38f4e32f422f5a888c06c252196388da5e59"
+      },
+      {
+        "head": "H0",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 1084940,
+        "primary": 841742,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "ad219303e920d2413146b6e33ace74d9206a7174eaf2768d4953517c7fe8482a",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H0",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 1049985,
+        "primary": 826072,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "08d7273f1579fc41cda186a2f4dcf01d84b644a895eec2fc995ebb8bc6b51236",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 1084940,
+        "primary": 841742,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "ad219303e920d2413146b6e33ace74d9206a7174eaf2768d4953517c7fe8482a",
+        "offset_sha256": "1371d29b9c1e36d7d9176a70fd301cce4d52549c95d5ff8424d3aa6ad40d743e",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H1",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 1049985,
+        "primary": 826072,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "08d7273f1579fc41cda186a2f4dcf01d84b644a895eec2fc995ebb8bc6b51236",
+        "offset_sha256": "9269e7b2b29a16db876630943f3759346985dd800b97f00ceabf43bf9393a2c0",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H2",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 1084940,
+        "primary": 841742,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "ad219303e920d2413146b6e33ace74d9206a7174eaf2768d4953517c7fe8482a",
+        "offset_sha256": "1371d29b9c1e36d7d9176a70fd301cce4d52549c95d5ff8424d3aa6ad40d743e",
+        "strength_sha256": "01995fb10f36dde661ee261e328428e0c4be0b33268a69be8662ebc7dbe1c9b4"
+      },
+      {
+        "head": "H2",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 1049985,
+        "primary": 826072,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "08d7273f1579fc41cda186a2f4dcf01d84b644a895eec2fc995ebb8bc6b51236",
+        "offset_sha256": "9269e7b2b29a16db876630943f3759346985dd800b97f00ceabf43bf9393a2c0",
+        "strength_sha256": "7d9cbce5581afa79f1485fb0789d97a6c5bc9610251254279138f8dac82d550d"
+      },
+      {
+        "head": "H3c",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 147636,
+        "primary": 69060,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "489723bf1b890c2ce95afb73de7cce79fc2760682c39ebbc9bd2512f43ac6b4a",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3c",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 373151,
+        "primary": 259362,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "5e4af84751e8f70cb19a2a617a02ae824a10d7cf58281e04362dc5af930b5ef8",
+        "offset_sha256": "",
+        "strength_sha256": ""
+      },
+      {
+        "head": "H3",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 190364,
+        "primary": 116791,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "668a33733c38b7f00556296de2f75da31a66746097b4f24355a3f5d7aabef09c",
+        "offset_sha256": "06112c3025455360dc19f463aa089e52aea3dc4a12851238e3eaf2ea8ede388f",
+        "strength_sha256": "fcd931e9a111acc87ee5442af47b2d52ce670b0c08e0782e09ae3801a8eb5443"
+      },
+      {
+        "head": "H3",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 379597,
+        "primary": 268455,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c43e97ab7670ab786445a59dbd8f240b28529889b3249c31f2ce5fc85d58d901",
+        "offset_sha256": "98aec60f284c72f014e0fdb6ecf1dd866eefe03da59ced4613acaf2ec0968153",
+        "strength_sha256": "41be175a129230cf7a5a3a957c11552f16c81d96ffc0e9c7a85bbcd51c318af4"
+      },
+      {
+        "head": "H3m",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 108840,
+        "primary": 60555,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "c6a6c5abf28f8bf9eeab3f19df47391f1d893f212da00d0297f01382708c9f49",
+        "offset_sha256": "720729e40fde9d538a4616a4b8694e28ccad62293475f70b34948ee0c3a09588",
+        "strength_sha256": "50b307d5c68ba64309a279ddc94e5719ffd0348cfc91dbc12ef36e6c878d18e2"
+      },
+      {
+        "head": "H3m",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 333885,
+        "primary": 259715,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "7e2919272d0309b54872c96a2d0879f9d6bde80e798dcdee050c675621534021",
+        "offset_sha256": "0b75457af2b3ef75d1a44b0a328b8e075dc8c193f2bee7c5080d4ccc67b1f7d6",
+        "strength_sha256": "8a2b45d65c4cb8af64caf22df39396cabe76e6139b8e9f42bffb7e1cd553e313"
+      },
+      {
+        "head": "IMG",
+        "budget": 20,
+        "condition": "alpha105_E",
+        "candidates": 628961,
+        "primary": 523689,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "0dcaa6366f6141d8c518ddbdb832c6f8be3eabee1f69589c8b1ee25e66ebc2c3",
+        "offset_sha256": "89aaed4f4ce924a33dbc357025b7217620cdc7f62a4423491731c2f2214ee7df",
+        "strength_sha256": "41d22fd7c6de2f3b0182ea1bf54ed69c715630720bbc62a61869534884d49db4"
+      },
+      {
+        "head": "IMG",
+        "budget": 50,
+        "condition": "alpha105_E",
+        "candidates": 817670,
+        "primary": 516227,
+        "nonfinite_center": 0,
+        "nonfinite_offset": 0,
+        "nonfinite_strength": 0,
+        "center_sha256": "32e50408ad49980459069490ac5191a05be4d09a733a82cc5ec2189aec4ea2b8",
+        "offset_sha256": "299f2f7eed16f87bebc87eb70a712171573d45f342310deeecfddbe65936632e",
+        "strength_sha256": "a22cb2a43f2d3089ad0f9efb761f0f9d135ed3bccd7610429ce94bc6fb439ea7"
+      }
+    ],
+    "parity": [
+      {
+        "check": "H0 e050 candidates equal Stage 1A (clean)",
+        "condition": "clean",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      },
+      {
+        "check": "H0 e050 candidates equal Stage 1A (nominal_counted)",
+        "condition": "nominal_counted",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      },
+      {
+        "check": "H0 e050 candidates equal Stage 1A (defocus_p_B)",
+        "condition": "defocus_p_B",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      },
+      {
+        "check": "H0 e050 candidates equal Stage 1A (defocus_m_C)",
+        "condition": "defocus_m_C",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      },
+      {
+        "check": "H0 e050 candidates equal Stage 1A (astig_D)",
+        "condition": "astig_D",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      },
+      {
+        "check": "H0 e050 candidates equal Stage 1A (alpha105_E)",
+        "condition": "alpha105_E",
+        "frames_equal": 525,
+        "frames": 525,
+        "ok": true
+      }
+    ],
+    "identity": [
+      {
+        "check": "H1 centre map equals H0 (clean, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (clean, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (clean, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (clean, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (clean, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (clean, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (clean, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (clean, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (clean, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (clean, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (nominal_counted, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (nominal_counted, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (nominal_counted, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (nominal_counted, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (nominal_counted, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (nominal_counted, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (nominal_counted, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (nominal_counted, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (nominal_counted, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (nominal_counted, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (defocus_p_B, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (defocus_p_B, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (defocus_p_B, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (defocus_p_B, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (defocus_p_B, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (defocus_p_B, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (defocus_p_B, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (defocus_p_B, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (defocus_p_B, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (defocus_p_B, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (defocus_m_C, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (defocus_m_C, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (defocus_m_C, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (defocus_m_C, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (defocus_m_C, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (defocus_m_C, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (defocus_m_C, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (defocus_m_C, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (defocus_m_C, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (defocus_m_C, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (astig_D, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (astig_D, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (astig_D, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (astig_D, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (astig_D, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (astig_D, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (astig_D, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (astig_D, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (astig_D, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (astig_D, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (alpha105_E, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (alpha105_E, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (alpha105_E, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (alpha105_E, e020)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (alpha105_E, e020)",
+        "ok": true
+      },
+      {
+        "check": "H1 centre map equals H0 (alpha105_E, e050)",
+        "ok": true
+      },
+      {
+        "check": "H1 anchors and scores equal H0 (alpha105_E, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 centre map equals H0 (alpha105_E, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 offset map equals H1 (alpha105_E, e050)",
+        "ok": true
+      },
+      {
+        "check": "H2 decoded candidates equal H1 (alpha105_E, e050)",
+        "ok": true
+      }
+    ],
+    "encoder_before": {
+      "state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "frozen_eval": true,
+      "ok": true
+    },
+    "encoder_after": {
+      "state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "frozen_eval": true,
+      "ok": true
+    }
+  }
+}

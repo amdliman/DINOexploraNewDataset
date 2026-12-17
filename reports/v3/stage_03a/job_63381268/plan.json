@@ -1,0 +1,213 @@
+{
+  "stage": "3A",
+  "run_id": "job_63381268",
+  "settings": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "freeze": {
+      "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r2",
+      "sha256sums_sha256": "8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1",
+      "proposal_sha256": "00f588d67eaaa2fdd9665246a0a3596ec53c7988043cc8530f71b33dd76ee56e"
+    },
+    "stage02a": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208",
+      "sha256sums_sha256": "deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415"
+    },
+    "stage02b": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02b/verified_job63313377",
+      "sha256sums_sha256": "0d6ba4cb63bd3829c3e0d5538009f887e2adddb64391cec2a41237d30bc1a553",
+      "train_offsets": "encoders/original/train_offsets.csv"
+    },
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "angles": [
+      1,
+      2,
+      4
+    ],
+    "blocks": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "heads": [
+      "H0",
+      "H1",
+      "H2",
+      "H3c",
+      "H3",
+      "H3m",
+      "IMG"
+    ],
+    "budgets_epochs": [
+      20,
+      50
+    ],
+    "feature_cache": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f",
+      "key": "d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10",
+      "max_abs_diff": 0.0001
+    },
+    "h0_parity": {
+      "initial_state": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "e020": {
+        "head_state": "65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8",
+        "batch_order": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+        "updates": 500,
+        "clean_ap": 0.10931151035965064
+      },
+      "e050": {
+        "head_state": "34efa344f59a73c9f3e678e4258bbaf6b4d62a6867a8459d5a7d3774a153ba56",
+        "batch_order": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+        "updates": 1250,
+        "clean_ap": 0.11347009793844619
+      },
+      "ap_tolerance": 1e-09,
+      "fit_history": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/evaluation/original/fit_history.csv"
+    },
+    "targets": {
+      "support_px": 3.0,
+      "offset_bound_px": 3.0
+    },
+    "loss_coefficients": {
+      "offset": 1.0,
+      "strength_pos": 1.0,
+      "strength_bg": 1.0
+    },
+    "gradient_audit": {
+      "heads": [
+        "H3c",
+        "H3",
+        "H3m",
+        "IMG"
+      ],
+      "milestones": [
+        0,
+        25,
+        125,
+        500,
+        1000,
+        1250
+      ],
+      "batches": 2,
+      "batch_frames": 32,
+      "purpose": "v3-stage03a-gradient-audit",
+      "groups": [
+        "body",
+        "projection"
+      ],
+      "high_ratio": 10.0,
+      "low_ratio": 0.1,
+      "inactive_loss_ratio": 0.9,
+      "from_update": 125
+    },
+    "h0_sa": {
+      "shifts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    "selection": {
+      "candidates": [
+        "H0",
+        "H1",
+        "H2",
+        "H3c",
+        "H3",
+        "H3m"
+      ],
+      "primary": "irap_px2__frame_balanced__linear",
+      "ap_noninferiority": -0.01,
+      "content_families_min": 4,
+      "tie_break": "recall_at_p0.25_px2__frame_balanced__linear",
+      "tie_break_window": 0.005,
+      "baseline": [
+        "H0",
+        50
+      ]
+    },
+    "strength": {
+      "heads": [
+        "H2",
+        "H3",
+        "H3m"
+      ],
+      "relative_error_floor_quantile": 0.01,
+      "calibration_bins": 10
+    }
+  },
+  "readout_version": "v3-readout-1",
+  "representation_version": "v3-representation-1",
+  "diagnostics_version": "v3-diagnostics-1",
+  "metric_spec_sha256": "4b2ac82ce8e78a8ffbbc05424dd7d967cfe3a49cc3362996a998160096bd0efe",
+  "physical_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "code": {
+    "v3/__init__.py": "9736df0cc37678a852345803cf63e39bf259446c890085aba37d8ee57cfb0ea1",
+    "v3/__main__.py": "f72034559d708ec0bb5c085d8ef50a1c234d301753913bf43176d01bd9b6b45c",
+    "v3/common.py": "fe577fcdbac8ce26cb5ff0feac9955abacf06d910d61a4593225b58c68d5af64",
+    "v3/diagnostics.py": "7a645f33068c8b187eda65cd8b8fe50a780b55c7f752bed1d30e71fe0b89b15a",
+    "v3/fixtures.py": "d126e1c54e00b21496426a6fd6918b8598cbe2793165a2302ea77b4acca4f251",
+    "v3/fixtures02.py": "02a7bfcc10519492fd3186253151cb9370c4499de5d3ceba39622005860fb93f",
+    "v3/fixtures02b.py": "85c9342ebcf72eebe0d9f296c294a21d65c2e5a09974bcbdf99d744db04ce31e",
+    "v3/fixtures03a.py": "c87363ce43d84734ea93a35b5ca80d91532197a903592b886c021cbb3de66c9f",
+    "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+    "v3/readout.py": "b375fcab1e5b323f12a01b2a81a11ed7b80aa52d6b913b0e032425aff8751d0e",
+    "v3/report.py": "5f8bbb29889bd3df74aa94df9d8facc719be348943f5324b8d75cdbfd1ae6153",
+    "v3/representation.py": "a6b47b6872d70479dc72d8eefb15625d513249f3c293c86c2a9151f76109a8b0",
+    "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+    "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+    "v3/stage01b.py": "273e9162637579157abd0f995ec5c73e7f31299f386cbae6f0a7521edb82c114",
+    "v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+    "v3/stage02b.py": "e4512c752fc6e1f494329faf0ec2a03d26edd33979cf9a702888f077092fe902",
+    "v3/stage03a.py": "71a9e9404f3e5982d417fde4f07c63f559b87c4102d0894a20ab70fc7afa1d7b",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+    "v2/physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9"
+  },
+  "v2_config_sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+  "resources": {
+    "request": "1 A100 40 GB, 32 CPUs, 4 h (shared QOS)",
+    "estimate": "inputs ~10-12 min; fits ~40-50 min (H3c/H3/H3m/IMG ~9-12 min each with audits); development loss ~5 min; predictions ~10 min; scoring ~40-50 min; summary, notebook and checker ~25-30 min: about 2.2-2.8 A100-h",
+    "storage_estimate_GB": 3.0
+  }
+}

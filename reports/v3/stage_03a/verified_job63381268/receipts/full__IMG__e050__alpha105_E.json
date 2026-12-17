@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "4e1f416e125010eb3fe9d7ca2d4fadca81d625c643bf1f950480a874ed00ce7d",
+  "files": {
+    "partitions/IMG/e050/alpha105_E/metrics.json": "9ff84edda828f25153db584a73339d306c1f344f78cfd2d4786042f5e9abc8dd",
+    "partitions/IMG/e050/alpha105_E/draws.npz": "53c27f575ecceca1d05b3b1ef7a26acfbbfc2c070fff4d5c6b28c9be945bf0fe",
+    "partitions/IMG/e050/alpha105_E/light.npz": "879b10a1f64af92296e7e534e43020058ba26ca2ba513cc46dd8e45a3ae8adde",
+    "partitions/IMG/e050/alpha105_E/families.csv": "9ef2bd5477f260718a402e4a166f7d39e5289171870586d4423ce064e1eb3ed1",
+    "partitions/IMG/e050/alpha105_E/strata.csv": "adb5ac946e357e1cb322242491b91ea955928a13bab7ed5021667b9a63a37c19",
+    "partitions/IMG/e050/alpha105_E/curve.csv": "78204ae2611995ae3a08b8f2e65ebe1e71ad37e56d14edfca34fa22cb071073e",
+    "partitions/IMG/e050/alpha105_E/localization.csv": "8a1fd86b98367de066fca4d6b1ede420320fe4ab44204b23c57cf4b3219e3d61",
+    "partitions/IMG/e050/alpha105_E/events.parquet": "4239e0f0c27968b39b091d14e6b7eaa3c702722b12a872e7f5562974249ee551",
+    "partitions/IMG/e050/alpha105_E/matches.parquet": "725c5ef8cbbe228e463d8a8cfacb65efed179247c740b9ec1879216d7a5a6a9e",
+    "partitions/IMG/e050/alpha105_E/strength_IMG.npz": "854223b114f635f64332702b1e1643ee34c26a00a0b33230675befb6d020c660",
+    "partitions/IMG/e050/alpha105_E/extras.json": "035e32c3f1db0f0baa7bcfb0e123bf060385f67740a2d6b8c9b58a175b61d891"
+  }
+}

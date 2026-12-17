@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "job": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/job_63381268",
+  "checks": 27,
+  "failed": [],
+  "seconds": 54.9,
+  "python": "3.12.12",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1"
+}

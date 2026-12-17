@@ -7,6 +7,8 @@ Actions:
 - ``rescore``: Stage 1B, CPU only, inside the allocation (``slurm/v3_stage01b_rescore.sbatch``).
 - ``diagnose``: Stage 2A, inside the A100 allocation only (``slurm/v3_stage02_diagnose.sbatch``).
 - ``represent``: Stage 2B, inside the A100 allocation only (``slurm/v3_stage02b_represent.sbatch``).
+- ``readout``: Stage 3A, inside the A100 allocation only (``slurm/v3_stage03a_readout.sbatch``); exit status 3 is
+  the imbalance-gate HOLD (resume with ``--imbalance-approval``).
 
 .. code-block:: python
 
@@ -17,11 +19,11 @@ Actions:
 import argparse
 from collections.abc import Sequence
 
-ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent")
+ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Parse the action and run it. Returns 0 if every check passed, else 1.
+    """Parse the action and run it. Returns 0 if every check passed, 3 on the Stage 3A imbalance HOLD, else 1.
 
     .. code-block:: python
 
@@ -31,10 +33,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--config", default=None, help="default: configs/pilot_v3.yaml")
     parser.add_argument("--run-id", default=None,
-                        help="reevaluate/rescore/diagnose/represent: job_<Slurm job ID> (resume: the original ID)")
+                        help="reevaluate/rescore/diagnose/represent/readout: job_<Slurm job ID> (resume: the "
+                             "original ID)")
     parser.add_argument("--budget-minutes", type=float, default=None, help="reevaluate: scoring budget")
     parser.add_argument("--workers", type=int, default=None,
-                        help="reevaluate/rescore/diagnose/represent: CPU processes")
+                        help="reevaluate/rescore/diagnose/represent/readout: CPU processes")
+    parser.add_argument("--imbalance-approval", default=None,
+                        help="readout: Iman's written approval of a HOLD imbalance gate (recorded verbatim)")
     args = parser.parse_args(argv)
     if args.action == "fixtures":
         from dinoexplora_pilot.v3.fixtures import run_fixtures
@@ -49,6 +54,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = load_v3_config(config)
     if not args.run_id:
         parser.error(f"{args.action} needs --run-id job_<Slurm job ID>")
+    if args.action == "readout":
+        from dinoexplora_pilot.v3.stage03a import readout
+
+        return readout(config, args.run_id, args.workers or int(cfg["stage03a"]["workers"]), args.imbalance_approval)
     if args.action == "represent":
         from dinoexplora_pilot.v3.stage02b import represent
 

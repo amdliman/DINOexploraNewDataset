@@ -1,0 +1,66 @@
+{
+  "stage": "3A",
+  "job": "job_63381268",
+  "verified_by": "agent, 2026-12-17",
+  "engineering": "PASS (verified): 11/11 production checks, 27/27 independent checks, 7/7 agent spot checks, 1452/1452 sealed digests. Fixtures 149/149, including the GPU audit side-effect fixture. One allocation, no resume, no HOLD (imbalance gate PROCEED, 0 of 22 flags raised). Job 64.3 min (67 min wall), about 1.1 A100-h against the 2.2-2.8 estimate; peak GPU 16.1 GB, host 11.5 GB; evidence 1.71 GB.",
+  "scientific_decision": "HEAD_SELECTED",
+  "detector": "H1/e020",
+  "strength": "H2/e020",
+  "strength_status": "PROVISIONAL",
+  "mechanism_4mrad": "UNRESOLVED",
+  "decision_meaning": "Supervised readouts on frozen original-DINOv3 tokens; not an SSL result. H* is selected by the registered freeze r2 rule (gates G1-G4, then top composite IR-AP, the paired tie set, rp25 within 0.005, complexity, budget); it is not the H0 e050 fallback. H_I passes S1-S3 on open development, so it is provisional. H* improves the composite through offset refinement at 1-2 mrad and does not recover 4 mrad content, so the 4 mrad mechanism stays unresolved (master prompt 7.3). Intervals are 95% whole-family intervals over 2000 draws; k/7 counts single-family draws above zero. Composite = physical_mean (defocus_p_B 1/6, defocus_m_C 1/6, astig_D 1/3, alpha105_E 1/3). IR-AP = irap_px2, frame-balanced, linear.",
+  "summary": "Of 12 candidates, 3 pass G1-G4: H0/e050, H1/e020 and H2/e020. H* = H1/e020 (H0 plus an offset branch, 20 epochs): composite IR-AP 0.2198 against H0/e050 0.2112, paired +0.0085 [-0.0010, +0.0204] 6/7 (a tie, not a demonstrated gain), AP +0.0080 [+0.0032, +0.0150] 7/7, weighted recall at precision 0.25 0.3452 against 0.3113. At the same budget the offset branch helps clearly: H1 - H0 +0.0174 [+0.0085, +0.0254] 7/7 (e020) and +0.0155 [+0.0056, +0.0243] 6/7 (e050). The gain sits at 2 mrad (+0.030 [+0.013, +0.055] 7/7 composite) and is absent at 4 mrad (clean -0.0031 [-0.0085, +0.0049] 2/7; content margin unchanged by construction, -0.0108 [-0.0418, +0.0116] 1/7). H_I = H2/e020: matched log-MAE improvement over the constant s_train predictor 0.1455 [0.1218, 0.1798] 7/7, Spearman 0.601 [0.569, 0.620], median TP 29.6 against FP 22.5 predicted strength. The token FCNs (H3c, H3, H3m) fail badly: composite AP 0.08-0.10 below H0 e050, IR-AP 0.17-0.22 below, with training loss below H0's and rising development loss (overfitting). The encoder-free image FCN (IMG, diagnostic, not selectable) is the strongest model of the study: composite IR-AP 0.317/0.334 (e020/e050) and, at 4 mrad clean, IR-AP +0.204 [+0.106, +0.309] 7/7 over H0 e050 with content margin +0.238 [+0.144, +0.338] 7/7.",
+  "selection": {
+    "passing": ["H0/e050", "H1/e020", "H2/e020"],
+    "failing": {
+      "H0/e020": "G4: composite median matched error 1.23399 px against H0 e050's 1.23373",
+      "H1/e050, H2/e050": "G4: 1.23483 px against 1.23373 (+0.0011 px)",
+      "H3c/e020, H3/e020, H3m/e020, H3m/e050": "G2, G3 and G4",
+      "H3c/e050": "G2 (+0.0197 [-0.0024] 4/7), G3, G4",
+      "H3/e050": "G3 (AP -0.0816 [-0.0978]) and G4; G2 passes (+0.0177 [+0.0040] 5/7)"
+    },
+    "path": "top composite IR-AP H1/e020 (0.21978, equal to H2/e020); tie set H1/e020, H2/e020, H0/e050; best rp25 0.34518; within 0.005: H1/e020, H2/e020; lowest complexity: H1/e020",
+    "sensitivity": "G4 compares point estimates and excluded H1/e050 by 0.0011 px. Had H1/e050 passed, it would be top (0.2267), but H1/e020 would sit in its tie set (+0.0069 [-0.0084, +0.0185] for e050 - e020) and the rp25 window would still choose H1/e020 (H1/e050's rp25 is 0.00504 below, the window is 0.005). So the head (H1) is robust; the budget (e020 against e050) rests on two near-ties. The registered selection stands; changing a rule needs freeze_r3 and Iman's approval.",
+    "family_values": "H1/e020 - H0/e050, composite IR-AP per family: +0.012, +0.022, +0.006, +0.032, -0.012, +0.007, +0.019",
+    "per_condition": "H1/e020 - H0/e050 IR-AP: clean +0.0082 [-0.0014, +0.0214] 5/7; nominal_counted +0.0095 [-0.0007, +0.0225]; defocus_p_B +0.0118 [+0.0033, +0.0225]; defocus_m_C +0.0103 [+0.0015, +0.0212]; astig_D +0.0074 [-0.0026, +0.0213]; alpha105_E +0.0072 [-0.0030, +0.0189] (6/7 each)",
+    "localization": "composite median matched error 1.2283 px (H1/e020) against 1.2337 (H0/e050); operating-point recall 0.420 against 0.396; no median-improved-with-lost-coverage flag on any candidate"
+  },
+  "strength": {
+    "H_I": "H2/e020 (H2/e050 also passes S1-S3 but fails G4)",
+    "S1": "composite matched log-MAE (log1p(I / s_train) units) 0.496 against the constant predictor's 0.642: improvement 0.1455 [0.1218, 0.1798] 7/7",
+    "S2": "composite Spearman 0.601 [0.569, 0.620]; clean 0.701 [0.645, 0.733]",
+    "S3": "composite median TP 29.63 against median FP 22.53 (difference 7.09); 37% of FPs and 54% of TPs above s_train",
+    "absolute_accuracy": "weak: MAE 74.5 in I units (s_train 27.65); relative error 1.19 (excluding references below the training 1st percentile, 0.73); A_int (ordered, 0.05 inverse Angstrom, pooled) 0.189 against IMG e050's 0.328",
+    "fp_burden": "1,397 FP per frame at the operating point (as H0); low FP strength does not excuse them"
+  },
+  "contrasts_composite_irap": {
+    "H3c - H0": "-0.193 [-0.246, -0.151] (e020); -0.170 [-0.214, -0.135] (e050); 0/7",
+    "H3 - H3c (decoded)": "+0.016 [+0.002, +0.049] 7/7 (e020); +0.007 [-0.003, +0.016] 6/7 (e050). Anchor-mode AP: +0.006 [+0.001, +0.016] (e020); -0.0003 [-0.0027, +0.0020] (e050). Auxiliary supervision helps a little at e020 only, within a failing architecture.",
+    "H3m - H3": "-0.023 [-0.064, -0.007] (e020); -0.032 [-0.048, -0.023] (e050); 0/7",
+    "H1 - H0": "+0.017 [+0.009, +0.025] 7/7 (e020); +0.016 [+0.006, +0.024] 6/7 (e050)",
+    "H2 - H1": "0 exactly (detection identical by construction; checked)",
+    "H3 - H2, H3m - H2": "-0.195 / -0.218 (e020); -0.179 / -0.211 (e050); all 0/7 (complete designs)",
+    "H3 - IMG": "-0.292 [-0.428, -0.185] (e020); -0.286 [-0.423, -0.181] (e050) (diagnostic, not parameter-matched)",
+    "H0-SA - H0 (e050, clean, common support)": "IR-AP +0.0885 [+0.0619, +0.1183] 7/7 at all angles; 4 mrad -0.0016 [-0.0373, +0.0288] 3/7"
+  },
+  "mechanism": {
+    "4mrad": "H*: content margin -0.0108 [-0.0418, +0.0116] 1/7 (anchors equal H0's); decoded IR-AP minus H0 e050 -0.0031 [-0.0085, +0.0049] 2/7 clean, +0.0029 [-0.0010, +0.0091] 4/7 composite. Recovery not supported; mechanism unresolved.",
+    "by_angle": "H1/e020 - H0/e050 decoded IR-AP, composite: 1 mrad +0.017 [-0.002, +0.033] 6/7; 2 mrad +0.030 [+0.013, +0.055] 7/7; 4 mrad +0.003 [-0.001, +0.009] 4/7",
+    "grid": "top-16 share of primaries (uniform 0.0625): H0 0.271/0.359 (e020/e050); H1 refined 0.253/0.280; IMG 0.071/0.076. Boundary share: H0 0.443/0.459; IMG 0.237/0.242. Offset refinement reduces grid tying only modestly; that is not content recovery.",
+    "collisions": "H1/e020 refinement puts 14.1-16.5% of primaries into new pairs closer than 3 px (clean: 74,917 pairs, 142,102 flagged, 16,481 TP and 125,621 FP at the operating point); 0 duplicates; 0 out of bounds; 0.07-0.11% out of mask. Reported under the frozen no-second-NMS policy.",
+    "strength_groups": "composite op recall, strongest 10%: H0/e050 0.622, H1/e020 0.672; weakest quarter: 0.305, 0.314"
+  },
+  "token_fcn_failure": "H3c/H3/H3m: training centre BCE at e050 1.071/1.075/0.939 (H0 1.225) while development centre BCE rose from its minimum of 1.488-1.507 (epochs 5-10) to 1.649/1.634/2.063 (H0 1.555). Few centres reach 0.5 (composite FP/frame 108-460 against 1,384 for H0; final recall 0.02-0.24). The architecture was checked: tokens enter in H0's layout and U x U^T upsamples rows then columns. The gradient audit raised nothing (H3 strength/centre ratio 11.5-12.6 at 125 updates, then 2.1-3.6; H3m at most 4.4; offset/centre 0.24-1.35). Overfitting under the fixed V1 recipe, as r1 recorded for earlier spatial readouts, is the measured reading; H3's 384 -> 32 compression and smooth x16 interpolation may also limit sub-token localization (not separated here).",
+  "img_reference": "IMG (V2's image FCN body on the model input, 56,516 parameters, no DINO): composite IR-AP 0.317/0.334, AP 0.160/0.174; at 4 mrad clean content margin +0.121 [+0.068, +0.191] / +0.238 [+0.144, +0.338] 7/7 and IR-AP over H0 e050 +0.204 [+0.106, +0.309] 7/7; nothing at 1 mrad (-0.014 [-0.102, +0.067] 3/7 clean). The measurement holds 4 mrad content that a small image FCN recovers and no frozen-token readout tested here recovers. This is a diagnostic, not a parameter-matched test and not proof that the tokens lack the information.",
+  "caveats": [
+    "Supervised readouts (dataPots labels supervise every head); not an SSL result.",
+    "The same seven open development families informed diagnosis, design and selection; the winner's scores may be optimistic, and seven families bound every interval.",
+    "H* versus H0 e050 is a pragmatic tie on the primary endpoint (interval includes 0); the selection rests on the tie-break, and the e020/e050 budget choice rests on near-ties (see selection.sensitivity).",
+    "One dose (3.78e6 electrons); no dose response.",
+    "I_ref is a potential-derived A7 peak height, not calibrated intensity; H_I passing on development is provisional and its absolute strength error is large.",
+    "H3's 384 -> 32 compression and bilinear x16 can discard sub-token information; the token FCNs overfit under the fixed recipe, so their failure does not show that the tokens lack the information.",
+    "IMG is not parameter-matched to the token heads and is not selectable.",
+    "Offset refinement creates many new close pairs (14-17% of primaries), mostly false positives; the frozen policy adds no second NMS."
+  ],
+  "stage_3b_proposal": "Proposal only, for Iman's decision (master prompt 7.4). Five archived Stage 1A encoders (original; physical s0/s1; Poisson-only s0/s1, 500 updates). On each: H0 e050 (reuse the verified 1A fits and partitions where identical), the locked H* = H1 e020, and, because H* is e020, the matched-budget H0 e020 diagnostic (reuse exact verified fits if archived, else refit). Same starts, batch order, labels, optimizer, precision and 2,001 whole-family draws. Compare physical - original, Poisson - original, physical - Poisson and the within-encoder H1 - H0, under the Stage 1 hierarchy, the +0.010 planning delta and the AP and weakest-quarter guards. H_I: H2's centre and offset branches equal H1's bitwise, so a separately approved H_I comparison could reuse H2 fits at negligible extra cost; it is not part of 3B without approval. Rough cost: block-2 tokens of 4 more encoders (training and development), affine fits of seconds, about 50-60 partitions of scoring, notebook and checker: about 1 A100-h, request 2 h (to be fixed when 3B is implemented). Before 3B, Iman may also want to weigh the IMG result in the Stage 3C decision (master prompt 7.4 V3-03C: head improvement versus representation improvement)."
+}

@@ -1,0 +1,172 @@
+{
+  "stage": "3A",
+  "readout_version": "v3-readout-1",
+  "heads": {
+    "H0": {
+      "parameters": 98560,
+      "losses": [
+        "center"
+      ],
+      "inputs": [
+        2
+      ],
+      "start": "V1 canonical_head(probe_seed)",
+      "initial_state": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670"
+    },
+    "H1": {
+      "parameters": 295680,
+      "losses": [
+        "center",
+        "offset"
+      ],
+      "inputs": [
+        2
+      ],
+      "start": "canonical centre + keyed branches",
+      "initial_state": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb"
+    },
+    "H2": {
+      "parameters": 394240,
+      "losses": [
+        "center",
+        "offset",
+        "strength_pos",
+        "strength_bg"
+      ],
+      "inputs": [
+        2
+      ],
+      "start": "canonical centre + keyed branches",
+      "initial_state": "56b9854380f8e40fffac1537157452a2c02fa4454bdb081f25adb4fe687abdfc"
+    },
+    "H3c": {
+      "parameters": 77188,
+      "losses": [
+        "center"
+      ],
+      "inputs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "start": "keyed: {'head': 'token_fcn', 'projections': 4, 'projection_channels': 8, 'width': 32, 'dilations': [1, 1, 2, 4, 8, 16, 1], 'outputs': 4, 'upsample': 'bilinear_x16_align_corners_false'}",
+      "initial_state": "757e174078001379d873ceddf8c882b5c4edafb6fd82f54638cdaa63553413ab"
+    },
+    "H3": {
+      "parameters": 77188,
+      "losses": [
+        "center",
+        "offset",
+        "strength_pos",
+        "strength_bg"
+      ],
+      "inputs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "start": "keyed: {'head': 'token_fcn', 'projections': 4, 'projection_channels': 8, 'width': 32, 'dilations': [1, 1, 2, 4, 8, 16, 1], 'outputs': 4, 'upsample': 'bilinear_x16_align_corners_false'}",
+      "initial_state": "757e174078001379d873ceddf8c882b5c4edafb6fd82f54638cdaa63553413ab"
+    },
+    "H3m": {
+      "parameters": 77188,
+      "losses": [
+        "center",
+        "offset",
+        "strength_pos",
+        "strength_bg"
+      ],
+      "inputs": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "start": "keyed: {'head': 'token_fcn', 'projections': 4, 'projection_channels': 8, 'width': 32, 'dilations': [1, 1, 2, 4, 8, 16, 1], 'outputs': 4, 'upsample': 'bilinear_x16_align_corners_false'}",
+      "initial_state": "757e174078001379d873ceddf8c882b5c4edafb6fd82f54638cdaa63553413ab"
+    },
+    "IMG": {
+      "parameters": 56516,
+      "losses": [
+        "center",
+        "offset",
+        "strength_pos",
+        "strength_bg"
+      ],
+      "inputs": "model input",
+      "start": "keyed: {'head': 'image_fcn', 'in_channels': 3, 'width': 32, 'dilations': [1, 1, 2, 4, 8, 16, 1], 'outputs': 4}",
+      "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d"
+    }
+  },
+  "recipe": {
+    "optimizer": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "batch": 64,
+    "order_seed": 29,
+    "probe_seed": 17,
+    "budgets_epochs": [
+      20,
+      50
+    ],
+    "precision": "FP32 head scope"
+  },
+  "targets": {
+    "s_train": 27.65226573271272,
+    "pos_weight": 25.785448578526985,
+    "support_px": 3.0,
+    "offset_bound_px": 3.0,
+    "I_ref_floor_relative_error": 0.7319219365791698
+  },
+  "loss_coefficients": {
+    "offset": 1.0,
+    "strength_pos": 1.0,
+    "strength_bg": 1.0
+  },
+  "gradient_audit": {
+    "heads": [
+      "H3c",
+      "H3",
+      "H3m",
+      "IMG"
+    ],
+    "milestones": [
+      0,
+      25,
+      125,
+      500,
+      1000,
+      1250
+    ],
+    "batches": 2,
+    "batch_frames": 32,
+    "purpose": "v3-stage03a-gradient-audit",
+    "groups": [
+      "body",
+      "projection"
+    ],
+    "high_ratio": 10.0,
+    "low_ratio": 0.1,
+    "inactive_loss_ratio": 0.9,
+    "from_update": 125
+  },
+  "decoding": {
+    "centre": "V1 decoder, 3 px NMS, threshold 0.5",
+    "refined": "float32(anchor + offset at anchor)",
+    "strength": "s_train * expm1(map at anchor)",
+    "policy": "no clamp, no second NMS, no deduplication; audited, not repaired"
+  },
+  "freeze": {
+    "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r2",
+    "sha256sums_sha256": "8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1",
+    "proposal_sha256": "00f588d67eaaa2fdd9665246a0a3596ec53c7988043cc8530f71b33dd76ee56e"
+  }
+}

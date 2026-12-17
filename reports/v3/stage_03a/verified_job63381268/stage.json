@@ -1,0 +1,87 @@
+{
+  "stage": "3A",
+  "title": "Stage 3A: frozen-encoder readout study on the original DINOv3 encoder (freeze r2)",
+  "run_id": "job_63381268",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-03A-fixtures",
+      "status": "PASS",
+      "expected": "every 3A fixture (CPU and the GPU audit side effects) and the Stage 1 metric fixtures",
+      "observed": "149/149",
+      "evidence": "fixtures.csv, decoder_fixtures.csv"
+    },
+    {
+      "id": "V3-03A-inputs",
+      "status": "PASS",
+      "expected": "freeze r2 seal and proposal; 1A, 2A and 2B snapshots; dose and donors; training tokens equal the V2 cache (<= 1e-4)",
+      "observed": "131 pinned files; cache blocks 2: 0.0e+00 (1575 bitwise), 5: 0.0e+00 (1575 bitwise), 8: 0.0e+00 (1575 bitwise), 11: 0.0e+00 (1575 bitwise); s_train 27.6523",
+      "evidence": "inputs.json"
+    },
+    {
+      "id": "V3-03A-parity",
+      "status": "PASS",
+      "expected": "H0 start, e020/e050 states and batch orders, archived per-update history, 1A candidates on 6 conditions, clean AP (1e-9), 1A draws",
+      "observed": "24/24",
+      "evidence": "h0_parity.csv"
+    },
+    {
+      "id": "V3-03A-identity",
+      "status": "PASS",
+      "expected": "H3c/H3/H3m starts; H1/H2 centre = H0 and H2 offset = H1 (every update, maps, candidates); H3c unused rows",
+      "observed": "68/68",
+      "evidence": "identity_checks.csv"
+    },
+    {
+      "id": "V3-03A-encoder",
+      "status": "PASS",
+      "expected": "encoder digest, eval mode and no gradients unchanged",
+      "observed": "17/17 recorded states",
+      "evidence": "heads/*/fit.json, receipts/"
+    },
+    {
+      "id": "V3-03A-fits",
+      "status": "PASS",
+      "expected": "every fit 1,250 finite updates with 50 saved states and the same batch order (invalid FCN fits recorded for G1)",
+      "observed": "7/7 complete",
+      "evidence": "head_fits.csv"
+    },
+    {
+      "id": "V3-03A-integrity",
+      "status": "PASS",
+      "expected": "sealed partitions, light tasks and candidate tables",
+      "observed": "72/72 partitions, 78/78 light tasks, 84/84 candidate tables",
+      "evidence": "partitions/, scoring/, candidates/"
+    },
+    {
+      "id": "V3-03A-consistency",
+      "status": "PASS",
+      "expected": "light AP, IR-AP and operating recalls equal the full partition metrics (<= 1e-9)",
+      "observed": "max |diff| 0.00e+00 over 72 partitions",
+      "evidence": "partitions/*/light.npz"
+    },
+    {
+      "id": "V3-03A-gradient",
+      "status": "PASS",
+      "expected": "every milestone x batch audited; H3c and H3 centre-gradient norms equal at 0 updates; audits leave parameters and AdamW moments bitwise unchanged (GPU fixture)",
+      "observed": "missing none; identity at 0 True; side effects True",
+      "evidence": "task_gradient_audit.csv"
+    },
+    {
+      "id": "V3-03A-audits",
+      "status": "PASS",
+      "expected": "S equals V1's positive target set (training and clean development); target audit; decode audit of every offset-head partition; perfect offsets on 3 real training frames (<= 1e-6 px, float32)",
+      "observed": "S mismatch 0/0 px; decode audits 48/48; real-frame offsets on 3 frames: max 1.9e-08 px, references reached 2012/2012",
+      "evidence": "inputs.json, target_audit.csv, offset_collision_audit.csv"
+    },
+    {
+      "id": "V3-03A-selection",
+      "status": "PASS",
+      "expected": "12 candidates with every gate value; H* and H_I records with identities (pure rules)",
+      "observed": "H* H1/e020; H_I H2/e020 (PROVISIONAL)",
+      "evidence": "head_selection.json"
+    }
+  ],
+  "failure": ""
+}

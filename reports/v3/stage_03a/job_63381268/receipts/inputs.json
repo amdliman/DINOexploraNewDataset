@@ -1,0 +1,100 @@
+{
+  "plan_sha256": "4e1f416e125010eb3fe9d7ca2d4fadca81d625c643bf1f950480a874ed00ce7d",
+  "files": {
+    "target_audit.csv": "768cdf952e89a9b09e630580390a22515e71b28640faec2730ca102ba2b7df2b",
+    "inputs.json": "5d98624c2001932c108afff5debbb6d4ccd267b571fe3debc85351d428aab9ab",
+    "provenance.json": "69bcdad29c775647f46571d986358f832ac19ae81c6524583c0510173c522f16"
+  },
+  "record": {
+    "frames": 1575,
+    "order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+    "s_train": 27.65226573271272,
+    "pos_weight": 25.785448578526985,
+    "S_pixels": 15946754,
+    "B_pixels": 79703378,
+    "S_mismatch_train": 0,
+    "S_mismatch_development": 0,
+    "references_train": 576791,
+    "I_ref_floor": 0.7319219365791698,
+    "perfect_offsets_real": [
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a1/d020",
+        "references": 672,
+        "anchors": 672,
+        "in_S": 672,
+        "references_reached": 672,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      },
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a2/d020",
+        "references": 672,
+        "anchors": 672,
+        "in_S": 672,
+        "references_reached": 672,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      },
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a4/d020",
+        "references": 668,
+        "anchors": 668,
+        "in_S": 668,
+        "references_reached": 668,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      }
+    ],
+    "perfect_offsets_real_ok": true,
+    "cache": [
+      {
+        "block": 2,
+        "max_abs_diff": 0.0,
+        "bitwise_frames": 1575,
+        "frames": 1575,
+        "ok": true
+      },
+      {
+        "block": 5,
+        "max_abs_diff": 0.0,
+        "bitwise_frames": 1575,
+        "frames": 1575,
+        "ok": true
+      },
+      {
+        "block": 8,
+        "max_abs_diff": 0.0,
+        "bitwise_frames": 1575,
+        "frames": 1575,
+        "ok": true
+      },
+      {
+        "block": 11,
+        "max_abs_diff": 0.0,
+        "bitwise_frames": 1575,
+        "frames": 1575,
+        "ok": true
+      }
+    ],
+    "probe_seed": 17,
+    "order_seed": 29,
+    "batch": 64,
+    "optimizer": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "encoder": {
+      "state_sha256": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "frozen_eval": true,
+      "ok": true
+    }
+  }
+}

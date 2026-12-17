@@ -1,0 +1,9 @@
+{
+  "stage": "3A",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "detector": "H1/e020",
+  "strength": "H2/e020",
+  "strength_status": "PROVISIONAL",
+  "reason": "the agent verifies the evidence and both selections before Stage 3B"
+}
