@@ -1,0 +1,80 @@
+{
+  "stage": "3B",
+  "title": "Stage 3B: the archived Stage 1A encoders under the locked Stage 3A readouts (V3.4)",
+  "run_id": "job_63389149",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-03B-fixtures",
+      "status": "PASS",
+      "expected": "every 3B fixture, the CPU 3A fixtures and the Stage 1 metric fixtures",
+      "observed": "167/167",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-03B-inputs",
+      "status": "PASS",
+      "expected": "amendment, freeze r2, 1A/2A/2B/3A snapshots and the V2 archive as pinned; training frames, targets and constants equal Stage 3A's sealed record; original block-2 tokens = V2 cache",
+      "observed": "15/15 fields equal 3A; cache block 2 max |diff| 0.0e+00",
+      "evidence": "inputs.json, provenance.json"
+    },
+    {
+      "id": "V3-03B-parity",
+      "status": "PASS",
+      "expected": "per SSL encoder: H0 start, batch orders, the archived 50-epoch state and per-update history; the 1A candidates and draws on six conditions",
+      "observed": "84/84",
+      "evidence": "h0_parity.csv"
+    },
+    {
+      "id": "V3-03B-identity",
+      "status": "PASS",
+      "expected": "per SSL encoder: H1/H2 centre = H0 and H2 offset = H1 (every update, maps, candidates)",
+      "observed": "164/164",
+      "evidence": "identity_checks.csv"
+    },
+    {
+      "id": "V3-03B-encoder",
+      "status": "PASS",
+      "expected": "each encoder's archived digest, eval mode and no gradients at every recorded point",
+      "observed": "33/33 recorded states",
+      "evidence": "encoders/*/heads/*/fit.json"
+    },
+    {
+      "id": "V3-03B-fits",
+      "status": "PASS",
+      "expected": "per SSL encoder: H0 1,250 and H1/H2 500 finite updates with every epoch state and the registered batch order",
+      "observed": "12/12 complete",
+      "evidence": "head_fits.csv"
+    },
+    {
+      "id": "V3-03B-reuse",
+      "status": "PASS",
+      "expected": "Stage 3A protocol, metric specification, weights and versions unchanged; its H1/e020 and IMG/e020 clean partitions and the original's controls rescored bitwise; anchors inside the decode masks",
+      "observed": "27/27; IMG comparable",
+      "evidence": "reuse_checks.csv, reuse_rescoring.csv"
+    },
+    {
+      "id": "V3-03B-integrity",
+      "status": "PASS",
+      "expected": "sealed partitions, controls and candidate tables",
+      "observed": "72/72 partitions, 30/30 controls, 108/108 candidate tables",
+      "evidence": "encoders/*/partitions/, encoders/*/scoring/, encoders/*/candidates/"
+    },
+    {
+      "id": "V3-03B-consistency",
+      "status": "PASS",
+      "expected": "light AP, IR-AP and operating recalls equal the full partition metrics (<= 1e-9)",
+      "observed": "max |diff| 0.0e+00 over 72 partitions",
+      "evidence": "encoders/*/partitions/*/light.npz"
+    },
+    {
+      "id": "V3-03B-summary",
+      "status": "PASS",
+      "expected": "every table; the Stage 1 reading of the three locked detectors; finite maps; H2 on all five encoders",
+      "observed": "H0/e020 NO_MEANINGFUL_GAIN; H0/e050 NO_MEANINGFUL_GAIN; H1/e020 NO_MEANINGFUL_GAIN; non-finite map values 0; H2 increment 0.023 A100-h",
+      "evidence": "decision_inputs.json"
+    }
+  ],
+  "failure": ""
+}

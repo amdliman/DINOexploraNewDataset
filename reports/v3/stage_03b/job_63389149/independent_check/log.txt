@@ -1,0 +1,32 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 10/10; failing []
+[PASS] production fixtures: 167/167; groups ['3a_decoder', '3a_gradient', '3a_heads', '3a_losses', '3a_metrics3a', '3a_selection', '3a_targets', 'interaction', 'metrics', 'naming', 'pairing', 'reading', 'reuse']
+[PASS] registered matrix: ['original', 'early_physical_s0_u500', 'early_physical_s1_u500', 'early_poisson_only_s0_u500', 'early_poisson_only_s1_u500']; {'detectors': ['H0/e020', 'H0/e050', 'H1/e020'], 'strength': 'H2/e020', 'img': ['IMG/e020', 'IMG/e050'], 'new_fits': ['early_physical_s0_u500', 'early_physical_s1_u500', 'early_poisson_only_s0_u500', 'early_poisson_only_s1_u500'], 'reused': {'original': 'verified Stage 3A snapshot', 'H0/e050 draws': 'verified Stage 1A', 'IMG': 'verified Stage 3A snapshot'}}
+[PASS] step receipts: 95 receipts, 1273 files, problems none
+[PASS] pinned evidence: 453 3A files, 96 1A files; problems none
+[PASS] training inputs equal Stage 3A: differing fields none; production same_as_3a 15/15; cache max |diff| 0.0e+00
+[PASS] H0 parity with the archived fits: 4 encoders; problems none
+[PASS] H0 e050 equals Stage 1A: max |draw diff| 0.0e+00; problems none
+[PASS] branch identities: problems none
+[PASS] fits and frozen encoders: 33 encoder states; problems none
+[PASS] AP / IR-AP rebuilt from the saved candidates: max |diff| 6.9e-15; failing none; errors none
+[PASS] H2 strength endpoint rebuilt from the saved matches: max |diff| 1.8e-13; matches [104532, 105311, 105882, 104859]; failing none
+[PASS] reuse rules and IMG comparability: controls max |diff| 0.0e+00; 10 rescoring rows; 0 anchors outside over 7 detector tables; problems none
+[PASS] scores.csv rebuilt: 3808 rows; 0 differ; max |diff| 0.0e+00
+[PASS] encoder_contrasts.csv rebuilt: 2016 rows; 0 differ; max |diff| 0.0e+00
+[PASS] head_contrasts.csv rebuilt: 3136 rows; 0 differ; max |diff| 0.0e+00
+[PASS] interaction_contrasts.csv rebuilt: 588 rows; 0 differ; max |diff| 0.0e+00
+[PASS] img_gaps.csv rebuilt: 2744 rows; 0 differ; max |diff| 0.0e+00
+[PASS] content_margins.csv rebuilt: 540 rows; 0 differ; max |diff| 0.0e+00
+[PASS] strength_scores.csv rebuilt: 210 rows; 0 differ; max |diff| 0.0e+00
+[PASS] strength_contrasts.csv rebuilt: 126 rows; 0 differ; max |diff| 0.0e+00
+[PASS] strength gates rebuilt: problems none
+[PASS] 4 mrad mechanism rows rebuilt: 54 rows; 0 differ; max |diff| 0.0e+00
+[PASS] recall_by_stratum.csv rebuilt: 660 saved rows, 660 rebuilt; 0 differ; max |diff| 0.0e+00
+[PASS] Stage 1 readings rebuilt: H0/e050 NO_MEANINGFUL_GAIN; H0/e020 NO_MEANINGFUL_GAIN; H1/e020 NO_MEANINGFUL_GAIN; problems none
+[PASS] executed notebook: 56 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook rendered from this job: named
+[PASS] Stage 3B figures exported: missing []
+[PASS] production package still not imported: absent
+independent check PASS in 114 s

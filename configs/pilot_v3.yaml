@@ -319,3 +319,55 @@ stage03a:
     relative_error_floor_quantile: 0.01   # training I_ref quantile below which relative error is not computed
     calibration_bins: 10
   workers: 16
+
+stage03b:
+  # Stage 3B (V3.4 amendment): the five archived Stage 1A encoders under the locked Stage 3A readouts. Supervised
+  # heads on frozen features only: no SSL, no encoder gradient, no fresh validation or test frames, no re-selection.
+  # The recipe, targets, decoding, scoring and settings are those of stage03a (read from that section unchanged).
+  gpu_name: NVIDIA A100-SXM4-40GB   # H0 must reproduce the archived per-encoder fits and the 1A candidates bitwise
+  amendment:
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md
+    sha256: 2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf
+  stage03a:
+    # Verified Stage 3A snapshot: the original encoder's H0/H1/H2 evidence and IMG/e020, IMG/e050 (reused, never
+    # refitted), and the locked selections (never re-selected here).
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268
+    sha256sums_sha256: ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8
+    detector: H1/e020                 # H*, locked
+    strength: H2/e020                 # H_I, PROVISIONAL (secondary)
+  source:
+    # The V2 physical-transfer archive of the five encoders and their 50-epoch H0 fits (the Stage 1A source).
+    encoders_json_sha256: 831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a
+    plan_json_sha256: 74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b
+  models:
+    # Encoder name in encoders.json -> arm, seed and the digests of its archived H0 fit (fit.json, fit_history.csv).
+    original: {arm: original, seed: -1, fit_sha256: df8665a5b6a2def98f356ea5407f1d3d9e1c8a99dd59284e7f3e969eb1bd329d,
+               history_sha256: e5ca55ed7399c09b9426ec60361fd189ebb277112af3801b45f8a71c01322586}
+    early_physical_s0_u500: {arm: physical, seed: 0,
+                             fit_sha256: c2e9d935978a6f26096526f9619324c37e32840ef9cb2679a440618865628c38,
+                             history_sha256: 057db0d1c42c5f9b70085c56f722d0622ae68577cedd395c7824a63a552c2dd0}
+    early_physical_s1_u500: {arm: physical, seed: 1,
+                             fit_sha256: f2be213a4cdba617f460433aee42662b1416ea803237ac4ca7d0bdd7e0af8a8d,
+                             history_sha256: 5a9e823997b65c14149b51c07387357436e7bab712d3b9bb32b384250171f75e}
+    early_poisson_only_s0_u500: {arm: poisson_only, seed: 0,
+                                 fit_sha256: ad8aaf59ea26bf9c08c947133bcecaa76eac8a94bc056d659293b44b82c1ca1d,
+                                 history_sha256: f251bc55e5265b9353d8100e60a6eb87cbb1e10593f5b3cc517d65d60a7a2989}
+    early_poisson_only_s1_u500: {arm: poisson_only, seed: 1,
+                                 fit_sha256: 1d1d5043340b95bf64fdc44b7c31b42fc1702ff79a06aca33f5af55a920402d0,
+                                 history_sha256: cd45e38624619ccabb63869549d0d86040360a2f0f693ee3ef6d8fce249a3b78}
+  # The registered matrix: (head, epochs). H0/e050 draws are the verified Stage 1A evidence (the refit and replay only
+  # verify identity and add angle strata); H2/e020 is the secondary strength endpoint (H1's decoded candidates).
+  detectors: [[H0, 50], [H0, 20], [H1, 20]]
+  strength_head: [H2, 20]
+  img: [[IMG, 20], [IMG, 50]]       # encoder-free benchmark, reused from the 3A snapshot; not selectable
+  blocks: [2]                       # V2's extraction for the archived fits (features.extract_layers, block 2 only)
+  # The Stage 1 hierarchy (master Section 9.1), applied per locked detector on the physical composite.
+  decision:
+    primary: irap_px2__frame_balanced__linear
+    planning_delta: 0.010           # meaningful IR-AP gain (stage01.metrics.planning_delta)
+    intensity_recall: wrecall_op_px2__frame_balanced__linear
+    intensity_recall_planning: 0.03
+    ap_guard: -0.010                # lower 95% bound of the AP difference must stay above this
+    weakest_guard: -0.03            # lower 95% bound of the weakest-quarter recall difference must stay above this
+  h2_increment_A100_h: 0.1          # amendment 2.1 target; estimated ~0.04 A100-h; the job reports the measured increment
+  workers: 16

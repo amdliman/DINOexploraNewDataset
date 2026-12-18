@@ -4,7 +4,8 @@
 **Project:** `DINOexploraNewDataset`  
 **Execution model:** Agent implements; Iman runs; agent verifies; then advance.  
 **Revision:** V3.3, December 17, 2026. Sections 7 and 11 are amended by `prompts/V3_3_Master_Prompt_Amendment.md`; V3.3 supersedes V3.2 (December 15, 2026) and the earlier V3 master prompt. The filename keeps `Rev2` for compatibility.  
-**Current session:** Section 11 (resume at Stage 3A under the revised freeze r2). Stages 1A–2B are verified and the Stage 2C freeze r1 is sealed. The original first-session instruction (implement Stage 1A only) is complete (job 63282574) and historical. Every later substage still requires review of the returned evidence.  
+**Current task pointer (V3.4, December 17, 2026):** Stage 3B under `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` (sha256 `2f14c3ab04f9…`); see Section 11. The V3.3 Stage 3A task below is complete (job 63381268, verified as `reports/v3/stage_03a/verified_job63381268/`) and kept as history.  
+**Current session (V3.3, historical):** Section 11 (resume at Stage 3A under the revised freeze r2). Stages 1A–2B are verified and the Stage 2C freeze r1 is sealed. The original first-session instruction (implement Stage 1A only) is complete (job 63282574) and historical. Every later substage still requires review of the returned evidence.  
 **End product:** one reusable, visually informative assessment notebook with staged execution and replay, supported by maintainable Python modules, Slurm launchers and independently verifiable scientific evidence.
 
 ---
@@ -454,6 +455,8 @@ Keep every r1 output: head_protocol.json, head_fits.csv, learning_curves.csv, he
 
 **V3-03B:** only after Iman continues, use five archived Stage 1A encoders (original; physical seeds 0/1; Poisson seeds 0/1, 500 updates). Retain H0 e050 on all encoders; refit locked H* at selected budget, same starts/order/labels/optimizer/precision for each encoder. If H* is e020, include H0 e020 matched-budget diagnostic (reuse exact verified fits). Compare physical-original, Poisson-original, physical-Poisson and within-encoder head effects; retain Stage 1 hierarchy, +0.010 primary planning delta, AP and weakest-quarter guards. If a distinct H_I is valid, propose a separately approved, budgeted matched comparison on all five encoders, reusing exact fits where possible. Never substitute H_I for primary H* or compare unmatched arms. If deferred/unavailable, mark explicitly. No 3B result may retrospectively change the selections. No SSL yet.
 
+**V3.4 pointer (December 17, 2026):** `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` authorizes Stage 3B now (its Section 2: the five-encoder matrix H0/e050, H0/e020, H1/e020 and, at negligible incremental cost, H2/e020, with IMG/e020 and IMG/e050 reused from Stage 3A when compatibility is verified) and a Stage 3C IMG/DINO proposal only after 3B is verified (its Section 3). The V3-03B text above stays binding wherever the amendment does not supersede it.
+
 **V3-03C:** lock H0/H* for Stage 4, record separate strength status/protocol and distinguish head improvement from representation improvement. Negative evidence means no meaningful gain under these tested recipes/readouts, not proof all SSL or embeddings are inadequate. If no usable head exists, document limitation and seek a bounded decision before more SSL. Stage 4/5 retain H* as sole primary readout; distinct H_I is secondary, predeclared, matched and separately approved/budgeted. Stage 5 confirms generalization; do not tune on holdouts.
 
 ### 7.5. Carried forward from V3.2, and superseded instructions
@@ -694,7 +697,11 @@ Do not give me pages of generic explanations. Save technical details in the code
 
 If a critical choice must be made, prefer the simplest defensible option already consistent with the project; record it, and ask me only when it materially changes scientific scope, compute budget, split/holdout integrity or the command I must run. Never force me to repeatedly supply information already saved in the repository. If the context is getting large, update the status and session prompt and stop at the stage boundary; do not truncate the implementation or lose the plan.
 
-## 11. Immediate task — resume at Stage 3A (December 17, 2026)
+## 11. Immediate task — Stage 3B (V3.4, December 17, 2026)
+
+Follow `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` (sha256 `2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf`), Sections 2 and 4: implement and prepare Stage 3B only (the five archived Stage 1A encoders under the locked Stage 3A readouts), run CPU checks, hand off one sbatch command, and STOP. After Iman's job: verify, explain, propose Stage 3C (amendment Section 3) and STOP. No new SSL, no independent holdout, no retroactive re-selection, no broad tuning. The Stage 3A task below is complete (job 63381268, verified as `reports/v3/stage_03a/verified_job63381268/`) and kept as history.
+
+### 11 (V3.3, historical). Immediate task — resume at Stage 3A (December 17, 2026)
 
 Do not restart Stage 1. Read current local V3_STAGE_STATUS.md, sealed 2C freeze_r1 JSON/report, Stage 3A session prompt and Section 7. Verify worktree identity without resetting or discarding local edits. Verify evidence paths and hashes for Stage 1A job63282574, 1B job63290017, 2A job63305208, 2B job63313377, and 2C freeze_r1.
 
@@ -716,3 +723,7 @@ This handoff identifies the five archived fits and six development conditions fo
 Retain the Rev2 filename for compatibility. The December 17 Stage 3A review adds H3c, separate strength selection, shared-task gradient diagnostics, collision/coverage checks and cautious interpretation. Earlier completed procedures and future SSL/holdout design remain unchanged except explicitly clarified. This is a protocol revision, not new GPU evidence.
 
 Merge record: Sections 7 and 11 were taken verbatim from `prompts/V3_3_Master_Prompt_Amendment.md`. Section 7.5 was added to keep the V3.2 Stage 3 instructions that remain binding and to list those superseded. The header and Sections 0, 4, 8.5, 8.8, 9.1 and 9.4 were aligned with the separate H\*/H_I readouts. No other section changed. The scoped Stage 3A changes are sealed in `reports/v3/stage_02c/freeze_r2/`.
+
+## Revision note (V3.4)
+
+`prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` (sha256 `2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf`, committed in d45cf7a) authorizes Stage 3B and a later Stage 3C proposal. It is a forward-only amendment: only the header's current-task pointer, a pointer in Section 7.4 and the current Section 11 were added here; the V3.3 Section 11 and every other section are unchanged. The amendment's text is binding as written there and is not copied into this file.

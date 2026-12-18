@@ -1,0 +1,90 @@
+{
+  "stage": "3B",
+  "job": "job_63389149",
+  "verified_by": "agent, 2026-12-17",
+  "engineering": "PASS (verified): 10/10 production checks, 31/31 independent checks, 8/8 agent spot checks, 1422/1422 sealed digests; fixtures 167/167; one allocation, no resume. Job 49.3 min wall (Slurm elapsed 00:49:17; 44.8 min in the encoders step), about 0.82 A100-h against the 0.8-0.9 estimate; peak GPU 4.9 GB, host 10.5 GB; evidence 2.43 GB. Inputs took 2 min (estimate 10-12) and scoring 38 min (estimate 15-18). H2 increment 0.023 A100-h (target <= 0.1).",
+  "scientific_decision": {
+    "H1/e020": "NO_MEANINGFUL_GAIN",
+    "H0/e020": "NO_MEANINGFUL_GAIN",
+    "H0/e050": "NO_MEANINGFUL_GAIN"
+  },
+  "primary_detector": "H1/e020",
+  "img_comparable": true,
+  "h2_increment_A100_h": 0.0232,
+  "decision_meaning": "Stage 1 hierarchy (master 9.1; config stage03b.decision) re-applied by hand to the rebuilt contrasts of each locked detector: NO_MEANINGFUL_GAIN means the 95% upper bound of physical - original composite IR-AP lies below the +0.010 planning delta. Adaptation (Poisson - original) and physics-specific value (physical - Poisson) are below the planning delta too. Supervised readouts on frozen archived encoders (u500), not new SSL. Intervals: 95% whole-family percentile intervals over 2,000 draws, seed-paired; k/7 counts single-family values above zero. Composite = physical_mean (defocus_p_B 1/6, defocus_m_C 1/6, astig_D 1/3, alpha105_E 1/3); IR-AP = irap_px2, frame-balanced, linear.",
+  "summary": "The locked readout does not change the Stage 1A ranking. Under H* = H1/e020, physical - original composite IR-AP is +0.0021 [-0.0016, +0.0043] (seeds +0.0023/+0.0019, 5/7; family values -0.0071, +0.0014, -0.0005, +0.0000, +0.0046, +0.0000, +0.0057), Poisson - original +0.0027 [-0.0009, +0.0049] 6/7 and physical - Poisson -0.0006 [-0.0009, -0.0004] 0/7. H0/e020 gives +0.0022 [-0.0017, +0.0049] and H0/e050 reproduces Stage 1A exactly (+0.0002 [-0.0026, +0.0016]). The offset branch helps every encoder equally: H1 - H0 at e020 is +0.0172 to +0.0174 (7/7) for all five, and the matched-budget head-by-encoder interaction is -0.0001 [-0.0015, +0.0012] (physical) and -0.0001 [-0.0015, +0.0011] (Poisson). So the better readout reveals no hidden representation gain. The SSL encoders gain slightly at 1 mrad (+0.0044 [-0.0026, +0.0097] 5/7) and lose slightly at 2 mrad (-0.0034 [-0.0088, +0.0002] 1/7) and 4 mrad (-0.0036 [-0.0083, -0.0009] 0/7). They fire fewer detections at the fixed threshold (FP/frame 1353-1356 against 1397; operating recall 0.412 against 0.420; weakest-quarter recall -0.0126 [-0.0144, -0.0108]; intensity recall -0.0058 [-0.0101, -0.0030]) while ranked metrics hold (AP +0.0013 [-0.0005, +0.0024]; rp25 0.348 against 0.345): a calibration shift, not better detection. No encoder recovers 4 mrad content (H1/e020 margins -0.0078 to -0.0083 against -0.0080 for the original). IMG/e050 stays far ahead of every encoder: +0.111 to +0.114 composite (6/7) and +0.173 to +0.177 at 4 mrad (7/7).",
+  "readings": {
+    "H1/e020": {
+      "physical - original": "+0.0021 [-0.0016, +0.0043] seeds +0.0023/+0.0019 5/7",
+      "poisson_only - original": "+0.0027 [-0.0009, +0.0049] seeds +0.0031/+0.0024 6/7",
+      "physical - poisson_only": "-0.0006 [-0.0009, -0.0004] seeds -0.0008/-0.0004 0/7",
+      "AP guard": "+0.0013 [-0.0005, +0.0024] (lower bound > -0.010: holds)",
+      "weakest-quarter guard": "-0.0126 [-0.0144, -0.0108] 0/7 (lower bound > -0.03: holds)",
+      "intensity recall": "-0.0058 [-0.0101, -0.0030] 0/7 (criterion +0.03 not met)",
+      "reading": "NO_MEANINGFUL_GAIN (upper bound +0.0043 < +0.010)"
+    },
+    "H0/e020": {
+      "physical - original": "+0.0022 [-0.0017, +0.0049] seeds +0.0023/+0.0020 3/7",
+      "poisson_only - original": "+0.0029 [-0.0013, +0.0057] seeds +0.0032/+0.0026",
+      "physical - poisson_only": "-0.0007 [-0.0010, -0.0004] seeds -0.0008/-0.0006",
+      "reading": "NO_MEANINGFUL_GAIN (upper bound +0.0049 < +0.010)"
+    },
+    "H0/e050": {
+      "physical - original": "+0.0002 [-0.0026, +0.0016] seeds +0.0004/-0.0000 3/7 (= Stage 1A, bitwise)",
+      "poisson_only - original": "+0.0003 [-0.0027, +0.0020]",
+      "physical - poisson_only": "-0.0001 [-0.0006, +0.0003]",
+      "reading": "NO_MEANINGFUL_GAIN (upper bound +0.0016 < +0.010)"
+    }
+  },
+  "per_angle_H1_e020": {
+    "physical - original": "1 mrad +0.0044 [-0.0026, +0.0097] 5/7; 2 mrad -0.0034 [-0.0088, +0.0002] 1/7; 4 mrad -0.0036 [-0.0083, -0.0009] 0/7",
+    "poisson_only - original": "1 mrad +0.0054 [-0.0014, +0.0102] 5/7; 2 mrad -0.0032 [-0.0081, +0.0005] 1/7; 4 mrad -0.0038 [-0.0088, -0.0008] 0/7",
+    "physical - poisson_only": "1 mrad -0.0010 [-0.0020, -0.0004] 0/7; 2 mrad -0.0002 [-0.0008, +0.0001]; 4 mrad +0.0002 [-0.0001, +0.0006] 6/7",
+    "note": "Same shape under H0/e050 (1 mrad +0.0061, 4 mrad -0.0060 [-0.0137, -0.0017] 0/7) and H0/e020."
+  },
+  "head_effects": {
+    "H1/e020 - H0/e020 (offset improvement)": "original +0.0174 [+0.0085, +0.0254] 7/7; physical +0.0173 [+0.0094, +0.0243] 7/7; Poisson +0.0172 [+0.0092, +0.0243] 7/7",
+    "by angle (physical)": "1 mrad +0.0221, 2 mrad +0.0319 (7/7 each), 4 mrad +0.0017 [-0.0047, +0.0069] 4/7",
+    "interaction, matched budget (representation x readout)": "[physical - original | H1/e020] - [same | H0/e020] -0.0001 [-0.0015, +0.0012] 4/7; Poisson -0.0001 [-0.0015, +0.0011]; physical - Poisson +0.0001 [-0.0002, +0.0003]",
+    "interaction, mixed budget": "vs H0/e050: physical +0.0019 [+0.0007, +0.0030] 7/7, Poisson +0.0024 [+0.0014, +0.0033] 7/7. This is the H0 e020 -> e050 budget effect differing by encoder (original +0.0088, SSL +0.0063 to +0.0070), not a readout effect; the matched-budget interaction is the registered diagnostic."
+  },
+  "operating_point": {
+    "H1/e020 composite": "FP/frame original 1397.4, SSL 1352.9-1355.9; precision 0.1271 vs 0.1283-0.1286; operating recall 0.4203 vs 0.4124-0.4125; weakest-quarter recall 0.3144 vs 0.3016-0.3020; strongest-10% 0.6716 vs 0.6666-0.6672; rp25 0.3452 vs 0.3475-0.3482; AP 0.1146 vs 0.1158-0.1164",
+    "strata (physical - original, op recall)": "low-evidence references -0.0100 [-0.0132, -0.0080] 0/7; mixed -0.0043 [-0.0068, -0.0021]; evidence -0.0005 [-0.0029, +0.0013]; nearest-reference separation >= 10 px about -0.011 to -0.014 (0/7); 0-6 px +0.0006 [-0.0060, +0.0017] (small strata; degenerate intervals in the 6-8 px bins)",
+    "reading": "fewer primaries above the fixed 0.5 threshold (clean: 839k against 859k), not a ranking loss"
+  },
+  "mechanism_4mrad": {
+    "content margin (H1/e020 refined, clean)": "original -0.0080 [-0.0394, +0.0168] 2/7; SSL -0.0078 to -0.0083 (2/7 each); physical - original -0.0001 [-0.0019, +0.0043]",
+    "4 mrad clean IR-AP (H1/e020)": "physical - original -0.0021 [-0.0043, -0.0007] 1/7; Poisson -0.0019",
+    "grid tying (H1/e020 refined primaries)": "top-16 share original 0.252, SSL 0.249-0.250 (uniform 0.0625); boundary share 0.435 for all",
+    "reading": "no encoder recovers 4 mrad content; recovery would need both lower bounds above zero; the 4 mrad mechanism stays UNRESOLVED"
+  },
+  "localization": "clean H1/e020: median matched error 1.1946 px (original) vs 1.1939-1.1946 (SSL); sweep recall at 0.5/1/2/3/5 px original 0.053/0.167/0.435/0.696/0.960, physical s0 0.052/0.165/0.430/0.690/0.955; no localization flag. IMG/e050: 1.015 px, 0.079/0.186/0.378/0.563/0.841",
+  "collisions": "H1/e020 clean: refined pairs < 3 px original 74,917, SSL 70,784-71,071; close share of primaries 14.3-16.1% (SSL) vs 14.1-16.6% (original); duplicates 0; out of bounds 0; out of mask 0.06-0.10% vs 0.07-0.11%. Frozen policy: no second NMS.",
+  "strength_H_I": {
+    "status": "H2/e020 passes S1-S3 on all five encoders (PROVISIONAL; secondary; never a substitute for H*)",
+    "composite": "log-MAE improvement over the constant s_train predictor original 0.1455, SSL 0.1501-0.1507; Spearman 0.601 vs 0.605-0.606; MAE 74.5 vs 74.8-74.9 I units (s_train 27.65); relative error 1.19 vs 1.22-1.23; A_int (ordered, 0.05 inverse Angstrom, pooled) 0.190 vs 0.194; FP/frame 1397 vs 1353-1356",
+    "physical - original": "log-MAE -0.0011 [-0.0041, +0.0014] (no change); the +0.0052 [+0.0018, +0.0103] improvement comes from the constant baseline's log-MAE rising +0.0041 [+0.0024, +0.0065] on a slightly different matched set; Spearman +0.0053 [+0.0030, +0.0078]; relative error +0.0354 [+0.0211, +0.0489] (worse)"
+  },
+  "img_benchmark": {
+    "comparable": "yes: 27/27 reuse checks; IMG/e020 clean rescored bitwise; anchors inside decode masks",
+    "IMG/e050 - H1/e020 composite": "original +0.1137 [+0.0289, +0.2214] 6/7; physical +0.1116 [+0.0288, +0.2182]; Poisson +0.1110 [+0.0283, +0.2175]",
+    "IMG/e050 - H1/e020 4 mrad": "composite +0.173 to +0.177 (7/7); clean +0.207 to +0.209 (7/7)",
+    "IMG/e050 - H1/e020 1 mrad": "composite -0.012 to -0.018 (2-3/7): IMG is not better at 1 mrad",
+    "IMG/e020 - H1/e020 composite": "+0.0948 to +0.0975 (5/7)",
+    "reading": "benchmark, not a causal effect (IMG is not parameter- or budget-matched)"
+  },
+  "overlays": "clean registered panels: 1 mrad isolated disks TP 239/246/241 of 484 and FP 1331/1259/1265 (original/physical s0/Poisson s0, whole frame); 4 mrad overlapping disks TP 194/189/188, FP 1600/1576/1579. Visually near identical.",
+  "agent_checks": "8/8 PASS (agent_checks.csv): H0 parity of early_poisson_only_s1_u500 with V2 (history, state, head.pt tensors, 1A candidates); H0/e050 = Stage 1A and the 1A known answer; branch identities epochs 1-20 (early_physical_s1_u500); the primary contrast; the hierarchy re-applied to 18 contrasts (max |diff| 0.0); the matched-budget interaction; H_I strength (early_physical_s0_u500, clean); reuse, the original's six controls and IMG comparability",
+  "caveats": [
+    "Supervised readouts on frozen archived encoders (u500, 500 SSL updates); not new SSL and not a test of longer or different SSL.",
+    "The seven open development families also informed diagnosis, design and the Stage 3A selection; scores may be optimistic and seven families bound every interval.",
+    "Two SSL encoder seeds per arm; one head seed (probe 17); not a large independent sample.",
+    "One dose (3.78e6 electrons); no dose response.",
+    "I_ref is a potential-derived A7 peak height, not calibrated measured intensity; H_I is provisional.",
+    "The two archived seeds of each SSL arm are nearly identical encoders: their H0 training losses agree to about 1e-5 at every epoch (V2 fit_history.csv), while every SSL encoder ends about 0.006 (0.5%) below the original's training loss (1.2181 against 1.2245 at epoch 50) without a matching development gain. Seed agreement therefore says little about variation across SSL runs, and a null bounds these u500 encoders, not SSL in general.",
+    "The small consistent effects (physical - Poisson -0.0006; 4 mrad -0.0036; fewer detections at the fixed threshold) are far below the planning delta and are reported, not interpreted as meaningful.",
+    "IMG is a benchmark, not parameter- or budget-matched to the token heads."
+  ],
+  "stage_3c": "Proposal only, in reports/v3/stage_03c/proposal_r1/ (PROPOSAL.md and matrix.json); not authorized. Iman decides."
+}

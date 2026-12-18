@@ -1,0 +1,893 @@
+{
+  "primary_detector": "H1/e020",
+  "rules": {
+    "primary": "irap_px2__frame_balanced__linear",
+    "planning_delta": 0.01,
+    "intensity_recall": "wrecall_op_px2__frame_balanced__linear",
+    "intensity_recall_planning": 0.03,
+    "ap_guard": -0.01,
+    "weakest_guard": -0.03
+  },
+  "detectors": {
+    "H0/e020": {
+      "contrasts": {
+        "primary": {
+          "estimate": 0.0021853756789010775,
+          "low_95": -0.0017119499042063946,
+          "high_95": 0.004936207850370271,
+          "seeds": [
+            0.002347570998957521,
+            0.002023180358844634
+          ],
+          "families_positive": 3
+        },
+        "ap": {
+          "estimate": 0.0010636337434086138,
+          "low_95": -0.0010009209231377184,
+          "high_95": 0.0027277634913699116,
+          "seeds": [
+            0.0011431878393201311,
+            0.0009840796474970964
+          ],
+          "families_positive": 4
+        },
+        "weakest": {
+          "estimate": -0.013048220074869887,
+          "low_95": -0.016414422177170478,
+          "high_95": -0.009755720295644948,
+          "seeds": [
+            -0.013308606542681012,
+            -0.012787833607058763
+          ],
+          "families_positive": 0
+        },
+        "intensity_recall": {
+          "estimate": -0.006455486831298818,
+          "low_95": -0.012275127292371235,
+          "high_95": -0.0020109690899161713,
+          "seeds": [
+            -0.006474407228244439,
+            -0.006436566434353197
+          ],
+          "families_positive": 1
+        },
+        "poisson": {
+          "estimate": 0.002892874625663955,
+          "low_95": -0.0012991349907329943,
+          "high_95": 0.005719842193362835,
+          "seeds": [
+            0.003195416534820833,
+            0.0025903327165070766
+          ],
+          "families_positive": 4
+        },
+        "physical_poisson": {
+          "estimate": -0.0007074989467628773,
+          "low_95": -0.0010455316572702288,
+          "high_95": -0.00036800752785651203,
+          "seeds": [
+            -0.0008478455358633119,
+            -0.0005671523576624427
+          ],
+          "families_positive": 1
+        }
+      },
+      "primary": "BELOW_PLANNING_GAIN",
+      "seeds_positive": true,
+      "guards": {
+        "ap": true,
+        "weakest": true
+      },
+      "intensity_recall_met": false,
+      "poisson_primary": "BELOW_PLANNING_GAIN",
+      "adaptation_supported": false,
+      "physical_poisson_primary": "BELOW_PLANNING_GAIN",
+      "physical_specific_supported": false,
+      "reading": "NO_MEANINGFUL_GAIN",
+      "reason": "the physical - original IR-AP upper bound lies below the planning delta"
+    },
+    "H0/e050": {
+      "contrasts": {
+        "primary": {
+          "estimate": 0.00021010288738820826,
+          "low_95": -0.0025722334211339543,
+          "high_95": 0.0016466648795999406,
+          "seeds": [
+            0.0004414437441221941,
+            -2.1237969345777596e-05
+          ],
+          "families_positive": 3
+        },
+        "ap": {
+          "estimate": 0.0007989400004500477,
+          "low_95": -0.000595999357596938,
+          "high_95": 0.0015783316967136782,
+          "seeds": [
+            0.0009045193537314811,
+            0.0006933606471686143
+          ],
+          "families_positive": 3
+        },
+        "weakest": {
+          "estimate": -0.006684519619335805,
+          "low_95": -0.010868398226581533,
+          "high_95": -0.002184633882999082,
+          "seeds": [
+            -0.006827753727208341,
+            -0.006541285511463268
+          ],
+          "families_positive": 1
+        },
+        "intensity_recall": {
+          "estimate": -0.003443795495037927,
+          "low_95": -0.008424496920186042,
+          "high_95": 4.938279314785742e-05,
+          "seeds": [
+            -0.0034014030183601163,
+            -0.0034861879717157374
+          ],
+          "families_positive": 2
+        },
+        "poisson": {
+          "estimate": 0.00033276615021575473,
+          "low_95": -0.0027273530251997603,
+          "high_95": 0.0020181660505035888,
+          "seeds": [
+            0.0007159181071982879,
+            -5.0385806766778396e-05
+          ],
+          "families_positive": 3
+        },
+        "physical_poisson": {
+          "estimate": -0.00012266326282754647,
+          "low_95": -0.0006009912499780328,
+          "high_95": 0.0002797362493074801,
+          "seeds": [
+            -0.00027447436307609374,
+            2.91478374210008e-05
+          ],
+          "families_positive": 4
+        }
+      },
+      "primary": "BELOW_PLANNING_GAIN",
+      "seeds_positive": false,
+      "guards": {
+        "ap": true,
+        "weakest": true
+      },
+      "intensity_recall_met": false,
+      "poisson_primary": "BELOW_PLANNING_GAIN",
+      "adaptation_supported": false,
+      "physical_poisson_primary": "BELOW_PLANNING_GAIN",
+      "physical_specific_supported": false,
+      "reading": "NO_MEANINGFUL_GAIN",
+      "reason": "the physical - original IR-AP upper bound lies below the planning delta"
+    },
+    "H1/e020": {
+      "contrasts": {
+        "primary": {
+          "estimate": 0.0021317902985166226,
+          "low_95": -0.00155672444551401,
+          "high_95": 0.00428544640126495,
+          "seeds": [
+            0.0023274732377621954,
+            0.0019361073592710498
+          ],
+          "families_positive": 5
+        },
+        "ap": {
+          "estimate": 0.0013028817980540175,
+          "low_95": -0.00045794233034869515,
+          "high_95": 0.0024435929490130986,
+          "seeds": [
+            0.001398024288904967,
+            0.0012077393072030679
+          ],
+          "families_positive": 4
+        },
+        "weakest": {
+          "estimate": -0.012623942669161337,
+          "low_95": -0.0143917343878484,
+          "high_95": -0.010804406062847632,
+          "seeds": [
+            -0.012802919946731495,
+            -0.012444965391591178
+          ],
+          "families_positive": 0
+        },
+        "intensity_recall": {
+          "estimate": -0.005819077667603312,
+          "low_95": -0.010144870179049945,
+          "high_95": -0.002976939116840993,
+          "seeds": [
+            -0.005903995796758599,
+            -0.005734159538448025
+          ],
+          "families_positive": 0
+        },
+        "poisson": {
+          "estimate": 0.0027465964454986835,
+          "low_95": -0.0009302855190389858,
+          "high_95": 0.004942258640136093,
+          "seeds": [
+            0.0031226640586338172,
+            0.00237052883236355
+          ],
+          "families_positive": 6
+        },
+        "physical_poisson": {
+          "estimate": -0.0006148061469820609,
+          "low_95": -0.000881713796992465,
+          "high_95": -0.00040559496482510393,
+          "seeds": [
+            -0.0007951908208716219,
+            -0.0004344214730925
+          ],
+          "families_positive": 0
+        }
+      },
+      "primary": "BELOW_PLANNING_GAIN",
+      "seeds_positive": true,
+      "guards": {
+        "ap": true,
+        "weakest": true
+      },
+      "intensity_recall_met": false,
+      "poisson_primary": "BELOW_PLANNING_GAIN",
+      "adaptation_supported": false,
+      "physical_poisson_primary": "BELOW_PLANNING_GAIN",
+      "physical_specific_supported": false,
+      "reading": "NO_MEANINGFUL_GAIN",
+      "reason": "the physical - original IR-AP upper bound lies below the planning delta"
+    }
+  },
+  "head_effects": {
+    "original H1/e020 - H0/e020": {
+      "estimate": 0.017376950621378257,
+      "low_95": 0.008518528165713302,
+      "high_95": 0.025446352133309872,
+      "seeds": [
+        0.017376950621378257
+      ],
+      "families_positive": 7
+    },
+    "original H1/e020 - H0/e050": {
+      "estimate": 0.008548816504323486,
+      "low_95": -0.0009848284632226804,
+      "high_95": 0.02041920538825556,
+      "seeds": [
+        0.008548816504323486
+      ],
+      "families_positive": 6
+    },
+    "early_physical_s0_u500 H1/e020 - H0/e020": {
+      "estimate": 0.01735685286018293,
+      "low_95": 0.009422705273257451,
+      "high_95": 0.02441442620000142,
+      "seeds": [
+        0.01735685286018293
+      ],
+      "families_positive": 7
+    },
+    "early_physical_s0_u500 H1/e020 - H0/e050": {
+      "estimate": 0.010434845997963488,
+      "low_95": 0.0010917178232255353,
+      "high_95": 0.022316072334797384,
+      "seeds": [
+        0.010434845997963488
+      ],
+      "families_positive": 6
+    },
+    "early_physical_s1_u500 H1/e020 - H0/e020": {
+      "estimate": 0.017289877621804672,
+      "low_95": 0.009400127199657854,
+      "high_95": 0.024291936019870366,
+      "seeds": [
+        0.017289877621804672
+      ],
+      "families_positive": 7
+    },
+    "early_physical_s1_u500 H1/e020 - H0/e050": {
+      "estimate": 0.010506161832940314,
+      "low_95": 0.001322525949467468,
+      "high_95": 0.022171129021064818,
+      "seeds": [
+        0.010506161832940314
+      ],
+      "families_positive": 6
+    },
+    "early_poisson_only_s0_u500 H1/e020 - H0/e020": {
+      "estimate": 0.01730419814519124,
+      "low_95": 0.009190050998974575,
+      "high_95": 0.02439921650598278,
+      "seeds": [
+        0.01730419814519124
+      ],
+      "families_positive": 7
+    },
+    "early_poisson_only_s0_u500 H1/e020 - H0/e050": {
+      "estimate": 0.010955562455759016,
+      "low_95": 0.0014146169476682133,
+      "high_95": 0.022968287050628654,
+      "seeds": [
+        0.010955562455759016
+      ],
+      "families_positive": 6
+    },
+    "early_poisson_only_s1_u500 H1/e020 - H0/e020": {
+      "estimate": 0.01715714673723473,
+      "low_95": 0.009116626567740253,
+      "high_95": 0.024233473732321823,
+      "seeds": [
+        0.01715714673723473
+      ],
+      "families_positive": 7
+    },
+    "early_poisson_only_s1_u500 H1/e020 - H0/e050": {
+      "estimate": 0.010969731143453815,
+      "low_95": 0.0014330827581941325,
+      "high_95": 0.02292723141513822,
+      "seeds": [
+        0.010969731143453815
+      ],
+      "families_positive": 6
+    },
+    "physical H1/e020 - H0/e020": {
+      "estimate": 0.0173233652409938,
+      "low_95": 0.009441870387413325,
+      "high_95": 0.024344055502613055,
+      "seeds": [
+        0.01735685286018293,
+        0.017289877621804672
+      ],
+      "families_positive": 7
+    },
+    "physical H1/e020 - H0/e050": {
+      "estimate": 0.0104705039154519,
+      "low_95": 0.0012071218863465016,
+      "high_95": 0.0222436006779311,
+      "seeds": [
+        0.010434845997963488,
+        0.010506161832940314
+      ],
+      "families_positive": 6
+    },
+    "poisson_only H1/e020 - H0/e020": {
+      "estimate": 0.017230672441212985,
+      "low_95": 0.009153187893580989,
+      "high_95": 0.024312857940765747,
+      "seeds": [
+        0.01730419814519124,
+        0.01715714673723473
+      ],
+      "families_positive": 7
+    },
+    "poisson_only H1/e020 - H0/e050": {
+      "estimate": 0.010962646799606415,
+      "low_95": 0.0013939305176207913,
+      "high_95": 0.022940663103756597,
+      "seeds": [
+        0.010955562455759016,
+        0.010969731143453815
+      ],
+      "families_positive": 6
+    }
+  },
+  "interactions": {
+    "physical - original | H1/e020 vs H0/e020": {
+      "estimate": -5.358538038445493e-05,
+      "low_95": -0.0015008099611877462,
+      "high_95": 0.0012003334453305897,
+      "seeds": [
+        -2.0097761195325692e-05,
+        -8.707299957358416e-05
+      ],
+      "families_positive": 4
+    },
+    "physical - original | H1/e020 vs H0/e050": {
+      "estimate": 0.0019216874111284143,
+      "low_95": 0.0007354936469135265,
+      "high_95": 0.0029964338788699947,
+      "seeds": [
+        0.0018860294936400013,
+        0.0019573453286168274
+      ],
+      "families_positive": 7
+    },
+    "poisson_only - original | H1/e020 vs H0/e020": {
+      "estimate": -0.00014627818016527128,
+      "low_95": -0.0014913719820741265,
+      "high_95": 0.0010904041750389487,
+      "seeds": [
+        -7.275247618701575e-05,
+        -0.0002198038841435268
+      ],
+      "families_positive": 4
+    },
+    "poisson_only - original | H1/e020 vs H0/e050": {
+      "estimate": 0.002413830295282929,
+      "low_95": 0.0014317012568894505,
+      "high_95": 0.003290875930526349,
+      "seeds": [
+        0.0024067459514355294,
+        0.0024209146391303282
+      ],
+      "families_positive": 7
+    },
+    "physical - poisson_only | H1/e020 vs H0/e020": {
+      "estimate": 9.269279978081635e-05,
+      "low_95": -0.00020975935541320267,
+      "high_95": 0.00034605583375195426,
+      "seeds": [
+        5.2654714991690055e-05,
+        0.00013273088456994264
+      ],
+      "families_positive": 3
+    },
+    "physical - poisson_only | H1/e020 vs H0/e050": {
+      "estimate": -0.0004921428841545145,
+      "low_95": -0.0010058139427835257,
+      "high_95": -1.3441768173028112e-05,
+      "seeds": [
+        -0.0005207164577955281,
+        -0.0004635693105135008
+      ],
+      "families_positive": 2
+    }
+  },
+  "strength": {
+    "gates": [
+      {
+        "model": "original",
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "log_mae_improvement": 0.14545057636850015,
+        "S1_low_95": 0.12184585481091961,
+        "spearman": 0.600626363962072,
+        "S2_low_95": 0.5692537831576674,
+        "tp_minus_fp": 7.093943119049072,
+        "fp_per_frame_op_px2": 1397.407619047619,
+        "precision_op_px2": 0.12705554567575472,
+        "note": "H2's detections equal H1's (checked); strength is the secondary, provisional endpoint"
+      },
+      {
+        "model": "early_physical_s0_u500",
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "log_mae_improvement": 0.15060498640581038,
+        "S1_low_95": 0.12462955552804789,
+        "spearman": 0.6058568336963269,
+        "S2_low_95": 0.5737845695798047,
+        "tp_minus_fp": 7.709926764170328,
+        "fp_per_frame_op_px2": 1354.6044444444442,
+        "precision_op_px2": 0.1284066118930895,
+        "note": "H2's detections equal H1's (checked); strength is the secondary, provisional endpoint"
+      },
+      {
+        "model": "early_physical_s1_u500",
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "log_mae_improvement": 0.15067280920306517,
+        "S1_low_95": 0.12456701851539922,
+        "spearman": 0.605993139159926,
+        "S2_low_95": 0.5740696526383198,
+        "tp_minus_fp": 7.714082082112629,
+        "fp_per_frame_op_px2": 1355.9133333333332,
+        "precision_op_px2": 0.12833868800579146,
+        "note": "H2's detections equal H1's (checked); strength is the secondary, provisional endpoint"
+      },
+      {
+        "model": "early_poisson_only_s0_u500",
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "log_mae_improvement": 0.15014794833288447,
+        "S1_low_95": 0.12413489938849764,
+        "spearman": 0.6047506587782261,
+        "S2_low_95": 0.5725433248710897,
+        "tp_minus_fp": 7.720667362213134,
+        "fp_per_frame_op_px2": 1352.8863492063492,
+        "precision_op_px2": 0.12856566658441684,
+        "note": "H2's detections equal H1's (checked); strength is the secondary, provisional endpoint"
+      },
+      {
+        "model": "early_poisson_only_s1_u500",
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "log_mae_improvement": 0.15026163320801034,
+        "S1_low_95": 0.12414121278699,
+        "spearman": 0.6048387211859527,
+        "S2_low_95": 0.5728998710720936,
+        "tp_minus_fp": 7.729652086893717,
+        "fp_per_frame_op_px2": 1353.851111111111,
+        "precision_op_px2": 0.12847872586841252,
+        "note": "H2's detections equal H1's (checked); strength is the secondary, provisional endpoint"
+      }
+    ],
+    "contrasts": {
+      "physical - original log_mae_improvement": {
+        "estimate": 0.005188321435937629,
+        "low_95": 0.0017745296467749194,
+        "high_95": 0.010285472107192977,
+        "seeds": [
+          0.005154410037310236,
+          0.0052222328345650215
+        ],
+        "families_positive": 7
+      },
+      "physical - original spearman": {
+        "estimate": 0.005298622466054448,
+        "low_95": 0.0029978937692516916,
+        "high_95": 0.007793504622841498,
+        "seeds": [
+          0.0052304697342548945,
+          0.005366775197854001
+        ],
+        "families_positive": 7
+      },
+      "physical - original log_mae": {
+        "estimate": -0.0011108359888677422,
+        "low_95": -0.0040761195251857755,
+        "high_95": 0.0013804150401027782,
+        "seeds": [
+          -0.0010495170536303777,
+          -0.0011721549241051066
+        ],
+        "families_positive": 2
+      },
+      "poisson_only - original log_mae_improvement": {
+        "estimate": 0.00475421440194726,
+        "low_95": 0.001350717379600234,
+        "high_95": 0.009841696013369197,
+        "seeds": [
+          0.004697371964384328,
+          0.004811056839510192
+        ],
+        "families_positive": 6
+      },
+      "poisson_only - original spearman": {
+        "estimate": 0.004168326020017377,
+        "low_95": 0.0015318859810331542,
+        "high_95": 0.0071988642304680606,
+        "seeds": [
+          0.004124294816154062,
+          0.004212357223880692
+        ],
+        "families_positive": 7
+      },
+      "poisson_only - original log_mae": {
+        "estimate": -0.0007631080971527981,
+        "low_95": -0.0036306640418146048,
+        "high_95": 0.001755736990554202,
+        "seeds": [
+          -0.0005858401102576405,
+          -0.0009403760840479558
+        ],
+        "families_positive": 4
+      },
+      "physical - poisson_only log_mae_improvement": {
+        "estimate": 0.0004341070339903691,
+        "low_95": 0.0002568055313696242,
+        "high_95": 0.0006147340889482408,
+        "seeds": [
+          0.00045703807292590826,
+          0.00041117599505482993
+        ],
+        "families_positive": 7
+      },
+      "physical - poisson_only spearman": {
+        "estimate": 0.0011302964460370712,
+        "low_95": 0.0005149713770352407,
+        "high_95": 0.001650955606824267,
+        "seeds": [
+          0.001106174918100833,
+          0.0011544179739733096
+        ],
+        "families_positive": 7
+      },
+      "physical - poisson_only log_mae": {
+        "estimate": -0.000347727891714944,
+        "low_95": -0.0006230872834341143,
+        "high_95": -1.8499115374877024e-05,
+        "seeds": [
+          -0.00046367694337273724,
+          -0.00023177884005715077
+        ],
+        "families_positive": 2
+      }
+    }
+  },
+  "img_gaps": {
+    "IMG/e020 - H0/e050 (original)": {
+      "estimate": 0.1060785870310143,
+      "low_95": 0.027435967254691912,
+      "high_95": 0.2030662245169385,
+      "seeds": [
+        0.1060785870310143
+      ],
+      "families_positive": 5
+    },
+    "IMG/e020 - H0/e050 (physical)": {
+      "estimate": 0.1058684841436261,
+      "low_95": 0.028737404561054253,
+      "high_95": 0.20223454607749689,
+      "seeds": [
+        0.10563714328689211,
+        0.10609982500036008
+      ],
+      "families_positive": 6
+    },
+    "IMG/e020 - H0/e050 (poisson_only)": {
+      "estimate": 0.10574582088079855,
+      "low_95": 0.02832383104043039,
+      "high_95": 0.20225652757633564,
+      "seeds": [
+        0.10536266892381602,
+        0.10612897283778108
+      ],
+      "families_positive": 6
+    },
+    "IMG/e020 - H1/e020 (original)": {
+      "estimate": 0.09752977052669082,
+      "low_95": 0.022993304636502475,
+      "high_95": 0.19196872932220962,
+      "seeds": [
+        0.09752977052669082
+      ],
+      "families_positive": 5
+    },
+    "IMG/e020 - H1/e020 (physical)": {
+      "estimate": 0.0953979802281742,
+      "low_95": 0.022286202003489186,
+      "high_95": 0.18922018649724154,
+      "seeds": [
+        0.09520229728892862,
+        0.09559366316741977
+      ],
+      "families_positive": 5
+    },
+    "IMG/e020 - H1/e020 (poisson_only)": {
+      "estimate": 0.09478317408119213,
+      "low_95": 0.0217168471180411,
+      "high_95": 0.18837649296989628,
+      "seeds": [
+        0.094407106468057,
+        0.09515924169432727
+      ],
+      "families_positive": 5
+    },
+    "IMG/e050 - H0/e050 (original)": {
+      "estimate": 0.12228177495468451,
+      "low_95": 0.03872135551127487,
+      "high_95": 0.23171926987051203,
+      "seeds": [
+        0.12228177495468451
+      ],
+      "families_positive": 6
+    },
+    "IMG/e050 - H0/e050 (physical)": {
+      "estimate": 0.1220716720672963,
+      "low_95": 0.040469955462009086,
+      "high_95": 0.23055739723206956,
+      "seeds": [
+        0.12184033121056231,
+        0.12230301292403029
+      ],
+      "families_positive": 6
+    },
+    "IMG/e050 - H0/e050 (poisson_only)": {
+      "estimate": 0.12194900880446875,
+      "low_95": 0.04037121683002489,
+      "high_95": 0.2305830780775075,
+      "seeds": [
+        0.12156585684748622,
+        0.12233216076145129
+      ],
+      "families_positive": 6
+    },
+    "IMG/e050 - H1/e020 (original)": {
+      "estimate": 0.11373295845036102,
+      "low_95": 0.02885858286114976,
+      "high_95": 0.22144650890111342,
+      "seeds": [
+        0.11373295845036102
+      ],
+      "families_positive": 6
+    },
+    "IMG/e050 - H1/e020 (physical)": {
+      "estimate": 0.1116011681518444,
+      "low_95": 0.028768253338090986,
+      "high_95": 0.21822881265067623,
+      "seeds": [
+        0.11140548521259883,
+        0.11179685109108997
+      ],
+      "families_positive": 6
+    },
+    "IMG/e050 - H1/e020 (poisson_only)": {
+      "estimate": 0.11098636200486234,
+      "low_95": 0.02831882538559714,
+      "high_95": 0.2174536637392192,
+      "seeds": [
+        0.1106102943917272,
+        0.11136242961799747
+      ],
+      "families_positive": 6
+    }
+  },
+  "mechanism_4mrad": {
+    "physical - original H0/e020 content_margin_irap_4mrad_clean": {
+      "estimate": 0.00034942570755711055,
+      "low_95": -0.001603548337644728,
+      "high_95": 0.0030638029001715697,
+      "seeds": [
+        0.0005437653411634602,
+        0.0001550860739507609
+      ]
+    },
+    "physical - original H0/e020 irap_4mrad_clean": {
+      "estimate": -0.0011845289875564158,
+      "low_95": -0.0030592686644267883,
+      "high_95": -5.96872727546896e-05,
+      "seeds": [
+        -0.0010206276976034573,
+        -0.0013484302775093743
+      ]
+    },
+    "poisson_only - original H0/e020 content_margin_irap_4mrad_clean": {
+      "estimate": 0.0007181645153875801,
+      "low_95": -0.0009195220155568032,
+      "high_95": 0.003748771690470644,
+      "seeds": [
+        0.000873803156963282,
+        0.0005625258738118782
+      ]
+    },
+    "poisson_only - original H0/e020 irap_4mrad_clean": {
+      "estimate": -0.0008474588342888903,
+      "low_95": -0.0027692260450333864,
+      "high_95": 0.0003982649914489456,
+      "seeds": [
+        -0.0007565600282253282,
+        -0.0009383576403524524
+      ]
+    },
+    "physical - poisson_only H0/e020 content_margin_irap_4mrad_clean": {
+      "estimate": -0.0003687388078304696,
+      "low_95": -0.0011936565602836038,
+      "high_95": -4.107700171760233e-05,
+      "seeds": [
+        -0.00033003781579982183,
+        -0.00040743979986111734
+      ]
+    },
+    "physical - poisson_only H0/e020 irap_4mrad_clean": {
+      "estimate": -0.0003370701532675255,
+      "low_95": -0.000550642783943929,
+      "high_95": -0.00011626577393060436,
+      "seeds": [
+        -0.0002640676693781291,
+        -0.0004100726371569219
+      ]
+    },
+    "physical - original H0/e050 content_margin_irap_4mrad_clean": {
+      "estimate": -0.001897690468366374,
+      "low_95": -0.004354033627227312,
+      "high_95": 0.0008052252679205882,
+      "seeds": [
+        -0.0018586200043304996,
+        -0.0019367609324022483
+      ]
+    },
+    "physical - original H0/e050 irap_4mrad_clean": {
+      "estimate": -0.0019685367655294453,
+      "low_95": -0.0053965423410544675,
+      "high_95": 0.00020275450718267921,
+      "seeds": [
+        -0.0018418694336851255,
+        -0.002095204097373765
+      ]
+    },
+    "poisson_only - original H0/e050 content_margin_irap_4mrad_clean": {
+      "estimate": -0.0013462174143598488,
+      "low_95": -0.003765395489455786,
+      "high_95": 0.001193780500294649,
+      "seeds": [
+        -0.0011780445293795017,
+        -0.0015143902993401959
+      ]
+    },
+    "poisson_only - original H0/e050 irap_4mrad_clean": {
+      "estimate": -0.0015846658220634371,
+      "low_95": -0.0053228949082432175,
+      "high_95": 0.00073554574913582,
+      "seeds": [
+        -0.0014287962952371502,
+        -0.001740535348889724
+      ]
+    },
+    "physical - poisson_only H0/e050 content_margin_irap_4mrad_clean": {
+      "estimate": -0.0005514730540065252,
+      "low_95": -0.0013871685378479895,
+      "high_95": -0.00013955815541972103,
+      "seeds": [
+        -0.0006805754749509979,
+        -0.00042237063306205247
+      ]
+    },
+    "physical - poisson_only H0/e050 irap_4mrad_clean": {
+      "estimate": -0.00038387094346600814,
+      "low_95": -0.0006174186456861786,
+      "high_95": -4.68781211604296e-05,
+      "seeds": [
+        -0.0004130731384479752,
+        -0.00035466874848404106
+      ]
+    },
+    "physical - original H1/e020 content_margin_irap_4mrad_clean": {
+      "estimate": -0.00013480312467460676,
+      "low_95": -0.001900475989046392,
+      "high_95": 0.004289954529519559,
+      "seeds": [
+        -1.2260098011904197e-05,
+        -0.0002573461513373093
+      ]
+    },
+    "physical - original H1/e020 irap_4mrad_clean": {
+      "estimate": -0.0021148228981239525,
+      "low_95": -0.004271879772407436,
+      "high_95": -0.0006583301278713372,
+      "seeds": [
+        -0.0020172929093657394,
+        -0.0022123528868821657
+      ]
+    },
+    "poisson_only - original H1/e020 content_margin_irap_4mrad_clean": {
+      "estimate": 0.000107091854447669,
+      "low_95": -0.0018406748628734017,
+      "high_95": 0.005154615821772061,
+      "seeds": [
+        0.0002160511916749347,
+        -1.8674827795966964e-06
+      ]
+    },
+    "poisson_only - original H1/e020 irap_4mrad_clean": {
+      "estimate": -0.0018805213193392317,
+      "low_95": -0.004316621323860876,
+      "high_95": -0.00018628671237126693,
+      "seeds": [
+        -0.0018333015709218192,
+        -0.0019277410677566442
+      ]
+    },
+    "physical - poisson_only H1/e020 content_margin_irap_4mrad_clean": {
+      "estimate": -0.00024189497912227576,
+      "low_95": -0.00101131272719789,
+      "high_95": 0.00018308565330856993,
+      "seeds": [
+        -0.0002283112896868389,
+        -0.0002554786685577126
+      ]
+    },
+    "physical - poisson_only H1/e020 irap_4mrad_clean": {
+      "estimate": -0.0002343015787847208,
+      "low_95": -0.0006151330163773524,
+      "high_95": 0.0001370034949369823,
+      "seeds": [
+        -0.00018399133844392013,
+        -0.00028461181912552147
+      ]
+    }
+  },
+  "img_comparable": true,
+  "h2_increment": {
+    "seconds": 83.39831027301261,
+    "A100_h": 0.02316619729805906,
+    "target_A100_h": 0.1,
+    "within_target": true
+  }
+}

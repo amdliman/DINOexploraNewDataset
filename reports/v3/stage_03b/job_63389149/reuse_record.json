@@ -1,0 +1,27 @@
+{
+  "reused": {
+    "original H0/e020, H1/e020, H2/e020 (fits, candidates, partitions)": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268 (sealed; H0 reproduced V1 bitwise in 3A; two partitions rescored bitwise here)",
+    "original controls (wrong frame, mean map)": "recomputed from the 3A snapshot's candidates; must equal 3A",
+    "H0/e050 draws, all five encoders": "verified Stage 1A snapshot; the SSL replays must equal them",
+    "IMG/e020, IMG/e050": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268 (no retraining; protocol, masks and scoring compatibility checked)",
+    "training frames and targets": "rebuilt; must equal 3A's sealed inputs record",
+    "archived SSL encoders (u500)": "V2 physical-transfer archive (encoders.json digests)"
+  },
+  "new": {
+    "SSL encoders": [
+      "early_physical_s0_u500",
+      "early_physical_s1_u500",
+      "early_poisson_only_s0_u500",
+      "early_poisson_only_s1_u500"
+    ],
+    "fits": "H0 to 50 epochs (must equal the archived per-update history), H1 and H2 to 20 epochs",
+    "predictions": "H0 e020/e050, H1 e020, H2 e020 on six conditions; mean training maps",
+    "partitions": "H0/e020, H0/e050 (replay), H1/e020 (with H2 strength) x six conditions",
+    "controls": "wrong frame and mean map of all five encoders"
+  },
+  "not_used": "no SSL training, no encoder gradient, no fresh validation or test frames, no re-selection",
+  "amendment": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md",
+    "sha256": "2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf"
+  }
+}

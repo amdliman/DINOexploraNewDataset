@@ -9,6 +9,7 @@ Actions:
 - ``represent``: Stage 2B, inside the A100 allocation only (``slurm/v3_stage02b_represent.sbatch``).
 - ``readout``: Stage 3A, inside the A100 allocation only (``slurm/v3_stage03a_readout.sbatch``); exit status 3 is
   the imbalance-gate HOLD (resume with ``--imbalance-approval``).
+- ``encoders``: Stage 3B, inside the A100 allocation only (``slurm/v3_stage03b_encoders.sbatch``).
 
 .. code-block:: python
 
@@ -19,7 +20,7 @@ Actions:
 import argparse
 from collections.abc import Sequence
 
-ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout")
+ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout", "encoders")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -33,11 +34,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--config", default=None, help="default: configs/pilot_v3.yaml")
     parser.add_argument("--run-id", default=None,
-                        help="reevaluate/rescore/diagnose/represent/readout: job_<Slurm job ID> (resume: the "
-                             "original ID)")
+                        help="reevaluate/rescore/diagnose/represent/readout/encoders: job_<Slurm job ID> (resume: "
+                             "the original ID)")
     parser.add_argument("--budget-minutes", type=float, default=None, help="reevaluate: scoring budget")
     parser.add_argument("--workers", type=int, default=None,
-                        help="reevaluate/rescore/diagnose/represent/readout: CPU processes")
+                        help="reevaluate/rescore/diagnose/represent/readout/encoders: CPU processes")
     parser.add_argument("--imbalance-approval", default=None,
                         help="readout: Iman's written approval of a HOLD imbalance gate (recorded verbatim)")
     args = parser.parse_args(argv)
@@ -54,6 +55,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = load_v3_config(config)
     if not args.run_id:
         parser.error(f"{args.action} needs --run-id job_<Slurm job ID>")
+    if args.action == "encoders":
+        from dinoexplora_pilot.v3.stage03b import encoders
+
+        return encoders(config, args.run_id, args.workers or int(cfg["stage03b"]["workers"]))
     if args.action == "readout":
         from dinoexplora_pilot.v3.stage03a import readout
 

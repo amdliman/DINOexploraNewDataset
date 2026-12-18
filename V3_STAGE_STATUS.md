@@ -1,14 +1,17 @@
 # V3 stage status
 
 Master prompt: `prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md` (V3.3,
-merged on 2026-12-17 from `prompts/V3_3_Master_Prompt_Amendment.md`; the filename is kept).
+merged on 2026-12-17 from `prompts/V3_3_Master_Prompt_Amendment.md`; the filename is kept). Current task pointer:
+the V3.4 amendment `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` (Stage 3B only; Stage 3C proposal after 3B).
 Updated 2026-12-17: Stages 1A, 1B, 2A and 2B verified (jobs 63282574, 63290017, 63305208 and 63313377, the last
 sealed by its resume 63316669). Stage 2B decision: PRIORITIZE_READOUT. Stage 2C done from saved evidence (no job):
 freeze r1 (`reports/v3/stage_02c/freeze_r1/`) stays sealed as the historical record, and **freeze r2**
 (`freeze_r2/`, the V3.3 revision) is sealed and authoritative. **Stage 3A verified** (job 63381268 →
 `verified_job63381268/`): H\* = H1/e020, H_I = H2/e020 (PROVISIONAL), 4 mrad mechanism unresolved; IMG (encoder-free)
-is the strongest model. Next: Iman's decision and `continue` before Stage 3B. Stage 3B and any SSL are not
-started.
+is the strongest model. **Stage 3B verified** (V3.4 amendment; job 63389149 → `verified_job63389149/`): the five
+Stage 1A encoders under the locked readouts give **NO_MEANINGFUL_GAIN** under H1/e020 (primary), H0/e020 and H0/e050;
+the offset branch helps every encoder equally; IMG stays far ahead. **Stage 3C: proposal r1 only**
+(`reports/v3/stage_03c/proposal_r1/`), awaiting Iman's decision. No 3C code, no SSL.
 
 ## State
 
@@ -20,18 +23,27 @@ started.
 | 2B | **PASS, verified** (job 63313377, sealed by resume 63316669 → `verified_job63313377/`) | **PRIORITIZE_READOUT** (4 mrad: tokens frame-specific, readout not; maxima tied to the token grid) | result below |
 | 2C | **PASS** (design freeze from saved evidence, no allocation): r1 `freeze_r1/` sealed and kept; **r2** `freeze_r2/` sealed (V3.3) | design frozen (r2): H0 → H1 → H2 → H3c → H3/H3m, IMG control, H0-SA diagnostic; separate H* and H_I selections | r1 and r2 sections below |
 | 3A | **PASS, verified** (job 63381268 → `verified_job63381268/`) | **HEAD_SELECTED**: H\* = H1/e020 (tie with H0 e050 on IR-AP; wins the rp25 tie-break); H_I = H2/e020 PROVISIONAL; 4 mrad mechanism UNRESOLVED | result below |
-| 3B–5 | not started | — | |
+| 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
+| 3C | proposal r1 written (`reports/v3/stage_03c/proposal_r1/`); **not approved**, no code | — | awaiting Iman's decision |
+| 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
 Prepared code ≠ completed run ≠ verified evidence. 1A becomes verified only after the agent checks the sealed
 `reports/v3/stage_01/job_<id>/` and snapshots it to `reports/v3/stage_01/verified_job<id>/`.
 
 ## Identities
 
-- git HEAD `1309487` (V3 Stages 1–2B committed). Uncommitted, because nothing was committed in the V3.3 session:
-  - the merged master prompt and the amendment;
-  - `freeze_r2/`;
-  - the config's `stage03a` section;
-  - the Stage 3A files listed in the Stage 3A section.
+- git HEAD `d45cf7a` (= origin/main): V3 Stages 1–3A, freeze r2, the 3A verification and the V3.4 amendment are
+  committed. Uncommitted (the Stage 3B session; nothing committed): the config's `stage03b` section, the V3.4
+  pointers in the master prompt, `stage03a.py` (`Job.model`), `__main__.py`, `report.py`, the notebook Section 6B and
+  the new 3B files listed in the Stage 3B section. The 3B verification session added (also uncommitted) the
+  verified snapshot, `reports/v3/stage_03c/proposal_r1/` and these status edits; it changed no code.
+- Stage 3B verified snapshot: `reports/v3/stage_03b/verified_job63389149/SHA256SUMS` sha256 `a3d63baf…` (1,429
+  files); the job's own seal kept as `job_SHA256SUMS` sha256 `a53ed708…` (1,422 files). Plan fingerprint
+  `4f20d959…`. Stage 3C proposal r1: `PROPOSAL.md` sha256 `1e63feb5…`, `matrix.json` sha256 `c786340b…` (not sealed;
+  a revision gets a new folder).
+- V3.4 amendment sha256 `2f14c3ab…` (pinned in `stage03b.amendment`). Master prompt with the V3.4 pointers sha256
+  `7d1972d0…` (header pointer, a 7.4 note and the new Section 11 only; the V3.3 text sealed in freeze r2 as
+  `dbd50059…` is otherwise unchanged). `configs/pilot_v3.yaml` sha256 `091f154c…` (with the `stage03b` section).
 - Master prompt V3.3 sha256 `dbd50059…`, equal to the digest sealed in `freeze_r2/sources.json`. Amendment sha256
   `ef502f27…`.
 - `configs/pilot_v3.yaml` sha256 `21ca6f22…` (with the `stage03a` section; the 3A job records it). Earlier digests:
@@ -1525,13 +1537,298 @@ Stage 3B starts only after Iman's `continue`.
 | Static validation | same | ruff, 59 V3 tests, 51 CPU fixtures, dry run of the freeze, pins and plan | PASS | this section |
 | Runtime testing | same, run by Iman as job 63381268 | CPU checks (before), then the full GPU job: fixtures incl. GPU, fits, gate, predictions, scoring, notebook, checker | PASS: production 11/11, independent 27/27, agent 7/7, 1,452/1,452 digests | `reports/v3/stage_03a/verified_job63381268/` |
 | Scientific validation | same | H*, H_I, contrasts, 4 mrad mechanism, from the sealed evidence | done: HEAD_SELECTED (H\* H1/e020; H_I H2/e020 PROVISIONAL; 4 mrad UNRESOLVED) | `verified_job63381268/agent_checks/decision.json`; section above |
-| PI approval | — | V3.3 amendment (2026-12-17): authorizes the freeze r2 changes and the 3A implementation; Iman submitted job 63381268 | Stage 3B: **pending** Iman's `continue` | `prompts/V3_3_Master_Prompt_Amendment.md` |
+| PI approval | — | V3.3 amendment (2026-12-17): authorizes the freeze r2 changes and the 3A implementation; Iman submitted job 63381268 | Stage 3B: decided by the V3.4 amendment (see the Stage 3B section) | `prompts/V3_3_Master_Prompt_Amendment.md` |
 
-**Next authorized action:** none until Iman decides. Iman reviews the verified 3A result (and the IMG point for 3C)
-and says `continue` to have Stage 3B implemented as proposed, or gives a different decision. No 3B, no SSL until then.
+**Next authorized action (3A, historical):** Iman's decision on 3B. It came as the V3.4 amendment; see the Stage 3B
+section for the current action.
+
+
+## Stage 3B implementation (V3.4, 2026-12-17; run as job 63389149 and verified, see the next section)
+
+### Scope
+
+This is amendment Sections 2.1–2.3 and 4 (`prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md`, sha256 `2f14c3ab…`):
+the registered five-encoder matrix under the locked Stage 3A readouts.
+
+- **Question.** Does the encoder ranking of Stage 1A change when every archived encoder is read out by the locked
+  H\* = H1/e020 instead of H0 alone?
+- **Models.** The five Stage 1A encoders (original; physical s0/s1; Poisson-only s0/s1; the archived u500
+  checkpoints), frozen. Supervised heads on frozen block-2 tokens only.
+- **Not done.** No SSL, no encoder gradient, no fresh validation or test frame, no re-selection of H\* or H_I, no
+  broad tuning, no independent holdout. H2 never substitutes for H\*. Stage 3C is a proposal after 3B is verified.
+
+### Registered matrix: reused versus new
+
+| Detector | Role | Original | Four SSL encoders |
+|---|---|---|---|
+| H0/e050 | historical reference | Stage 1A draws (reused) | Stage 1A draws (reused); H0 refit to 50 epochs must reproduce the archived per-update history, `fit.json` state and the 1A candidates |
+| H0/e020 | matched-budget baseline | Stage 3A (reused) | the same refit's 20-epoch prefix (new) |
+| **H1/e020** | **locked primary H\*** | Stage 3A (reused) | new fits; centre = H0 bitwise every update |
+| H2/e020 | secondary H_I | Stage 3A (reused) | new fits; detections = H1 bitwise; strength only |
+| IMG/e020, IMG/e050 | encoder-free reference | Stage 3A outputs reused without retraining; rescored and mask-checked for comparability | — |
+
+This resolves the earlier open item: the V2 archive keeps only the e050 head of each SSL encoder, so H0 is refit
+under exact parity with its archived history and the e020 head is the identical prefix.
+
+### Method (one allocation, registered resumable steps, receipts bound to the plan fingerprint)
+
+1. **Fixtures** before any real data: 21 Stage 3B fixtures (pairing, reading, interaction, naming, reuse), the 51
+   CPU Stage 3A fixtures and the Stage 1 metric fixtures.
+2. **Pins.** The amendment digest; freeze r2; the verified 3A snapshot (`SHA256SUMS` `ad3e837a…`) and its locked
+   H\*/H_I; the 1A/2A/2B pins through 3A; the V2 `encoders.json`, `plan.json` and the five archived H0 `fit.json` /
+   `fit_history.csv` digests (`stage03b.models`).
+3. **Inputs.** Training frames, targets and constants must equal 3A's sealed `inputs.json` (15 fields); the
+   original's block-2 training tokens must equal the V2 feature cache.
+4. **Per SSL encoder on the A100**, one in memory at a time: block-2 training tokens; H0 to 50 epochs, H1 and H2 to
+   20 epochs (V1 FreshFit: AdamW 1e-3, batch 64, the archived batch order, probe seed 17); predictions of H0 e020 and
+   e050, H1 e020 and H2 e020 on the six conditions; mean training maps. Encoder digests are checked against the
+   archive before and after every fit and pass.
+5. **CPU scoring** (16 single-threaded workers): 72 SSL partitions (H0/e020, H0/e050, H1/e020 with H2 strength ×
+   six conditions), the reuse rescoring of 3A's H1/e020 and IMG/e020 clean partitions (must equal the snapshot
+   bitwise), and the wrong-frame and mean-map controls of all five encoders (the original's must equal 3A's).
+6. **Summary.** Scores, the three encoder contrasts per locked detector (seed-paired inside every family draw), head
+   effects within encoders, head-by-encoder interactions, IMG gaps, content margins and the 4 mrad mechanism,
+   strength tables and gates, recall by Stage 2A tag and overlap stratum, localization, collision audit, family
+   values; the Stage 1 reading per detector in `decision_inputs.json`; `decision.json` stays PENDING.
+7. **Notebook** Section 6B in replay mode, then the **independent checker**, then the seal.
+
+**Decision rules (registered, unchanged).** Per locked detector, on the physical composite (weights 1/6, 1/6, 1/3,
+1/3):
+- physical − original IR-AP ≥ +0.010 with both seed differences positive and a lower bound above 0;
+- AP lower bound > −0.010 and weakest-quarter recall lower bound > −0.03;
+- intensity recall at the operating point ≥ +0.03 with a lower bound above 0.
+
+The readings are:
+- **NO_MEANINGFUL_GAIN** if the upper bound lies below +0.010;
+- **ADVANCE** only if every criterion holds;
+- **INCONCLUSIVE** otherwise.
+
+Adaptation (Poisson − original) and physics-specific value (physical − Poisson) are read separately. H1/e020 is
+primary; H0/e050 and H0/e020 give context.
+
+### Files (new or changed for 3B)
+
+- `configs/pilot_v3.yaml`: the `stage03b` section (amendment pin, 3A snapshot and selections, V2 pins, the matrix,
+  decision rules, H2 increment target 0.1 A100-h, 16 workers).
+- `src/dinoexplora_pilot/v3/stage03b.py` (new), `fixtures03b.py` (new); `__main__.py` (the `encoders` action);
+  `stage03a.py` (`Job.model`, default `original`, so 3A behaviour is unchanged).
+- `src/dinoexplora_pilot/v3/report.py`: `load_job_3b` and 10 `fig_3b_*` figures; the master notebook Section 6B
+  (13 cells after the 3A decision cell; `REPORT_DIR_3B` and `job3b` in the setup cells).
+- `verification/v3_check_stage03b.py` (new; `python -I`; loads the 3A, 2A and 1A checkers by path).
+- `slurm/v3_stage03b_encoders.sbatch` (new); `tests/test_v3_stage03b.py` (new).
+- `prompts/v3_stage03b_session_prompt.md` (this implementation record) and
+  `prompts/v3_stage03b_verify_session_prompt.md` (the next session).
+
+### Agent checks (login node, CPU only, `CUDA_VISIBLE_DEVICES=`)
+
+- **ruff** on `src/dinoexplora_pilot/v3/`, the checker and the tests: clean.
+- **Tests:** the six V3 test files, **77 passed**: the earlier 59 plus 18 new. The new tests cover the fixtures, the
+  matrix and amendment pins, the plan, the CLI, `Job.model`'s default, seed pairing, checker = production for the
+  reading, pairing, members, separation bins and the A7 mask, no production imports in the checker, and the sbatch
+  copies.
+- **Fixtures:** 21/21 Stage 3B fixtures PASS.
+- **Pins and plan dry run** on the real files: amendment, freeze r2, 3A seal and selections, V2 digests.
+- **Masks:** 0 anchors outside the decode masks in the 3A snapshot's IMG and H1 candidates.
+- **CPU dry run on real evidence**, with the SSL encoders stood in by the original's 3A partitions and no fits
+  (117 s, 4 workers):
+  - the reuse rescoring of IMG/e020 clean equals the sealed partition (max |diff| 0.0);
+  - the original's six controls reproduce 3A's (0.0);
+  - every summary table builds;
+  - **known answer:** under H0/e050 (real 1A draws), physical − original IR-AP +0.00021 [−0.00257, +0.00165]
+    reproduces Stage 1A exactly. The stand-in contrasts are 0 under H0/e020 and H1/e020, as constructed.
+- **Independent checker on that mock job** (247 s, 4 workers):
+  - every rebuild check PASS: AP/IR-AP from candidates (7.7e-15), H2 strength (3e-13), reuse and IMG
+    comparability, scores, encoder, head, interaction and IMG-gap tables, margins, strength scores, contrasts and
+    gates, mechanism, recall by stratum 660/660 (all |diff| 0.0), Stage 1 readings;
+  - the GPU-dependent checks (receipts, fits, parity, identities) FAIL, as they must without fits.
+- **Notebook replay** against the sealed 1A–3A jobs and the mock 3B job: 56 code cells, 0 errors; Section 6B
+  rendered all 11 figures (figure saving off; nothing written to sealed folders).
+- **Not run:** no DINO forward pass, no fit, no GPU. The SSL token extraction, the H0 parity of the refits and the
+  timings exist only in the job.
+
+### Launch command (pending)
+
+```
+cd /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+sbatch slurm/v3_stage03b_encoders.sbatch
+```
+
+- **Resources.** Account m5483_g, `gpu&hbm40g`, shared QOS, 1 A100 40 GB, 32 CPUs, **2 h** limit.
+- **Re-estimate after implementation: about 50–55 min, so about 0.8–0.9 A100-h.** The breakdown, from 3A's measured
+  steps:
+  - inputs 10–12 min;
+  - per SSL encoder, tokens, three fits and predictions 3–4 min (12–16 min for four);
+  - scoring 15–18 min (74 partitions and 30 controls; 3A did 72 and 78 in 19.5 min);
+  - summary about 3 min; notebook and checker about 5 min.
+  - The H2 increment is about 0.03–0.04 A100-h against the 0.1 target. The job measures and reports it.
+  - Evidence about 1.6 GB.
+- **Output** in `reports/v3/stage_03b/job_<id>/`:
+  - records: `REPORT.md`, `stage.json`, `decision.json`, `checks.csv` (10 `V3-03B` checks), `fixtures.csv`,
+    `plan.json`, `provenance.json`, `inputs.json`, `resources.json`, `reuse_record.json`, `receipts/`;
+  - per SSL encoder `encoders/<model>/`: `heads/` (states, `history.csv`, `fit.json`), `candidates/`, `partitions/`,
+    `scoring/`, `prediction_audit.csv`, `receipts/`; and `encoders/original/scoring/`;
+  - checks: `h0_parity.csv`, `identity_checks.csv`, `reuse_checks.csv`, `reuse_rescoring.csv`, `head_fits.csv`;
+  - tables: `scores.csv`, `encoder_contrasts.csv`, `head_contrasts.csv`, `interaction_contrasts.csv`,
+    `img_gaps.csv`, `content_margins.csv`, `mechanism.csv`, `grid_offsets.csv`, `strength_scores.csv`,
+    `strength_gates.csv`, `strength_contrasts.csv`, `strength_calibration.csv`, `recall_by_stratum.csv`,
+    `strata_contrasts.csv`, `localization.csv`, `localization_summary.csv`, `offset_collision_audit.csv`,
+    `family_scores.csv`, `prediction_audit.csv`, `decision_inputs.json`;
+  - `figures/` (11 `3b_*` figures), `independent_check/`, the executed notebook, `slurm_<id>.out`,
+    `exit_status_<id>.txt`, `SHA256SUMS` (sealed read-only on success). The Slurm log is
+    `reports/v3/stage_03b/v3-stage03b-encoders_<id>.out`.
+- **Failure or timeout.** The folder stays writable. Resume the identical run with
+  `sbatch slurm/v3_stage03b_encoders.sbatch <original_id>`. Any change to a `v3/*.py` file needs a fresh run.
+- **What Iman returns:** the job ID only. Submit with sbatch; do not re-run or save the executed notebook in VS Code.
+
+### Pending GPU checks (inside the job)
+
+- The 10 production checks: fixtures, inputs (= 3A), parity (per SSL encoder: V1 start, batch orders, archived
+  state and per-update history; 1A candidates and draws), identity, encoder (archive digests, frozen), fits, reuse
+  (3A protocol, rescoring, the original's controls, masks), integrity, consistency, summary (readings, finite maps,
+  H2 on all five).
+- The independent checker (about 25 checks) and the notebook replay.
+- The main risk is H0 parity of the SSL refits. It needs the archived V2 numerics on the same GPU type, which 3A
+  showed for the original. A parity failure makes the job FAIL; nothing is interpreted.
+
+### Record (AMDL handoff fields)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | working tree on `d45cf7a` (uncommitted); config `091f154c…` | Stage 3B per amendment 2.1–2.3: five encoders × H0/e050, H0/e020, H1/e020, H2/e020; IMG reused; tables, readings, report, notebook 6B, checker, sbatch | done | files above |
+| Static validation | same | ruff; 77 V3 tests; 21 fixtures; pins, plan and mask checks | PASS | this section |
+| Runtime testing | same | CPU dry run, checker on a mock job, notebook replay (no GPU); the GPU job | CPU: PASS (known-answer 1A contrast reproduced); GPU job: **pending** | `/tmp/claude-100336/s/519940025070/scratchpad/s3b/` (scratch, not kept) |
+| Scientific validation | — | the encoder contrasts under the locked readouts | **pending** (unrun) | — |
+| PI approval | amendment V3.4 (`2f14c3ab…`, committed in `d45cf7a`) | the five-encoder matrix approved; the matched H2 endpoint approved conditionally (≤ about 0.1 A100-h); 3C proposal only after 3B | Stage 3B job: **pending** Iman's submission | `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md` |
+
+**Next authorized action (3B implementation, historical):** Iman submitted job 63389149 on 2026-12-17; the agent
+verified it (next section).
+
+
+## Stage 3B verified result (job 63389149, verified 2026-12-17)
+
+Evidence: `reports/v3/stage_03b/verified_job63389149/` (read-only).
+- `agent_checks/decision.json`: the full record.
+- `agent_checks/agent_checks.csv`: 8/8 spot checks.
+- `agent_checks/rebuilt_contrasts.csv`: the 18 hierarchy contrasts rebuilt by hand.
+- `agent_checks/job_sha256_check.log`: 1,422/1,422 job digests.
+
+Composite = physical_mean, IR-AP = frame-balanced linear at 2 px, 95% whole-family intervals over 2,000 draws. Seeds
+are given as s0/s1, and k/7 counts families above zero.
+
+### Engineering
+
+**PASS.**
+- **Checks.** Production checks 10/10. Independent checker 31/31. Agent spot checks 8/8: H0 parity of
+  `early_poisson_only_s1_u500` with V2 (history, states, `head.pt` tensors, 1A candidates); H0/e050 = 1A and the 1A
+  known answer; branch identities at epochs 1–20; the primary contrast; the hierarchy; the interaction; H_I
+  strength; reuse and IMG comparability.
+- **Fixtures.** 167/167.
+- **Run.** One allocation, no resume, on nid001072 (A100-SXM4-40GB). The job took 49.3 min wall, about 0.82 A100-h
+  against the 0.8–0.9 estimate.
+  - Inputs took 2 min (estimate 10–12).
+  - Scoring took 38 min (estimate 15–18). This scoring rate is the basis for the 3C estimates.
+- **Resources.** Peak GPU 4.9 GB, host 10.5 GB. Evidence 2.43 GB.
+- **H2 increment.** 0.023 A100-h against the ≤ 0.1 target.
+- **Notebook.** Section 6B replay: 56 cells, 0 errors, 11 figures.
+
+### Scientific reading
+
+**NO_MEANINGFUL_GAIN under every locked detector.**
+
+| Detector | physical − original | Poisson − original | physical − Poisson | Reading |
+|---|---|---|---|---|
+| **H1/e020 (H\*)** | +0.0021 [−0.0016, +0.0043] +0.0023/+0.0019, 5/7 | +0.0027 [−0.0009, +0.0049] 6/7 | −0.0006 [−0.0009, −0.0004] 0/7 | NO_MEANINGFUL_GAIN |
+| H0/e020 | +0.0022 [−0.0017, +0.0049] 3/7 | +0.0029 [−0.0013, +0.0057] | −0.0007 [−0.0010, −0.0004] | NO_MEANINGFUL_GAIN |
+| H0/e050 | +0.0002 [−0.0026, +0.0016] (= 1A bitwise) | +0.0003 [−0.0027, +0.0020] | −0.0001 [−0.0006, +0.0003] | NO_MEANINGFUL_GAIN |
+
+- **Guards under H\*.** The family values are −0.0071, +0.0014, −0.0005, +0.0000, +0.0046, +0.0000 and +0.0057.
+  - AP +0.0013 [−0.0005, +0.0024]: the guard holds.
+  - Weakest-quarter recall −0.0126 [−0.0144, −0.0108], 0/7: the guard holds, but the difference is negative.
+  - Intensity recall −0.0058 [−0.0101, −0.0030]: the criterion is not met.
+- **Offset improvement vs representation improvement.** H1 − H0 at e020 is +0.0172 to +0.0174 (7/7) for all five
+  encoders.
+  - The matched-budget interaction is −0.0001 [−0.0015, +0.0012] for physical and −0.0001 for Poisson. A better
+    readout reveals no hidden SSL gain.
+  - The mixed-budget interaction against H0/e050 is +0.0019 [+0.0007, +0.0030] (7/7). That is H0's e020 → e050
+    budget effect differing by encoder (original +0.0088, SSL +0.0063 to +0.0070), not a readout effect.
+- **Angles.** Under H\*, physical − original is:
+  - 1 mrad +0.0044 [−0.0026, +0.0097] (5/7);
+  - 2 mrad −0.0034 [−0.0088, +0.0002] (1/7);
+  - 4 mrad −0.0036 [−0.0083, −0.0009] (0/7).
+
+  Poisson and H0/e050 show the same shape.
+- **Operating point.** At the fixed 0.5 threshold the SSL encoders fire fewer detections: FP/frame 1353–1356 against
+  1397, operating recall 0.412 against 0.420, precision 0.128 against 0.127. Ranked metrics hold: AP and rp25 are
+  slightly higher. This is a calibration shift, not better detection.
+  - By stratum, the recall drops concentrate in low-evidence and well-separated references.
+  - Close pairs (0–6 px) do not change.
+- **4 mrad mechanism.**
+  - The H\* content margin is −0.0080 for the original and −0.0078 to −0.0083 for the SSL encoders.
+  - Physical − original margin −0.0001 [−0.0019, +0.0043].
+  - 4 mrad clean IR-AP −0.0021 [−0.0043, −0.0007].
+  - Grid tying is unchanged (top-16 share 0.249–0.252).
+
+  No recovery; the mechanism stays UNRESOLVED.
+- **H_I = H2/e020 (secondary, PROVISIONAL).** All five encoders pass S1–S3.
+  - Physical − original log-MAE is −0.0011 [−0.0041, +0.0014].
+  - The apparent +0.0052 gain in improvement-over-constant comes from the constant baseline rising (+0.0041) on a
+    slightly different matched set.
+  - Relative error is worse: +0.035.
+- **IMG benchmark (comparable).** IMG/e050 − H1/e020 is +0.114 for the original, +0.112 for physical and +0.111 for
+  Poisson (6/7).
+  - At 4 mrad the gap is +0.173 to +0.177 (7/7); at 1 mrad IMG is not better (−0.012 to −0.018).
+  - The SSL encoders do not narrow the gap.
+- **Caveats.**
+  - Archived u500 encoders; supervised readouts, not new SSL.
+  - Development families reused.
+  - One head seed; one dose; potential-derived I_ref.
+  - The two SSL seeds per arm are near-identical encoders: their H0 training losses agree to about 1e-5, while each
+    ends about 0.006 below the original's without a development gain.
+  - The small consistent effects (physical − Poisson −0.0006, 4 mrad −0.0036, fewer detections) are far below the
+    planning delta and are not interpreted as meaningful.
+
+### Stage 3C (proposal only)
+
+`reports/v3/stage_03c/proposal_r1/PROPOSAL.md` and `matrix.json` propose the following:
+- **Hybrid.** IMG's full-resolution body plus a zero-initialized 1×1 projection (384 → 32) of frozen block-2 tokens,
+  bilinear ×16 to patch centres, added after the third convolution. At the start it equals IMG bitwise. It has 68,836
+  trainable parameters against IMG's 56,516.
+- **Arms.** IMG, IMG + original, IMG + physical (s0, s1), IMG + Poisson (s0, s1). Controls: a trained wrong-frame
+  hybrid (V2 Stage 1's frozen derangement) and a random-patch-embedding hybrid (active, parameter-matched). Zero-feature
+  fusion is dropped (no gradient reaches the projection).
+- **Seeds and budget.** Two head seeds per arm. Primary budget e050, with e020 as a registered secondary.
+- **Decision rules.** Registered for DINO value (D), SSL value (S) and physics-specific value (P).
+- **Optional.** The mechanism diagnostic 3C-M (patch embedding vs block 2 vs block 11 under the H0 probe).
+- **Staging.** Recommended option A: 3C-1 (IMG and controls, about 2.3–2.6 A100-h), then 3C-2 (SSL hybrids, about
+  2.3–2.7 A100-h), with a registered stop if D = NO_MEANINGFUL_GAIN. Option B is one job of about 4.6–5.0 A100-h.
+
+### Record (AMDL handoff fields)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | working tree on `d45cf7a` (uncommitted); config `091f154c…`; plan `4f20d959…` | Stage 3B per amendment 2.1–2.3 (unchanged by this session) | done | Stage 3B implementation section |
+| Static validation | same | ruff, 77 V3 tests, 21 Stage 3B fixtures (before the job); 167/167 fixtures inside the job (3B, CPU 3A, Stage 1) | PASS | `verified_job63389149/fixtures.csv` |
+| Runtime testing | same, run by Iman as job 63389149 | full GPU job: inputs, parity, fits, predictions, scoring, summary, notebook replay, independent checker, seal | PASS: production 10/10, independent 31/31, agent 8/8, 1,422/1,422 digests | `reports/v3/stage_03b/verified_job63389149/` |
+| Scientific validation | same | five encoders × H0/e050, H0/e020, H1/e020 (+ H2/e020 strength); hierarchy re-applied by hand | done: NO_MEANINGFUL_GAIN under all three locked detectors; adaptation and physics-specific value not supported | `verified_job63389149/agent_checks/decision.json`; this section |
+| PI approval | amendment V3.4 (`2f14c3ab…`) | 3B matrix approved and run; H2 endpoint within its 0.1 A100-h condition (0.023 measured); 3C: design proposal requested | Stage 3C proposal r1: **pending** Iman's decision | `prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md`; `reports/v3/stage_03c/proposal_r1/` |
+
+**Next authorized action:** Iman reviews the Stage 3C proposal r1 and decides:
+1. the architecture;
+2. the primary budget, e050 or e020;
+3. option A with the stop rule, A unconditional, or B;
+4. whether to include 3C-M;
+5. the second head seed.
+
+Until then: no 3C code, no GPU job, no SSL, and Stages 4–5 stay frozen.
 
 
 ## Open issues and notes
+
+- **3B estimate miss (scoring):** 3B scoring took 38 min against the 15–18 min estimate (about 0.46 min per
+  partition with 16 workers); inputs took 2 min against 10–12. Total time matched (0.82 A100-h). The 3C estimates use
+  the measured rate.
+- **Cosmetic:** the sbatch header line prints `$(nproc)` from the batch step (8 CPUs in both 3A and 3B) although the
+  `srun` step has 32 (`SLURM_CPUS_PER_TASK` 32 in `provenance.json`). It is harmless, but misleading in the log.
 
 - **3A G4 is a point-estimate rule, and it bit at the third decimal.** It excluded H1/e050 (+0.0011 px), H2/e050 and
   H0/e020 (+0.00026 px). It did not change H\* (see the 3A result). If a later revision touches selection, an
@@ -1540,8 +1837,8 @@ and says `continue` to have Stage 3B implemented as proposed, or gives a differe
 - **3A offset refinement creates near-duplicates.** 14–17% of H1 primaries form new pairs closer than 3 px, mostly
   FP. A second NMS after refinement is a decoding change. It would need a versioned proposal and approval, and it is
   not part of 3B.
-- **3B input to check when it is implemented:** whether exact H0 e020 states exist for the four SSL encoders. 1A
-  scored e050 heads. Reuse them if they are archived; otherwise refit, which is cheap.
+- **Resolved in 3B:** exact H0 e020 states do not exist for the four SSL encoders (the V2 archive keeps the e050
+  head only). Stage 3B refits H0 under exact parity with each archived per-update history; e020 is its prefix.
 - **Cosmetic:** `fig_3a_learning_curves` prints log-axis ticks as `1.55 × 10⁰` on panels with a narrow range. It
   needs a plain tick formatter in a later `report.py` change. Not worth a run: `report.py` is in the plan fingerprint.
 - **Pre-existing:** 9 notebook cells have no `id`, which gives an nbformat `MissingIDFieldWarning` in every replay.

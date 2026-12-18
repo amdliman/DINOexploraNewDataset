@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "4f20d95936d9d3040f1bfda869246a8b0b48f05d87f73cba474a20cdfb6fb332",
+  "files": {
+    "scoring/mean__H0__e020__anchor__clean.npz": "1cdd4c57969512e692d6c31862adb243031a0fc1dfc32597a3181173847b0e59",
+    "scoring/mean__H0__e050__anchor__clean.npz": "eddac84023ec3fd7345d7a4c21eb766d60280c025a012b3b32daaad19506e0f5",
+    "scoring/mean__H1__e020__refined__clean.npz": "bff1e5d48eb360a476298d555679451a93ea4f8c09f7794d34f4dcae589553e8",
+    "scoring/wrong__H0__e020__anchor__clean.npz": "f848481ab208a2f5233271b1a28f1c56f5a881b9446724a97a9d419adc75a78b",
+    "scoring/wrong__H0__e050__anchor__clean.npz": "524c6022a2479b4de0758a95578cd938a2249a49b15d19dee56782f599e17426",
+    "scoring/wrong__H1__e020__refined__clean.npz": "3f5aa739cf02a246509bf0f2fba1551e47ba2062cada950d364e25d06b7aa3c2"
+  }
+}

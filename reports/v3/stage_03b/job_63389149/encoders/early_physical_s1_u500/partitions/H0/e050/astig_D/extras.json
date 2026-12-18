@@ -1,0 +1,87 @@
+{
+  "score_calibration": [
+    {
+      "bin": 0,
+      "low": 0.0,
+      "high": 0.1,
+      "candidates": 0,
+      "tp_fraction": null,
+      "mean_score": null
+    },
+    {
+      "bin": 1,
+      "low": 0.1,
+      "high": 0.2,
+      "candidates": 213,
+      "tp_fraction": 0.004694835680751174,
+      "mean_score": 0.18086247705797634
+    },
+    {
+      "bin": 2,
+      "low": 0.2,
+      "high": 0.3,
+      "candidates": 6618,
+      "tp_fraction": 0.033393774554246,
+      "mean_score": 0.27056050917989866
+    },
+    {
+      "bin": 3,
+      "low": 0.3,
+      "high": 0.4,
+      "candidates": 49695,
+      "tp_fraction": 0.05012576717979676,
+      "mean_score": 0.3630052335965872
+    },
+    {
+      "bin": 4,
+      "low": 0.4,
+      "high": 0.5,
+      "candidates": 174971,
+      "tp_fraction": 0.06569660115104789,
+      "mean_score": 0.4576794572311705
+    },
+    {
+      "bin": 5,
+      "low": 0.5,
+      "high": 0.6,
+      "candidates": 311757,
+      "tp_fraction": 0.0820895761763168,
+      "mean_score": 0.552236274645277
+    },
+    {
+      "bin": 6,
+      "low": 0.6,
+      "high": 0.7,
+      "candidates": 302835,
+      "tp_fraction": 0.10796308220648208,
+      "mean_score": 0.6473340125521027
+    },
+    {
+      "bin": 7,
+      "low": 0.7,
+      "high": 0.8,
+      "candidates": 158457,
+      "tp_fraction": 0.15920407429144814,
+      "mean_score": 0.7414784356591073
+    },
+    {
+      "bin": 8,
+      "low": 0.8,
+      "high": 0.9,
+      "candidates": 38341,
+      "tp_fraction": 0.3597976056962521,
+      "mean_score": 0.8350897701344192
+    },
+    {
+      "bin": 9,
+      "low": 0.9,
+      "high": 1.0,
+      "candidates": 3102,
+      "tp_fraction": 0.7772404900064475,
+      "mean_score": 0.9191552696306424
+    }
+  ],
+  "audit": null,
+  "grid": {},
+  "strength": {}
+}

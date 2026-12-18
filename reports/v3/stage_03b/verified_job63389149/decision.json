@@ -1,0 +1,12 @@
+{
+  "stage": "3B",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "readings": {
+    "H0/e020": "NO_MEANINGFUL_GAIN",
+    "H0/e050": "NO_MEANINGFUL_GAIN",
+    "H1/e020": "NO_MEANINGFUL_GAIN"
+  },
+  "img_comparable": true,
+  "reason": "the agent verifies the evidence before any Stage 3C proposal"
+}

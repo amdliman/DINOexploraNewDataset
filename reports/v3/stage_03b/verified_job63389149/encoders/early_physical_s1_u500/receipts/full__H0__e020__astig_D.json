@@ -1,0 +1,15 @@
+{
+  "plan_sha256": "4f20d95936d9d3040f1bfda869246a8b0b48f05d87f73cba474a20cdfb6fb332",
+  "files": {
+    "partitions/H0/e020/astig_D/metrics.json": "c3919ad4b1942543296f68ebe0272b44aa982b054f5b3050b26816eb8c1c79d1",
+    "partitions/H0/e020/astig_D/draws.npz": "150d6b6234b1d41cb6d36fa377e6b43fcf1e94f53365ee57fcd83caa8c913d62",
+    "partitions/H0/e020/astig_D/light.npz": "4e4463110b2b16ae30151137f3157ce4740acfb50116dd7995cf3b58717111a5",
+    "partitions/H0/e020/astig_D/families.csv": "e79c6dda42d485cbf2797bbd15a032da6fff38e49ae8e0ab3d306ffda7e5d5a7",
+    "partitions/H0/e020/astig_D/strata.csv": "578eae0da1492260d99eed65cc57f1207095f90d2c85a67b63b402c9a5f89d00",
+    "partitions/H0/e020/astig_D/curve.csv": "8361d5bc7424b5453473cb54ddb4e0e94a04c2bb7bf153a596776ba676a141f4",
+    "partitions/H0/e020/astig_D/localization.csv": "ae9c3a985f668f69fb43f1670c5eca33ba4e9c3070b310eb882dd5768ff37bea",
+    "partitions/H0/e020/astig_D/events.parquet": "386d14f762fa721aaddbbe7555d620d80b83fe1de7f4e23b34b9a54f74dbc808",
+    "partitions/H0/e020/astig_D/matches.parquet": "3ea20dde4a93a7f7dfc32530c271276cea09486f5eef41201ed4a2755f4f918b",
+    "partitions/H0/e020/astig_D/extras.json": "fc46c2f88772b78bb1b297ba93448d5b8d65c15dd291e6a99ab5961b78d90e33"
+  }
+}

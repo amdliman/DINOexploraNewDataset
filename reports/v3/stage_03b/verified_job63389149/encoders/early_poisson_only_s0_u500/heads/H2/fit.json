@@ -1,0 +1,50 @@
+{
+  "head": "H2",
+  "parameters": 394240,
+  "initial_state": "56b9854380f8e40fffac1537157452a2c02fa4454bdb081f25adb4fe687abdfc",
+  "initial_center": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+  "updates": 500,
+  "epoch_states": {
+    "1": "b8717ae64e9a630ec72ba675d15030af5dd00b82a9782bc39b03f744cbe55fae",
+    "2": "9e0c77cb590c70e3652d7df8301ba91677cb787c1afebc7fd6307c5359b286fc",
+    "3": "4402b56f4db4a8ec5239665659e4d3db7737e172d859c12d6060792c7734a8e3",
+    "4": "35ddb3e63b7a2595da43db74f82351dbd62cd7346a55cf3a54153308b8573c39",
+    "5": "755b7cdddc20131e2ede55bae8f4139e57a62fa057a55afd97cd6f6cf8f736d6",
+    "6": "c5b9848309c529bc83c2192cc8dcd4c118a18bab8049246cb98083b853fdf520",
+    "7": "cc85aa439b37efb353386d14f601ccf1780a08e4782b3997847eccd116664fcf",
+    "8": "98e0cc6e0b42dc1f0f9c947768d6eea73eaacc635d23d0e682421fa0d27c9297",
+    "9": "57c7465307ca62b6ecc68ba26bebfda5540f78ad1533fd9be56ae664d336f329",
+    "10": "5f0bd6be8979ec64aeaaebeac7c2a011a47d77483b71ce6d217d446d209b3134",
+    "11": "a6e6fb7132d74b9b936afc79fa85dd98f7fa0c60414a705acaf1cb9c9b204bd8",
+    "12": "09cb7b07f31b5bcc10a6c311f2dfd567cad9c0b9d4d1a940db0870cd0a33c175",
+    "13": "eb1d9494d8f6063af3657411712700c225b9de55d67e83b13621f38c31199142",
+    "14": "38e8a19eb20c692ee97d7d7a82d7585594ff49aafce24ebfd2a87139510cd2bf",
+    "15": "5d005174fa69954f72aa78124bfec7127464bbc1c5a77701ecaa4bab913e2fbd",
+    "16": "15c7256e37a6debe460fdc6670c08890b97da10cc5dd36d714c1ccae987e2b0a",
+    "17": "aef3f0bb2b57b02be5791c59a59d9f9f37c10019169d1b5f2c0d4b9f6f77a4c6",
+    "18": "d06377f85cb49b5cc987262670b89d5db2bdc3d3c423e7738450ae4083450b3a",
+    "19": "0656a3e7fb87c50ac81b142c29dd8c4cb64a375f0f8b4a47344fc973acdf2e23",
+    "20": "97017225f625f667da71a44d3d9a0bbf0f001646a0485d52789101b686a1bdf9"
+  },
+  "batch_order": {
+    "20": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58"
+  },
+  "updates_at": {
+    "20": 500
+  },
+  "seconds": 12.454008075990714,
+  "unused_rows_unchanged": {},
+  "finite": true,
+  "encoder_before": {
+    "state_sha256": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "frozen_eval": true,
+    "ok": true
+  },
+  "encoder_after": {
+    "state_sha256": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "frozen_eval": true,
+    "ok": true
+  },
+  "valid": true,
+  "error": ""
+}

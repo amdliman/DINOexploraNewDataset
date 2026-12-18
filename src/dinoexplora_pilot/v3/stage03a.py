@@ -392,6 +392,7 @@ class Job:
     encoder: Any = None
     train: TrainData | None = None
     cache: dict[str, Any] = field(default_factory=dict)
+    model: str = "original"   # the archived encoder (Stage 3B runs the five Stage 1A encoders)
 
     def map(self, fn: Any, tasks: Sequence[Any], chunksize: int = 8) -> list[Any]:
         return self.pool.map(fn, tasks, chunksize=chunksize) if self.pool else [fn(t) for t in tasks]
@@ -464,7 +465,7 @@ def absolute_edges(base: Base) -> np.ndarray:
 
 
 def load_encoder(job: Job) -> Any:
-    """The original encoder, frozen and in eval mode, with its archived state digest.
+    """The job's archived encoder (``job.model``), frozen and in eval mode, with its archived state digest.
 
     .. code-block:: python
 
@@ -473,9 +474,9 @@ def load_encoder(job: Job) -> Any:
     from dinoexplora_pilot.probe import tensor_sha256
     from dinoexplora_pilot.v2 import stage05_probe
 
-    spec = job.source["encoders"]["original"]
+    spec = job.source["encoders"][job.model]
     encoder = stage05_probe.encoder_for(job.run, spec["encoder"])
-    require(tensor_sha256(encoder) == spec["state"], "unexpected original encoder state")
+    require(tensor_sha256(encoder) == spec["state"], f"unexpected {job.model} encoder state")
     require(not encoder.training and not any(p.requires_grad for p in encoder.parameters()),
             "the encoder must be frozen and in eval mode")
     return encoder
@@ -493,7 +494,7 @@ def encoder_state(job: Job) -> dict[str, Any]:
     digest = tensor_sha256(job.encoder)
     frozen = not job.encoder.training and not any(p.requires_grad for p in job.encoder.parameters())
     return {"state_sha256": digest, "frozen_eval": bool(frozen),
-            "ok": bool(frozen and digest == job.source["encoders"]["original"]["state"])}
+            "ok": bool(frozen and digest == job.source["encoders"][job.model]["state"])}
 
 
 def extract(job: Job, images: Any, blocks: Sequence[int] | None = None) -> dict[int, Any]:

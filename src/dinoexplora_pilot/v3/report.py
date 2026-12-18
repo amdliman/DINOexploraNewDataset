@@ -1627,3 +1627,388 @@ def fig_3a_strength_calibration(calibration: pd.DataFrame, condition: str = "cle
     fig.suptitle(f"Strength calibration by predicted decile ({condition}, decoded op_px2 matches)", fontsize=9,
                  color=INK)
     return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3B: the archived Stage 1A encoders under the locked Stage 3A readouts
+# ---------------------------------------------------------------------------------------------------------------------
+
+TABLES_3B = {"checks": "checks.csv", "fixtures": "fixtures.csv", "parity": "h0_parity.csv",
+             "identity": "identity_checks.csv", "reuse": "reuse_checks.csv", "rescoring": "reuse_rescoring.csv",
+             "head_fits": "head_fits.csv", "scores": "scores.csv", "contrasts": "encoder_contrasts.csv",
+             "heads": "head_contrasts.csv", "interactions": "interaction_contrasts.csv", "img": "img_gaps.csv",
+             "margins": "content_margins.csv", "mechanism": "mechanism.csv", "grid": "grid_offsets.csv",
+             "strength": "strength_scores.csv", "strength_gates": "strength_gates.csv",
+             "strength_contrasts": "strength_contrasts.csv", "strength_calibration": "strength_calibration.csv",
+             "strata": "recall_by_stratum.csv", "strata_contrasts": "strata_contrasts.csv",
+             "localization": "localization_summary.csv", "collisions": "offset_collision_audit.csv",
+             "families": "family_scores.csv", "predictions": "prediction_audit.csv"}
+# The three locked detectors take categorical slots 1-3 (identity is also written on every axis).
+DETECTOR_ORDER = ("H0/e050", "H0/e020", "H1/e020")
+DETECTOR_COLORS = dict(zip(DETECTOR_ORDER, ("#257de0", "#f47230", "#00b894"), strict=True))
+COMPARISONS = ("physical - original", "poisson_only - original", "physical - poisson_only")
+UNITS = ("original", "early_physical_s0_u500", "early_physical_s1_u500", "early_poisson_only_s0_u500",
+         "early_poisson_only_s1_u500", "physical", "poisson_only")
+PRIMARY_3B = "irap_px2__frame_balanced__linear"
+
+
+def load_job_3b(folder: Path | str) -> dict[str, Any]:
+    """Every saved Stage 3B table and record in ``folder`` (partitions and candidates are read on demand).
+
+    .. code-block:: python
+
+        job3b = load_job_3b(os.environ["V3_REPORT_DIR_3B"])
+        job3b["readings"]["detectors"]["H1/e020"]["reading"]
+    """
+    folder = Path(folder)
+    job: dict[str, Any] = {"folder": folder}
+    for key, name in TABLES_3B.items():
+        if (folder / name).exists():
+            job[key] = pd.read_csv(folder / name, dtype={"angle": str}) \
+                if (folder / name).stat().st_size > 1 else pd.DataFrame()
+    for key, name in (("stage", "stage.json"), ("decision", "decision.json"), ("plan", "plan.json"),
+                      ("provenance", "provenance.json"), ("resources", "resources.json"), ("inputs", "inputs.json"),
+                      ("readings", "decision_inputs.json"), ("reuse_record", "reuse_record.json")):
+        if (folder / name).exists():
+            job[key] = json.loads((folder / name).read_text())
+    return job
+
+
+def _unit_label(unit: str) -> str:
+    """Readable encoder or arm name (arms are seed means)."""
+    if unit in ARM_LABELS:
+        return ARM_LABELS[unit] + ("" if unit == "original" else " (seed mean)")
+    arm, seed = _arm_seed(unit)
+    return f"{ARM_LABELS[arm]} s{seed}"
+
+
+def fig_3b_scores(scores: pd.DataFrame, condition: str = "physical_mean") -> Figure:
+    """Absolute IR-AP and AP of every encoder under the three locked detectors, with IMG/e020 and IMG/e050 as
+    reference lines (95% family intervals).
+
+    .. code-block:: python
+
+        fig_3b_scores(job3b["scores"])
+    """
+    s = scores[(scores.condition == condition) & (scores.angle == "all")]
+    models = [m for m in PRIMARY_MODELS if m in set(s.model)]
+    fig = Figure(figsize=(11, 3.6), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for ax, metric, title in zip(axes, (PRIMARY_3B, "ap_px2"), ("IR-AP @ 2 px", "AP @ 2 px"), strict=True):
+        for k, d in enumerate(DETECTOR_ORDER):
+            g = s[(s.metric == metric) & (s.detector == d)].set_index("model").reindex(models).reset_index()
+            _segments(ax, np.arange(len(models)) + 0.2 * (k - 1), g, DETECTOR_COLORS[d], label=d)
+        for d, style in (("IMG/e020", "--"), ("IMG/e050", ":")):
+            g = s[(s.metric == metric) & (s.detector == d)]
+            if len(g):
+                ax.axhline(float(g.estimate.iloc[0]), color=HEAD_COLORS["IMG"], linewidth=1.2, linestyle=style)
+                ax.text(len(models) - 0.5, float(g.estimate.iloc[0]), f" {d}", color=INK, fontsize=7, va="center")
+        ax.set_xticks(range(len(models)))
+        ax.set_xticklabels([_unit_label(m) for m in models], fontsize=7, rotation=20, ha="right")
+        ax.set_title(f"{title}, {condition}", fontsize=9, color=INK)
+        _style(ax)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
+    fig.suptitle("Stage 3B: archived encoders under the locked readouts (decoded); IMG is encoder-free", fontsize=9,
+                 color=INK)
+    return fig
+
+
+def fig_3b_encoder_contrasts(contrasts: pd.DataFrame, rules: Mapping[str, float],
+                             condition: str = "physical_mean") -> Figure:
+    """Seed-paired encoder contrasts under each locked detector: IR-AP (planning delta), AP and weakest-quarter recall
+    (guard margins) and intensity recall at the operating point (planning value); seeds as small open markers.
+
+    .. code-block:: python
+
+        fig_3b_encoder_contrasts(job3b["contrasts"], job3b["readings"]["rules"])
+    """
+    c = contrasts[(contrasts.condition == condition) & (contrasts.angle == "all")].copy()
+    c["label"] = c.comparison
+    panels = ((PRIMARY_3B, "IR-AP", float(rules["planning_delta"])), ("ap_px2", "AP", float(rules["ap_guard"])),
+              ("recall_weakest_group_op_px2", "weakest-quarter recall", float(rules["weakest_guard"])),
+              ("wrecall_op_px2__frame_balanced__linear", "intensity recall @ op",
+               float(rules["intensity_recall_planning"])))
+    fig = Figure(figsize=(13, 3.2), layout="constrained")
+    axes = fig.subplots(1, 4, sharey=True)
+    for ax, (metric, title, line) in zip(axes, panels, strict=True):
+        for k, d in enumerate(DETECTOR_ORDER):
+            g = c[(c.metric == metric) & (c.detector == d)]
+            _forest(ax, list(COMPARISONS), g, 0.22 * (k - 1), DETECTOR_COLORS[d], label=d)
+            for i, lab in enumerate(COMPARISONS):
+                r = g[g.label == lab]
+                if len(r):
+                    seeds = [r[s].iloc[0] for s in ("seed0", "seed1") if s in r and np.isfinite(r[s].iloc[0])]
+                    ax.plot(seeds, [i + 0.22 * (k - 1)] * len(seeds), "o", ms=3, mfc="white",
+                            mec=DETECTOR_COLORS[d], mew=0.8)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.axvline(line, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(f"{title} (dotted {line:+.3f})", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(COMPARISONS)))
+    axes[0].set_yticklabels(COMPARISONS, fontsize=8)
+    axes[0].invert_yaxis()
+    handles, labels = axes[0].get_legend_handles_labels()
+    keep = dict(zip(labels, handles, strict=True))
+    fig.legend(keep.values(), keep.keys(), loc="outside lower center", ncol=3, frameon=False, fontsize=8)
+    fig.suptitle(f"Encoder contrasts ({condition}; seed-paired 95% family intervals; open dots are the two seeds)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_angles(contrasts: pd.DataFrame, detector: str = "H1/e020") -> Figure:
+    """Encoder contrasts by nominal angle (decoded IR-AP; all angles uses the full metric) on clean frames and the
+    physical composite, for one locked detector.
+
+    .. code-block:: python
+
+        fig_3b_angles(job3b["contrasts"], "H1/e020")
+    """
+    c = contrasts[(contrasts.detector == detector)]
+    c = c[((c.angle == "all") & (c.metric == PRIMARY_3B)) | ((c.angle != "all") & (c.metric == "irap_px2"))].copy()
+    c["label"] = c.comparison
+    fig = Figure(figsize=(12, 3.0), layout="constrained")
+    axes = fig.subplots(1, 4, sharey=True)
+    for ax, angle in zip(axes, ("all", "1", "2", "4"), strict=True):
+        for k, cond in enumerate(("clean", "physical_mean")):
+            _forest(ax, list(COMPARISONS), c[(c.angle == angle) & (c.condition == cond)], 0.18 * (2 * k - 1),
+                    ("#257de0", "#f47230")[k], label=cond)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.set_title("all angles" if angle == "all" else f"{angle} mrad", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(COMPARISONS)))
+    axes[0].set_yticklabels(COMPARISONS, fontsize=8)
+    axes[0].invert_yaxis()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"Encoder contrasts by angle under {detector} (IR-AP @ 2 px, seed-paired 95% family intervals)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_head_effects(heads: pd.DataFrame, interactions: pd.DataFrame,
+                        condition: str = "physical_mean") -> Figure:
+    """Within-encoder head effects (offset refinement at e020; H* against the historical H0/e050) and the registered
+    head-by-encoder interactions (composite IR-AP, paired 95% family intervals).
+
+    .. code-block:: python
+
+        fig_3b_head_effects(job3b["heads"], job3b["interactions"])
+    """
+    h = heads[(heads.condition == condition) & (heads.angle == "all") & (heads.metric == PRIMARY_3B)].copy()
+    h["label"] = h.unit
+    units = [u for u in UNITS if u in set(h.unit)]
+    it = interactions[(interactions.condition == condition) & (interactions.angle == "all")
+                      & (interactions.metric == PRIMARY_3B)].copy()
+    it["label"] = it.comparison
+    fig = Figure(figsize=(12, 0.32 * len(units) + 2.2), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for k, (lab, color) in enumerate((("H1/e020 - H0/e020", "#00b894"), ("H1/e020 - H0/e050", "#257de0"))):
+        _forest(axes[0], units, h[h.contrast == lab], 0.15 * (2 * k - 1), color, label=lab)
+    axes[0].set_yticks(range(len(units)))
+    axes[0].set_yticklabels([_unit_label(u) for u in units], fontsize=8)
+    axes[0].set_title("head effect within encoder", fontsize=9, color=INK)
+    for k, (lab, color) in enumerate((("H1/e020 vs H0/e020", "#00b894"), ("H1/e020 vs H0/e050", "#257de0"))):
+        _forest(axes[1], list(COMPARISONS), it[it.interaction == lab], 0.15 * (2 * k - 1), color, label=lab)
+    axes[1].set_yticks(range(len(COMPARISONS)))
+    axes[1].set_yticklabels(COMPARISONS, fontsize=8)
+    axes[1].set_title("interaction: [encoder contrast | H1] - [same | H0]", fontsize=9, color=INK)
+    for ax in axes:
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.invert_yaxis()
+        ax.set_xlabel("paired difference in IR-AP @ 2 px", fontsize=8, color=INK)
+        _style(ax)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False, fontsize=7)
+    fig.suptitle(f"Offset improvement (head) versus representation improvement (encoder), {condition}", fontsize=9,
+                 color=INK)
+    return fig
+
+
+def fig_3b_img_gaps(gaps: pd.DataFrame, condition: str = "physical_mean") -> Figure:
+    """IMG minus the locked H* per encoder and arm, all angles and each angle (IR-AP; paired 95% family intervals when
+    the reused IMG evidence is comparable).
+
+    .. code-block:: python
+
+        fig_3b_img_gaps(job3b["img"])
+    """
+    g = gaps[(gaps.condition == condition) & gaps.gap.str.endswith("H1/e020")]
+    g = g[((g.angle == "all") & (g.metric == PRIMARY_3B)) | ((g.angle != "all") & (g.metric == "irap_px2"))].copy()
+    g["label"] = g.unit
+    units = [u for u in UNITS if u in set(g.unit)]
+    fig = Figure(figsize=(12, 0.32 * len(units) + 1.9), layout="constrained")
+    axes = fig.subplots(1, 4, sharey=True)
+    for ax, angle in zip(axes, ("all", "1", "2", "4"), strict=True):
+        for k, (lab, color) in enumerate((("IMG/e020 - H1/e020", HEAD_COLORS["IMG"]), ("IMG/e050 - H1/e020",
+                                                                                     "#f2a600"))):
+            _forest(ax, units, g[(g.angle == angle) & (g.gap == lab)], 0.15 * (2 * k - 1), color, label=lab)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.set_title("all angles" if angle == "all" else f"{angle} mrad", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(units)))
+    axes[0].set_yticklabels([_unit_label(u) for u in units], fontsize=8)
+    axes[0].invert_yaxis()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    comparable = bool(g.comparable.all()) if "comparable" in g else False
+    fig.suptitle(f"Encoder-free IMG minus H1/e020, IR-AP @ 2 px ({condition}; "
+                 + ("paired intervals" if comparable else "NONCOMPARABLE: estimates only")
+                 + "; unmatched capacity: a benchmark gap, not a causal effect)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_strength(strength: pd.DataFrame, condition: str = "physical_mean") -> Figure:
+    """The secondary H_I endpoint (H2/e020) on every encoder: matched log-MAE improvement over the constant predictor
+    and Spearman correlation (95% family intervals).
+
+    .. code-block:: python
+
+        fig_3b_strength(job3b["strength"])
+    """
+    s = strength[(strength.kind == "draws") & (strength.condition == condition)]
+    models = [m for m in PRIMARY_MODELS if m in set(s.model)]
+    fig = Figure(figsize=(9, 3.0), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for ax, metric, title in zip(axes, ("log_mae_improvement", "spearman"),
+                                 ("log-MAE improvement over s_train", "Spearman (matched)"), strict=True):
+        for i, m in enumerate(models):
+            g = s[(s.model == m) & (s.metric == metric)]
+            _segments(ax, [i], g, ARM_COLORS[_arm_seed(m)[0]])
+        ax.axhline(0, color=MUTED, linewidth=0.8)
+        ax.set_xticks(range(len(models)))
+        ax.set_xticklabels([_unit_label(m) for m in models], fontsize=7, rotation=20, ha="right")
+        ax.set_title(title, fontsize=9, color=INK)
+        _style(ax)
+    fig.suptitle(f"Secondary strength endpoint H2/e020 (provisional H_I; {condition}; detections equal H1's)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_margins(mechanism: pd.DataFrame) -> Figure:
+    """The 4 mrad clean content margin (own minus max(wrong frame, mean map), IR-AP) of every encoder under each
+    locked detector (H0 at integer anchors, H1 refined); diagnostic, never an endpoint.
+
+    .. code-block:: python
+
+        fig_3b_margins(job3b["mechanism"])
+    """
+    m = mechanism[(mechanism.quantity == "content_margin_irap_4mrad_clean") & (mechanism.comparison.fillna("") == "")]
+    models = [u for u in PRIMARY_MODELS if u in set(m.unit)]
+    fig = Figure(figsize=(8, 3.2), layout="constrained")
+    ax = fig.subplots()
+    for k, d in enumerate(DETECTOR_ORDER):
+        g = m[m.detector == d].set_index("unit").reindex(models).reset_index()
+        _segments(ax, np.arange(len(models)) + 0.2 * (k - 1), g, DETECTOR_COLORS[d], label=d)
+    ax.axhline(0, color=MUTED, linewidth=0.8)
+    ax.set_xticks(range(len(models)))
+    ax.set_xticklabels([_unit_label(u) for u in models], fontsize=7, rotation=20, ha="right")
+    ax.set_ylabel("4 mrad clean content margin (IR-AP)", fontsize=8, color=INK)
+    _style(ax)
+    fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncol=3, frameon=False, fontsize=8)
+    fig.suptitle("Frame-specific content at 4 mrad (diagnostic): above 0 means the head uses this frame's tokens",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_overlays(folder_3b: Path | str, folder_3a: Path | str, folder_1a: Path | str, frames: Sequence[str],
+                    models: Sequence[str] = ("original", "early_physical_s0_u500", "early_poisson_only_s0_u500"),
+                    roi: Sequence[int] = (150, 214, 150, 214), condition: str = "clean") -> Figure:
+    """Registered Stage 1A panel exposures with each encoder's H1/e020 detections (refined coordinates): matched
+    references filled, missed open (area grows with relative strength), false positives as x, decode-mask edge gray.
+
+    The panel exposures were chosen by a keyed hash before any model was scored. At 1 mrad the Bragg disks are small
+    and isolated; at 4 mrad neighbouring disks overlap (median centre spacing about 8 px against 16 px patches).
+
+    .. code-block:: python
+
+        fig_3b_overlays(job3b["folder"], JOB_3A, JOB, [f for f in frames if "/a1/" in f or "/a4/" in f])
+    """
+    folder_3b, folder_3a, folder_1a = Path(folder_3b), Path(folder_3a), Path(folder_1a)
+    r0, r1, c0, c1 = roi
+    with np.load(folder_1a / "panels" / "panel_inputs.npz") as inputs:
+        planes = {k: inputs[k] for k in inputs.files}
+    ids = pd.read_parquet(folder_1a / "evidence" / "original" / condition / "frames.parquet",
+                          columns=["logical_id"]).logical_id.astype(str).tolist()
+    refs_all = pd.read_parquet(folder_1a / "evidence" / "references" / f"{condition}.parquet",
+                               columns=["frame_index", "row", "col", "relative_strength"])
+    tables = {}
+    for model in models:
+        root = folder_3a if model == "original" else folder_3b / "encoders" / model
+        cand = pd.read_parquet(root / "candidates" / "H1" / "e020" / f"{condition}.parquet",
+                               columns=["frame_index", "rank", "score", "row", "col"])
+        match = pd.read_parquet(root / "partitions" / "H1" / "e020" / condition / "matches.parquet")
+        tables[model] = (cand, match[match.protocol.astype(str) == "op_px2"])
+    fig = Figure(figsize=(2.6 * (1 + len(models)), 2.7 * len(frames)), layout="constrained")
+    axes = np.atleast_2d(fig.subplots(len(frames), 1 + len(models), squeeze=False))
+    for i, frame in enumerate(frames):
+        fi = ids.index(frame)
+        measured, mask = planes[f"{condition}|{frame}|measured"], planes[f"{condition}|{frame}|mask"]
+        refs = refs_all[refs_all.frame_index == fi]
+        axes[i, 0].imshow(measured, cmap="gray", vmin=0, vmax=1)
+        axes[i, 0].add_patch(_roi_box(roi))
+        angle = frame.split("/")[-2]
+        axes[i, 0].set_title(f"input, {angle[1:]} mrad ({'isolated' if angle == 'a1' else 'overlapping'} disks)",
+                             fontsize=7, color=INK)
+        for j, model in enumerate(models):
+            cand, match = tables[model]
+            c = cand[(cand.frame_index == fi) & (cand.score >= 0.5)]
+            mt = match[match.frame_index == fi]
+            hit = refs.index.isin(mt.ref.to_numpy())
+            fp = c[~c["rank"].isin(mt["rank"])]
+            tp = c[c["rank"].isin(mt["rank"])]
+            ax = axes[i, 1 + j]
+            ax.imshow(measured[r0:r1, c0:c1], cmap="gray", vmin=0, vmax=1,
+                      extent=(c0 - 0.5, c1 - 0.5, r1 - 0.5, r0 - 0.5))
+            size = 6 + 60 * np.sqrt(refs.relative_strength.fillna(0).to_numpy())
+            ax.scatter(refs.col[hit], refs.row[hit], s=size[hit], color=ARM_COLORS["physical"], edgecolor="white",
+                       linewidth=0.5, label="matched reference")
+            ax.scatter(refs.col[~hit], refs.row[~hit], s=size[~hit], facecolor="none",
+                       edgecolor=ARM_COLORS["poisson_only"], linewidth=1, label="missed reference")
+            ax.scatter(tp.col, tp.row, s=6, color=INK, linewidth=0, label="matched detection")
+            ax.scatter(fp.col, fp.row, s=14, marker="x", color=ARM_COLORS["original"], linewidth=1,
+                       label="false positive")
+            ax.contour(np.arange(c0, c1), np.arange(r0, r1), mask[r0:r1, c0:c1], levels=[0.5], colors=MUTED,
+                       linewidths=0.6)
+            ax.set_xlim(c0 - 0.5, c1 - 0.5)
+            ax.set_ylim(r1 - 0.5, r0 - 0.5)
+            ax.set_title(f"{_unit_label(model)}\nTP {int(hit.sum())}/{len(refs)}, FP {len(fp)} (whole frame)",
+                         fontsize=7, color=INK)
+    for ax in axes.ravel():
+        ax.set_xticks([])
+        ax.set_yticks([])
+    handles, labels = axes[0, -1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False, fontsize=8)
+    fig.suptitle(f"H1/e020 detections on registered panel exposures ({condition}; ROI rows {r0}-{r1}, cols {c0}-{c1})",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3b_strength_calibration(calibration: pd.DataFrame, conditions: Sequence[str] = ("clean", "astig_D")
+                                ) -> Figure:
+    """Mean reference strength against mean predicted strength per predicted decile of H2/e020's operating-point
+    matches, one line per encoder (colour = arm, line style = seed); the dashed line is perfect calibration.
+
+    .. code-block:: python
+
+        fig_3b_strength_calibration(job3b["strength_calibration"])
+    """
+    fig = Figure(figsize=(4.2 * len(conditions), 3.4), layout="constrained")
+    axes = np.atleast_1d(fig.subplots(1, len(conditions), sharey=True))
+    for ax, cond in zip(axes, conditions, strict=True):
+        c = calibration[calibration.condition == cond]
+        values = []
+        for model in [m for m in PRIMARY_MODELS if m in set(c.model)]:
+            g = c[c.model == model].sort_values("decile")
+            ax.plot(g.mean_predicted, g.mean_reference, linewidth=1.6, ms=4, **_model_style(model))
+            values += g[["mean_predicted", "mean_reference"]].to_numpy(np.float64).ravel().tolist()
+        pos = [v for v in values if np.isfinite(v) and v > 0]
+        if pos:
+            ax.plot([min(pos), max(pos)], [min(pos), max(pos)], "--", color=MUTED, linewidth=0.8)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_title(cond, fontsize=9, color=INK)
+        ax.set_xlabel("mean predicted I", fontsize=8, color=INK)
+        _style(ax)
+    axes[0].set_ylabel("mean reference I_ref", fontsize=8, color=INK)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False, fontsize=8)
+    fig.suptitle("H2/e020 strength calibration by predicted decile (decoded op_px2 matches)", fontsize=9, color=INK)
+    return fig

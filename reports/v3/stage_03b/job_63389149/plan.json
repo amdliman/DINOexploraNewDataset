@@ -1,0 +1,334 @@
+{
+  "stage": "3B",
+  "run_id": "job_63389149",
+  "settings": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "amendment": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md",
+      "sha256": "2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf"
+    },
+    "stage03a": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268",
+      "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+      "detector": "H1/e020",
+      "strength": "H2/e020"
+    },
+    "source": {
+      "encoders_json_sha256": "831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a",
+      "plan_json_sha256": "74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b"
+    },
+    "models": {
+      "original": {
+        "arm": "original",
+        "seed": -1,
+        "fit_sha256": "df8665a5b6a2def98f356ea5407f1d3d9e1c8a99dd59284e7f3e969eb1bd329d",
+        "history_sha256": "e5ca55ed7399c09b9426ec60361fd189ebb277112af3801b45f8a71c01322586"
+      },
+      "early_physical_s0_u500": {
+        "arm": "physical",
+        "seed": 0,
+        "fit_sha256": "c2e9d935978a6f26096526f9619324c37e32840ef9cb2679a440618865628c38",
+        "history_sha256": "057db0d1c42c5f9b70085c56f722d0622ae68577cedd395c7824a63a552c2dd0"
+      },
+      "early_physical_s1_u500": {
+        "arm": "physical",
+        "seed": 1,
+        "fit_sha256": "f2be213a4cdba617f460433aee42662b1416ea803237ac4ca7d0bdd7e0af8a8d",
+        "history_sha256": "5a9e823997b65c14149b51c07387357436e7bab712d3b9bb32b384250171f75e"
+      },
+      "early_poisson_only_s0_u500": {
+        "arm": "poisson_only",
+        "seed": 0,
+        "fit_sha256": "ad8aaf59ea26bf9c08c947133bcecaa76eac8a94bc056d659293b44b82c1ca1d",
+        "history_sha256": "f251bc55e5265b9353d8100e60a6eb87cbb1e10593f5b3cc517d65d60a7a2989"
+      },
+      "early_poisson_only_s1_u500": {
+        "arm": "poisson_only",
+        "seed": 1,
+        "fit_sha256": "1d1d5043340b95bf64fdc44b7c31b42fc1702ff79a06aca33f5af55a920402d0",
+        "history_sha256": "cd45e38624619ccabb63869549d0d86040360a2f0f693ee3ef6d8fce249a3b78"
+      }
+    },
+    "detectors": [
+      [
+        "H0",
+        50
+      ],
+      [
+        "H0",
+        20
+      ],
+      [
+        "H1",
+        20
+      ]
+    ],
+    "strength_head": [
+      "H2",
+      20
+    ],
+    "img": [
+      [
+        "IMG",
+        20
+      ],
+      [
+        "IMG",
+        50
+      ]
+    ],
+    "blocks": [
+      2
+    ],
+    "decision": {
+      "primary": "irap_px2__frame_balanced__linear",
+      "planning_delta": 0.01,
+      "intensity_recall": "wrecall_op_px2__frame_balanced__linear",
+      "intensity_recall_planning": 0.03,
+      "ap_guard": -0.01,
+      "weakest_guard": -0.03
+    },
+    "h2_increment_A100_h": 0.1
+  },
+  "stage03a_settings": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "freeze": {
+      "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02c/freeze_r2",
+      "sha256sums_sha256": "8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1",
+      "proposal_sha256": "00f588d67eaaa2fdd9665246a0a3596ec53c7988043cc8530f71b33dd76ee56e"
+    },
+    "stage02a": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02/verified_job63305208",
+      "sha256sums_sha256": "deea0ca359ab76ad699432bc99feb1749f4f116f5d219d9d335a58d073f6f415"
+    },
+    "stage02b": {
+      "snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_02b/verified_job63313377",
+      "sha256sums_sha256": "0d6ba4cb63bd3829c3e0d5538009f887e2adddb64391cec2a41237d30bc1a553",
+      "train_offsets": "encoders/original/train_offsets.csv"
+    },
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "angles": [
+      1,
+      2,
+      4
+    ],
+    "blocks": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "heads": [
+      "H0",
+      "H1",
+      "H2",
+      "H3c",
+      "H3",
+      "H3m",
+      "IMG"
+    ],
+    "budgets_epochs": [
+      20,
+      50
+    ],
+    "feature_cache": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f",
+      "key": "d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10",
+      "max_abs_diff": 0.0001
+    },
+    "h0_parity": {
+      "initial_state": "fd790c9af35cdec387abfbc19c744eb9dc85a5189964c6f38bf847f4fb33761a",
+      "e020": {
+        "head_state": "65cabfdfa64dc5608ab476dec199af920543641ddd0ac569b0d4b05840d290d8",
+        "batch_order": "e462c49e269ed7d36c274557b89cfd7bc23d83df4978cc73651ae43f233dff58",
+        "updates": 500,
+        "clean_ap": 0.10931151035965064
+      },
+      "e050": {
+        "head_state": "34efa344f59a73c9f3e678e4258bbaf6b4d62a6867a8459d5a7d3774a153ba56",
+        "batch_order": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+        "updates": 1250,
+        "clean_ap": 0.11347009793844619
+      },
+      "ap_tolerance": 1e-09,
+      "fit_history": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/evaluation/original/fit_history.csv"
+    },
+    "targets": {
+      "support_px": 3.0,
+      "offset_bound_px": 3.0
+    },
+    "loss_coefficients": {
+      "offset": 1.0,
+      "strength_pos": 1.0,
+      "strength_bg": 1.0
+    },
+    "gradient_audit": {
+      "heads": [
+        "H3c",
+        "H3",
+        "H3m",
+        "IMG"
+      ],
+      "milestones": [
+        0,
+        25,
+        125,
+        500,
+        1000,
+        1250
+      ],
+      "batches": 2,
+      "batch_frames": 32,
+      "purpose": "v3-stage03a-gradient-audit",
+      "groups": [
+        "body",
+        "projection"
+      ],
+      "high_ratio": 10.0,
+      "low_ratio": 0.1,
+      "inactive_loss_ratio": 0.9,
+      "from_update": 125
+    },
+    "h0_sa": {
+      "shifts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    "selection": {
+      "candidates": [
+        "H0",
+        "H1",
+        "H2",
+        "H3c",
+        "H3",
+        "H3m"
+      ],
+      "primary": "irap_px2__frame_balanced__linear",
+      "ap_noninferiority": -0.01,
+      "content_families_min": 4,
+      "tie_break": "recall_at_p0.25_px2__frame_balanced__linear",
+      "tie_break_window": 0.005,
+      "baseline": [
+        "H0",
+        50
+      ]
+    },
+    "strength": {
+      "heads": [
+        "H2",
+        "H3",
+        "H3m"
+      ],
+      "relative_error_floor_quantile": 0.01,
+      "calibration_bins": 10
+    }
+  },
+  "readout_version": "v3-readout-1",
+  "representation_version": "v3-representation-1",
+  "diagnostics_version": "v3-diagnostics-1",
+  "metric_spec_sha256": "4b2ac82ce8e78a8ffbbc05424dd7d967cfe3a49cc3362996a998160096bd0efe",
+  "physical_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "code": {
+    "v3/__init__.py": "9736df0cc37678a852345803cf63e39bf259446c890085aba37d8ee57cfb0ea1",
+    "v3/__main__.py": "2946b6e2c536984e37874ca4c210171a1fd17add6f5a8ec413e34227cb8575b0",
+    "v3/common.py": "fe577fcdbac8ce26cb5ff0feac9955abacf06d910d61a4593225b58c68d5af64",
+    "v3/diagnostics.py": "7a645f33068c8b187eda65cd8b8fe50a780b55c7f752bed1d30e71fe0b89b15a",
+    "v3/fixtures.py": "d126e1c54e00b21496426a6fd6918b8598cbe2793165a2302ea77b4acca4f251",
+    "v3/fixtures02.py": "02a7bfcc10519492fd3186253151cb9370c4499de5d3ceba39622005860fb93f",
+    "v3/fixtures02b.py": "85c9342ebcf72eebe0d9f296c294a21d65c2e5a09974bcbdf99d744db04ce31e",
+    "v3/fixtures03a.py": "c87363ce43d84734ea93a35b5ca80d91532197a903592b886c021cbb3de66c9f",
+    "v3/fixtures03b.py": "968aca309b984b8e5aea25318fbbaeb15c8c620b1b391ca6f96491e982f18c44",
+    "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+    "v3/readout.py": "b375fcab1e5b323f12a01b2a81a11ed7b80aa52d6b913b0e032425aff8751d0e",
+    "v3/report.py": "b4e70117abae6b8e9cdd6fe537e5909dea79c62f243b0e64739d4b6d88fe0d46",
+    "v3/representation.py": "a6b47b6872d70479dc72d8eefb15625d513249f3c293c86c2a9151f76109a8b0",
+    "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+    "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+    "v3/stage01b.py": "273e9162637579157abd0f995ec5c73e7f31299f386cbae6f0a7521edb82c114",
+    "v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+    "v3/stage02b.py": "e4512c752fc6e1f494329faf0ec2a03d26edd33979cf9a702888f077092fe902",
+    "v3/stage03a.py": "07191dffdaa0962304ebd9e55fb9a2981d78aeaa2da7d899141e80b86b248e18",
+    "v3/stage03b.py": "68e6c838d39452a4dc01a9f10f9de942b401a3bc75d5f5b28612802c2d5cca7c",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+    "v2/physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9"
+  },
+  "v2_config_sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+  "models": [
+    "original",
+    "early_physical_s0_u500",
+    "early_physical_s1_u500",
+    "early_poisson_only_s0_u500",
+    "early_poisson_only_s1_u500"
+  ],
+  "matrix": {
+    "detectors": [
+      "H0/e020",
+      "H0/e050",
+      "H1/e020"
+    ],
+    "strength": "H2/e020",
+    "img": [
+      "IMG/e020",
+      "IMG/e050"
+    ],
+    "new_fits": [
+      "early_physical_s0_u500",
+      "early_physical_s1_u500",
+      "early_poisson_only_s0_u500",
+      "early_poisson_only_s1_u500"
+    ],
+    "reused": {
+      "original": "verified Stage 3A snapshot",
+      "H0/e050 draws": "verified Stage 1A",
+      "IMG": "verified Stage 3A snapshot"
+    }
+  },
+  "resources": {
+    "request": "1 A100 40 GB, 32 CPUs, 2 h (shared QOS)",
+    "estimate": "inputs ~10-12 min; per SSL encoder tokens, fits and predictions ~3 min (4 encoders ~12 min); scoring ~15-18 min; summary ~3 min; notebook and checker ~8-10 min: about 0.8-0.9 A100-h",
+    "storage_estimate_GB": 1.6
+  }
+}

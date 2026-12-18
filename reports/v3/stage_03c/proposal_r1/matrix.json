@@ -1,0 +1,133 @@
+{
+  "stage": "3C",
+  "revision": "r1",
+  "status": "PROPOSAL_ONLY_NOT_APPROVED",
+  "written": "2026-12-17",
+  "authority": {
+    "amendment": {"path": "prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md", "sha256": "2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf", "section": "3"},
+    "approved_and_done": "Stage 3B, verified as reports/v3/stage_03b/verified_job63389149",
+    "requires": "Iman's explicit approval of a frozen design and budget before any 3C code, GPU job or fit"
+  },
+  "sources": {
+    "stage03a_snapshot": {"path": "reports/v3/stage_03a/verified_job63381268", "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8", "reused": ["IMG/e020 and IMG/e050 evidence of head seed h0 (after a bitwise parity refit)"]},
+    "stage03b_snapshot": {"path": "reports/v3/stage_03b/verified_job63389149", "sha256sums_sha256": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac"},
+    "stage01a_snapshot": {"path": "reports/v3/stage_01/verified_job63282574", "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"},
+    "freeze_r2": {"path": "reports/v3/stage_02c/freeze_r2", "sha256sums_sha256": "8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1"},
+    "v2_archive": {"path": "reports/v2/physical_transfer/job_62941819", "encoders_json_sha256": "831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a", "plan_json_sha256": "74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b", "family_weights_npz_sha256_prefix": "9d742967"},
+    "dinov3_weights": {"path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth", "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"},
+    "wrong_frame_derangement": {"path": "reports/v2/stage_01/verified_login36_20261206T145459Z/derangement.csv", "sha256": "e795ecade23dc92e25e46d87c362f69c245947a4e8b82ea7725a4f448164af06", "families": {"train": 21, "validation": 7}, "frame_rule": "V2 controls.donor_frames: donor family's frame at the same nominal alpha and depth, equal effective alpha"},
+    "metric_spec_fingerprint_prefix": "4b2ac82c",
+    "original_block2_training_tokens": "V2 feature cache (verified equal in 3A and 3B)"
+  },
+  "architecture": {
+    "IMG": {"description": "V2 ImageFCN body on the model input [B,3,256,256]: 7 x (dilated 3x3 conv width 32 + GELU), dilations [1,1,2,4,8,16,1]; 1x1 conv 32 -> 4 (centre, offset row/col, strength)", "trainable_parameters": 56516},
+    "HYB": {
+      "description": "IMG plus z -> P (1x1 conv 384 -> 32, zero-initialized) -> U16 (3A Upsample16, bilinear x16, align_corners=False) added to the feature map after body conv 3 + GELU (receptive field 9 px), before the d4/d8/d16 context layers",
+      "token_layer": "0-based block 2, normalized (V2 get_intermediate_layers norm=True)",
+      "spatial_alignment": "token (i,j) covers rows 16i..16i+15, cols 16j..16j+15 of the same model input; U16 places it at (16i+7.5, 16j+7.5)",
+      "initial_function": "bitwise equal to IMG of the same head seed (P = 0; IMG keyed start for body and output layer; same batch order)",
+      "trainable_parameters": 68836,
+      "token_branch_parameters": 12320,
+      "frozen_encoder_parameters_used": 5626752,
+      "frozen_encoder_parameters_total": 21614992,
+      "inference_GMAC_per_frame_estimate": {"IMG": 3.69, "DINO_to_block2": 1.62, "token_branch": 0.04, "HYB": 5.35}
+    },
+    "HYB_rp_features": {"description": "frozen keyed random Conv2d(3,384,16,stride 16) of the same model input, then non-affine per-token LayerNorm", "frozen_parameters": 295296, "trainable_parameters": 68836},
+    "rejected": {"nearest_upsampling": "imprints the 16 px grid (grid tying already dominates H0 maxima)", "zero_feature_fusion": "zero tokens give P no gradient: reduces to IMG plus a 32-parameter bias (duplicate of IMG); about 0.5 A100-h", "compression_bilinear_only_pathway": "H3's design; the pixel pathway is kept"}
+  },
+  "recipe": {
+    "training_frames": 1575,
+    "updates_per_epoch": 25,
+    "optimizer": {"name": "AdamW", "lr": 0.001, "betas": [0.9, 0.999], "eps": 1e-08, "weight_decay": 0.0},
+    "batch": 64,
+    "losses": "3A IMG losses (centre, offset, strength_pos, strength_bg); pos_weight and s_train from 3A inputs",
+    "head_seeds": {"h0": {"probe_seed": 17, "order_seed": 29, "note": "= 3A IMG"}, "h1": {"probe_seed": 19, "order_seed": 31, "note": "new, declared in r1"}},
+    "budgets": {"primary": "e050", "secondary": "e020 (state of the same run)", "decision_for_Iman": "primary e050 (recommended) or e020"},
+    "tokens": {"original": "V2 cache", "ssl": "re-extracted in the job; identity: a 1-epoch H0 refit must reproduce the first 25 archived per-update records bitwise", "development": "per condition in the job"}
+  },
+  "arms": [
+    {"id": "IMG", "features": null, "stage": "3C-1", "fits": [{"head_seed": "h0", "status": "reuse 3A after bitwise parity refit"}, {"head_seed": "h1", "status": "new"}]},
+    {"id": "HYB-orig", "features": "original block 2", "stage": "3C-1", "fits": [{"head_seed": "h0"}, {"head_seed": "h1"}]},
+    {"id": "HYB-wf", "features": "original block 2 of the donor frame (frozen derangement), train and development", "stage": "3C-1", "role": "separately trained wrong-frame control", "fits": [{"head_seed": "h0"}, {"head_seed": "h1"}]},
+    {"id": "HYB-rp", "features": "frozen random patch embedding of the same image", "stage": "3C-1", "role": "active parameter-matched image-only control", "fits": [{"head_seed": "h0"}, {"head_seed": "h1"}]},
+    {"id": "HYB-phys", "features": "block 2 of early_physical_s0_u500 and early_physical_s1_u500", "stage": "3C-2", "fits": [{"encoder_seed": "s0", "head_seed": "h0"}, {"encoder_seed": "s0", "head_seed": "h1"}, {"encoder_seed": "s1", "head_seed": "h0"}, {"encoder_seed": "s1", "head_seed": "h1"}]},
+    {"id": "HYB-pois", "features": "block 2 of early_poisson_only_s0_u500 and early_poisson_only_s1_u500", "stage": "3C-2", "fits": [{"encoder_seed": "s0", "head_seed": "h0"}, {"encoder_seed": "s0", "head_seed": "h1"}, {"encoder_seed": "s1", "head_seed": "h0"}, {"encoder_seed": "s1", "head_seed": "h1"}]}
+  ],
+  "diagnostics": {
+    "inference_only_reliance": {"what": "trained real hybrids evaluated with donor-frame tokens", "budget": "e050", "conditions": {"HYB-orig": ["clean", "defocus_p_B", "defocus_m_C", "astig_D", "alpha105_E"], "HYB-phys/HYB-pois": ["clean"]}, "use": "diagnostic only, never selection"},
+    "content_margins_4mrad": "own, wrong-frame and mean-map on clean, every fit and budget",
+    "strength": "S1-S3, MAE, Spearman, TP/FP strengths, A_int reported separately; secondary",
+    "other": ["per-angle and per-condition", "visibility and overlap strata", "grid tying", "conditional localization and coverage", "collision and out-of-mask audit"]
+  },
+  "evaluation": {
+    "conditions": ["clean", "nominal_counted", "defocus_p_B", "defocus_m_C", "astig_D", "alpha105_E"],
+    "composite": {"name": "physical_mean", "weights": {"defocus_p_B": 0.16666666666666666, "defocus_m_C": 0.16666666666666666, "astig_D": 0.3333333333333333, "alpha105_E": 0.3333333333333333}},
+    "primary_metric": "irap_px2__frame_balanced__linear",
+    "intervals": "95% whole-family percentile over 2,000 draws; 7 single-family rows",
+    "operating_threshold": 0.5,
+    "decoding": "registered; no second NMS"
+  },
+  "decision_rules": {
+    "common": {"budget": "e050", "planning_delta": 0.010, "ap_guard_low_95": -0.010, "weakest_guard_low_95": -0.03, "intensity_recall_planning": 0.03, "pairing": "head seeds paired and averaged inside each draw; SSL encoder seeds paired and averaged; every member reported"},
+    "D_dino_incremental_value": {
+      "stage": "3C-1",
+      "contrasts": {"delta_IMG": "HYB-orig - IMG", "delta_rp": "HYB-orig - HYB-rp", "delta_wf": "HYB-orig - HYB-wf"},
+      "DINO_ADDS_VALUE": "delta_IMG >= +0.010 and both head-seed differences > 0 and low_95 > 0; delta_rp low_95 > 0; delta_wf low_95 > 0; AP and weakest-quarter guards hold against IMG",
+      "NO_MEANINGFUL_GAIN": "delta_IMG high_95 < +0.010",
+      "INCONCLUSIVE": "otherwise",
+      "labels": {"CAPACITY_EXPLAINED": "delta_IMG criteria hold and delta_rp interval includes 0", "CONTEXT_ONLY": "delta_IMG and delta_rp criteria hold and delta_wf interval includes 0"}
+    },
+    "S_ssl_incremental_value": {
+      "stage": "3C-2",
+      "contrast": "HYB-phys - HYB-orig",
+      "adaptation_contrast": "HYB-pois - HYB-orig (same rule)",
+      "ADVANCE": ">= +0.010 with both encoder-seed differences > 0 and low_95 > 0; AP and weakest-quarter guards; intensity recall at the operating point >= +0.03 with low_95 > 0",
+      "NO_MEANINGFUL_GAIN": "high_95 < +0.010",
+      "INCONCLUSIVE": "otherwise"
+    },
+    "P_physics_specific_value": {"stage": "3C-2", "contrast": "HYB-phys - HYB-pois (encoder and head seeds paired)", "rule": "as S"},
+    "multiplicity": "only D, S (physical, Poisson) and P can give a positive reading; per-angle, per-condition, e020, strength, strata and reliance results are labelled diagnostics",
+    "recovery_4mrad": "a claim needs both the 4 mrad clean content-margin difference and the paired 4 mrad clean IR-AP improvement with low_95 > 0",
+    "uncertain": "INCONCLUSIVE leads only to the smallest discriminating follow-up (e.g. more head seeds for that contrast) or stop; no re-tuning"
+  },
+  "optional_mechanism_diagnostic_3C_M": {
+    "bundled_with": "3C-1 if approved",
+    "probe": "registered H0 (1x1 conv 384 -> 256, pixel_shuffle 16): within-patch centre occupancy; FreshFit, 50 epochs, head seed h0",
+    "features_original_encoder": ["random patch embedding (HYB-rp feature)", "DINO patch embedding (before blocks), per-token LayerNorm", "block 2 (reuse H0/e050 evidence)", "block 11"],
+    "tests": ["real vs wrong-frame features at inference", "4 mrad overlap and visibility strata and content margins", "half-patch shift (8, 8) px on clean frames with coordinate remapping, common support excluding a 16 px border; IMG as reference"],
+    "readings": "diagnostic, not registered endpoints",
+    "cost_A100_h": 0.25
+  },
+  "staging": {
+    "recommended": "A",
+    "A": {
+      "3C-1": {"fits": 8, "partitions": 94, "light_controls": 28, "A100_h": [2.3, 2.6], "request_h": 4},
+      "3C-2": {"fits": 8, "partitions": 104, "light_controls": 32, "A100_h": [2.3, 2.7], "request_h": 4},
+      "advance_rule": "3C-2 runs after 3C-1 passes verification unless D = NO_MEANINGFUL_GAIN (then stop and report; a later SSL comparison needs new approval); otherwise 3C-2 runs unchanged with all four SSL encoders"
+    },
+    "B": {"fits": 16, "A100_h": [4.6, 5.0], "request_h": 7},
+    "resources": {"gpu": "1 A100 40 GB (gpu&hbm40g)", "qos": "shared", "account": "m5483_g", "cpus_per_task": 32, "workers": 16},
+    "basis": "3A IMG 50 epochs 512 s; hybrid 9-10 min estimated; scoring 0.46 min per partition with 16 workers (3B: 76 in 34.9 min); re-estimated after implementation",
+    "storage_GB_per_stage": [3, 4],
+    "savings_not_taken": {"skip_e020_scoring": "about 0.3-0.4 A100-h per stage", "concurrent_fits": "not proposed (risk to bitwise parity)"}
+  },
+  "checks": {
+    "fixtures": ["zero-initialized hybrid equals IMG output bitwise at start", "U16 token centres at 16k+7.5", "derangement: no fixed points, same angle and depth, same split, equals derangement.csv", "random patch embedding deterministic and digest-pinned", "no target in any feature", "seed pairing and D/S/P readings on hand-computed cases"],
+    "known_answer": "IMG h0 refit reproduces 3A IMG per-update history and states bitwise; 3A IMG partitions rescored bitwise",
+    "in_job": ["encoder digests before and after; frozen eval", "token identity (original = cache; SSL by 1-epoch H0 check)", "all updates and states saved; finite maps", "anchors inside decode masks", "independent checker (python -I, no production imports) rebuilds D/S/P contrasts and readings", "notebook Section 6C replay", "seal SHA256SUMS read-only"]
+  },
+  "data_protection": {
+    "training": "the 1,575 registered training frames",
+    "evaluation": "the seven open development families (525 frames x 6 conditions), which already informed diagnosis, design and selection",
+    "untouched": "fresh validation and test frames",
+    "dose": "one (3.78e6 electrons)",
+    "strength_reference": "I_ref = potential-derived A7 peak height"
+  },
+  "decisions_for_Iman": [
+    "approve, change or reject the hybrid architecture (injection point, zero-initialized P, U16)",
+    "primary budget e050 (recommended) or e020",
+    "option A with the stop rule (recommended), A with 3C-2 unconditional, or B",
+    "include 3C-M or not",
+    "confirm head seed h1 = (probe 19, order 31) and dropping zero-feature fusion"
+  ]
+}
