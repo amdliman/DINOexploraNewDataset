@@ -1,24 +1,30 @@
 # V3 stage status
 
-Master prompt: `prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md` (V3.3,
-merged on 2026-12-17 from `prompts/V3_3_Master_Prompt_Amendment.md`; the filename is kept). Current task pointer:
-the V3.5 amendment `prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md` (Stage 3C-1 + 3C-M
-only, design freeze `reports/v3/stage_03c/freeze_r2/`); the V3.4 amendment (Stage 3B) is complete.
+**V3.6 · December 18, 2026 · [Current handoff](prompts/README.md)**
+
+**Next authorized action** — report the [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) from existing evidence and prepare the [written r3 CPU replay proposal](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md). Do not repeat job 63426720. No new implementation, job, SSL, 3C-2 or holdout access is authorized by this update.
+
+**Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The original-DINO hybrid is a separate inconclusive result. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
+
+The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.6 applies to the next task. The V3.3–V3.5 amendments, earlier results and sealed freezes keep their original scope.
+
+### Verified history through job 63426720
+
 Updated 2026-12-18: Stages 1A, 1B, 2A and 2B verified (jobs 63282574, 63290017, 63305208 and 63313377, the last
 sealed by its resume 63316669). Stage 2B decision: PRIORITIZE_READOUT. Stage 2C done from saved evidence (no job):
 freeze r1 (`reports/v3/stage_02c/freeze_r1/`) stays sealed as the historical record, and **freeze r2**
 (`freeze_r2/`, the V3.3 revision) is sealed and authoritative. **Stage 3A verified** (job 63381268 →
 `verified_job63381268/`): H\* = H1/e020, H_I = H2/e020 (PROVISIONAL), 4 mrad mechanism unresolved; IMG (encoder-free)
-is the strongest model. **Stage 3B verified** (V3.4 amendment; job 63389149 → `verified_job63389149/`): the five
+was the strongest Stage 3A benchmark. **Stage 3B verified** (V3.4 amendment; job 63389149 → `verified_job63389149/`): the five
 Stage 1A encoders under the locked readouts give **NO_MEANINGFUL_GAIN** under H1/e020 (primary), H0/e020 and H0/e050;
 the offset branch helps every encoder equally; IMG stays far ahead. **Stage 3C:** proposal r1
 (`reports/v3/stage_03c/proposal_r1/`, unchanged) was decided by Iman in the V3.5 amendment; the approved design is
 sealed as **freeze r2** (`reports/v3/stage_03c/freeze_r2/`). **Stage 3C-1 + 3C-M verified** (job 63426720 →
 `reports/v3/stage_03c/verified_job63426720/`; the two earlier runs 63397116 and 63407028 failed and were repaired, see
 the attempt log). Registered D reading: **INCONCLUSIVE at e050** (primary; HYB-orig − IMG composite IR-AP +0.0172
-[−0.0050, +0.0447], both seeds > 0, 3/7 families; the wrong-frame control matches HYB-orig, −0.0016 [−0.0223,
+[−0.0050, +0.0447], both seeds > 0, 3/7 families. HYB-orig minus the wrong-frame control was −0.0016 [−0.0223,
 +0.0175]; the weakest-quarter guard fails) and NO_MEANINGFUL_GAIN at e020 (diagnostic). 4 mrad recovery beyond IMG is
-not supported. **3C-2 waits for Iman's decision** (Option A, human gate). No SSL, Stages 4–5 frozen.
+not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access.
 
 ## State
 
@@ -32,15 +38,16 @@ not supported. **3C-2 waits for Iman's decision** (Option A, human gate). No SSL
 | 3A | **PASS, verified** (job 63381268 → `verified_job63381268/`) | **HEAD_SELECTED**: H\* = H1/e020 (tie with H0 e050 on IR-AP; wins the rp25 tie-break); H_I = H2/e020 PROVISIONAL; 4 mrad mechanism UNRESOLVED | result below |
 | 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
 | 3C-1 + 3C-M | **PASS, verified** (job 63426720 → `verified_job63426720/`); earlier jobs 63397116 (seed similarity: LoRA keys) and 63407028 (parity false negative) failed, both repaired | **INCONCLUSIVE** at e050 (primary): HYB-orig − IMG +0.0172 [−0.0050, +0.0447]; HYB-orig − HYB-wf −0.0016 [−0.0223, +0.0175]; weakest guard fails. e020 (diagnostic) NO_MEANINGFUL_GAIN. 4 mrad recovery not supported | result below |
-| 3C-2 | not authorized (Option A: human gate); 3C-1 verified, **awaiting Iman's decision** | — | |
+| 3C replay · proposed r3 | [Design handoff](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md) only. No r3 freeze, run or result recorded here. | Compare weak recovery at a common FP cap and check the archived H1 models separately. | 44 proposed partitions |
+| 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
 | 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
-Prepared code ≠ completed run ≠ verified evidence. 1A becomes verified only after the agent checks the sealed
-`reports/v3/stage_01/job_<id>/` and snapshots it to `reports/v3/stage_01/verified_job<id>/`.
+A proposal, an implemented stage and a verified scientific result are separate records.
 
 ## Identities
 
-- **Stage 3C-1 verification session (2026-12-18, current).** git HEAD `aed7cd2`, nothing committed. The 3C working
+- **V3.6 prompt update (2026-12-18).** The reviewed GitHub baseline is [359a7d2](https://github.com/amdliman/DINOexploraNewDataset/commit/359a7d2c004b8b5e3424067dc9c5faad9458ef7d). It contains the Stage 3C implementation and verification summaries referred to as uncommitted in the historical session notes below. The new decision plan has SHA-256 `a43b8a9c2b8b0daa9d1c95c2b5bce00c444221c8cf6141a9e782243148451410`. No job artifacts, code or configuration changed in this documentation update.
+- **Stage 3C-1 verification session (2026-12-18, historical).** git HEAD `aed7cd2`, nothing committed. The 3C working
   tree is now staged in the git index (not by the agent), still uncommitted. Job 63426720 ran exactly the files listed
   in the next bullets (its `plan.json` code digests equal the working tree: `stage03c.py` `27e3b690…`,
   `fixtures03c.py` `b48514a7…`, `hybrid.py` `acfb3206…`, `report.py` `111b7466…`). The verified snapshot is
@@ -2270,14 +2277,24 @@ resample families only, so they are conditional on the two head seeds.
 | Scientific validation | same | D at e050 (primary) and e020 (diagnostic) re-applied by hand; 4 mrad recovery; telemetry, reliance, cost, 3C-M, seed similarity | done: **INCONCLUSIVE** (e050), NO_MEANINGFUL_GAIN (e020); 4 mrad recovery not supported; frame-specific value not established | `verified_job63426720/agent_checks/decision.json`; this section |
 | PI approval | amendment V3.5 (`3765b70a…`) | 3C-1 + 3C-M approved and run; 3C-2, Stages 4–5, SSL and the holdout not authorized | 3C-2 or an alternative: **pending** Iman's decision | `prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md` |
 
-**Next authorized action:** Iman reviews this result and decides one of:
+**Decision at the end of the V3.5 verification session (historical).** Iman was offered three options.
+
 1. stop the hybrid investigation (the agent's recommendation) and name the next research direction to plan;
 2. approve a specific smallest discriminating follow-up, to be written as a new registered protocol (freeze r3)
    before any job;
 3. request 3C-2 anyway, through an explicit amendment.
 
-Until then: no 3C-2 code, no GPU job, no SSL, and Stages 4–5 stay frozen.
+## V3.6 follow-up after the verified hybrid study
 
+The current [session index](prompts/README.md) directs the agent to summarize the existing evidence and prepare one bounded diagnostic proposal. The analysis would reuse saved predictions without retraining. It cannot change the registered 3B or 3C-1 decisions. See the [replay verification handoff](prompts/v3_stage03c_replay_verify_session_prompt.md) only after a separately approved replay returns a job ID.
+
+| Field | Current record |
+|---|---|
+| Implementation | Prompt and navigation changes only. No r3 code or frozen matrix. |
+| Static validation | The proposed replay still requires local inventory and fixtures. |
+| Runtime testing | No new scientific job. |
+| Scientific validation | Previous verified conclusions retained. Matched-cap weak recall remains unmeasured. |
+| PI approval | Design handoff only. Iman decides on implementation, execution and any subsequent research separately. |
 
 ## Open issues and notes
 

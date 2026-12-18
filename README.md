@@ -5,9 +5,14 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 
 ## Where to start
 
-- **`V2_STAGE_STATUS.md`**: current (V2) state, latest experiment, results and decision.
-- **`STAGE_STATUS.md`**: the completed V1 pilot (Stages 0–8), with check IDs and evidence paths.
-- **`prompts/`**: the staged specifications the project follows (V1, V2 and per-stage session prompts).
+**[Current VS Code handoff](prompts/README.md) · V3.6 · December 18, 2026**
+
+The tested self-supervised adaptations gave no practically meaningful gain under the locked Bragg-center detectors on seven development families. With H1/e020, physical SSL minus original DINO was +0.0021 IR-AP (95% family interval −0.0016 to +0.0043). The project target is +0.010. The separate frozen-DINO hybrid study was inconclusive. Use the full-resolution image CNN as the practical benchmark.
+
+- [The decision record](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains what the experiments establish.
+- [Current status](V3_STAGE_STATUS.md) records verified runs, identifiers and scope.
+- [The proposed CPU replay](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md) distinguishes missing candidates from low-ranked candidates. The next task is a design review.
+- [V1 pilot](STAGE_STATUS.md) and [V2 studies](V2_STAGE_STATUS.md) document the earlier evidence.
 
 ## Layout
 
@@ -15,18 +20,17 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 | --- | --- |
 | `src/dinoexplora_pilot/` | V1 pilot package; CLI: `python -m dinoexplora_pilot ACTION --config configs/pilot.yaml` |
 | `src/dinoexplora_pilot/v2/` | V2 package; CLI: `python -m dinoexplora_pilot.v2 ACTION --config configs/pilot_v2.yaml` |
-| `configs/` | `pilot.yaml` (V1), `pilot_v2.yaml` (V2), optical-condition JSONs |
-| `tests/` | pytest suite (V1 and V2) |
+| `src/dinoexplora_pilot/v3/` | V3 scoring, diagnostics and detector studies via `python -m dinoexplora_pilot.v3` |
+| `configs/` | `pilot.yaml` (V1), `pilot_v2.yaml` (V2), `pilot_v3.yaml` (V3) and optical conditions |
+| `tests/`, `verification/` | Unit tests and independent evidence checks |
 | `slurm/` | sbatch scripts for the GPU stages |
-| `notebooks/`, `notebooks/v2/` | Stage-check and results notebooks (with outputs) |
+| `notebooks/`, `notebooks/v2/`, `notebooks/v3/` | Stage checks and [current assessment notebook](notebooks/v3/DINOv3_V3_Intensity_Aware_SSL_Assessment.ipynb) |
 | `reports/` | Small text summaries only: per-stage `stage_XX.json`, run `*.json`, `*.md`, `*.txt` |
 | `pyproject.toml`, `uv.lock`, `setup_DINOexploraNewDataset_env.sh` | Environment definition (Python 3.12.12, CUDA 13) |
 
-## Not in this repository
+## Evidence on Perlmutter
 
-- `outputs/` (~66 GB of run outputs) and the bulk of `reports/` (~37 GB: checkpoints, Parquet, NPZ, PNG figures,
-  CSV tables, executed notebooks, Slurm logs). Links in the status documents that point to those files will not
-  resolve here.
+- The bulk of `outputs/` and `reports/` stays on Perlmutter. Checkpoints, Parquet tables, NPZ arrays, figures, executed notebooks and Slurm logs referenced in the status documents may be available only there.
 - `third_party/dinov3`: an unmodified clone of [facebookresearch/dinov3](https://github.com/facebookresearch/dinov3)
   at commit `6876159a11b4df116f30f667f8c9888617df0751`.
 - The simulated datasets, which live on Perlmutter scratch.

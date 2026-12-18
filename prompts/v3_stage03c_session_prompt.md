@@ -1,5 +1,7 @@
 # V3 Stage 3C-1 + 3C-M handoff
 
+> **Historical handoff.** Job 63426720 has been verified. Follow the [V3.6 session index](README.md) for the next task. Do not resubmit or resume this job from the commands below.
+
 **Done 2026-12-17.** Stage 3C-1 + 3C-M is implemented under the V3.5 amendment and design freeze r2, and passed its
 CPU checks (see the Stage 3C-1 section of `V3_STAGE_STATUS.md`). The next session verifies Iman's job with
 `prompts/v3_stage03c_verify_session_prompt.md`. This prompt stays as the implementation record.

@@ -1,5 +1,7 @@
 # V3 Stage 3C-1 + 3C-M verification handoff
 
+> **Historical handoff.** Job 63426720 has been verified. Follow the [V3.6 session index](README.md) for the next task. Do not resubmit or resume this job from the commands below.
+
 Work in `/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset`. I submit every job.
 
 ## Status
