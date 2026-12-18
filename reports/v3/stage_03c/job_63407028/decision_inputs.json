@@ -1,0 +1,300 @@
+{
+  "rules": {
+    "primary": "irap_px2__frame_balanced__linear",
+    "planning_delta": 0.01,
+    "ap_metric": "ap_px2",
+    "ap_guard": -0.01,
+    "weakest_metric": "recall_weakest_group_op_px2",
+    "weakest_guard": -0.03
+  },
+  "primary_budget": "e050",
+  "budgets": {
+    "e020": {
+      "role": "secondary diagnostic",
+      "contrasts": {
+        "delta_IMG": {
+          "estimate": -0.021165331910517227,
+          "low_95": -0.03921703977263196,
+          "high_95": -0.00011552986537473602,
+          "seeds": [
+            -0.01808802320132824,
+            -0.024242640619706213
+          ],
+          "families_positive": 2
+        },
+        "delta_rp": {
+          "estimate": -0.02477335151074969,
+          "low_95": -0.06644453878475379,
+          "high_95": 0.01800151486438807,
+          "seeds": [
+            -0.01671072987805211,
+            -0.03283597314344727
+          ],
+          "families_positive": 4
+        },
+        "delta_wf": {
+          "estimate": -0.01724313735402455,
+          "low_95": -0.039546771023786176,
+          "high_95": -0.00018718873906045652,
+          "seeds": [
+            -0.004027367378512947,
+            -0.030458907329536156
+          ],
+          "families_positive": 1
+        },
+        "ap": {
+          "estimate": -0.012216348609840375,
+          "low_95": -0.023235825103049768,
+          "high_95": -0.0004975992661215983,
+          "seeds": [
+            -0.010356367291855212,
+            -0.014076329927825537
+          ],
+          "families_positive": 2
+        },
+        "weakest": {
+          "estimate": -0.06542310975654435,
+          "low_95": -0.08084402215969204,
+          "high_95": -0.05519398290702083,
+          "seeds": [
+            -0.03788585952499035,
+            -0.09296035998809835
+          ],
+          "families_positive": 0
+        }
+      },
+      "reading": "NO_MEANINGFUL_GAIN",
+      "labels": [],
+      "reason": "the Delta_IMG upper bound lies below the planning delta",
+      "delta_IMG_meets": false,
+      "seeds_positive": false,
+      "delta_rp_low_above_0": false,
+      "delta_wf_low_above_0": false,
+      "guards": {
+        "ap": false,
+        "weakest": false
+      },
+      "planning_delta_note": "the planning delta is a point-effect threshold; meeting it does not show that the true gain exceeds +0.010"
+    },
+    "e050": {
+      "role": "primary",
+      "contrasts": {
+        "delta_IMG": {
+          "estimate": 0.017169300589261832,
+          "low_95": -0.005037592001334105,
+          "high_95": 0.04470993558933077,
+          "seeds": [
+            0.013919556159798951,
+            0.020419045018724713
+          ],
+          "families_positive": 3
+        },
+        "delta_rp": {
+          "estimate": 0.028893553800342725,
+          "low_95": -0.014627872963796692,
+          "high_95": 0.07699079427505479,
+          "seeds": [
+            0.03288870976729408,
+            0.024898397833391372
+          ],
+          "families_positive": 6
+        },
+        "delta_wf": {
+          "estimate": -0.0015848279741403626,
+          "low_95": -0.02226115760737741,
+          "high_95": 0.017533770902438548,
+          "seeds": [
+            -0.01889778781935253,
+            0.015728131871071804
+          ],
+          "families_positive": 5
+        },
+        "ap": {
+          "estimate": 0.01215864841729368,
+          "low_95": -0.0049268212063107945,
+          "high_95": 0.02661428825434757,
+          "seeds": [
+            0.00900137916703525,
+            0.01531591766755211
+          ],
+          "families_positive": 3
+        },
+        "weakest": {
+          "estimate": -0.059792039635891456,
+          "low_95": -0.08233385460660221,
+          "high_95": -0.0451255014815231,
+          "seeds": [
+            -0.048701623715584536,
+            -0.07088245555619838
+          ],
+          "families_positive": 0
+        }
+      },
+      "reading": "INCONCLUSIVE",
+      "labels": [],
+      "reason": "Delta_IMG criteria (estimate >= delta, both seeds > 0, lower bound > 0) not all met; Delta_rp lower bound -0.0146 <= 0; Delta_wf lower bound -0.0223 <= 0; weakest guard",
+      "delta_IMG_meets": false,
+      "seeds_positive": true,
+      "delta_rp_low_above_0": false,
+      "delta_wf_low_above_0": false,
+      "guards": {
+        "ap": true,
+        "weakest": false
+      },
+      "planning_delta_note": "the planning delta is a point-effect threshold; meeting it does not show that the true gain exceeds +0.010"
+    }
+  },
+  "recovery_4mrad": {
+    "e020": {
+      "margin": {
+        "estimate": -0.024569570415178404,
+        "low_95": -0.06032611399536297,
+        "high_95": 0.001924545313975068
+      },
+      "irap": {
+        "estimate": -0.027531244977721345,
+        "low_95": -0.0657400467757228,
+        "high_95": -0.00037631179249181273
+      },
+      "recovery_beyond_img": false
+    },
+    "e050": {
+      "margin": {
+        "estimate": 0.03723748638005987,
+        "low_95": -0.01625885851129034,
+        "high_95": 0.11492512413556262
+      },
+      "irap": {
+        "estimate": 0.039498160934164,
+        "low_95": -0.014497309141357667,
+        "high_95": 0.11699871068418094
+      },
+      "recovery_beyond_img": false
+    }
+  },
+  "reliance_composite": {
+    "own - donor_tokens": {
+      "estimate": 0.012656615819363726,
+      "low_95": 0.0003184207179542398,
+      "high_95": 0.03153168819747667,
+      "seeds": [
+        0.00948741471434672,
+        0.01582581692438073
+      ],
+      "families_positive": 6
+    },
+    "own - zero_injection": {
+      "estimate": 0.07872360491182682,
+      "low_95": 0.04869189440914434,
+      "high_95": 0.10772870511815866,
+      "seeds": [
+        0.04490053222914869,
+        0.11254667759450496
+      ],
+      "families_positive": 7
+    }
+  },
+  "probes_clean_irap": {
+    "M-b11 - IMG_h0": {
+      "estimate": -0.2691004983096686,
+      "low_95": -0.41533522313489485,
+      "high_95": -0.15691348302792568,
+      "seeds": [
+        -0.2691004983096686
+      ],
+      "families_positive": 0
+    },
+    "M-b2 - IMG_h0": {
+      "estimate": -0.11008258159786283,
+      "low_95": -0.2177600082916112,
+      "high_95": -0.02787327754574736,
+      "seeds": [
+        -0.11008258159786283
+      ],
+      "families_positive": 1
+    },
+    "M-b2 - M-b11": {
+      "estimate": 0.15901791671180576,
+      "low_95": 0.12175259566192935,
+      "high_95": 0.20346458505197684,
+      "seeds": [
+        0.15901791671180576
+      ],
+      "families_positive": 7
+    },
+    "M-pe - IMG_h0": {
+      "estimate": -0.22038337651377804,
+      "low_95": -0.3717008927525797,
+      "high_95": -0.11406845521035432,
+      "seeds": [
+        -0.22038337651377804
+      ],
+      "families_positive": 0
+    },
+    "M-pe - M-b11": {
+      "estimate": 0.04871712179589057,
+      "low_95": 0.023744695029694965,
+      "high_95": 0.08268815564134865,
+      "seeds": [
+        0.04871712179589057
+      ],
+      "families_positive": 7
+    },
+    "M-pe - M-b2": {
+      "estimate": -0.1103007949159152,
+      "low_95": -0.15739990619880093,
+      "high_95": -0.06901085734076155,
+      "seeds": [
+        -0.1103007949159152
+      ],
+      "families_positive": 0
+    },
+    "M-pe - M-pe-na": {
+      "estimate": -0.0029921055380656564,
+      "low_95": -0.005550857364275519,
+      "high_95": 5.552183484225751e-05,
+      "seeds": [
+        -0.0029921055380656564
+      ],
+      "families_positive": 2
+    },
+    "M-pe-na - IMG_h0": {
+      "estimate": -0.21739127097571237,
+      "low_95": -0.36825984537626894,
+      "high_95": -0.11116932194819705,
+      "seeds": [
+        -0.21739127097571237
+      ],
+      "families_positive": 0
+    },
+    "M-rp - IMG_h0": {
+      "estimate": -0.2395755708688103,
+      "low_95": -0.39295648440727016,
+      "high_95": -0.12810013134812281,
+      "seeds": [
+        -0.2395755708688103
+      ],
+      "families_positive": 0
+    },
+    "M-rp - M-pe": {
+      "estimate": -0.019192194355032263,
+      "low_95": -0.03272245341941609,
+      "high_95": -0.005147137890790664,
+      "seeds": [
+        -0.019192194355032263
+      ],
+      "families_positive": 1
+    },
+    "M-rp - M-pe-na": {
+      "estimate": -0.02218429989309792,
+      "low_95": -0.036253603563573794,
+      "high_95": -0.008575290203121989,
+      "seeds": [
+        -0.02218429989309792
+      ],
+      "families_positive": 1
+    }
+  },
+  "primary_reading": "INCONCLUSIVE",
+  "meaning": "D at e050 is the only registered endpoint; e020, per-condition and per-angle rows, strength, strata, telemetry, ablations, seed similarity and 3C-M are diagnostic"
+}

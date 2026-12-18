@@ -1,0 +1,36 @@
+{
+  "reused": {
+    "IMG_h0 e020/e050 candidates, partitions and controls (Stage 3A IMG)": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268; IMG_h0 refit reproduced the start, every history column, the 50 states, the audit and the 12 candidate tables bitwise; IMG/e050 clean rescored bitwise",
+    "M-b2 = Stage 3A H0/e050 partitions and controls": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268; the H0 refit reproduced the history, the e050 state and the 6 candidate tables bitwise",
+    "training frames and targets": "rebuilt; must equal 3A's sealed inputs record"
+  },
+  "new": {
+    "fits": [
+      "IMG_h1",
+      "HYB-orig_h0",
+      "HYB-orig_h1",
+      "HYB-wf_h0",
+      "HYB-wf_h1",
+      "HYB-rp_h0",
+      "HYB-rp_h1"
+    ],
+    "probes": [
+      "M-rp",
+      "M-pe",
+      "M-pe-na",
+      "M-b11"
+    ],
+    "partitions": "108 full partitions",
+    "light": "78 tasks",
+    "diagnostics": "telemetry, inference ablations, seed similarity, shift test, inference cost"
+  },
+  "not_used": "no SSL training, no encoder gradient, no fresh validation or test frames, no 3C-2",
+  "amendment": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md",
+    "sha256": "3765b70a531bc664b152cdda5e8e16550a20559de7f2aacad2ea5af0a3a1c2ac"
+  },
+  "freeze": {
+    "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/freeze_r2",
+    "sha256sums_sha256": "1869d1b957fc9b5f90c4073672d6fb691f424cb3141a1a7f19bf90e7664a5fba"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "ad9b2f00eace16b4f1db0d8409ba5214ebb4d5999223b39785ae16412d5e6656",
+  "files": {
+    "partitions/IMG_h1/e020/astig_D/metrics.json": "ff7b650b8cbd733196272ccc4688c7de1a92279f745517d41461f9669e5edc8c",
+    "partitions/IMG_h1/e020/astig_D/draws.npz": "5063ba292509dc734db15b590219ad68145395a0a166d3cb2e73314a5f5b67f6",
+    "partitions/IMG_h1/e020/astig_D/light.npz": "a9e5b4e72adf0cdc4e14deaa6e5c0dd7a0f70a72ced67e81352c07791e43f13b",
+    "partitions/IMG_h1/e020/astig_D/families.csv": "f820cb0b370a3c6424b3945963b8b009592a40adb9d6162e975aa508f8db2033",
+    "partitions/IMG_h1/e020/astig_D/strata.csv": "7f8b646d3061160a981d2a3157e92b85e8b091a0497078fc755be62703b74005",
+    "partitions/IMG_h1/e020/astig_D/curve.csv": "0f0d35c4de10073c156cc9a004abced6fe94341282cd2b86418e221cc7439764",
+    "partitions/IMG_h1/e020/astig_D/localization.csv": "f57669d7fa8f077fe692b9796f4e0eb4dfcab1166f85936d9a714bb4a733f100",
+    "partitions/IMG_h1/e020/astig_D/events.parquet": "99073d775f37725b73130231f3beda8f0fda685517926cc33f75cbe1e90c55a5",
+    "partitions/IMG_h1/e020/astig_D/matches.parquet": "ec7033296e536cab1ae73a4af658261c3769e49a3f8ffce38e7ba2cf4c1ba9d0",
+    "partitions/IMG_h1/e020/astig_D/strength_IMG_h1.npz": "91e322956585f5c222836f02acf3c31c3c9b7bd983cb56dea65b9f64278091f3",
+    "partitions/IMG_h1/e020/astig_D/extras.json": "c472bd7fb4d9a48ed4af6af85da7683723c8b598c2275dc789d429a55858757c"
+  }
+}

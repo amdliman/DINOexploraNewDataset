@@ -1,0 +1,20 @@
+{
+  "seconds_per_frame": {
+    "IMG_head": 0.0006348846190320772,
+    "HYB_head_tokens_given": 0.0006646306495115693,
+    "block2_extraction_as_implemented_12_blocks": 0.0005043257675909747,
+    "random_patch_features": 7.709486859052309e-05,
+    "HYB_total_as_implemented": 0.001168956417102544
+  },
+  "analytic_GMAC_per_frame": {
+    "IMG": 3.688890368,
+    "token_branch": 0.038797312,
+    "DINO_to_block2": 1.617944832,
+    "DINO_all_12": 6.245286912,
+    "HYB_truncated": 5.345632512,
+    "HYB_as_implemented": 9.972974592
+  },
+  "frames": 525,
+  "batch": 64,
+  "device": "NVIDIA A100-SXM4-40GB"
+}

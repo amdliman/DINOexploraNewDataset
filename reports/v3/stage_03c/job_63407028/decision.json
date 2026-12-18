@@ -1,0 +1,16 @@
+{
+  "stage": "3C-1",
+  "engineering": "FAIL",
+  "scientific_decision": "PENDING",
+  "readings": {
+    "e020": {
+      "reading": "NO_MEANINGFUL_GAIN",
+      "labels": []
+    },
+    "e050": {
+      "reading": "INCONCLUSIVE",
+      "labels": []
+    }
+  },
+  "reason": "the agent verifies the evidence; then STOP for Iman's 3C-2 decision"
+}

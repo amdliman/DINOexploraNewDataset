@@ -1,0 +1,190 @@
+{
+  "digests": {
+    "original": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "early_physical_s0_u500": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "early_physical_s1_u500": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "early_poisson_only_s0_u500": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "early_poisson_only_s1_u500": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220"
+  },
+  "pairs": [
+    "early_physical_s0_u500 vs early_physical_s1_u500",
+    "early_poisson_only_s0_u500 vs early_poisson_only_s1_u500",
+    "early_physical_s0_u500 vs original",
+    "early_physical_s1_u500 vs original",
+    "early_poisson_only_s0_u500 vs original",
+    "early_poisson_only_s1_u500 vs original"
+  ],
+  "summary": {
+    "early_physical_s0_u500 vs early_physical_s1_u500": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 1.7645397712375308,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 4.129835390884077,
+        "relative_to_original": 0.0028309317791602403,
+        "relative_to_adaptation": 0.4272663688079332,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 1.7645397712375308,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 4.129835390884077,
+        "relative_to_original": 0.004545189513997296,
+        "relative_to_adaptation": 0.4272663688079332,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    },
+    "early_poisson_only_s0_u500 vs early_poisson_only_s1_u500": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 1.7084424963713054,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 4.067890756273625,
+        "relative_to_original": 0.0027409323579334196,
+        "relative_to_adaptation": 0.41998239351351635,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 1.7084424963713054,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 4.067890756273625,
+        "relative_to_original": 0.00440069135666363,
+        "relative_to_adaptation": 0.41998239351351635,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    },
+    "early_physical_s0_u500 vs original": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 4.144713382864241,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 2.0723566914321205,
+        "relative_to_original": 0.0066495530575840164,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 4.144713382864241,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 2.0723566914321205,
+        "relative_to_original": 0.010676159366533705,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    },
+    "early_physical_s1_u500 vs original": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 4.114957398903913,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 2.0574786994519565,
+        "relative_to_original": 0.006601814172926066,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 4.114957398903913,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 2.0574786994519565,
+        "relative_to_original": 0.010599512419562201,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    },
+    "early_poisson_only_s0_u500 vs original": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 4.080151172115468,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 2.040075586057734,
+        "relative_to_original": 0.006545972952946671,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 4.080151172115468,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 2.040075586057734,
+        "relative_to_original": 0.010509856805333853,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    },
+    "early_poisson_only_s1_u500 vs original": {
+      "all": {
+        "tensors": 188,
+        "parameters": 21614992,
+        "l2_a_minus_b": 4.055630340431782,
+        "l2_original": 623.3070624403952,
+        "mean_adaptation_l2": 2.027815170215891,
+        "relative_to_original": 0.006506633062287191,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 116
+      },
+      "adapted": {
+        "tensors": 72,
+        "parameters": 6659712,
+        "l2_a_minus_b": 4.055630340431782,
+        "l2_original": 388.22138566576405,
+        "mean_adaptation_l2": 2.027815170215891,
+        "relative_to_original": 0.010446694824595374,
+        "relative_to_adaptation": 2.0,
+        "a_equals_b_tensors": 0
+      },
+      "non_float_tensors": 0,
+      "non_float_equal": 0,
+      "adapted_tensors": 72
+    }
+  },
+  "frames": {
+    "train_audit": 64,
+    "dev_clean": 66
+  },
+  "blocks": [
+    2,
+    11
+  ],
+  "effective_weights": "every fused attn.qkv.weight compared in float64 as the encoder computes with it: W + s [B_q A_q; 0; B_v A_v] for the ExPLoRA encoders (s from their LoRA modules), W for the original; the LoRA factors are not compared on their own (absent from the original; A drawn per SSL seed)",
+  "lora_scaling": {
+    "original": null,
+    "early_physical_s0_u500": 0.03125,
+    "early_physical_s1_u500": 0.03125,
+    "early_poisson_only_s0_u500": 0.03125,
+    "early_poisson_only_s1_u500": 0.03125
+  },
+  "denominators": {
+    "relative_to_original": "||A - B|| / ||O|| (root-sum-square over tensors)",
+    "relative_to_adaptation": "||A - B|| / ((||A - O|| + ||B - O||) / 2)",
+    "zero": "NaN"
+  }
+}

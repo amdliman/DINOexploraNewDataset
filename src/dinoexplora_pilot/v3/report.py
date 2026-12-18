@@ -2012,3 +2012,314 @@ def fig_3b_strength_calibration(calibration: pd.DataFrame, conditions: Sequence[
     fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False, fontsize=8)
     fig.suptitle("H2/e020 strength calibration by predicted decile (decoded op_px2 matches)", fontsize=9, color=INK)
     return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3C-1 and 3C-M: frozen DINO tokens added to the image detector, controls and the mechanism diagnostic
+# ---------------------------------------------------------------------------------------------------------------------
+
+TABLES_3C = {"checks": "checks.csv", "fixtures": "fixtures.csv", "parity": "parity.csv", "donors": "donor_checks.csv",
+             "rescoring": "reuse_rescoring.csv", "head_fits": "head_fits.csv", "scores": "scores.csv",
+             "contrasts": "contrasts.csv", "margins": "content_margins.csv", "mechanism": "mechanism.csv",
+             "strength": "strength.csv", "strata": "recall_by_stratum.csv", "strata_contrasts": "strata_contrasts.csv",
+             "telemetry": "telemetry.csv", "reliance": "reliance.csv", "reliance_contrasts": "reliance_contrasts.csv",
+             "probe_scores": "probe_scores.csv", "probe_contrasts": "probe_contrasts.csv", "shift": "shift.csv",
+             "predictions": "prediction_audit.csv"}
+# The four arms take categorical slots 1-4 (identity is also written on every axis); budgets by marker fill.
+ARMS_3C = ("IMG", "HYB-orig", "HYB-wf", "HYB-rp")
+ARM_COLORS_3C = dict(zip(ARMS_3C, ("#257de0", "#f47230", "#00b894", "#f2a600"), strict=True))
+CONTRASTS_3C = ("delta_IMG", "delta_rp", "delta_wf", "rp_vs_IMG", "wf_vs_IMG")
+CONTRAST_LABELS_3C = {"delta_IMG": "HYB-orig - IMG", "delta_rp": "HYB-orig - HYB-rp", "delta_wf": "HYB-orig - HYB-wf",
+                      "rp_vs_IMG": "HYB-rp - IMG", "wf_vs_IMG": "HYB-wf - IMG"}
+BUDGET_COLORS_3C = {50: "#257de0", 20: "#f47230"}
+SOURCES_3C = ("M-rp", "M-pe-na", "M-pe", "M-b2", "M-b11", "IMG_h0")
+
+
+def load_job_3c(folder: Path | str) -> dict[str, Any]:
+    """Every saved Stage 3C-1 table and record in ``folder`` (partitions and candidates are read on demand).
+
+    .. code-block:: python
+
+        job3c = load_job_3c(os.environ["V3_REPORT_DIR_3C"])
+        job3c["readings"]["budgets"]["e050"]["reading"]
+    """
+    folder = Path(folder)
+    job: dict[str, Any] = {"folder": folder}
+    for key, name in TABLES_3C.items():
+        if (folder / name).exists():
+            job[key] = pd.read_csv(folder / name, dtype={"angle": str}) \
+                if (folder / name).stat().st_size > 1 else pd.DataFrame()
+    for key, name in (("stage", "stage.json"), ("decision", "decision.json"), ("plan", "plan.json"),
+                      ("provenance", "provenance.json"), ("resources", "resources.json"), ("inputs", "inputs.json"),
+                      ("readings", "decision_inputs.json"), ("reuse_record", "reuse_record.json"),
+                      ("cost", "inference_cost.json"), ("replay", "replay.json")):
+        if (folder / name).exists():
+            job[key] = json.loads((folder / name).read_text())
+    ss = folder / "seed_similarity"
+    for key, name in (("similarity_layers", "layers.csv"), ("similarity_tokens", "tokens.csv")):
+        if (ss / name).exists():
+            job[key] = pd.read_csv(ss / name)
+    if (ss / "summary.json").exists():
+        job["similarity"] = json.loads((ss / "summary.json").read_text())
+    return job
+
+
+def fig_3c_scores(scores: pd.DataFrame, condition: str = "physical_mean") -> Figure:
+    """Composite IR-AP and AP of every arm (head-seed mean with its 95% family interval; the two head seeds as small
+    markers) at e050 (filled, primary) and e020 (open).
+
+    .. code-block:: python
+
+        fig_3c_scores(job3c["scores"])
+    """
+    s = scores[(scores.condition == condition) & (scores.angle == "all")]
+    fig = Figure(figsize=(10, 3.4), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for ax, metric, title in zip(axes, (PRIMARY_3B, "ap_px2"), ("IR-AP @ 2 px", "AP @ 2 px"), strict=True):
+        for k, arm in enumerate(ARMS_3C):
+            for j, b in enumerate((50, 20)):
+                x = k + 0.18 * (2 * j - 1)
+                g = s[(s.metric == metric) & (s.budget == b) & (s.arm == arm)]
+                _segments(ax, [x], g[g.seed == "mean"], ARM_COLORS_3C[arm], filled=b == 50)
+                pts = g[g.seed != "mean"].estimate.to_numpy(np.float64)
+                ax.plot([x + 0.06] * len(pts), pts, "o", ms=3, mfc="white", mec=ARM_COLORS_3C[arm], mew=0.8)
+        ax.set_xticks(range(len(ARMS_3C)))
+        ax.set_xticklabels(ARMS_3C, fontsize=8)
+        ax.set_title(f"{title}, {condition}", fontsize=9, color=INK)
+        _style(ax)
+    handles = [Line2D([], [], color=MUTED, marker="o", linestyle="", label="e050 seed mean (primary)"),
+               Line2D([], [], color=MUTED, marker="o", mfc="white", linestyle="", label="e020 seed mean"),
+               Line2D([], [], color=MUTED, marker="o", ms=3, mfc="white", linestyle="", label="single head seed")]
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
+    fig.suptitle("Stage 3C-1: IMG and the three hybrids (decoded; 95% family intervals)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_contrasts(contrasts: pd.DataFrame, rules: Mapping[str, float], condition: str = "physical_mean") -> Figure:
+    """The registered head-seed-paired contrasts at e050 and e020: IR-AP (planning delta dotted), AP and
+    weakest-quarter recall (guard margins dotted); the two seeds as small open markers.
+
+    .. code-block:: python
+
+        fig_3c_contrasts(job3c["contrasts"], job3c["readings"]["rules"])
+    """
+    c = contrasts[(contrasts.condition == condition) & (contrasts.angle == "all")].copy()
+    c["label"] = c.contrast
+    panels = ((rules["primary"], "IR-AP", float(rules["planning_delta"])),
+              (rules["ap_metric"], "AP", float(rules["ap_guard"])),
+              (rules["weakest_metric"], "weakest-quarter recall", float(rules["weakest_guard"])))
+    fig = Figure(figsize=(12, 3.2), layout="constrained")
+    axes = fig.subplots(1, 3, sharey=True)
+    for ax, (metric, title, line) in zip(axes, panels, strict=True):
+        for k, b in enumerate((50, 20)):
+            g = c[(c.metric == metric) & (c.budget == b)]
+            off = 0.18 * (2 * k - 1)
+            _forest(ax, list(CONTRASTS_3C), g, off, BUDGET_COLORS_3C[b], filled=b == 50, label=e_label(b))
+            for i, lab in enumerate(CONTRASTS_3C):
+                r = g[g.label == lab]
+                if len(r):
+                    seeds = [r[s].iloc[0] for s in ("seed0", "seed1") if s in r and np.isfinite(r[s].iloc[0])]
+                    ax.plot(seeds, [i + off] * len(seeds), "o", ms=3, mfc="white", mec=BUDGET_COLORS_3C[b], mew=0.8)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.axvline(line, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(f"{title} (dotted {line:+.3f})", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(CONTRASTS_3C)))
+    axes[0].set_yticklabels([CONTRAST_LABELS_3C[x] for x in CONTRASTS_3C], fontsize=8)
+    axes[0].invert_yaxis()
+    handles, labels = axes[0].get_legend_handles_labels()
+    keep = dict(zip(labels, handles, strict=True))
+    fig.legend(keep.values(), keep.keys(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"D contrasts ({condition}; head-seed-paired 95% family intervals; e050 is the registered endpoint)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def e_label(budget: int) -> str:
+    """``e050`` for a budget of 50 epochs.
+
+    .. code-block:: python
+
+        e_label(20)   # 'e020'
+    """
+    return f"e{int(budget):03d}"
+
+
+def fig_3c_angles(contrasts: pd.DataFrame, budget: int = 50) -> Figure:
+    """The registered contrasts by nominal angle (IR-AP; all angles uses the full metric) on clean frames and the
+    physical composite.
+
+    .. code-block:: python
+
+        fig_3c_angles(job3c["contrasts"])
+    """
+    c = contrasts[contrasts.budget == budget]
+    c = c[((c.angle == "all") & (c.metric == PRIMARY_3B)) | ((c.angle != "all") & (c.metric == "irap_px2"))].copy()
+    c["label"] = c.contrast
+    fig = Figure(figsize=(12, 3.0), layout="constrained")
+    axes = fig.subplots(1, 4, sharey=True)
+    for ax, angle in zip(axes, ("all", "1", "2", "4"), strict=True):
+        for k, cond in enumerate(("clean", "physical_mean")):
+            _forest(ax, list(CONTRASTS_3C), c[(c.angle == angle) & (c.condition == cond)], 0.18 * (2 * k - 1),
+                    ("#257de0", "#f47230")[k], label=cond)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.set_title("all angles" if angle == "all" else f"{angle} mrad", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(CONTRASTS_3C)))
+    axes[0].set_yticklabels([CONTRAST_LABELS_3C[x] for x in CONTRASTS_3C], fontsize=8)
+    axes[0].invert_yaxis()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle(f"D contrasts by angle at {e_label(budget)} (IR-AP @ 2 px, head-seed-paired 95% family intervals)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_telemetry(telemetry: pd.DataFrame) -> Figure:
+    """Branch telemetry of every hybrid: the per-example RMS ratio (injection over the CNN feature; median with the
+    interquartile band over the 64 audit frames) and P's weight norm against the update.
+
+    .. code-block:: python
+
+        fig_3c_telemetry(job3c["telemetry"])
+    """
+    fig = Figure(figsize=(11, 3.4), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for fit in sorted(set(telemetry.fit)):
+        g = telemetry[telemetry.fit == fit].sort_values("update")
+        arm, seed = fit.rsplit("_", 1)
+        style = {"color": ARM_COLORS_3C[arm], "linestyle": "-" if seed == "h0" else "--", "marker": "o", "ms": 3}
+        x = g["update"].clip(lower=1)
+        axes[0].plot(x, g.ratio_median, label=fit, **style)
+        axes[0].fill_between(x, g.ratio_q25, g.ratio_q75, color=ARM_COLORS_3C[arm], alpha=0.12, linewidth=0)
+        axes[1].plot(x, g.projection_weight_l2, label=fit, **style)
+    for ax, title in zip(axes, ("RMS(U16(P z)) / RMS(feature), median and IQR", "||P weight||"), strict=True):
+        ax.set_xscale("log")
+        ax.set_xlabel("update (0 drawn at 1)", fontsize=8, color=INK)
+        ax.set_title(title, fontsize=9, color=INK)
+        _style(ax)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=6, frameon=False, fontsize=8)
+    fig.suptitle("Token-branch telemetry (read-only; zero at update 0 by construction)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_reliance(reliance_contrasts: pd.DataFrame) -> Figure:
+    """Inference-only ablations of HYB-orig e050: own tokens minus donor tokens and minus a zeroed injection, per
+    condition and on the composite (IR-AP, head-seed paired). Diagnostic only.
+
+    .. code-block:: python
+
+        fig_3c_reliance(job3c["reliance_contrasts"])
+    """
+    c = reliance_contrasts[(reliance_contrasts.angle == "all") & (reliance_contrasts.metric == "irap_px2")].copy()
+    c["label"] = c.condition
+    conds = [x for x in CONDITION_ORDER if x in set(c.condition)]
+    fig = Figure(figsize=(7, 0.35 * len(conds) + 2.0), layout="constrained")
+    ax = fig.subplots()
+    for k, (lab, color) in enumerate((("own - donor_tokens", "#257de0"), ("own - zero_injection", "#f47230"))):
+        _forest(ax, conds, c[c.contrast == lab], 0.15 * (2 * k - 1), color, label=lab)
+    ax.set_yticks(range(len(conds)))
+    ax.set_yticklabels(conds, fontsize=8)
+    ax.invert_yaxis()
+    ax.axvline(0, color=MUTED, linewidth=0.8)
+    ax.set_xlabel("paired difference in IR-AP @ 2 px (light key metric)", fontsize=8, color=INK)
+    _style(ax)
+    fig.legend(*ax.get_legend_handles_labels(), loc="outside lower center", ncol=2, frameon=False, fontsize=8)
+    fig.suptitle("Reliance on the tokens at inference (HYB-orig e050; diagnostic)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_probes(probe_scores: pd.DataFrame, probe_contrasts: pd.DataFrame) -> Figure:
+    """3C-M: anchor IR-AP of every linear probe and the IMG_h0 anchors (clean and composite), and the registered
+    probe comparisons on clean frames (single head seed, 95% family intervals).
+
+    .. code-block:: python
+
+        fig_3c_probes(job3c["probe_scores"], job3c["probe_contrasts"])
+    """
+    s = probe_scores[(probe_scores.kind == "light") & (probe_scores.angle == "all")
+                     & (probe_scores.metric == "irap_px2")].copy()
+    s["label"] = s.source
+    c = probe_contrasts[(probe_contrasts.angle == "all") & (probe_contrasts.metric == "irap_px2")
+                        & (probe_contrasts.condition == "clean")].copy()
+    c["label"] = c.contrast
+    labels = [x for x in dict.fromkeys(c.contrast) if not x.endswith("- IMG_h0")]
+    fig = Figure(figsize=(12, 3.4), layout="constrained")
+    axes = fig.subplots(1, 2)
+    for k, cond in enumerate(("clean", "physical_mean")):
+        _forest(axes[0], list(SOURCES_3C), s[s.condition == cond], 0.15 * (2 * k - 1), ("#257de0", "#f47230")[k],
+                label=cond)
+    axes[0].set_yticks(range(len(SOURCES_3C)))
+    axes[0].set_yticklabels(SOURCES_3C, fontsize=8)
+    axes[0].set_title("anchor IR-AP @ 2 px (light)", fontsize=9, color=INK)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False, fontsize=7)
+    _forest(axes[1], labels, c, 0.0, "#257de0")
+    axes[1].set_yticks(range(len(labels)))
+    axes[1].set_yticklabels(labels, fontsize=8)
+    axes[1].axvline(0, color=MUTED, linewidth=0.8)
+    axes[1].set_title("registered comparisons, clean", fontsize=9, color=INK)
+    for ax in axes:
+        ax.invert_yaxis()
+        _style(ax)
+    fig.suptitle("3C-M: random patch, DINO patch embedding (affine / non-affine LN), block 2 and block 11 probes",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_shift(shift: pd.DataFrame, metric: str = "irap_px2") -> Figure:
+    """The half-patch (8, 8) shift test on clean frames: each source's response (shifted minus unshifted, maps moved
+    back and decoded on one common support) and its response minus IMG_h0's.
+
+    .. code-block:: python
+
+        fig_3c_shift(job3c["shift"])
+    """
+    s = shift[(shift.angle == "all") & (shift.metric == metric)].copy()
+    s["label"] = s.source
+    fig = Figure(figsize=(10, 3.2), layout="constrained")
+    axes = fig.subplots(1, 2, sharey=True)
+    for ax, q, title in zip(axes, ("response", "response_minus_IMG"),
+                            ("shifted - unshifted", "response - IMG_h0 response"), strict=True):
+        _forest(ax, list(SOURCES_3C), s[s.quantity == q], 0.0, "#257de0")
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.set_title(f"{title} ({metric})", fontsize=9, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(SOURCES_3C)))
+    axes[0].set_yticklabels(SOURCES_3C, fontsize=8)
+    axes[0].invert_yaxis()
+    fig.suptitle("Half-patch shift (8, 8 px) on clean frames (95% family intervals; diagnostic)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3c_seed_similarity(layers: pd.DataFrame, tokens: pd.DataFrame) -> Figure:
+    """Archived SSL encoders seed against seed and against the original: per-layer ``||A - B||`` relative to the mean
+    adaptation displacement, and the median token cosine of blocks 2 and 11 (audit training and clean development
+    frames).
+
+    .. code-block:: python
+
+        fig_3c_seed_similarity(job3c["similarity_layers"], job3c["similarity_tokens"])
+    """
+    fig = Figure(figsize=(12, 3.6), layout="constrained")
+    axes = fig.subplots(1, 2)
+    pairs = list(dict.fromkeys(layers.pair))
+    colors = dict(zip(pairs, CATEGORY_COLORS.values(), strict=False))
+    order = sorted(set(layers.layer), key=lambda x: (not x.startswith("block"), x))
+    for p in pairs:
+        g = layers[layers.pair == p].set_index("layer").reindex(order)
+        axes[0].plot(range(len(order)), g.relative_to_adaptation, marker="o", ms=3, color=colors[p], label=p)
+    axes[0].set_xticks(range(len(order)))
+    axes[0].set_xticklabels(order, fontsize=6, rotation=60, ha="right")
+    axes[0].set_title("||A - B|| / mean ||adaptation|| per layer", fontsize=9, color=INK)
+    t = tokens[tokens.frames == "dev_clean"]
+    for k, p in enumerate(pairs):
+        g = t[t.pair == p].sort_values("block")
+        axes[1].bar(np.arange(len(g)) + 0.12 * (k - len(pairs) / 2), g.cosine_median, width=0.12, color=colors[p])
+    axes[1].set_xticks(range(len(sorted(set(t.block)))))
+    axes[1].set_xticklabels([f"block {b}" for b in sorted(set(t.block))], fontsize=8)
+    axes[1].set_title("median token cosine (clean development frames)", fontsize=9, color=INK)
+    for ax in axes:
+        _style(ax)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, frameon=False, fontsize=7)
+    fig.suptitle("Archived SSL seed similarity (no SSL training; diagnostic)", fontsize=9, color=INK)
+    return fig

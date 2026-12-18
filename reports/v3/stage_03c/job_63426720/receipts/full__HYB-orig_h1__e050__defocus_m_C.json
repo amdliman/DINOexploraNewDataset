@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "f83aab3b86ff5ae9bc2510a06cd70e68c6bf581a55866c045d586e8ff28546da",
+  "files": {
+    "partitions/HYB-orig_h1/e050/defocus_m_C/metrics.json": "431f4ea57b9aa90dce5554b33e795c4c9b01c9290db4dbfd7297661d949f89c1",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/draws.npz": "a990d4a09ae11bcd73c95584d3ceca386cdd61f65c4aaf35c7762f53b95b85af",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/light.npz": "f5d14f78ae1e4f7167c3071a85adf60ae68233fef688acd2362eed532148f4b2",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/families.csv": "efae9024c565a419e7d274b7edb3f168d8e68548276529c5e3a4b85aa31319a2",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/strata.csv": "028aeec406dbf801716e58bf71ad51f72deff080dba56008f75b4e2aee307b81",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/curve.csv": "8c9931a7b685070e895925805c9ff1afae32d1009bcf926018a9ff3b08f7b7f0",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/localization.csv": "adbdb1272243e6bec16132c2bc33eb96c6a66bd4fe9fafd36f55da23be946eef",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/events.parquet": "77e5dfd02e63cc24abffc515ebfee47c0cf47df8647b9d73c2ed5a22815ef91f",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/matches.parquet": "3cbc68c853cda53582ebd899954fedea7778721ce385021c9866a9198508a9ab",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/strength_HYB-orig_h1.npz": "b3e1888847468df857e3c628077b3840d1e0d6e707479ebdb0d8919ebe3f96f0",
+    "partitions/HYB-orig_h1/e050/defocus_m_C/extras.json": "33d19078cb3564ed1a7927dede894c156c008651958b44daa133d92b5e3310c7"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "stage": "3C-1",
+  "engineering": "FAIL",
+  "scientific_decision": "PENDING",
+  "readings": null,
+  "reason": "the agent verifies the evidence; then STOP for Iman's 3C-2 decision"
+}

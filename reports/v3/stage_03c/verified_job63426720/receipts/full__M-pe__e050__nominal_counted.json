@@ -1,0 +1,15 @@
+{
+  "plan_sha256": "f83aab3b86ff5ae9bc2510a06cd70e68c6bf581a55866c045d586e8ff28546da",
+  "files": {
+    "partitions/M-pe/e050/nominal_counted/metrics.json": "3e16cd89f0e006a29bad9b6255572764c10ef82573dc0c5f0725a406d46f0789",
+    "partitions/M-pe/e050/nominal_counted/draws.npz": "bea2f79b4d3600a57512bb3f5aa7075eaf2bd45885774f4e5962d62cfcb3d42e",
+    "partitions/M-pe/e050/nominal_counted/light.npz": "37c53b9abe86131317626fcabc5ed222545a63f1e4c6450333677eeebdd4d98d",
+    "partitions/M-pe/e050/nominal_counted/families.csv": "533c9bdce836ab84562677903d66fa08b3da9dca4adf52c81641c06495f35c15",
+    "partitions/M-pe/e050/nominal_counted/strata.csv": "e84bfddb3bed40d01b7fd56c5884926ff836f967a50a42b0c1d11877ab3ecf80",
+    "partitions/M-pe/e050/nominal_counted/curve.csv": "bf8ed2338c141d577808acaf8f7b86946ca4225c75d0d0b8532d76a75e8926f1",
+    "partitions/M-pe/e050/nominal_counted/localization.csv": "022cc313fdb88ec9d64f71f2f02de92948ee21240e1f887327b67eb33ce8964b",
+    "partitions/M-pe/e050/nominal_counted/events.parquet": "b439e756b7d4d4f7625f942248033111b662ac1c7eccc015e227eb3eb4e6e1d4",
+    "partitions/M-pe/e050/nominal_counted/matches.parquet": "caef0b80c0b3031de144dc8b6a1694190ce6b553011f714cb1e34c5427a9221a",
+    "partitions/M-pe/e050/nominal_counted/extras.json": "7f0fa0b01d37be289afede64f311d2aa85fe2da96185ea4cb2b2993ce465e713"
+  }
+}

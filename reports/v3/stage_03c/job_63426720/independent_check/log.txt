@@ -1,0 +1,33 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 12/12; failing []
+[PASS] production fixtures: 196/196; groups ['3a_decoder', '3a_gradient', '3a_heads', '3a_losses', '3a_metrics3a', '3a_selection', '3a_targets', 'alignment', 'architecture', 'donors', 'features', 'matrix', 'metrics', 'reading', 'similarity', 'telemetry']
+[PASS] registered matrix: ['IMG_h0', 'IMG_h1', 'HYB-orig_h0', 'HYB-orig_h1', 'HYB-wf_h0', 'HYB-wf_h1', 'HYB-rp_h0', 'HYB-rp_h1']; {'fits': 8, 'new_fits': 7, 'probe_fits': 4, 'h0_refit': 1, 'full_partitions': 108, 'reuse_rescorings': 1, 'light_tasks': 78}
+[PASS] step receipts: 128 receipts (128 required), 2108 files, problems none
+[PASS] pinned evidence: 282 3A files; problems none
+[PASS] training inputs equal Stage 3A: differing none; cache blocks [2, 11], max |diff| 0.0e+00
+[PASS] known answers (IMG_h0, M-b2): problems none
+[PASS] donors: problems none; 48 production rows
+[PASS] fits, starts and replay: problems none
+[PASS] telemetry: problems none; undefined ratios 0; max |diff| 0.0e+00
+[PASS] AP / IR-AP and strength rebuilt from saved candidates and matches: max |diff| 3.3e-13; failing none
+[PASS] scores.csv rebuilt: 5376 rows; 0 differ; max |diff| 0.0e+00
+[PASS] contrasts.csv rebuilt: 2240 rows; 0 differ; max |diff| 0.0e+00
+[PASS] content_margins.csv rebuilt: 756 rows; 0 differ; max |diff| 0.0e+00
+[PASS] mechanism.csv rebuilt: 54 rows; 0 differ
+[PASS] strength.csv rebuilt: 1092 rows; 0 differ; max |diff| 0.0e+00
+[PASS] reliance.csv rebuilt: 1512 rows; 0 differ; max |diff| 0.0e+00
+[PASS] reliance_contrasts.csv rebuilt: 336 rows; 0 differ; max |diff| 0.0e+00
+[PASS] probe_scores.csv rebuilt: 1561 rows; 0 differ; max |diff| 0.0e+00
+[PASS] probe_contrasts.csv rebuilt: 2156 rows; 0 differ; max |diff| 0.0e+00
+[PASS] shift.csv rebuilt: 672 rows; 0 differ; max |diff| 0.0e+00
+[PASS] recall_by_stratum.csv rebuilt: 924 saved rows, 924 rebuilt; 0 differ
+[PASS] D readings rebuilt: e020 NO_MEANINGFUL_GAIN []; e050 INCONCLUSIVE []; problems none
+[PASS] seed similarity: problems none
+[PASS] inference cost: {'IMG_head': 0.635, 'HYB_head_tokens_given': 0.665, 'block2_extraction_as_implemented_12_blocks': 0.504, 'random_patch_features': 0.077, 'HYB_total_as_implemented': 1.169} ms/frame; IMG 3.69 GMAC
+[PASS] prediction audit: non-finite 0; outside 0; rows 152
+[PASS] executed notebook: 65 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook rendered from this job: named
+[PASS] Stage 3C figures exported: missing []
+[PASS] production package still not imported: absent
+independent check PASS in 73 s

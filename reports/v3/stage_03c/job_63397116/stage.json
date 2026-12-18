@@ -1,0 +1,94 @@
+{
+  "stage": "3C-1",
+  "title": "Stage 3C-1: frozen DINO tokens added to the image detector, with controls and the 3C-M diagnostic (V3.5)",
+  "run_id": "job_63397116",
+  "engineering": "FAIL",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-03C-fixtures",
+      "status": "PASS",
+      "expected": "every 3C fixture, the CPU 3A fixtures and the Stage 1 metric fixtures",
+      "observed": "194/194",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-03C-inputs",
+      "status": "PASS",
+      "expected": "amendment, freeze r2, proposal r1, 1A/3A/3B snapshots, derangement, DINOv3 weights, V2 archive and random patch as pinned; training frames, targets and constants equal Stage 3A's sealed record; block-2 and block-11 training tokens = V2 cache",
+      "observed": "15/15 fields equal 3A; cache max |diff| 0.0e+00",
+      "evidence": "inputs.json, provenance.json"
+    },
+    {
+      "id": "V3-03C-parity",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-donors",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-init",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-encoder",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-fits",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-maps",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-scoring",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-telemetry",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-diagnostics",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    },
+    {
+      "id": "V3-03C-summary",
+      "status": "PENDING",
+      "expected": "see REPORT.md",
+      "observed": "not run",
+      "evidence": ""
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/stage03c.py\", line 1761, in hybrid\n    summary = _execute(cfg, Path(config), roots, out, checks, workers)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/stage03c.py\", line 1948, in _execute\n    paths, record = seed_similarity(job, td)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/stage03c.py\", line 962, in seed_similarity\n    rows = hy.tensor_distances(states[a], states[b], states[\"original\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/src/dinoexplora_pilot/v3/hybrid.py\", line 441, in tensor_distances\n    raise ValueError(\"state keys differ: the encoders are not the same architecture\")\nValueError: state keys differ: the encoders are not the same architecture\n"
+}

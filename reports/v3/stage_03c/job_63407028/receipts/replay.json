@@ -1,0 +1,11 @@
+{
+  "plan_sha256": "ad9b2f00eace16b4f1db0d8409ba5214ebb4d5999223b39785ae16412d5e6656",
+  "files": {
+    "replay.json": "21dda7852a0366d7356343e47a653fca079c39fe4597c2255c81bcdc0bf34f45"
+  },
+  "record": {
+    "fit": "HYB-orig_h0",
+    "updates": 25,
+    "equal": true
+  }
+}

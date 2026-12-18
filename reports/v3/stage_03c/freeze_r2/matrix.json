@@ -1,0 +1,546 @@
+{
+  "stage": "3C",
+  "revision": "r2",
+  "status": "APPROVED_FROZEN_3C1_AND_3CM_ONLY",
+  "written": "2026-12-17",
+  "authority": {
+    "amendment": {
+      "path": "prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md",
+      "sha256": "3765b70a531bc664b152cdda5e8e16550a20559de7f2aacad2ea5af0a3a1c2ac"
+    },
+    "decisions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "builds_on": "reports/v3/stage_03c/proposal_r1 (unchanged)"
+  },
+  "authorized": [
+    "3C-1 (8 fits)",
+    "3C-M",
+    "diagnostics 4.1 telemetry, 4.2 inference ablations, 4.3 seed similarity",
+    "inference cost measurement"
+  ],
+  "not_authorized": [
+    "3C-2 (HYB-phys, HYB-pois)",
+    "Stages 4-5",
+    "new SSL",
+    "fresh validation, test or holdout frames",
+    "any design change after Stage 3C results"
+  ],
+  "gate_after_3C1": "verify and report 3C-1 + 3C-M, then STOP for Iman's 3C-2 decision whatever D reads",
+  "architecture": {
+    "IMG": {
+      "module": "readout.ImageHead",
+      "start": "readout.start('IMG', probe_seed)",
+      "trainable": 56516,
+      "width": 32,
+      "dilations": [
+        1,
+        1,
+        2,
+        4,
+        8,
+        16,
+        1
+      ],
+      "outputs": [
+        "centre",
+        "offset_row",
+        "offset_col",
+        "strength"
+      ]
+    },
+    "HYB": {
+      "module": "hybrid.HybridHead",
+      "start": "hybrid.hybrid_start(probe_seed)",
+      "trainable": 68836,
+      "projection": {
+        "layer": "Conv2d(384, 32, 1)",
+        "parameters": 12320,
+        "init": "weight and bias zero"
+      },
+      "upsampling": "readout.Upsample16 (bilinear x16, align_corners=False, token centre 16 i + 7.5)",
+      "injection_point": "after conv 3 + GELU (body[:6]; receptive field 9 px)",
+      "initial_function": "bitwise equal to IMG of the same probe seed"
+    },
+    "tokens": {
+      "encoder": "original DINOv3 ViT-S/16",
+      "block": 2,
+      "normalization": "get_intermediate_layers(norm=True)",
+      "extraction": "V2 features.extract_layers (TF32 feature scope)",
+      "frozen": true,
+      "encoder_parameters_block2_path": 5626752,
+      "encoder_parameters_total": 21614992
+    },
+    "random_patch": {
+      "layer": "Conv2d(3, 384, 16, stride=16)",
+      "frozen_parameters": 295296,
+      "seed": "hybrid.rp_seed(hybrid.RP_KEY, 0)",
+      "state_sha256": "58fc983cab0fe3a63bba725b0828d60705950c1505fbe436e0f7c9d17c06b694",
+      "normalization": "non-affine per-token LayerNorm, eps 1e-5",
+      "scope": "IEEE FP32 head scope"
+    },
+    "inference_GMAC_per_frame": {
+      "IMG": 3.69,
+      "token_branch": 0.039,
+      "DINO_to_block2": 1.62,
+      "DINO_all_12": 6.25,
+      "HYB_truncated": 5.35,
+      "HYB_as_implemented": 9.98
+    }
+  },
+  "recipe": {
+    "training_frames": 1575,
+    "updates_per_epoch": 25,
+    "epochs": 50,
+    "batch": 64,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "losses": [
+      "center",
+      "offset",
+      "strength_pos",
+      "strength_bg"
+    ],
+    "coefficients": 1.0,
+    "order": "probe.probe_order(train_ids, order_seed, epoch)",
+    "budgets": {
+      "primary": "e050",
+      "secondary": "e020"
+    },
+    "head_seeds": {
+      "h0": {
+        "probe_seed": 17,
+        "order_seed": 29
+      },
+      "h1": {
+        "probe_seed": 19,
+        "order_seed": 31
+      }
+    },
+    "tuning": "none"
+  },
+  "fits": [
+    {
+      "fit": "IMG_h0",
+      "arm": "IMG",
+      "head_seed": "h0",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "status": "parity refit of Stage 3A IMG; 3A evidence reused"
+    },
+    {
+      "fit": "IMG_h1",
+      "arm": "IMG",
+      "head_seed": "h1",
+      "probe_seed": 19,
+      "order_seed": 31,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-orig_h0",
+      "arm": "HYB-orig",
+      "head_seed": "h0",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-orig_h1",
+      "arm": "HYB-orig",
+      "head_seed": "h1",
+      "probe_seed": 19,
+      "order_seed": 31,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-wf_h0",
+      "arm": "HYB-wf",
+      "head_seed": "h0",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-wf_h1",
+      "arm": "HYB-wf",
+      "head_seed": "h1",
+      "probe_seed": 19,
+      "order_seed": 31,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-rp_h0",
+      "arm": "HYB-rp",
+      "head_seed": "h0",
+      "probe_seed": 17,
+      "order_seed": 29,
+      "status": "new"
+    },
+    {
+      "fit": "HYB-rp_h1",
+      "arm": "HYB-rp",
+      "head_seed": "h1",
+      "probe_seed": 19,
+      "order_seed": 31,
+      "status": "new"
+    }
+  ],
+  "features": {
+    "HYB-orig": "block 2 of the same frame",
+    "HYB-wf": "block 2 of the donor frame (training: run.donor_of['train']; development: base.donor_index under the same condition)",
+    "HYB-rp": "frozen random patch embedding of the same model input, non-affine per-token LayerNorm"
+  },
+  "donors": {
+    "derangement": {
+      "path": "reports/v2/stage_01/verified_login36_20261206T145459Z/derangement.csv",
+      "sha256": "e795ecade23dc92e25e46d87c362f69c245947a4e8b82ea7725a4f448164af06"
+    },
+    "families": {
+      "train": 21,
+      "validation": 7
+    },
+    "frame_rule": "donor family's frame at the same nominal angle and depth, equal effective semiangle, same split (V2 controls.donor_frames)",
+    "checks": [
+      "no fixed point",
+      "donor family = derangement",
+      "equal nominal angle, depth, effective alpha",
+      "same split",
+      "donor targets never used"
+    ],
+    "on_mismatch": "FAIL and report; no change"
+  },
+  "evaluation": {
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "composite": {
+      "name": "physical_mean",
+      "weights": {
+        "defocus_p_B": 0.16666666666666666,
+        "defocus_m_C": 0.16666666666666666,
+        "astig_D": 0.3333333333333333,
+        "alpha105_E": 0.3333333333333333
+      }
+    },
+    "primary_metric": "irap_px2__frame_balanced__linear",
+    "matching": "2 px and 0.05 A^-1",
+    "operating_threshold": 0.5,
+    "decoder": "registered, refined = anchor + offset, no second NMS",
+    "resampling": {
+      "family_draws": 2000,
+      "family_rows": 7,
+      "interval": "95% percentile"
+    },
+    "seed_pairing": "mean over h0 and h1 of same-seed differences inside every draw; seeds reported",
+    "full_partitions": {
+      "new": 84,
+      "reuse_rescored": [
+        "IMG/e050 clean (Stage 3A)"
+      ]
+    },
+    "content_controls": {
+      "kinds": [
+        "wrong_frame (full input)",
+        "mean_map"
+      ],
+      "mode": "refined",
+      "condition": "clean",
+      "tasks": 28
+    }
+  },
+  "decision_rules": {
+    "D": {
+      "budget": "e050",
+      "secondary_budget_diagnostic": "e020",
+      "metric": "irap_px2__frame_balanced__linear",
+      "condition": "physical_mean",
+      "contrasts": {
+        "delta_IMG": "HYB-orig - IMG",
+        "delta_rp": "HYB-orig - HYB-rp",
+        "delta_wf": "HYB-orig - HYB-wf"
+      },
+      "planning_delta": 0.01,
+      "guards": {
+        "ap": {
+          "metric": "ap_px2",
+          "low_95_above": -0.01
+        },
+        "weakest": {
+          "metric": "recall_weakest_group_op_px2",
+          "low_95_above": -0.03
+        }
+      },
+      "DINO_ADDS_VALUE": "delta_IMG estimate >= 0.010 and both head-seed differences > 0 and low_95 > 0; delta_rp low_95 > 0; delta_wf low_95 > 0; both guards",
+      "NO_MEANINGFUL_GAIN": "delta_IMG high_95 < 0.010",
+      "INCONCLUSIVE": "otherwise",
+      "labels": {
+        "CAPACITY_NOT_RULED_OUT": "delta_IMG criteria hold, delta_rp interval includes 0",
+        "RANDOM_PATCH_CONTROL_HIGHER": "delta_IMG criteria hold, delta_rp high_95 < 0",
+        "FRAME_SPECIFIC_VALUE_NOT_ESTABLISHED": "delta_IMG and delta_rp hold, delta_wf interval includes 0",
+        "WRONG_FRAME_CONTROL_HIGHER": "delta_IMG and delta_rp hold, delta_wf high_95 < 0",
+        "GUARD_NOT_MET": "delta_IMG criteria hold, a guard fails"
+      },
+      "never": "an interval containing zero is not equivalence; NaN never meets a criterion"
+    },
+    "recovery_4mrad": {
+      "margin": "own - max(wrong frame, mean map), clean 4 mrad irap_px2, refined mode",
+      "rule": "HYB-orig - IMG of the margin and of clean 4 mrad irap_px2 both low_95 > 0"
+    },
+    "multiplicity": "only D at e050 can give a positive reading; everything else is diagnostic",
+    "uncertain": "INCONCLUSIVE -> smallest discriminating follow-up or stop, decided by Iman; no re-tuning"
+  },
+  "diagnostics": {
+    "telemetry": {
+      "per_update": [
+        "grad_norm_projection (before step)",
+        "projection_weight_l2 (after step)",
+        "projection_bias_l2 (after step)"
+      ],
+      "milestones_updates": [
+        0,
+        25,
+        125,
+        500,
+        1000,
+        1250
+      ],
+      "e020_update": 500,
+      "e050_update": 1250,
+      "frames": "64 Stage 3A gradient-audit training frames (batches a and b)",
+      "rms": "per example over 32 x 256 x 256 values, float64; injection U16(P(z)) and the CNN feature before the addition",
+      "ratio_epsilon": 1e-12,
+      "undefined": "ratio NaN when the denominator <= 1e-12 (counted)",
+      "first_step": [
+        "start outputs equal IMG start bitwise (audit batch a)",
+        "P gradient norm finite and > 0 at update 1",
+        "reported: body/out after update 1 equal same-seed IMG"
+      ],
+      "noninterference": [
+        "CPU fixture",
+        "in-job replay of HYB-orig_h0 first 25 updates without telemetry or audit, state digests bitwise"
+      ],
+      "gradient_audit": "Stage 3A audit, groups body and projection, same milestones; no gate"
+    },
+    "inference_ablations": {
+      "model": "HYB-orig e050",
+      "head_seeds": [
+        "h0",
+        "h1"
+      ],
+      "conditions": [
+        "clean",
+        "defocus_p_B",
+        "defocus_m_C",
+        "astig_D",
+        "alpha105_E"
+      ],
+      "variants": {
+        "own": "own x, own z",
+        "donor_tokens": "own x, donor z (same condition)",
+        "zero_injection": "own x, injection zero after P and U16"
+      },
+      "scoring": "light own-reference task, refined mode, 30 tasks",
+      "kept_separate_from": [
+        "full-input wrong-frame control",
+        "mean-map control"
+      ]
+    },
+    "seed_similarity": {
+      "encoders": [
+        "original",
+        "early_physical_s0_u500",
+        "early_physical_s1_u500",
+        "early_poisson_only_s0_u500",
+        "early_poisson_only_s1_u500"
+      ],
+      "pairs": [
+        [
+          "early_physical_s0_u500",
+          "early_physical_s1_u500"
+        ],
+        [
+          "early_poisson_only_s0_u500",
+          "early_poisson_only_s1_u500"
+        ]
+      ],
+      "optional": "each vs original",
+      "relative_l2": [
+        "||A-B|| / ||O||",
+        "||A-B|| / ((||A-O|| + ||B-O||) / 2)"
+      ],
+      "zero_denominator": "NaN",
+      "non_float": "equality only",
+      "tokens": {
+        "blocks": [
+          2,
+          11
+        ],
+        "frames": "64 audit training frames + every 8th clean development frame (66)",
+        "measures": [
+          "cosine",
+          "||a-b|| / sqrt((||a||^2 + ||b||^2) / 2)"
+        ]
+      },
+      "ssl_training": false
+    },
+    "inference_cost": {
+      "measured": [
+        "IMG head",
+        "HYB head",
+        "block-2 extraction as implemented (12 blocks)",
+        "random patch features"
+      ],
+      "batch": 64,
+      "frames": "525 clean",
+      "warmup": "one pass"
+    }
+  },
+  "mechanism_3CM": {
+    "probe": {
+      "head": "H0",
+      "start": "V1 canonical_head(17)",
+      "order_seed": 29,
+      "loss": "center",
+      "budget": "e050",
+      "head_seed": "h0",
+      "nonlinear_probes": false
+    },
+    "features": {
+      "M-rp": "HYB-rp features",
+      "M-pe": "encoder.norm(encoder.patch_embed(x)) (affine, norm=True)",
+      "M-pe-na": "non-affine LayerNorm (eps 1e-5) of encoder.patch_embed(x)",
+      "M-b2": "block 2 norm=True: Stage 3A H0/e050 reused after a bitwise refit",
+      "M-b11": "block 11 norm=True (training tokens = V2 cache)"
+    },
+    "new_fits": [
+      "M-rp",
+      "M-pe",
+      "M-pe-na",
+      "M-b11"
+    ],
+    "full_partitions": 24,
+    "content_controls": {
+      "mode": "anchor",
+      "condition": "clean",
+      "tasks": 8
+    },
+    "strata": [
+      "1/2/4 mrad",
+      "weakest/strongest quarter",
+      "Stage 2A visibility tags",
+      "nearest-reference separation"
+    ],
+    "shift": {
+      "px": [
+        8,
+        8
+      ],
+      "condition": "clean",
+      "fill": "preprocessed zero intensity",
+      "map_back": "readout.unshift_2d",
+      "support": "support_2d(mask, [(8, 8)]) and rows/cols in [16, 240)",
+      "decode": "V1 candidates on the support (integer anchors)",
+      "references": "nearest pixel on the support",
+      "sources": [
+        "M-rp",
+        "M-pe",
+        "M-pe-na",
+        "M-b2",
+        "M-b11",
+        "IMG_h0"
+      ],
+      "light_tasks": 12
+    },
+    "comparisons": [
+      "M-rp - M-pe-na",
+      "M-pe - M-pe-na",
+      "M-rp - M-pe",
+      "M-pe - M-b2",
+      "M-b2 - M-b11",
+      "M-pe - M-b11",
+      "each - IMG_h0 (anchor)"
+    ],
+    "readings": "diagnostic, not endpoints"
+  },
+  "checks": {
+    "hard_preconditions": [
+      "IMG_h0 bitwise parity with Stage 3A",
+      "H0 block-2 bitwise refit"
+    ],
+    "production": [
+      "pins",
+      "inputs = Stage 3A record",
+      "training tokens = V2 cache",
+      "IMG_h0 candidates (6 x 2) and one rescored partition bitwise",
+      "random features digest",
+      "donor checks",
+      "initial function and P gradient",
+      "encoder frozen before/after",
+      "finite histories and maps",
+      "anchors inside masks",
+      "receipts",
+      "telemetry cadence"
+    ],
+    "independent": "python -I checker, no production import: rebuilds D contrasts/readings and audits diagnostics",
+    "notebook": "Section 6C replay",
+    "seal": "SHA256SUMS, read-only"
+  },
+  "resources": {
+    "gpu": "1 A100 40 GB (gpu&hbm40g)",
+    "qos": "shared",
+    "account": "m5483_g",
+    "cpus_per_task": 32,
+    "workers": 16,
+    "request_h": 4,
+    "estimate_A100_h": [
+      2.4,
+      3.0
+    ],
+    "storage_GB": [
+      3,
+      4
+    ],
+    "basis": "3A IMG fit 512 s; 3A scoring 72 partitions in 19.5 min; 3B 72 + 2 in ~38 min",
+    "counts": {
+      "fits": 8,
+      "new_fits": 7,
+      "probe_fits": 4,
+      "h0_refit": 1,
+      "full_partitions": 108,
+      "reuse_rescorings": 1,
+      "light_tasks": 78
+    }
+  },
+  "differences_from_r1": [
+    "e050 primary, e020 secondary diagnostic",
+    "human gate before 3C-2 (no automatic advance)",
+    "3C-M included",
+    "zero-feature training arm dropped; inference-only zeroed-injection ablation added",
+    "labels CAPACITY_NOT_RULED_OUT / FRAME_SPECIFIC_VALUE_NOT_ESTABLISHED (+ directional labels)",
+    "reliance: three inference variants on five conditions, both seeds",
+    "branch telemetry with non-interference checks",
+    "archived SSL seed similarity",
+    "3C-M: M-pe (affine) and M-pe-na (non-affine) patch embeddings",
+    "3C-M: M-b2 reuse only after bitwise H0 refit",
+    "4 mrad margin = own - max(wrong, mean), refined mode",
+    "inference cost measured; extraction runs 12 blocks as implemented",
+    "resource re-estimate 2.4-3.0 A100-h, 4 h request"
+  ]
+}

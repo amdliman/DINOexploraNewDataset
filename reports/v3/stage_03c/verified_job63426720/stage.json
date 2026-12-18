@@ -1,0 +1,94 @@
+{
+  "stage": "3C-1",
+  "title": "Stage 3C-1: frozen DINO tokens added to the image detector, with controls and the 3C-M diagnostic (V3.5)",
+  "run_id": "job_63426720",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-03C-fixtures",
+      "status": "PASS",
+      "expected": "every 3C fixture, the CPU 3A fixtures and the Stage 1 metric fixtures",
+      "observed": "196/196",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-03C-inputs",
+      "status": "PASS",
+      "expected": "amendment, freeze r2, proposal r1, 1A/3A/3B snapshots, derangement, DINOv3 weights, V2 archive and random patch as pinned; training frames, targets and constants equal Stage 3A's sealed record; block-2 and block-11 training tokens = V2 cache",
+      "observed": "15/15 fields equal 3A; cache max |diff| 0.0e+00",
+      "evidence": "inputs.json, provenance.json"
+    },
+    {
+      "id": "V3-03C-parity",
+      "status": "PASS",
+      "expected": "IMG_h0 = Stage 3A IMG (start, states, history, audit, 12 candidate tables) and M-b2 = Stage 3A H0 (start, e050, history, 6 candidate tables), bitwise; Stage 3A IMG/e050 clean rescored bitwise",
+      "observed": "27/27 parity rows; reuse rescoring 5/5",
+      "evidence": "parity.csv, reuse_rescoring.csv"
+    },
+    {
+      "id": "V3-03C-donors",
+      "status": "PASS",
+      "expected": "training and development donors: same set, no fixed point, frozen derangement, equal angle, depth and effective semiangle; clean frame order under every condition",
+      "observed": "48/48",
+      "evidence": "donor_checks.csv"
+    },
+    {
+      "id": "V3-03C-init",
+      "status": "PASS",
+      "expected": "every hybrid starts as IMG of its seed (outputs bitwise, IMG part digest, P = 0), P's update-1 gradient finite and > 0, P nonzero after update 1; random patch digest; 25-update replay without telemetry or audit equal",
+      "observed": "6/6 hybrids; random patch equal; replay equal",
+      "evidence": "head_fits.csv, heads/*/fit.json"
+    },
+    {
+      "id": "V3-03C-encoder",
+      "status": "PASS",
+      "expected": "original encoder frozen, eval mode and its archived digest before and after every fit and pass",
+      "observed": "15/15",
+      "evidence": "heads/*/fit.json, step receipts"
+    },
+    {
+      "id": "V3-03C-fits",
+      "status": "PASS",
+      "expected": "8 fits, the H0 refit and 4 probes: 1,250 updates, 50 saved states, finite records, the state changes every update",
+      "observed": "13/13",
+      "evidence": "head_fits.csv"
+    },
+    {
+      "id": "V3-03C-maps",
+      "status": "PASS",
+      "expected": "finite maps and decoded anchors inside every decode mask",
+      "observed": "non-finite 0; outside 0",
+      "evidence": "prediction_audit.csv"
+    },
+    {
+      "id": "V3-03C-scoring",
+      "status": "PASS",
+      "expected": "108 full partitions and 78 light tasks sealed",
+      "observed": "108 partitions; 78 light tasks",
+      "evidence": "partitions/, scoring/"
+    },
+    {
+      "id": "V3-03C-telemetry",
+      "status": "PASS",
+      "expected": "every hybrid: 6 milestones x 64 frames, numerator exactly 0 at update 0 and finite everywhere, P norms and gradient finite every update",
+      "observed": "all complete; undefined ratios 0",
+      "evidence": "telemetry.csv, heads/*/branch_rms.csv"
+    },
+    {
+      "id": "V3-03C-diagnostics",
+      "status": "PASS",
+      "expected": "inference ablations (2 seeds x 3 variants x 5 conditions), 3C-M probes and shift test, seed similarity (2 seed pairs + 4 vs original), inference cost",
+      "observed": "reliance rows 1512; shift rows 672; seed pairs 6",
+      "evidence": "reliance*.csv, probe_*.csv, shift.csv, seed_similarity/, inference_cost.json"
+    },
+    {
+      "id": "V3-03C-summary",
+      "status": "PASS",
+      "expected": "every table; D at e050 (primary) and e020 (diagnostic); 4 mrad recovery",
+      "observed": "e020 NO_MEANINGFUL_GAIN; e050 INCONCLUSIVE",
+      "evidence": "decision_inputs.json"
+    }
+  ],
+  "failure": ""
+}

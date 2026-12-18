@@ -371,3 +371,77 @@ stage03b:
     weakest_guard: -0.03            # lower 95% bound of the weakest-quarter recall difference must stay above this
   h2_increment_A100_h: 0.1          # amendment 2.1 target; estimated ~0.04 A100-h; the job reports the measured increment
   workers: 16
+stage03c:
+  # Stage 3C-1 + 3C-M (V3.5 amendment; design freeze r2). Supervised heads only: the image detector IMG, the hybrid
+  # IMG + frozen original block-2 tokens (zero-initialized 1x1 projection, bilinear x16, added after conv 3 + GELU), and
+  # its wrong-frame and random-patch controls; the H0 mechanism probes. No SSL, no encoder gradient, no fresh
+  # validation or test frames, no 3C-2. Recipe, targets, decoding and scoring are stage03a's, read unchanged.
+  gpu_name: NVIDIA A100-SXM4-40GB   # IMG_h0 and H0 must reproduce the Stage 3A fits bitwise
+  amendment:
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md
+    sha256: 3765b70a531bc664b152cdda5e8e16550a20559de7f2aacad2ea5af0a3a1c2ac
+  freeze:
+    # The sealed r2 design (DESIGN.md, matrix.json, sources.json and their builder); proposal r1 stays unchanged.
+    folder: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/freeze_r2
+    sha256sums_sha256: 1869d1b957fc9b5f90c4073672d6fb691f424cb3141a1a7f19bf90e7664a5fba
+  proposal_r1:
+    folder: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/proposal_r1
+    proposal_sha256: 1e63feb57f9bdd5cd249019d265f9a2d116f47f99f449302b3fdb9a9e57ac66d
+    matrix_sha256: c786340b91cca0d948a5f38ac3d4e47bdb73327012f64571ae1c80c0dfce6217
+  stage03a:
+    # IMG/e020 and IMG/e050 (head seed h0) and H0/e050 evidence are reused after bitwise refits.
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268
+    sha256sums_sha256: ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8
+  stage03b:
+    snapshot: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149
+    sha256sums_sha256: a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac
+  derangement:
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_01/verified_login36_20261206T145459Z/derangement.csv
+    sha256: e795ecade23dc92e25e46d87c362f69c245947a4e8b82ea7725a4f448164af06
+  dinov3_weights:
+    path: /pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth
+    sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+  source:
+    # The V2 physical-transfer archive (encoder states for the seed-similarity diagnostic).
+    encoders_json_sha256: 831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a
+    plan_json_sha256: 74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b
+  arms: [IMG, HYB-orig, HYB-wf, HYB-rp]
+  head_seeds:
+    h0: {probe_seed: 17, order_seed: 29}   # = Stage 3A IMG
+    h1: {probe_seed: 19, order_seed: 31}
+  budgets: [20, 50]
+  primary_budget: 50                # e050 primary; e020 the registered secondary diagnostic of the same runs
+  block: 2                          # 0-based, get_intermediate_layers(norm=True)
+  random_patch:
+    seed: 0                         # hybrid.rp_seed(hybrid.RP_KEY, 0); frozen Conv2d(3, 384, 16, stride=16)
+    state_sha256: 58fc983cab0fe3a63bba725b0828d60705950c1505fbe436e0f7c9d17c06b694
+    ln_eps: 1.0e-5                  # non-affine per-token LayerNorm (equal to the encoder's final LayerNorm eps)
+  telemetry:
+    milestones: [0, 25, 125, 500, 1000, 1250]   # updates; 500 = e020, 1250 = e050
+    ratio_eps: 1.0e-12              # RMS ratio undefined (NaN, counted) when the feature RMS <= this
+    replay_updates: 25              # HYB-orig_h0 replayed without telemetry or audit (non-interference)
+  reliance:
+    budget: 50
+    conditions: [clean, defocus_p_B, defocus_m_C, astig_D, alpha105_E]
+    variants: [own, donor_tokens, zero_injection]
+  mechanism:
+    probe: H0
+    budget: 50
+    head_seed: h0
+    probes: [M-rp, M-pe, M-pe-na, M-b11]   # new fits; M-b2 = Stage 3A H0/e050 after a bitwise refit
+    shift: [8, 8]
+    border_px: 16
+  seed_similarity:
+    encoders: [original, early_physical_s0_u500, early_physical_s1_u500, early_poisson_only_s0_u500,
+               early_poisson_only_s1_u500]
+    pairs: [[early_physical_s0_u500, early_physical_s1_u500], [early_poisson_only_s0_u500, early_poisson_only_s1_u500]]
+    blocks: [2, 11]
+    dev_every: 8                    # every 8th clean development frame (66) plus the 64 audit training frames
+  decision:
+    primary: irap_px2__frame_balanced__linear
+    planning_delta: 0.010
+    ap_metric: ap_px2
+    ap_guard: -0.010                # lower 95% bound of HYB-orig - IMG AP must stay above this
+    weakest_metric: recall_weakest_group_op_px2
+    weakest_guard: -0.03            # lower 95% bound of HYB-orig - IMG weakest-quarter recall must stay above this
+  workers: 16

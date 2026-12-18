@@ -1,0 +1,296 @@
+{
+  "plan_sha256": "f83aab3b86ff5ae9bc2510a06cd70e68c6bf581a55866c045d586e8ff28546da",
+  "files": {
+    "donor_checks.csv": "6c7b12418e3df03c76c5b8ec708ef866bcda053d7a63f0fc50b82aad41cc11f5"
+  },
+  "rows": [
+    {
+      "set": "train",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "1575 donors for 1575 frames"
+    },
+    {
+      "set": "train",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "train",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "train",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "train",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "train",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "clean",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "clean",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "clean",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "clean",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "clean",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "clean",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "clean",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "nominal_counted",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_p_B",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "defocus_m_C",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "astig_D",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "astig_D",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "astig_D",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "astig_D",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "astig_D",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "astig_D",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "astig_D",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "frame order equals the clean order",
+      "ok": true,
+      "observed": "525 frames"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "every frame has a donor in the same set",
+      "ok": true,
+      "observed": "525 donors for 525 frames"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "no fixed point (donor family differs)",
+      "ok": true,
+      "observed": "0 frames with their own family"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "donor family equals the frozen derangement",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "equal nominal angle",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "equal depth",
+      "ok": true,
+      "observed": "0 mismatches"
+    },
+    {
+      "set": "alpha105_E",
+      "check": "equal effective semiangle",
+      "ok": true,
+      "observed": "0 mismatches"
+    }
+  ]
+}

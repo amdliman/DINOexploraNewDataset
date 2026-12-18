@@ -1,0 +1,95 @@
+{
+  "stage": "3C-1 + 3C-M",
+  "job": "job_63426720",
+  "verified_by": "agent, 2026-12-18",
+  "engineering": "PASS (verified): 12/12 production checks, 32/32 independent checks (first end-to-end run of the 3C checker), 11/11 agent spot checks, 2281/2281 sealed digests; fixtures 196/196; executed notebook 65 code cells, 0 errors, Section 6C from this job, 8/8 3c_* figures. One allocation (nid001244), no resume. Slurm elapsed 2:18:04 = 2.30 A100-h against the 2.4-3.0 estimate (hybrid step 134.3 min; fits 510-517 s each, probes 9 s; scoring 108 partitions + 1 reuse ~50 min); peak GPU 16.8 GB, host 10.8 GB; evidence 3.25 GB. Stage 3C-1 spend including the two failed runs 63397116 (1.30) and 63407028 (2.24): 5.84 A100-h. The run reproduces 63407028 bitwise (650 head states, 158 candidate tables, decision_inputs.json, contrasts.csv); only wall-clock fields differ.",
+  "primary_budget": "e050",
+  "scientific_decision": {
+    "e050": "INCONCLUSIVE",
+    "e020": "NO_MEANINGFUL_GAIN"
+  },
+  "scientific_decision_roles": {
+    "e050": "primary (registered endpoint)",
+    "e020": "secondary diagnostic; cannot select or rescue"
+  },
+  "labels": {
+    "e050": [],
+    "e020": [],
+    "note": "Freeze r2 Section 6 attaches labels (CAPACITY_NOT_RULED_OUT, FRAME_SPECIFIC_VALUE_NOT_ESTABLISHED, GUARD_NOT_MET:...) only when the Delta_IMG criteria hold. At e050 they do not (lower bound -0.0050 <= 0), so the label list is empty by rule; the unmet parts are: Delta_IMG lower bound, Delta_rp lower bound -0.0146, Delta_wf lower bound -0.0223 and the weakest-quarter guard (-0.0823 < -0.03)."
+  },
+  "decision_meaning": "Freeze r2 Section 6 re-applied by hand to contrasts rebuilt from the saved draws (max |diff| 0.0 against decision_inputs.json). Composite = physical_mean (defocus_p_B 1/6, defocus_m_C 1/6, astig_D 1/3, alpha105_E 1/3); IR-AP = irap_px2, frame-balanced, linear; 95% whole-family percentile intervals over 2,000 draws with head seeds h0/h1 paired inside every draw; k/7 counts single-family values above zero. INCONCLUSIVE means the evidence neither shows a gain (the lower bound is not above 0) nor rules out a gain of planning size (the upper bound +0.0447 exceeds +0.010). It is not equivalence and not a negative result.",
+  "readings": {
+    "e050": {
+      "Delta_IMG (HYB-orig - IMG)": "+0.0172 [-0.0050, +0.0447] seeds +0.0139/+0.0204 3/7; families -0.0123, -0.0004, -0.0383, -0.0073, +0.0316, +0.0880, +0.0429",
+      "Delta_rp (HYB-orig - HYB-rp)": "+0.0289 [-0.0146, +0.0770] seeds +0.0329/+0.0249 6/7",
+      "Delta_wf (HYB-orig - HYB-wf)": "-0.0016 [-0.0223, +0.0175] seeds -0.0189/+0.0157 5/7",
+      "AP guard": "+0.0122 [-0.0049, +0.0266] (lower bound > -0.010: holds)",
+      "weakest-quarter guard": "-0.0598 [-0.0823, -0.0451] 0/7 (lower bound > -0.03: fails; the whole interval lies below -0.03)",
+      "reading": "INCONCLUSIVE: estimate >= +0.010 and both seeds > 0, but lower bound <= 0; neither control excluded; weakest guard fails"
+    },
+    "e020": {
+      "Delta_IMG": "-0.0212 [-0.0392, -0.0001] seeds -0.0181/-0.0242 2/7",
+      "Delta_rp": "-0.0248 [-0.0664, +0.0180]",
+      "Delta_wf": "-0.0172 [-0.0395, -0.0002]",
+      "AP guard": "-0.0122 [-0.0232, -0.0005] (fails)",
+      "weakest-quarter guard": "-0.0654 [-0.0808, -0.0552] (fails)",
+      "reading": "NO_MEANINGFUL_GAIN (upper bound -0.0001 < +0.010): at 500 updates the hybrid trails IMG"
+    }
+  },
+  "scores_e050_composite": {
+    "IR-AP": "IMG 0.3332 (h0 0.3335, h1 0.3329); HYB-orig 0.3504 (0.3474, 0.3533); HYB-wf 0.3519 (0.3663, 0.3375); HYB-rp 0.3215 (0.3145, 0.3284)",
+    "AP": "IMG 0.1763; HYB-orig 0.1885; HYB-wf 0.1838; HYB-rp 0.1684",
+    "rp25 (recall at precision 0.25)": "IMG 0.491; HYB-orig 0.535; HYB-wf 0.533; HYB-rp 0.476",
+    "operating point (0.5)": "precision IMG 0.177, HYB-orig 0.208, HYB-wf 0.193, HYB-rp 0.170; recall 0.389 / 0.357 / 0.370 / 0.384; FP/frame 875 / 659 / 746 / 908",
+    "weakest-quarter recall": "IMG 0.257; HYB-orig 0.197; HYB-wf 0.221; HYB-rp 0.249",
+    "reading": "HYB-orig ranks better (AP, rp25) but fires fewer detections at the fixed threshold and loses weak peaks: part ranking gain, part calibration shift, with a clear weak-peak cost"
+  },
+  "per_condition_e050_Delta_IMG": "clean +0.0228 [-0.0117, +0.0624]; nominal_counted +0.0237 [-0.0006, +0.0513]; defocus_p_B +0.0208; defocus_m_C +0.0189; astig_D +0.0168; alpha105_E +0.0149; every interval includes 0",
+  "per_angle_e050": {
+    "IR-AP by angle, composite": "1 mrad IMG 0.404, HYB-orig 0.423, HYB-wf 0.444, HYB-rp 0.417; 2 mrad 0.336 / 0.345 / 0.344 / 0.341; 4 mrad 0.258 / 0.286 / 0.261 / 0.186",
+    "Delta_IMG composite": "1 mrad +0.0182 [-0.0163, +0.0621]; 2 mrad +0.0088 [-0.0222, +0.0367]; 4 mrad +0.0277 [-0.0132, +0.0819] 5/7",
+    "Delta_wf": "composite 1 mrad -0.0216 [-0.0464, +0.0145]; 4 mrad +0.0245 [-0.0005, +0.0524] 6/7; clean 4 mrad +0.0345 [+0.0034, +0.0687] 5/7 (per-angle diagnostic; cannot rescue the reading)",
+    "HYB-rp - IMG": "4 mrad composite -0.0723 [-0.0970, -0.0451] 0/7: the random-patch branch hurts at 4 mrad, so Delta_rp at 4 mrad (+0.100, 7/7) mostly reflects that"
+  },
+  "recovery_4mrad": {
+    "e050": {
+      "margin": "+0.0372 [-0.0163, +0.1149] 4/7",
+      "irap": "+0.0395 [-0.0145, +0.1170] 3/7 (seeds +0.0198/+0.0592)",
+      "recovery_beyond_img": false
+    },
+    "e020": {
+      "margin": "-0.0246 [-0.0603, +0.0019] 0/7",
+      "irap": "-0.0275 [-0.0657, -0.0004] 1/7",
+      "recovery_beyond_img": false
+    },
+    "reading": "not supported at either budget: both lower bounds must exceed 0. Clean 4 mrad IR-AP: IMG 0.288, HYB-orig 0.327 (e050)"
+  },
+  "telemetry": "The branch carries signal: median RMS(U16(P z)) / RMS(feature) on the 64 audit frames at update 1250 is 0.92/0.91 (HYB-orig h0/h1), 0.76/0.80 (HYB-wf), 0.89/0.83 (HYB-rp); exactly 0 at update 0; transient peak at update 125 for HYB-orig (3.2/6.7). ||P|| grows to 6.5 (orig, wf) and 4.0 (rp) by update 1250. A nonzero branch is not proof of useful information.",
+  "reliance_e050": "Inference-only, trained HYB-orig, composite of 4 physical conditions: own - zero injection +0.0787 [+0.0487, +0.1077] seeds +0.0449/+0.1125 7/7 (the trained body co-adapted to the branch; removing it drops below IMG); own - donor tokens +0.0127 [+0.0003, +0.0315] seeds +0.0095/+0.0158 6/7 (the trained model uses some frame-specific token content). Yet HYB-wf, trained on donor tokens throughout, matches HYB-orig (Delta_wf -0.0016). Reliance under an intervention is not unique DINO information.",
+  "inference_cost": "A100, batch 64, 525 clean frames: IMG head 0.63 ms/frame; HYB head 0.66 + block-2 extraction as implemented (12 blocks) 0.50 = 1.17 ms/frame (1.8x); random patch features 0.08. Analytic: IMG 3.69 GMAC, HYB 9.97 as implemented, 5.35 with a 3-block encoder.",
+  "mechanism_3cm": {
+    "clean IR-AP (anchor mode, h0, e050)": "IMG_h0 0.331; M-b2 0.221; M-pe-na 0.114; M-pe 0.111; M-rp 0.092; M-b11 0.062",
+    "random vs learned patch embedding": "M-rp - M-pe -0.0192 [-0.0327, -0.0051] 1/7; M-rp - M-pe-na -0.0222: the pretrained projection exposes slightly more than this random one",
+    "normalization confound": "M-pe - M-pe-na -0.0030 [-0.0056, +0.0001] 2/7: negligible",
+    "depth": "M-b2 - M-pe +0.1103 [+0.0690, +0.1574] 7/7; M-b2 - M-b11 +0.1590 [+0.1218, +0.2035] 7/7; M-pe - M-b11 +0.0487 [+0.0237, +0.0827] 7/7: the first blocks add linearly accessible localization; block 11 loses it",
+    "against IMG": "every probe below IMG: -0.110 (M-b2, 1/7) to -0.269 (M-b11, 0/7); at 4 mrad all probes 0.064-0.080 vs IMG 0.278, 4 mrad content margins <= 0 (M-b2 +0.001 [-0.025, +0.025])",
+    "half-patch (8, 8) shift": "IMG response -0.0000 [-0.0020, +0.0017]; M-pe -0.040 [-0.069, -0.017]; M-pe-na -0.037; M-b2 -0.032 [-0.060, -0.001]; M-rp -0.018; M-b11 -0.012: every token readout is tied to the 16 px patch grid; IMG is translation-equivariant",
+    "reading": "the tested linear token probes do not readily extract sub-patch localization, least of all at 4 mrad; not proof that the information is absent"
+  },
+  "seed_similarity": "Archived u500 encoders (no SSL training). Parameters: s0 vs s1 differ by 0.43 (physical) / 0.42 (Poisson) of the mean adaptation (adapted tensors 72 of 188; LoRA folded into qkv in float64). Tokens: block 2 normalized difference 0.0034-0.0037 (cosine 1.0000) between seeds against 0.26 (cosine 0.969) between each seed and the original; block 11 0.045 vs 0.45. The two seeds of each SSL arm are nearly one representation, so a 3C-2 seed pair would say little about SSL run-to-run variation.",
+  "implication_for_3c2": "Under the V3.5 amendment Section 7, INCONCLUSIVE leads only to the smallest discriminating follow-up or a stop, decided by Iman; it does not authorize 3C-2. The evidence does not credit frame-specific DINO content: the wrong-frame control matches HYB-orig, the gain over IMG is carried by 3 of 7 families, the weak-peak guard fails clearly, and the SSL seed pairs are nearly identical. 3C-2 (SSL tokens in the same hybrid) would therefore test SSL encoders in a hybrid whose original-DINO version has not shown the frame-specific value 3C-2 is meant to compare. The agent's recommendation is to stop the hybrid line here and not run 3C-2; any follow-up (for example own- vs wrong-frame at 4 mrad) is suggested by these results and would need a new registered protocol and Iman's approval.",
+  "agent_checks": "11/11 PASS (agent_checks.csv, agent_check_3c.py, python -I, no production import): IMG_h0 = 3A IMG and M-b2 = 3A H0 (history 1250 rows, 50/50 saved states bitwise, recomputed digests); parity 27/27 and reuse 5/5; zero start and first step of 6 hybrids (update-0 injection exactly 0 on 64 frames; update-1 ||P_w|| 0.1104-0.1108 and ||P_b|| 0.00566 at AdamW's first-step size lr*sqrt(n) = 0.1109 / 0.00566); donors rebuilt from the pinned derangement; random patch digest re-derived; 10 composite D contrasts rebuilt (max |diff| 0.0); D re-applied by hand at e050 and e020; 4 mrad recovery rebuilt; own - zero / own - donor ablations and M-pe - M-pe-na rebuilt; bitwise reproduction of job 63407028.",
+  "summary": "Adding frozen original DINOv3 block-2 tokens to the image detector raises composite IR-AP at e050 from 0.333 to 0.350 (+0.017 [-0.005, +0.045], both seeds positive, 3/7 families), but a model fed tokens from a different family's matched frame does as well (0.352; HYB-orig - HYB-wf -0.002 [-0.022, +0.018]), and the hybrid loses weak peaks (weakest-quarter recall -0.060 [-0.082, -0.045]). The registered reading is INCONCLUSIVE at e050 and NO_MEANINGFUL_GAIN at e020 (the hybrid trails IMG at 500 updates). Frame-specific DINO value is not established; 4 mrad recovery beyond IMG is not supported. 3C-M: block 2 is the best linear token probe (0.221) but stays far below IMG (0.331), every token probe loses IR-AP under a half-patch shift while IMG does not, and none recovers 4 mrad content.",
+  "caveats": [
+    "Supervised heads on the frozen original DINOv3 encoder; no SSL, no encoder gradient. Says nothing directly about adapted encoders.",
+    "Two head seeds per arm: seed variation is poorly estimated, and the seeds disagree on Delta_wf (-0.0189/+0.0157) and on 4 mrad (+0.020/+0.059).",
+    "The seven open development families also informed Stages 2-3B and this design; every interval is bounded by seven families, and the e050 gain is heterogeneous (-0.038 to +0.088).",
+    "One dose (3.78e6 electrons); no dose response.",
+    "An interval containing zero is never equivalence: HYB-orig vs HYB-wf and vs HYB-rp are not shown equal.",
+    "HYB-rp controls trainable capacity and input statistics with one random basis, not every property of DINO tokens; HYB-wf keeps geometry-level priors (same condition, angle, depth, semiangle), so Delta_wf isolates only frame-specific information.",
+    "e050 was the registered budget; the hybrids gained more from e020 to e050 (+0.056) than IMG (+0.018), so a longer budget could change the picture, but no budget other than e050 can give a positive reading and none was registered.",
+    "Per-angle, per-condition, reliance, telemetry, 3C-M and seed-similarity results are diagnostic and cannot select or rescue the reading; the clean 4 mrad Delta_wf interval above zero is such a diagnostic.",
+    "3C-M probes use one seed and a linear H0 readout; poor probes do not show that the information is absent.",
+    "I_ref is a potential-derived A7 peak height, not calibrated measured intensity."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "stage": "3C",
+  "revision": "r2",
+  "written": "2026-12-17",
+  "amendment_v3_5": {
+    "path": "prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md",
+    "sha256": "3765b70a531bc664b152cdda5e8e16550a20559de7f2aacad2ea5af0a3a1c2ac"
+  },
+  "amendment_v3_4": {
+    "path": "prompts/V3_4_Stage_3B_IMG_Stage_3C_Amendment.md",
+    "sha256": "2f14c3ab04f932a32c83bcb59522936cc8b42d9afc81b816ca424944ae9bc7cf"
+  },
+  "master_prompt_at_freeze": {
+    "path": "prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+    "sha256": "7d1972d09c9a1e470d6961586437d208e09e127d4d4f7d4d8da9a30e3d36ba8c"
+  },
+  "proposal_r1": {
+    "PROPOSAL.md": {
+      "path": "reports/v3/stage_03c/proposal_r1/PROPOSAL.md",
+      "sha256": "1e63feb57f9bdd5cd249019d265f9a2d116f47f99f449302b3fdb9a9e57ac66d"
+    },
+    "matrix.json": {
+      "path": "reports/v3/stage_03c/proposal_r1/matrix.json",
+      "sha256": "c786340b91cca0d948a5f38ac3d4e47bdb73327012f64571ae1c80c0dfce6217"
+    }
+  },
+  "stage03b_decision": {
+    "path": "reports/v3/stage_03b/verified_job63389149/agent_checks/decision.json",
+    "sha256": "9c7b0bfe8d83ccf6db10b9fbc4b0a68175bcadb1b3febbcad46f5d95ca826cce"
+  },
+  "snapshots": {
+    "stage01a": {
+      "path": "reports/v3/stage_01/verified_job63282574",
+      "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"
+    },
+    "stage02c_freeze_r2": {
+      "path": "reports/v3/stage_02c/freeze_r2",
+      "sha256sums_sha256": "8ac0dcb31ca64825adcb8d6df11a7b3c2c6de452cff7daeececc6ee9aa67abe1"
+    },
+    "stage03a": {
+      "path": "reports/v3/stage_03a/verified_job63381268",
+      "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8"
+    },
+    "stage03b": {
+      "path": "reports/v3/stage_03b/verified_job63389149",
+      "sha256sums_sha256": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac"
+    }
+  },
+  "stage03a_reused_files": {
+    "heads/IMG/fit.json": "c3251188dba34d83c9bc6d445f23ceb648088a25f4b20c2db5a3098e7debbf22",
+    "heads/IMG/history.csv": "cb8f9b520fbea0c3349d717c5259d62439efa6c873f38dd5c31ee1be01b8e0b8",
+    "heads/IMG/audit_groups.csv": "0742f748b38eaf2d0f8c4b1cb646755b32febc1be58e59eb0820de119633e3d6",
+    "heads/IMG/audit_parameters.csv": "1e32f80e46382e8b2677dd156486360fcb5c87c4ec53de62b5014c3b63573c47",
+    "heads/IMG/epoch_020.pt": "2359e7a3187eb9373381f070a33cd6319c33d9a3bbdcb8080f88cccfe7cb5309",
+    "heads/IMG/epoch_050.pt": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "heads/H0/fit.json": "451503ddb0ac657c0423154aa1cb57e0adf9039a743ded344b4762da1f0e6aa7",
+    "heads/H0/history.csv": "0b301ba07b916603e8956771ffbfd20a5301f0760a24972927e46c0722730ab2",
+    "heads/H0/epoch_050.pt": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "inputs.json": "5d98624c2001932c108afff5debbb6d4ccd267b571fe3debc85351d428aab9ab"
+  },
+  "derangement": {
+    "path": "reports/v2/stage_01/verified_login36_20261206T145459Z/derangement.csv",
+    "sha256": "e795ecade23dc92e25e46d87c362f69c245947a4e8b82ea7725a4f448164af06"
+  },
+  "v2_archive": {
+    "path": "reports/v2/physical_transfer/job_62941819",
+    "encoders_json_sha256": "831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a",
+    "plan_json_sha256": "74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b",
+    "family_weights_npz_sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7"
+  },
+  "dinov3_weights": {
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+  },
+  "v2_feature_cache": {
+    "path": "outputs/runs/v2/stage02-probe-v1/features/pretrained/d9c99724c5c53a0f",
+    "key": "d9c99724c5c53a0ff82c96d245d34f00dffe1c1703881e3889d1c519bc73bb10",
+    "meta_json_sha256": "c9c4a3ecc8d2012f7ba862e918e744ed42206618785b385255b5338d93bf33da"
+  },
+  "metric_spec_fingerprint_prefix": "4b2ac82c",
+  "git_head_at_freeze": "aed7cd2"
+}
