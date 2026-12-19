@@ -1,0 +1,303 @@
+{
+  "revision": "V3.10-A-r1",
+  "authorization": "Iman 2026-12-19 implementation only",
+  "hypothesis": "Frozen adaptation exposes more usable A7 Bragg information to the same H1 with seven labeled training families.",
+  "scientific_scope": "One existing-encoder round. No SSL updates. Optional Round B only after a valid eligible A and a new PI instruction. Stage 5A paused.",
+  "registry": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/stage_01/verified_login31_20261201T211657Z/split.csv",
+  "registry_sha256": "d769d3c092a5a3421f79c8fe4f18ecb0e2685bc77e3b42d968b1f377002b7c69",
+  "training_systems": {
+    "fam-061251a0a63d": "cubic",
+    "fam-04c1bdc7b5d6": "cubic",
+    "fam-00963a6f651d": "cubic",
+    "fam-1567db1ef573": "hexagonal",
+    "fam-11f1088b70f4": "hexagonal",
+    "fam-04effe4d4e43": "hexagonal",
+    "fam-09d619abc628": "monoclinic",
+    "fam-0777c26c4234": "monoclinic",
+    "fam-050915727340": "monoclinic",
+    "fam-04966dbc5db0": "orthorhombic",
+    "fam-019cd1185757": "orthorhombic",
+    "fam-06ca11bbfe20": "orthorhombic",
+    "fam-09f9c81c6345": "tetragonal",
+    "fam-0368a24983fe": "tetragonal",
+    "fam-07c776571bf8": "tetragonal",
+    "fam-d650759fa9d4": "triclinic",
+    "fam-02dc05801116": "triclinic",
+    "fam-052ff5de4cb3": "triclinic",
+    "fam-04023fe4a79b": "trigonal",
+    "fam-04bed6b3493d": "trigonal",
+    "fam-04a70c795c4f": "trigonal"
+  },
+  "development_families": [
+    "fam-43f09fd63cf1",
+    "fam-479e20b0bec6",
+    "fam-8a45b5b507ab",
+    "fam-8eb34b00cc10",
+    "fam-a7319c781628",
+    "fam-bc28f2a50bf9",
+    "fam-f62099b03c96"
+  ],
+  "ordered_frames": {
+    "train": "b76ca8a22cb0fb40164a53b67b8860d36cd662327f3e39085eb358702e03b65a",
+    "validation": "f1b5e897d31429c5098c9352340bcb5f4ca9b011ace0c97eabe4c47348f158a9"
+  },
+  "split_rule": "Concatenate systems lexically, sort each by SHA-256 UTF-8 V310|split|<family_id>, split global index mod 3. Sort Pi by V310|small|<family_id> and take distinct systems first. Fourteen = Pi plus cyclic successor.",
+  "subsets": {
+    "3_P0": [
+      "fam-d650759fa9d4",
+      "fam-06ca11bbfe20",
+      "fam-04023fe4a79b"
+    ],
+    "7_P0": [
+      "fam-061251a0a63d",
+      "fam-11f1088b70f4",
+      "fam-050915727340",
+      "fam-06ca11bbfe20",
+      "fam-0368a24983fe",
+      "fam-d650759fa9d4",
+      "fam-04023fe4a79b"
+    ],
+    "14_P0": [
+      "fam-061251a0a63d",
+      "fam-11f1088b70f4",
+      "fam-050915727340",
+      "fam-06ca11bbfe20",
+      "fam-0368a24983fe",
+      "fam-d650759fa9d4",
+      "fam-04023fe4a79b",
+      "fam-04c1bdc7b5d6",
+      "fam-04effe4d4e43",
+      "fam-09d619abc628",
+      "fam-019cd1185757",
+      "fam-07c776571bf8",
+      "fam-02dc05801116",
+      "fam-04bed6b3493d"
+    ],
+    "3_P1": [
+      "fam-07c776571bf8",
+      "fam-019cd1185757",
+      "fam-04effe4d4e43"
+    ],
+    "7_P1": [
+      "fam-04c1bdc7b5d6",
+      "fam-04effe4d4e43",
+      "fam-09d619abc628",
+      "fam-019cd1185757",
+      "fam-07c776571bf8",
+      "fam-02dc05801116",
+      "fam-04bed6b3493d"
+    ],
+    "14_P1": [
+      "fam-04c1bdc7b5d6",
+      "fam-04effe4d4e43",
+      "fam-09d619abc628",
+      "fam-019cd1185757",
+      "fam-07c776571bf8",
+      "fam-02dc05801116",
+      "fam-04bed6b3493d",
+      "fam-00963a6f651d",
+      "fam-1567db1ef573",
+      "fam-0777c26c4234",
+      "fam-04966dbc5db0",
+      "fam-09f9c81c6345",
+      "fam-052ff5de4cb3",
+      "fam-04a70c795c4f"
+    ],
+    "3_P2": [
+      "fam-0777c26c4234",
+      "fam-09f9c81c6345",
+      "fam-00963a6f651d"
+    ],
+    "7_P2": [
+      "fam-00963a6f651d",
+      "fam-1567db1ef573",
+      "fam-0777c26c4234",
+      "fam-04966dbc5db0",
+      "fam-09f9c81c6345",
+      "fam-052ff5de4cb3",
+      "fam-04a70c795c4f"
+    ],
+    "14_P2": [
+      "fam-00963a6f651d",
+      "fam-1567db1ef573",
+      "fam-0777c26c4234",
+      "fam-04966dbc5db0",
+      "fam-09f9c81c6345",
+      "fam-052ff5de4cb3",
+      "fam-04a70c795c4f",
+      "fam-061251a0a63d",
+      "fam-11f1088b70f4",
+      "fam-050915727340",
+      "fam-06ca11bbfe20",
+      "fam-0368a24983fe",
+      "fam-d650759fa9d4",
+      "fam-04023fe4a79b"
+    ]
+  },
+  "subsets_sha256": "c1a5ebcfcd21e4d82921157c1a290d9ea91d50b047e97edb8abb08fbdc1bbf09",
+  "counts": {
+    "3_P0": {
+      "triclinic": 1,
+      "orthorhombic": 1,
+      "trigonal": 1
+    },
+    "7_P0": {
+      "cubic": 1,
+      "hexagonal": 1,
+      "monoclinic": 1,
+      "orthorhombic": 1,
+      "tetragonal": 1,
+      "triclinic": 1,
+      "trigonal": 1
+    },
+    "14_P0": {
+      "cubic": 2,
+      "hexagonal": 2,
+      "monoclinic": 2,
+      "orthorhombic": 2,
+      "tetragonal": 2,
+      "triclinic": 2,
+      "trigonal": 2
+    },
+    "3_P1": {
+      "tetragonal": 1,
+      "orthorhombic": 1,
+      "hexagonal": 1
+    },
+    "7_P1": {
+      "cubic": 1,
+      "hexagonal": 1,
+      "monoclinic": 1,
+      "orthorhombic": 1,
+      "tetragonal": 1,
+      "triclinic": 1,
+      "trigonal": 1
+    },
+    "14_P1": {
+      "cubic": 2,
+      "hexagonal": 2,
+      "monoclinic": 2,
+      "orthorhombic": 2,
+      "tetragonal": 2,
+      "triclinic": 2,
+      "trigonal": 2
+    },
+    "3_P2": {
+      "monoclinic": 1,
+      "tetragonal": 1,
+      "cubic": 1
+    },
+    "7_P2": {
+      "cubic": 1,
+      "hexagonal": 1,
+      "monoclinic": 1,
+      "orthorhombic": 1,
+      "tetragonal": 1,
+      "triclinic": 1,
+      "trigonal": 1
+    },
+    "14_P2": {
+      "cubic": 2,
+      "hexagonal": 2,
+      "monoclinic": 2,
+      "orthorhombic": 2,
+      "tetragonal": 2,
+      "triclinic": 2,
+      "trigonal": 2
+    }
+  },
+  "stage1_snapshot": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+  "draws_file": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/family_weights.npz",
+  "draws_sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7",
+  "physical_inputs_sha256": "026cf08edc1efbdf89ef7eb755327831776daa81b3d4b334d1f82258c81ddaf9",
+  "readout_protocol": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/stage_02/verified_job62758370/readout_protocol.json",
+  "matrix": {
+    "models": [
+      "original",
+      "early_physical_s0_u500",
+      "early_physical_s1_u500",
+      "early_poisson_only_s0_u500",
+      "early_poisson_only_s1_u500"
+    ],
+    "fits": 45,
+    "updates": 500,
+    "probe_seed": 17,
+    "order_seed": 29,
+    "batch": 64,
+    "tail": "include",
+    "clean_frames_per_family": 75,
+    "new_scores": {
+      "seven": 90,
+      "three_and_fourteen": 120,
+      "seven_prefix_u180": 60
+    },
+    "reuse": "five archived H1/e020 heads, all 30 reference cells",
+    "order_and_state": "Fresh H1 from the archived initialization. AdamW constant 0.001, weight decay 0. Identical subset-keyed orders across encoders. Frozen eval-mode norm=True block 2, FP32 grids at archived TF32 extraction precision."
+  },
+  "primary": "Frame-balanced linear IR-AP, 2 px inclusive, physical (1/6,1/6,1/3,1/3), averaged paired seeds then three fixed panels on each of 2000 shared open-development family resamples.",
+  "rules": {
+    "ir_point_min": 0.01,
+    "ir_lower_strict": 0,
+    "positive_seeds": 2,
+    "min_positive_panels": 2,
+    "ap_lower_strict": -0.01,
+    "weak_lower_strict": -0.03,
+    "b50_weak_upper_min": 0,
+    "B50": "All paired physical condition point rates within 1 FP/frame and unexhausted per archived tolerance, record draw coverage.",
+    "excluded": "upper < 0.010",
+    "comparable": "seven minus full-original lower > -0.010, AP and weak/B50 guards",
+    "optics": "Primary win, physical-minus-Poisson lower > 0, both paired seed effects positive, matched unexhausted B50 cells.",
+    "B": "Neither arm wins, valid A, both original and seed-mean physical M(0) and M(16)-M(6) lower > 0. Otherwise stop. Invalid evidence yields no verdict."
+  },
+  "diagnostics": {
+    "structural": "One multi-output ridge per panel and encoder on clean training tokens. Equal weight per eligible frame, uniform among eligible tokens. Targets: presence, count, log1p summed potential-derived A7 height, 64 binary 2-px subcells. Floor((coordinate+.5)/2) grid; binary collision within a cell. V2 angle-specific patch-center eligibility. Empty cells zero. Occupied/single/multiple strata each reweight nonempty frames equally. Whole-score ties for AP and weighted midrank Spearman; undefined statistics null. Coordinate prior is angle by detector coordinate, panel training means with angle fallback. Same-angle/depth archived different-family donor predicts query labels. Both controls evaluated on identical support. Stratum-specific presence AP compares single or multiple centers to eligible background, omitting the other occupied stratum.",
+    "acquisition": "Predict nominal 1,2,4 mrad from mean eligible clean nominal tokens; predict positive vs negative defocus from both clean same-field signs per frame with class-balanced matched material, angle and depth. Same training panels, held-out seven development families. Weighted feature standardization on training only, unpenalized intercept, per-output MSE + .001 squared slopes, one-hot and sorted-class first argmax tie.",
+    "nuisance": "Reuse verified Stage 2B block-2 identity, independent Poisson and same-field opposite-defocus cells and separate changed-field comparisons, own/donor/blank/mean-position and shuffle, cross-family strict top1, rank, Gram drift and support counts.",
+    "spatial": "Full H1 e020, signed 6/16 pixel shifts on each axis, zero intensity before preprocessing, never wrap. Single common support intersecting unshifted plus all translated edge and beam exclusions. Ranked refined coordinates back-translated; nearest pixel inside frame and support; filter before top100; all if fewer. Ratio of summed counts by direction and angle, then equal directions and angles; frame and donor unconditional recall, same-reference retention against unshifted hits, counts and shortfalls. M = correct minus donor unconditional recall. Show 4 mrad even with negligible M0."
+  },
+  "matrix_sha256": "747d5c823fe236bda6c84ff93484bad7c5348a61d569be3c0a0038d13681adcf",
+  "physical_assumptions": {
+    "A7": "Reference intensity is a potential-derived Bragg height proxy. IR-AP is dimensionless and family/frame balanced.",
+    "geometry": "Registered 256 by 256 input, 16-pixel patch, refined row and column in pixels, defocus pair on the same atomic field. Nominal semiangles 1, 2 and 4 mrad.",
+    "dose_e_per_frame": 3776776.235382502,
+    "count_seed": 20261209,
+    "full_label_reference": "3A original H1/e020 and four verified 3B H1/e020 heads. Archived SSL saw all 21 training families without labels; the intervention changes supervised label access."
+  },
+  "model_pins": {
+    "original": {
+      "encoder_state": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+      "encoder_file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+      "H1_e020_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+      "H1_e020_state": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+      "fit_record_sha256": "1d12c5adc06d6d16d9b859697f9ec50bb8aaf8be240fab5a0f339874c1d5da9e"
+    },
+    "early_physical_s0_u500": {
+      "encoder_state": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+      "encoder_file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+      "H1_e020_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+      "H1_e020_state": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+      "fit_record_sha256": "3d8d385614fa465733eaea7d906dcf0e68f294732f67eb64f9503b17655cb3ff"
+    },
+    "early_physical_s1_u500": {
+      "encoder_state": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+      "encoder_file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+      "H1_e020_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+      "H1_e020_state": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+      "fit_record_sha256": "bf7db415ed996b08414ee4104db37b499a2a17cb9274f8e1cbe4be1ecd88763c"
+    },
+    "early_poisson_only_s0_u500": {
+      "encoder_state": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+      "encoder_file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+      "H1_e020_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+      "H1_e020_state": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+      "fit_record_sha256": "4eeebdb7615d3629aa7df28d9b1e948c30bd5b541c03d6d17ac1a1cf801694ff"
+    },
+    "early_poisson_only_s1_u500": {
+      "encoder_state": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+      "encoder_file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+      "H1_e020_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+      "H1_e020_state": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+      "fit_record_sha256": "5ba8b16253d07790c86e58708c72dee45d9fa0a9a4dc87649582e2acb43f4078"
+    }
+  }
+}

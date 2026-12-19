@@ -1,0 +1,2735 @@
+{
+ "stage": "5A",
+ "revision": "r1",
+ "written": "2026-12-19T18:10:58Z",
+ "script": "build_proposal_5a_r1.py",
+ "scope": "committed development evidence, receipts, manifests, small JSON, development job logs and status text; archived model files hashed as byte streams; nothing under any data root opened, listed or stat-ed",
+ "summary": {
+  "PASS": 47,
+  "FAIL": 0,
+  "INFO": 4
+ },
+ "checks": [
+  {
+   "id": "G-01",
+   "check": "git HEAD is the V3.9 commit and equals origin/main",
+   "status": "PASS",
+   "expected": "7beb22922184f02c835b373e6c1c8513dc4c7363",
+   "observed": {
+    "HEAD": "7beb22922184f02c835b373e6c1c8513dc4c7363",
+    "origin/main": "7beb22922184f02c835b373e6c1c8513dc4c7363"
+   }
+  },
+  {
+   "id": "G-02",
+   "check": "evidence baseline 2347768 is an ancestor of HEAD",
+   "status": "PASS",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "id": "G-03",
+   "check": "working tree at build time",
+   "status": "INFO",
+   "expected": "only this proposal's files and the status edit",
+   "observed": [
+    "?? reports/v3/stage_05a/"
+   ]
+  },
+  {
+   "id": "D-01",
+   "check": "governing documents hashed",
+   "status": "INFO",
+   "expected": [
+    "v3_9_prompt",
+    "confirmation_brief",
+    "master_prompt",
+    "session_index",
+    "v3_status",
+    "v2_status",
+    "config_v3",
+    "config_v2",
+    "decision_function",
+    "challenge_construction",
+    "family_resampler"
+   ],
+   "observed": {
+    "v3_9_prompt": "e6ec126926ba",
+    "confirmation_brief": "e8297d871e61",
+    "master_prompt": "c6326af97997",
+    "session_index": "2fc096d24130",
+    "v3_status": "9b1895dae891",
+    "v2_status": "496e5a1778e5",
+    "config_v3": "2e7693cf2ce0",
+    "config_v2": "3c6ba1b65db8",
+    "decision_function": "68e6c838d394",
+    "challenge_construction": "b203ee9c06f1",
+    "family_resampler": "7eecb66d33ba"
+   }
+  },
+  {
+   "id": "S-01",
+   "check": "stage01a SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "observed": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"
+  },
+  {
+   "id": "S-02",
+   "check": "stage03a SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "observed": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8"
+  },
+  {
+   "id": "S-03",
+   "check": "stage03b SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "a3d63baf",
+   "observed": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac"
+  },
+  {
+   "id": "S-04",
+   "check": "stage03c SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "observed": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d"
+  },
+  {
+   "id": "S-05",
+   "check": "replay_r3 SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "observed": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8"
+  },
+  {
+   "id": "S-06",
+   "check": "stage03d SHA256SUMS digest equals the status record",
+   "status": "PASS",
+   "expected": "f1bc0e38f8d2f05f8699db27bb99c0d50d9aa84c74dc57d5e5c6ed80929f643c",
+   "observed": "f1bc0e38f8d2f05f8699db27bb99c0d50d9aa84c74dc57d5e5c6ed80929f643c"
+  },
+  {
+   "id": "R-01",
+   "check": "committed metrics.json files used (H1 / IMG / probe arm / D-cal)",
+   "status": "PASS",
+   "expected": {
+    "H1": 30,
+    "IMG": 12,
+    "probe_arm": 24,
+    "D-cal": 2,
+    "total": 68
+   },
+   "observed": {
+    "H1": 30,
+    "IMG": 12,
+    "probe_arm": 24,
+    "D-cal": 2,
+    "total": 68
+   }
+  },
+  {
+   "id": "R-02",
+   "check": "every metrics.json used is tracked by git",
+   "status": "PASS",
+   "expected": 68,
+   "observed": 68
+  },
+  {
+   "id": "R-03",
+   "check": "six-row IR-AP table reproduces the prompt targets at 5 decimals",
+   "status": "PASS",
+   "expected": {
+    "original_H1_e020": [
+     0.22935,
+     0.22599,
+     0.21978
+    ],
+    "physical_u500_H1_e020": [
+     0.2286,
+     0.22686,
+     0.22191
+    ],
+    "poisson_u500_H1_e020": [
+     0.22922,
+     0.22775,
+     0.22252
+    ],
+    "IMG_e050": [
+     0.34206,
+     0.33475,
+     0.33318
+    ],
+    "IMG-Angle_e050": [
+     0.31785,
+     0.31501,
+     0.31481
+    ],
+    "IMG-Fixed_e050": [
+     0.31585,
+     0.31403,
+     0.3119
+    ]
+   },
+   "observed": {
+    "original_H1_e020": [
+     0.22935,
+     0.22599,
+     0.21978
+    ],
+    "physical_u500_H1_e020": [
+     0.2286,
+     0.22686,
+     0.22191
+    ],
+    "poisson_u500_H1_e020": [
+     0.22922,
+     0.22775,
+     0.22252
+    ],
+    "IMG_e050": [
+     0.34206,
+     0.33475,
+     0.33318
+    ],
+    "IMG-Angle_e050": [
+     0.31785,
+     0.31501,
+     0.31481
+    ],
+    "IMG-Fixed_e050": [
+     0.31585,
+     0.31403,
+     0.3119
+    ]
+   }
+  },
+  {
+   "id": "R-04",
+   "check": "D-cal: nominal minus effective template on alpha105_E",
+   "status": "PASS",
+   "expected": -0.00273,
+   "observed": -0.0027275445393262765
+  },
+  {
+   "id": "C-01",
+   "check": "3B contrasts rebuilt from draws.npz/families.csv equal decision_inputs.json (H1/e020 and H0/e050; estimate, bounds, seeds, families positive)",
+   "status": "PASS",
+   "expected": "< 1e-12",
+   "observed": 0.0
+  },
+  {
+   "id": "C-02",
+   "check": "3B primary H1/e020 physical - original",
+   "status": "PASS",
+   "expected": "+0.00213 [-0.00156, +0.00429]",
+   "observed": "+0.00213 [-0.00156, +0.00429]"
+  },
+  {
+   "id": "P-01",
+   "check": "prompt illustration reproduced: half-width 0.00292 -> 0.00207 at 14 -> U about +0.0104 at 4x",
+   "status": "PASS",
+   "expected": [
+    0.00292,
+    0.00207,
+    0.0104
+   ],
+   "observed": [
+    0.00292,
+    0.00207,
+    0.0104
+   ]
+  },
+  {
+   "id": "P-02",
+   "check": "draw matrices: rows sum to 14; stratified rows keep 2 families per system",
+   "status": "PASS",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "id": "M-01",
+   "check": "head original/H1/e020: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+   "observed": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a"
+  },
+  {
+   "id": "M-02",
+   "check": "head original/H0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+   "observed": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8"
+  },
+  {
+   "id": "M-03",
+   "check": "head early_physical_s0_u500/H1/e020: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+   "observed": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52"
+  },
+  {
+   "id": "M-04",
+   "check": "head early_physical_s0_u500/H0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+   "observed": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668"
+  },
+  {
+   "id": "M-05",
+   "check": "head early_physical_s1_u500/H1/e020: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+   "observed": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64"
+  },
+  {
+   "id": "M-06",
+   "check": "head early_physical_s1_u500/H0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+   "observed": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085"
+  },
+  {
+   "id": "M-07",
+   "check": "head early_poisson_only_s0_u500/H1/e020: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+   "observed": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28"
+  },
+  {
+   "id": "M-08",
+   "check": "head early_poisson_only_s0_u500/H0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+   "observed": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b"
+  },
+  {
+   "id": "M-09",
+   "check": "head early_poisson_only_s1_u500/H1/e020: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+   "observed": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d"
+  },
+  {
+   "id": "M-10",
+   "check": "head early_poisson_only_s1_u500/H0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+   "observed": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609"
+  },
+  {
+   "id": "M-11",
+   "check": "head IMG_h0/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+   "observed": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463"
+  },
+  {
+   "id": "M-12",
+   "check": "head IMG_h1/e050: present, full bytes = receipt = snapshot manifest = prompt prefix; receipt valid; encoder state = V2 encoders.json",
+   "status": "PASS",
+   "expected": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+   "observed": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1"
+  },
+  {
+   "id": "M-13",
+   "check": "encoder original: present, full bytes = V2 encoders.json (= snapshots.json)",
+   "status": "PASS",
+   "expected": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+   "observed": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d"
+  },
+  {
+   "id": "M-14",
+   "check": "encoder early_physical_s0_u500: present, full bytes = V2 encoders.json (= snapshots.json)",
+   "status": "PASS",
+   "expected": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+   "observed": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4"
+  },
+  {
+   "id": "M-15",
+   "check": "encoder early_physical_s1_u500: present, full bytes = V2 encoders.json (= snapshots.json)",
+   "status": "PASS",
+   "expected": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+   "observed": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8"
+  },
+  {
+   "id": "M-16",
+   "check": "encoder early_poisson_only_s0_u500: present, full bytes = V2 encoders.json (= snapshots.json)",
+   "status": "PASS",
+   "expected": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+   "observed": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872"
+  },
+  {
+   "id": "M-17",
+   "check": "encoder early_poisson_only_s1_u500: present, full bytes = V2 encoders.json (= snapshots.json)",
+   "status": "PASS",
+   "expected": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+   "observed": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30"
+  },
+  {
+   "id": "M-18",
+   "check": "V2 archive records equal the pilot_v3.yaml stage03b pins",
+   "status": "PASS",
+   "expected": {
+    "encoders_json": "831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a",
+    "plan_json": "74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b"
+   },
+   "observed": {
+    "encoders_json": "831433bdec9b822c6ab01157bc71e8f4391f36468c8a1fed920d9a766573190a",
+    "plan_json": "74afe23f9e787bedfdc90d905645e0015e434619bdf3e695759e0af474866f4b"
+   }
+  },
+  {
+   "id": "M-19",
+   "check": "DINOv3 clone commit equals README",
+   "status": "PASS",
+   "expected": "6876159a11b4df116f30f667f8c9888617df0751",
+   "observed": "6876159a11b4df116f30f667f8c9888617df0751"
+  },
+  {
+   "id": "M-20",
+   "check": "archived SSL encoder files are read-only",
+   "status": "INFO",
+   "expected": "read-only",
+   "observed": [
+    "original",
+    "early_physical_s0_u500",
+    "early_physical_s1_u500",
+    "early_poisson_only_s0_u500",
+    "early_poisson_only_s1_u500"
+   ],
+   "note": "V2 encoder files keep group/user write bits; they are not inside a sealed snapshot (risk, not a failure)"
+  },
+  {
+   "id": "K-01",
+   "check": "V2 status contains the quoted generation, label and fresh-validation records",
+   "status": "PASS",
+   "expected": [
+    "smoke_rates",
+    "a7_rate",
+    "bulk_wall",
+    "bulk_build",
+    "fresh_validation"
+   ],
+   "observed": {
+    "smoke_rates": true,
+    "a7_rate": true,
+    "bulk_wall": true,
+    "bulk_build": true,
+    "fresh_validation": true
+   }
+  },
+  {
+   "id": "K-02",
+   "check": "scoring logs parsed (partitions, minutes)",
+   "status": "PASS",
+   "expected": [
+    74,
+    109,
+    26
+   ],
+   "observed": [
+    74,
+    109,
+    26
+   ]
+  },
+  {
+   "id": "K-03",
+   "check": "development challenge generation in job 62941819 (stacks, seconds)",
+   "status": "PASS",
+   "expected": 84,
+   "observed": [
+    84,
+    103.8
+   ]
+  },
+  {
+   "id": "X-03",
+   "check": "matrix arithmetic: 14 x 3 x 25 = 1,050 frames; 12 x 6 = 72 partitions; 75,600 evaluations",
+   "status": "PASS",
+   "expected": [
+    1050,
+    72,
+    75600
+   ],
+   "observed": [
+    1050,
+    72,
+    75600
+   ]
+  },
+  {
+   "id": "X-01",
+   "check": "72 unique rows; 12 detectors x 6 conditions; physical and poisson_only s0/s1 x H1/H0; one original; IMG h0/h1",
+   "status": "PASS",
+   "expected": 72,
+   "observed": {
+    "rows": 72,
+    "unique": 72,
+    "detectors": 12
+   }
+  },
+  {
+   "id": "X-02",
+   "check": "composite weights sum to 1 over the four physical conditions",
+   "status": "PASS",
+   "expected": 1.0,
+   "observed": 1.0
+  },
+  {
+   "id": "X-04",
+   "check": "draft status and no active lock file",
+   "status": "PASS",
+   "expected": "DRAFT_NOT_AUTHORIZED, no validation_lock.json",
+   "observed": [
+    "DRAFT_NOT_AUTHORIZED",
+    false
+   ]
+  },
+  {
+   "id": "X-05",
+   "check": "all 12 practical cutoffs pending (none computed)",
+   "status": "PASS",
+   "expected": 12,
+   "observed": 12
+  },
+  {
+   "id": "J-01",
+   "check": "lock rows carry the inventory's head digests",
+   "status": "PASS",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "id": "X-06",
+   "check": "rows whose inputs need generation (primary blocked until 5A-2)",
+   "status": "INFO",
+   "expected": [
+    "alpha105_E",
+    "astig_D",
+    "defocus_m_C",
+    "defocus_p_B"
+   ],
+   "observed": [
+    "alpha105_E",
+    "astig_D",
+    "defocus_m_C",
+    "defocus_p_B"
+   ]
+  },
+  {
+   "id": "L-01",
+   "check": "links in DEVELOPMENT_SUMMARY.md resolve",
+   "status": "PASS",
+   "expected": 0,
+   "observed": 0
+  },
+  {
+   "id": "L-02",
+   "check": "links in PROPOSAL.md resolve",
+   "status": "PASS",
+   "expected": 0,
+   "observed": 0
+  },
+  {
+   "id": "Q-01",
+   "check": "no read under the V1, V2 or V3 data roots (fresh, reserved or development arrays)",
+   "status": "PASS",
+   "expected": 0,
+   "observed": 0,
+   "note": "466 recorded reads"
+  }
+ ],
+ "provenance": {
+  "git_head": "7beb22922184f02c835b373e6c1c8513dc4c7363",
+  "origin_main": "7beb22922184f02c835b373e6c1c8513dc4c7363",
+  "evidence_baseline": "23477685067bbbca580144b85fc5355ff08016c1",
+  "governing_sha256": {
+   "v3_9_prompt": "e6ec126926ba2a18992a0b03aef1dc16a9511eaf66c31f06f0514e98a59e1680",
+   "confirmation_brief": "e8297d871e61ca9ce00fd6dcffb40e8ad7565831487b76fcfb4239e60e77cb08",
+   "master_prompt": "c6326af97997c84e73b707574c6954188aa36cabb91ce891f4ecb01d4deee74d",
+   "session_index": "2fc096d2413072708510ef3a30bc6161c92da667309b35069dd5cd0be0effdb0",
+   "v3_status": "9b1895dae891e6d38ef4c8cb2b0f768150dda2e3787adb3d63156c03bfab33ae",
+   "v2_status": "496e5a1778e5f400a801604e729e3d703b640c6a746b6e5ebbf048192d72052c",
+   "config_v3": "2e7693cf2ce0883be10aee613c214d5207726a2b3bff69ab2c15d54aeffad89c",
+   "config_v2": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+   "decision_function": "68e6c838d39452a4dc01a9f10f9de942b401a3bc75d5f5b28612802c2d5cca7c",
+   "challenge_construction": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+   "family_resampler": "7eecb66d33ba03007581d018c477a6a2b15dde4501ce63339047b9df6dedc812"
+  },
+  "python": "numpy 2.5.4",
+  "host": "login05"
+ },
+ "verification_levels": {
+  "full_bytes": "streamed SHA-256 of the file compared with receipts and manifests (17 model files, 6 snapshot manifests, V2 encoder records)",
+  "manifest_only": "snapshot SHA256SUMS digests compared; member files not all re-hashed",
+  "presence_only": "none",
+  "not_inspected": "everything under the V1/V2/V3 data roots, including the fresh-validation stacks, labels, roles and registry files"
+ },
+ "snapshots": {
+  "stage01a": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+   "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  },
+  "stage03a": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268",
+   "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  },
+  "stage03b": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149",
+   "sha256sums_sha256": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  },
+  "stage03c": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720",
+   "sha256sums_sha256": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  },
+  "replay_r3": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c_replay/verified_job63454506",
+   "sha256sums_sha256": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  },
+  "stage03d": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/verified_job63479229",
+   "sha256sums_sha256": "f1bc0e38f8d2f05f8699db27bb99c0d50d9aa84c74dc57d5e5c6ed80929f643c",
+   "verification": "manifest digest only; member files were not all re-hashed"
+  }
+ },
+ "models": {
+  "detectors": [
+   {
+    "id": "original/H1/e020",
+    "encoder": "original",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03a",
+    "file": "heads/H1/epoch_020.pt",
+    "receipt": "receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "manifest_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "original/H0/e050",
+    "encoder": "original",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03a",
+    "file": "heads/H0/epoch_050.pt",
+    "receipt": "receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "manifest_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s0_u500/H1/e020",
+    "encoder": "early_physical_s0_u500",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s0_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_physical_s0_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "manifest_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s0_u500/H0/e050",
+    "encoder": "early_physical_s0_u500",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s0_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_physical_s0_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "manifest_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s1_u500/H1/e020",
+    "encoder": "early_physical_s1_u500",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s1_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_physical_s1_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "manifest_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s1_u500/H0/e050",
+    "encoder": "early_physical_s1_u500",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s1_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_physical_s1_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "manifest_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s0_u500/H1/e020",
+    "encoder": "early_poisson_only_s0_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s0_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_poisson_only_s0_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "manifest_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s0_u500/H0/e050",
+    "encoder": "early_poisson_only_s0_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s0_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_poisson_only_s0_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "manifest_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s1_u500/H1/e020",
+    "encoder": "early_poisson_only_s1_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s1_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_poisson_only_s1_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "manifest_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s1_u500/H0/e050",
+    "encoder": "early_poisson_only_s1_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s1_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_poisson_only_s1_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "manifest_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "IMG_h0/e050",
+    "encoder": null,
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "role": "benchmark",
+    "snapshot": "stage03a",
+    "file": "heads/IMG/epoch_050.pt",
+    "receipt": "receipts/fit_IMG.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": null,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/IMG/epoch_050.pt",
+    "bytes": 231647,
+    "mode": "0o440",
+    "file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_IMG.json",
+    "receipt_file_key": "heads/IMG/epoch_050.pt",
+    "receipt_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "manifest_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "parameters": 56516,
+    "initial_state_sha256": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "IMG_h1/e050",
+    "encoder": null,
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "role": "benchmark",
+    "snapshot": "stage03c",
+    "file": "heads/IMG_h1/epoch_050.pt",
+    "receipt": "receipts/fit_IMG_h1.json",
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "block": null,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/heads/IMG_h1/epoch_050.pt",
+    "bytes": 231647,
+    "mode": "0o440",
+    "file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/receipts/fit_IMG_h1.json",
+    "receipt_file_key": "heads/IMG_h1/epoch_050.pt",
+    "receipt_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "manifest_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "parameters": 56516,
+    "initial_state_sha256": "0ce486949c566d59d1818abfad894d0f94005b65702af57b9d38a97c02625253",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   }
+  ],
+  "encoders": [
+   {
+    "name": "original",
+    "recipe": "original",
+    "arm": "original",
+    "seed": -1,
+    "update": 0,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "bytes": 86531063,
+    "mode": "0o660",
+    "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "recorded_file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "state_sha256_recorded": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_physical_s0_u500",
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 0,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s0/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+    "recorded_file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+    "state_sha256_recorded": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_physical_s1_u500",
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 1,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s1/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+    "recorded_file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+    "state_sha256_recorded": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_poisson_only_s0_u500",
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 0,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s0/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+    "recorded_file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+    "state_sha256_recorded": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_poisson_only_s1_u500",
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 1,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s1/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+    "recorded_file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+    "state_sha256_recorded": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   }
+  ],
+  "dinov3_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+  "tensor_state": "digests are copied from fit receipts; loading and re-deriving them is deferred to the approved job (no checkpoint was deserialized here)"
+ },
+ "reproduction": {
+  "table_unrounded": {
+   "original_H1_e020": {
+    "clean": 0.22934524027075986,
+    "nominal_counted": 0.22598966780160631,
+    "physical_composite": 0.21977743110776593
+   },
+   "physical_u500_H1_e020": {
+    "clean": 0.22860223078132708,
+    "nominal_counted": 0.22686464795137035,
+    "physical_composite": 0.22190922140628255
+   },
+   "poisson_u500_H1_e020": {
+    "clean": 0.22921674781941118,
+    "nominal_counted": 0.22774646824287614,
+    "physical_composite": 0.22252402755326461
+   },
+   "IMG_e050": {
+    "clean": 0.34205637698009617,
+    "nominal_counted": 0.33475144097013537,
+    "physical_composite": 0.3331822712888769
+   },
+   "IMG-Angle_e050": {
+    "clean": 0.3178529185213589,
+    "nominal_counted": 0.3150078980716543,
+    "physical_composite": 0.31480648169135034
+   },
+   "IMG-Fixed_e050": {
+    "clean": 0.3158492746529594,
+    "nominal_counted": 0.3140254008829777,
+    "physical_composite": 0.31190131393460613
+   }
+  },
+  "dcal_minus_angle_alpha105_E": -0.0027275445393262765,
+  "files": [
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/alpha105_E/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/astig_D/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/clean/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/defocus_m_C/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/defocus_p_B/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/H1/e020/nominal_counted/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/astig_D/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/clean/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03a/verified_job63381268/partitions/IMG/e050/nominal_counted/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/alpha105_E/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/astig_D/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/clean/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/defocus_m_C/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/defocus_p_B/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/partitions/H1/e020/nominal_counted/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/alpha105_E/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/astig_D/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/clean/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/defocus_m_C/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/defocus_p_B/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/partitions/H1/e020/nominal_counted/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/alpha105_E/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/astig_D/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/clean/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/defocus_m_C/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/defocus_p_B/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/partitions/H1/e020/nominal_counted/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/alpha105_E/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/astig_D/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/clean/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/defocus_m_C/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/defocus_p_B/metrics.json",
+   "reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/partitions/H1/e020/nominal_counted/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/astig_D/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/clean/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/nominal_counted/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/D-cal_h0/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/D-cal_h1/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/astig_D/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/clean/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h0/e050/nominal_counted/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/astig_D/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/clean/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Angle_h1/e050/nominal_counted/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/astig_D/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/clean/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h0/e050/nominal_counted/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/alpha105_E/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/astig_D/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/clean/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/defocus_m_C/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/defocus_p_B/metrics.json",
+   "reports/v3/stage_03d/verified_job63479229/partitions/IMG-Fixed_h1/e050/nominal_counted/metrics.json"
+  ],
+  "rule": "per seed sum_c w_c IR-AP_c over the four physical conditions, then mean over seeds; shared original once; unrounded values decide"
+ },
+ "contrasts_3b": {
+  "H1/e020": {
+   "primary": {
+    "estimate": 0.0021317902985166226,
+    "low_95": -0.00155672444551401,
+    "high_95": 0.00428544640126495,
+    "sd_boot": 0.0015263120279770633,
+    "defined_draws": 2000,
+    "families_positive": 5,
+    "family_range": [
+     -0.007064756064693339,
+     0.005702797039187496
+    ],
+    "seeds": [
+     0.0023274732377621954,
+     0.0019361073592710498
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original"
+   },
+   "ap": {
+    "estimate": 0.0013028817980540175,
+    "low_95": -0.00045794233034869515,
+    "high_95": 0.0024435929490130986,
+    "sd_boot": 0.0007356332099405068,
+    "defined_draws": 2000,
+    "families_positive": 4,
+    "family_range": [
+     -0.003210977095630549,
+     0.004275226583674685
+    ],
+    "seeds": [
+     0.001398024288904967,
+     0.0012077393072030679
+    ],
+    "metric": "ap_px2",
+    "contrast": "physical - original"
+   },
+   "weakest": {
+    "estimate": -0.012623942669161337,
+    "low_95": -0.0143917343878484,
+    "high_95": -0.010804406062847632,
+    "sd_boot": 0.000915432586176693,
+    "defined_draws": 2000,
+    "families_positive": 0,
+    "family_range": [
+     -0.016430252125706646,
+     -0.006503828770482556
+    ],
+    "seeds": [
+     -0.012802919946731495,
+     -0.012444965391591178
+    ],
+    "metric": "recall_weakest_group_op_px2",
+    "contrast": "physical - original"
+   },
+   "intensity_recall": {
+    "estimate": -0.005819077667603312,
+    "low_95": -0.010144870179049945,
+    "high_95": -0.002976939116840993,
+    "sd_boot": 0.001947830133801126,
+    "defined_draws": 2000,
+    "families_positive": 0,
+    "family_range": [
+     -0.017742038203124477,
+     -0.0011795933601902453
+    ],
+    "seeds": [
+     -0.005903995796758599,
+     -0.005734159538448025
+    ],
+    "metric": "wrecall_op_px2__frame_balanced__linear",
+    "contrast": "physical - original"
+   },
+   "poisson": {
+    "estimate": 0.0027465964454986835,
+    "low_95": -0.0009302855190389858,
+    "high_95": 0.004942258640136093,
+    "sd_boot": 0.0015341769930687192,
+    "defined_draws": 2000,
+    "families_positive": 6,
+    "family_range": [
+     -0.006635094079229034,
+     0.006152690897877761
+    ],
+    "seeds": [
+     0.0031226640586338172,
+     0.00237052883236355
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "poisson_only - original"
+   },
+   "physical_poisson": {
+    "estimate": -0.0006148061469820609,
+    "low_95": -0.000881713796992465,
+    "high_95": -0.00040559496482510393,
+    "sd_boot": 0.00012728168557743125,
+    "defined_draws": 2000,
+    "families_positive": 0,
+    "family_range": [
+     -0.0014303655499752488,
+     -0.000265103115824214
+    ],
+    "seeds": [
+     -0.0007951908208716219,
+     -0.0004344214730925
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - poisson_only"
+   },
+   "primary_clean": {
+    "estimate": -0.0007430094894328027,
+    "low_95": -0.004624737731351372,
+    "high_95": 0.003091978206630236,
+    "sd_boot": 0.0020108893085762245,
+    "defined_draws": 2000,
+    "families_positive": 3,
+    "family_range": [
+     -0.009923916222390528,
+     0.005619032768700877
+    ],
+    "seeds": [
+     -0.0005190853186406996,
+     -0.0009669336602249057
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original, clean"
+   },
+   "primary_nominal_counted": {
+    "estimate": 0.0008749801497640319,
+    "low_95": -0.0023451992739641323,
+    "high_95": 0.002987846564041547,
+    "sd_boot": 0.001412136839007156,
+    "defined_draws": 2000,
+    "families_positive": 3,
+    "family_range": [
+     -0.007156326417817216,
+     0.0038979725839132368
+    ],
+    "seeds": [
+     0.0010330218521850953,
+     0.0007169384473429685
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original, nominal_counted"
+   }
+  },
+  "H0/e050": {
+   "primary": {
+    "estimate": 0.00021010288738820826,
+    "low_95": -0.0025722334211339543,
+    "high_95": 0.0016466648795999406,
+    "sd_boot": 0.00115640124511488,
+    "defined_draws": 2000,
+    "families_positive": 3,
+    "family_range": [
+     -0.007116110824854943,
+     0.0031118333123973385
+    ],
+    "seeds": [
+     0.0004414437441221941,
+     -2.1237969345777596e-05
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original"
+   },
+   "ap": {
+    "estimate": 0.0007989400004500477,
+    "low_95": -0.000595999357596938,
+    "high_95": 0.0015783316967136782,
+    "sd_boot": 0.0005648780102831245,
+    "defined_draws": 2000,
+    "families_positive": 3,
+    "family_range": [
+     -0.003392454663167205,
+     0.0022968759788331294
+    ],
+    "seeds": [
+     0.0009045193537314811,
+     0.0006933606471686143
+    ],
+    "metric": "ap_px2",
+    "contrast": "physical - original"
+   },
+   "weakest": {
+    "estimate": -0.006684519619335805,
+    "low_95": -0.010868398226581533,
+    "high_95": -0.002184633882999082,
+    "sd_boot": 0.0023078787870859842,
+    "defined_draws": 2000,
+    "families_positive": 1,
+    "family_range": [
+     -0.015600817057588645,
+     0.002871085247804245
+    ],
+    "seeds": [
+     -0.006827753727208341,
+     -0.006541285511463268
+    ],
+    "metric": "recall_weakest_group_op_px2",
+    "contrast": "physical - original"
+   },
+   "intensity_recall": {
+    "estimate": -0.003443795495037927,
+    "low_95": -0.008424496920186042,
+    "high_95": 4.938279314785742e-05,
+    "sd_boot": 0.002271820599738516,
+    "defined_draws": 2000,
+    "families_positive": 2,
+    "family_range": [
+     -0.017094866670562925,
+     0.0013089368195017825
+    ],
+    "seeds": [
+     -0.0034014030183601163,
+     -0.0034861879717157374
+    ],
+    "metric": "wrecall_op_px2__frame_balanced__linear",
+    "contrast": "physical - original"
+   },
+   "poisson": {
+    "estimate": 0.00033276615021575473,
+    "low_95": -0.0027273530251997603,
+    "high_95": 0.0020181660505035888,
+    "sd_boot": 0.0012503878444496232,
+    "defined_draws": 2000,
+    "families_positive": 3,
+    "family_range": [
+     -0.0072668641086887364,
+     0.002986703497179277
+    ],
+    "seeds": [
+     0.0007159181071982879,
+     -5.0385806766778396e-05
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "poisson_only - original"
+   },
+   "physical_poisson": {
+    "estimate": -0.00012266326282754647,
+    "low_95": -0.0006009912499780328,
+    "high_95": 0.0002797362493074801,
+    "sd_boot": 0.00023040608499652368,
+    "defined_draws": 2000,
+    "families_positive": 4,
+    "family_range": [
+     -0.001288300139615381,
+     0.00048496031026917796
+    ],
+    "seeds": [
+     -0.00027447436307609374,
+     2.91478374210008e-05
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - poisson_only"
+   },
+   "primary_clean": {
+    "estimate": -0.00010027803149402492,
+    "low_95": -0.0033407373045728217,
+    "high_95": 0.003510063122789191,
+    "sd_boot": 0.0017573403111518428,
+    "defined_draws": 2000,
+    "families_positive": 4,
+    "family_range": [
+     -0.007699022047951948,
+     0.006376791375226759
+    ],
+    "seeds": [
+     0.00013345754462015802,
+     -0.00033401360760820786
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original, clean"
+   },
+   "primary_nominal_counted": {
+    "estimate": -0.0014534689200373652,
+    "low_95": -0.004267066141923223,
+    "high_95": 0.0005590835474127698,
+    "sd_boot": 0.0012299822669526277,
+    "defined_draws": 2000,
+    "families_positive": 2,
+    "family_range": [
+     -0.00812451780605368,
+     0.0018713678757673047
+    ],
+    "seeds": [
+     -0.0012589876841159198,
+     -0.0016479501559588106
+    ],
+    "metric": "irap_px2__frame_balanced__linear",
+    "contrast": "physical - original, nominal_counted"
+   }
+  }
+ },
+ "precision": {
+  "source": "3B H1/e020 physical - original, composite IR-AP, seed-paired inside 2,000 seven-family draws",
+  "estimate_7": 0.0021317902985166226,
+  "interval_7": [
+   -0.00155672444551401,
+   0.00428544640126495
+  ],
+  "sd_boot_7": 0.0015263120279770633,
+  "half_width_7": 0.00292108542338948,
+  "upper_side_7": 0.0021536561027483275,
+  "lower_side_7": 0.0036885147440306326,
+  "prompt_illustration": {
+   "half_width_7": 0.00292108542338948,
+   "half_width_14": 0.0020655193113038785,
+   "upper_endpoint_14_at_4x": 0.010393867543732137
+  },
+  "scaling": "SE_n = k x SD_7 x sqrt(7/n); k is a heterogeneity multiplier for genuinely new families",
+  "spread_multiplier_needed_for_U_to_reach_delta": {
+   "sd_based": {
+    "14": 3.719627953514965,
+    "28": 5.260348298842944
+   },
+   "half_width_based": {
+    "14": 3.8093130664154846,
+    "28": 5.3871822018498206
+   }
+  },
+  "sd_7_sampling_range_95": {
+   "ratio_true_to_observed": [
+    0.644393415412295,
+    2.202066331535372
+   ],
+   "note": "chi-square, 6 df: the seven-family spread itself is uncertain by about x0.64 to x2.2 before any new-family heterogeneity"
+  },
+  "percentile_bootstrap_small_n_factor": {
+   "n7": 0.9258200997725514,
+   "n14": 0.9636241116594315,
+   "note": "plug-in bootstrap SD is about sqrt((n-1)/n) of the unbiased SE"
+  },
+  "grid": [
+   {
+    "families": 7,
+    "spread_multiplier": 1.0,
+    "se": 0.0015263120279770633,
+    "half_width": 0.002991516627602037,
+    "expected_upper_at_dev_estimate": 0.005123306926118659,
+    "mde_80": 0.0042760928829001215,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9999999999999982,
+      "primary_meets": 0.0,
+      "other": 1.7763568394002505e-15
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9999978025533118,
+      "primary_meets": 2.8435254151304434e-11,
+      "other": 2.197418252913863e-06
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.9993010459829565,
+      "primary_meets": 1.267838999341464e-07,
+      "other": 0.0006988272331435175
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.9058972265131235,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496658
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.37371538939315146,
+      "primary_meets": 0.050717619498554134,
+      "other": 0.5755669911082943
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.00016039902553710572,
+      "primary_meets": 0.9492823805014459,
+      "other": 0.05055722047301703
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 8.212069707580483e-08,
+      "primary_meets": 0.9994733150880901,
+      "other": 0.0005266027912127491
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 0.0,
+      "primary_meets": 0.9999999999715647,
+      "other": 2.8435254151304434e-11
+     }
+    }
+   },
+   {
+    "families": 7,
+    "spread_multiplier": 2.0,
+    "se": 0.0030526240559541266,
+    "half_width": 0.005983033255204074,
+    "expected_upper_at_dev_estimate": 0.008114823553720696,
+    "mde_80": 0.008552185765800243,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9984307727841822,
+      "primary_meets": 4.466274952097393e-07,
+      "other": 0.0015687805883225492
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9058972265131235,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496658
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.7315670675150149,
+      "primary_meets": 0.004975558286003823,
+      "other": 0.2634573741989813
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.3737153893931514,
+      "primary_meets": 0.050717619498554134,
+      "other": 0.5755669911082945
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.12693569713792702,
+      "primary_meets": 0.20640246805785312,
+      "other": 0.6666618348042199
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.0027269009310679215,
+      "primary_meets": 0.7935975319421469,
+      "other": 0.20367556712678514
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.00016039902553710572,
+      "primary_meets": 0.9492823805014459,
+      "other": 0.05055722047301703
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 8.212069707580483e-08,
+      "primary_meets": 0.9994733150880901,
+      "other": 0.0005266027912127491
+     }
+    }
+   },
+   {
+    "families": 7,
+    "spread_multiplier": 3.0,
+    "se": 0.00457893608393119,
+    "half_width": 0.008974549882806111,
+    "expected_upper_at_dev_estimate": 0.011106340181322734,
+    "mde_80": 0.012828278648700363,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9058972265131235,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496658
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.5886016728539153,
+      "primary_meets": 0.01448430505548215,
+      "other": 0.39691402209060256
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.4045392034002041,
+      "primary_meets": 0.042866499120449375,
+      "other": 0.5525942974793465
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.1926951720165181,
+      "primary_meets": 0.13742606380093947,
+      "other": 0.6698787641825424
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.07868305897333566,
+      "primary_meets": 0.292540407263318,
+      "other": 0.6287765337633464
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.006106276385990206,
+      "primary_meets": 0.707459592736682,
+      "other": 0.2864341308773277
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.001136910763667065,
+      "primary_meets": 0.8625739361990604,
+      "other": 0.13628915303727251
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 1.707411560897265e-05,
+      "primary_meets": 0.9855156949445179,
+      "other": 0.014467230939873232
+     }
+    }
+   },
+   {
+    "families": 7,
+    "spread_multiplier": 4.0,
+    "se": 0.006105248111908253,
+    "half_width": 0.011966066510408147,
+    "expected_upper_at_dev_estimate": 0.01409785680892477,
+    "mde_80": 0.017104371531600486,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.6903838271652366,
+      "primary_meets": 0.002726900931067977,
+      "other": 0.3068892719036954
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.3737153893931514,
+      "primary_meets": 0.02499999909644246,
+      "other": 0.6012846115104061
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.25104581961934336,
+      "primary_meets": 0.05361268632424765,
+      "other": 0.695341494056409
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.12693569713792696,
+      "primary_meets": 0.12693569713792696,
+      "other": 0.7461286057241461
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.060513147257789446,
+      "primary_meets": 0.2322330260699721,
+      "other": 0.7072538266722385
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.3737153893931514,
+      "other": 0.6012846115104061
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.008907335590142895,
+      "primary_meets": 0.534845009383049,
+      "other": 0.4562476550268081
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.0027269009310679215,
+      "primary_meets": 0.6903838271652365,
+      "other": 0.3068892719036955
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 0.00016039902553710572,
+      "primary_meets": 0.9058972265131235,
+      "other": 0.09394237446133935
+     }
+    }
+   },
+   {
+    "families": 14,
+    "spread_multiplier": 1.0,
+    "se": 0.001079265585189173,
+    "half_width": 0.0021153216934097123,
+    "expected_upper_at_dev_estimate": 0.004247111991926335,
+    "mde_80": 0.0030236542744822093,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 1.0,
+      "primary_meets": 0.0,
+      "other": 0.0
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.999999999999862,
+      "primary_meets": 0.0,
+      "other": 1.3800072196090696e-13
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.9999999509943414,
+      "primary_meets": 1.545430450278218e-13,
+      "other": 4.900550409914217e-08
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.9962391250813263,
+      "primary_meets": 1.8039395468516517e-06,
+      "other": 0.003759070979126866
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.6392392164092777,
+      "primary_meets": 0.010268492355405945,
+      "other": 0.35049229123531633
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.02499999909644235,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355765
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 9.498952798614457e-06,
+      "primary_meets": 0.989731507644594,
+      "other": 0.010258993402607386
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 2.1588564269592325e-11,
+      "primary_meets": 0.9999981960604531,
+      "other": 1.8039179583428933e-06
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 0.0,
+      "primary_meets": 1.0,
+      "other": 0.0
+     }
+    }
+   },
+   {
+    "families": 14,
+    "spread_multiplier": 2.0,
+    "se": 0.002158531170378346,
+    "half_width": 0.004230643386819425,
+    "expected_upper_at_dev_estimate": 0.006362433685336047,
+    "mde_80": 0.0060473085489644186,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9999996968601208,
+      "primary_meets": 1.837197061149709e-12,
+      "other": 3.031380420015495e-07
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9962391250813263,
+      "primary_meets": 1.8039395468516517e-06,
+      "other": 0.003759070979126866
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.9540254327408133,
+      "primary_meets": 0.0001336083618709294,
+      "other": 0.045840958897315764
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.6392392164092779,
+      "primary_meets": 0.010268492355405945,
+      "other": 0.3504922912353161
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.21134329575275063,
+      "primary_meets": 0.12339223499446406,
+      "other": 0.6652644692527854
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.0009099229976784473,
+      "primary_meets": 0.8766077650055359,
+      "other": 0.12248231199678561
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 9.498952798614457e-06,
+      "primary_meets": 0.989731507644594,
+      "other": 0.010258993402607386
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 2.1588564269592325e-11,
+      "primary_meets": 0.9999981960604531,
+      "other": 1.8039179583428933e-06
+     }
+    }
+   },
+   {
+    "families": 14,
+    "spread_multiplier": 3.0,
+    "se": 0.003237796755567519,
+    "half_width": 0.006345965080229137,
+    "expected_upper_at_dev_estimate": 0.00847775537874576,
+    "mde_80": 0.009070962823446629,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9962391250813263,
+      "primary_meets": 1.8039395468516517e-06,
+      "other": 0.003759070979126866
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.870457407270908,
+      "primary_meets": 0.0010057808041606942,
+      "other": 0.12853681192493127
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.6808754637772597,
+      "primary_meets": 0.007547072713776082,
+      "other": 0.3115774635089642
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.33881330494314077,
+      "primary_meets": 0.06126267998669033,
+      "other": 0.5999240150701689
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.11744940760387262,
+      "primary_meets": 0.22001871858427124,
+      "other": 0.6625318738118562
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.0031466591639421893,
+      "primary_meets": 0.7799812814157288,
+      "other": 0.21687205942032906
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.00022896999757832104,
+      "primary_meets": 0.9387373200133096,
+      "other": 0.06103370998911206
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 2.2266489274613832e-07,
+      "primary_meets": 0.9989942191958393,
+      "other": 0.001005558139267948
+     }
+    }
+   },
+   {
+    "families": 14,
+    "spread_multiplier": 4.0,
+    "se": 0.004317062340756692,
+    "half_width": 0.00846128677363885,
+    "expected_upper_at_dev_estimate": 0.010593077072155472,
+    "mde_80": 0.012094617097928837,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9350657929590396,
+      "primary_meets": 0.00025582212919728065,
+      "other": 0.06467838491176314
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.6392392164092779,
+      "primary_meets": 0.010268492355405945,
+      "other": 0.3504922912353161
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.4453653065878683,
+      "primary_meets": 0.03418319366004563,
+      "other": 0.520451499752086
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.21134329575275057,
+      "primary_meets": 0.12339223499446406,
+      "other": 0.6652644692527854
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.0836600056488574,
+      "primary_meets": 0.2812616941082775,
+      "other": 0.635078300242865
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.005557514167565225,
+      "primary_meets": 0.7187383058917225,
+      "other": 0.2757041799407123
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.0009099229976784473,
+      "primary_meets": 0.8766077650055359,
+      "other": 0.12248231199678561
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 9.498952798614457e-06,
+      "primary_meets": 0.989731507644594,
+      "other": 0.010258993402607386
+     }
+    }
+   },
+   {
+    "families": 28,
+    "spread_multiplier": 1.0,
+    "se": 0.0007631560139885317,
+    "half_width": 0.0014957583138010184,
+    "expected_upper_at_dev_estimate": 0.003627548612317641,
+    "mde_80": 0.0021380464414500608,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 1.0,
+      "primary_meets": 0.0,
+      "other": 0.0
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 1.0,
+      "primary_meets": 0.0,
+      "other": 0.0
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 1.0,
+      "primary_meets": 0.0,
+      "other": 0.0
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.9999978025533118,
+      "primary_meets": 2.8435254151304434e-11,
+      "other": 2.197418252913863e-06
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.9058972265131238,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496635
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.02499999909644246,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 8.212069707580483e-08,
+      "primary_meets": 0.9994733150880901,
+      "other": 0.0005266027912127491
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.0,
+      "primary_meets": 0.9999999999715647,
+      "other": 2.8435254151304434e-11
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 0.0,
+      "primary_meets": 1.0,
+      "other": 0.0
+     }
+    }
+   },
+   {
+    "families": 28,
+    "spread_multiplier": 2.0,
+    "se": 0.0015263120279770633,
+    "half_width": 0.002991516627602037,
+    "expected_upper_at_dev_estimate": 0.005123306926118659,
+    "mde_80": 0.0042760928829001215,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9999999999999982,
+      "primary_meets": 0.0,
+      "other": 1.7763568394002505e-15
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9999978025533118,
+      "primary_meets": 2.8435254151304434e-11,
+      "other": 2.197418252913863e-06
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.9993010459829565,
+      "primary_meets": 1.267838999341464e-07,
+      "other": 0.0006988272331435175
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.9058972265131235,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496658
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.37371538939315146,
+      "primary_meets": 0.050717619498554134,
+      "other": 0.5755669911082943
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.00016039902553710572,
+      "primary_meets": 0.9492823805014459,
+      "other": 0.05055722047301703
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 8.212069707580483e-08,
+      "primary_meets": 0.9994733150880901,
+      "other": 0.0005266027912127491
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 0.0,
+      "primary_meets": 0.9999999999715647,
+      "other": 2.8435254151304434e-11
+     }
+    }
+   },
+   {
+    "families": 28,
+    "spread_multiplier": 3.0,
+    "se": 0.002289468041965595,
+    "half_width": 0.004487274941403056,
+    "expected_upper_at_dev_estimate": 0.006619065239919678,
+    "mde_80": 0.006414139324350181,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9999978025533118,
+      "primary_meets": 2.8435254151304434e-11,
+      "other": 2.197418252913863e-06
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9919768962216641,
+      "primary_meets": 6.274445597642675e-06,
+      "other": 0.008016829332738284
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.9301264911944798,
+      "primary_meets": 0.0002944261446666818,
+      "other": 0.06957908266085355
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.5886016728539153,
+      "primary_meets": 0.01448430505548215,
+      "other": 0.39691402209060256
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.19269517201651815,
+      "primary_meets": 0.13742606380093947,
+      "other": 0.6698787641825423
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.001136910763667065,
+      "primary_meets": 0.8625739361990605,
+      "other": 0.1362891530372724
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 1.707411560897265e-05,
+      "primary_meets": 0.9855156949445179,
+      "other": 0.014467230939873232
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 1.2434797636018402e-10,
+      "primary_meets": 0.9999937255544024,
+      "other": 6.274321249666315e-06
+     }
+    }
+   },
+   {
+    "families": 28,
+    "spread_multiplier": 4.0,
+    "se": 0.0030526240559541266,
+    "half_width": 0.005983033255204074,
+    "expected_upper_at_dev_estimate": 0.008114823553720696,
+    "mde_80": 0.008552185765800243,
+    "by_true_effect": {
+     "-0.00500": {
+      "no_meaningful_gain": 0.9984307727841822,
+      "primary_meets": 4.466274952097393e-07,
+      "other": 0.0015687805883225492
+     },
+     "+0.00000": {
+      "no_meaningful_gain": 0.9058972265131235,
+      "primary_meets": 0.0005266849119098804,
+      "other": 0.09357608857496658
+     },
+     "+0.00213": {
+      "no_meaningful_gain": 0.7315670675150149,
+      "primary_meets": 0.004975558286003823,
+      "other": 0.2634573741989813
+     },
+     "+0.00500": {
+      "no_meaningful_gain": 0.3737153893931514,
+      "primary_meets": 0.050717619498554134,
+      "other": 0.5755669911082945
+     },
+     "+0.00750": {
+      "no_meaningful_gain": 0.12693569713792702,
+      "primary_meets": 0.20640246805785312,
+      "other": 0.6666618348042199
+     },
+     "+0.01000": {
+      "no_meaningful_gain": 0.024999999096442405,
+      "primary_meets": 0.5,
+      "other": 0.47500000090355754
+     },
+     "+0.01250": {
+      "no_meaningful_gain": 0.0027269009310679215,
+      "primary_meets": 0.7935975319421469,
+      "other": 0.20367556712678514
+     },
+     "+0.01500": {
+      "no_meaningful_gain": 0.00016039902553710572,
+      "primary_meets": 0.9492823805014459,
+      "other": 0.05055722047301703
+     },
+     "+0.02000": {
+      "no_meaningful_gain": 8.212069707580483e-08,
+      "primary_meets": 0.9994733150880901,
+      "other": 0.0005266027912127491
+     }
+    }
+   }
+  ],
+  "secondary_contrasts_H1_e020": {
+   "poisson": {
+    "estimate": 0.0027465964454986835,
+    "sd_7": 0.0015341769930687192,
+    "half_width_14": 0.0021262217786945934,
+    "half_width_28": 0.0015034658380214695
+   },
+   "physical_poisson": {
+    "estimate": -0.0006148061469820609,
+    "sd_7": 0.00012728168557743125,
+    "half_width_14": 0.0001764001762028573,
+    "half_width_28": 0.00012473376079554223
+   },
+   "ap": {
+    "estimate": 0.0013028817980540175,
+    "sd_7": 0.0007356332099405068,
+    "half_width_14": 0.001019516887016997,
+    "half_width_28": 0.0007209073043439177
+   },
+   "weakest": {
+    "estimate": -0.012623942669161337,
+    "sd_7": 0.000915432586176693,
+    "half_width_14": 0.001268701532123951,
+    "half_width_28": 0.000897107456666608
+   },
+   "intensity_recall": {
+    "estimate": -0.005819077667603312,
+    "sd_7": 0.001947830133801126,
+    "half_width_14": 0.002699505252911878,
+    "half_width_28": 0.001908838470182695
+   },
+   "primary_clean": {
+    "estimate": -0.0007430094894328027,
+    "sd_7": 0.0020108893085762245,
+    "half_width_14": 0.002786899205082374,
+    "half_width_28": 0.0019706353263971455
+   },
+   "primary_nominal_counted": {
+    "estimate": 0.0008749801497640319,
+    "sd_7": 0.001412136839007156,
+    "half_width_14": 0.0019570858611223266,
+    "half_width_28": 0.0013838686837639108
+   }
+  },
+  "limits": [
+   "The seven families are reused: they informed the H1/e020 selection, the decoder and the 3B-3D designs, so their effect and spread may be optimistic for new materials.",
+   "IR-AP pools ranked candidates across frames and families; a family's influence depends on its reference count and score distribution, so variance need not scale exactly as 1/n.",
+   "Only two archived SSL seeds; the family intervals are conditional on them and exclude training variance.",
+   "Single-family values are not averaged to reconstruct pooled AP; they are used only for counts of positive families and their range."
+  ]
+ },
+ "draw_matrices": {
+  "generator": "numpy default_rng (PCG64) seeded with the first 16 bytes (little endian) of SHA-256 of 'dinoexplora-v2:<purpose>:<seed>'; identical to dinoexplora_pilot.v2.cohort.family_weights",
+  "primary": {
+   "purpose": "v3-stage05a-fresh-validation-r1",
+   "seed": 20261219,
+   "draws": 2000,
+   "families": 14,
+   "rows": "row 0 all ones (point), rows 1..2000 multinomial multiplicities, then 14 indicator rows",
+   "column_order": "the 14 fresh-validation family_id strings sorted ascending (from the identity receipt)",
+   "weights_2001x14_float64_le_sha256": "bfa2e20eba57ea0422e86ac700decb61ba69eb8f84da79b382da0da43a568ba8",
+   "multiplicity_2015x14_float64_le_sha256": "60e1e905e33d8729fd78e29ce1a7e7c5d97ce321e0f44a52d57563a960ed17be",
+   "distinct_draws": 2000
+  },
+  "system_stratified": {
+   "purpose": "v3-stage05a-fresh-validation-r1-system-stratified",
+   "seed": 20261219,
+   "draws": 2000,
+   "picks": "integers(0, 2, size=(2000, 7, 2)): two picks with replacement among the two families of each crystal system",
+   "column_order": "systems in the order cubic, hexagonal, monoclinic, orthorhombic, tetragonal, triclinic, trigonal; inside a system the two family_id strings ascending",
+   "picks_int64_le_sha256": "47c70a5bf48851bef68465ef973c7d443946ff15734172e5f0da72ebfd7db31d",
+   "multiplicity_2000x14_float64_le_sha256": "3cb7127c3599dd8823ee43e7c53c095a0d3d76cf95353396476c00cde98da255",
+   "caveat": "with two families per stratum the plug-in variance is about half the unbiased value; the Rao-Wu rescaled interval (deviations from the point times sqrt(2)) is reported beside it; descriptive only"
+  }
+ },
+ "costs": {
+  "rates": {
+   "scoring_min_per_partition_525_frames_16_workers": {
+    "3B": 0.4716216216216216,
+    "3C": 0.4596330275229358,
+    "3D": 0.4846153846153846
+   },
+   "scoring_partitions_and_minutes": {
+    "3B": [
+     74,
+     34.9
+    ],
+    "3C": [
+     109,
+     50.1
+    ],
+    "3D": [
+     26,
+     12.6
+    ]
+   },
+   "dino_inference_6_conditions_525_frames_per_encoder_s": "about 30-35 (3B log, token extraction + 4 heads)",
+   "img_latency_ms_per_frame": {
+    "forward": 0.86,
+    "decode": 5.9,
+    "source": "V3 status, Stage 3D diagnostics"
+   },
+   "challenge_generation_dev": {
+    "stacks": 84,
+    "seconds": 103.8,
+    "s_per_stack": 1.2357142857142858,
+    "source": "reports/v2/v2-physical-transfer_62941819.out (7 families, 21 field groups)"
+   },
+   "generation_smoke": "2.09 s/field (V1 2.33), 0.564 s/stack (V1 0.549), 19.93 MB/stack; CuPy pool peak 27.0 GB",
+   "generation_bulk": "35 min 47 s for 346 fields and 1,287 stacks; mean potential build 3.81 s per field",
+   "a7_labels_s_per_frame": [
+    0.116,
+    0.18
+   ],
+   "resources_3B": {
+    "minutes": 44.846637527766624,
+    "peak_gpu_memory_GB": 4.91509504,
+    "peak_host_memory_GB": 10.481512,
+    "evidence_GB": 2.434013577
+   },
+   "resources_3C": {
+    "minutes": 134.25781857794985,
+    "peak_gpu_memory_GB": 16.767450624,
+    "peak_host_memory_GB": 10.766296,
+    "evidence_GB": 3.245878735
+   },
+   "resources_3D": {
+    "minutes": 56.5,
+    "peak_host_memory_GB": 15.9,
+    "peak_gpu_memory_GB": 13.3,
+    "evidence_GB": 1.48,
+    "A100_h_billed": 1.03,
+    "source": "V3 status, Stage 3D verification"
+   },
+   "history_estimate_vs_spend_A100_h": {
+    "3B": [
+     0.82,
+     0.82
+    ],
+    "3C": [
+     "2.4-3.0 (one run)",
+     "5.84 (three runs)"
+    ],
+    "3D": [
+     "1.35-1.8",
+     1.03
+    ]
+   },
+   "prediction_lines_3B": 24
+  },
+  "volumes": {
+   "frames_per_condition": 1050,
+   "conditions": 6,
+   "detector_instances": 12,
+   "logical_partitions": 72,
+   "detector_frame_evaluations": 75600,
+   "encoder_forwards": 31500,
+   "dino_head_applications": 63000,
+   "img_forwards": 12600,
+   "challenge_generation": {
+    "fields": 42,
+    "stacks": 168,
+    "views": 4200,
+    "GB": 3.35
+   }
+  },
+  "jobs": {
+   "5A-1_development_readiness": {
+    "what": "pins and byte digests; candidate parity (12 detectors x 6 conditions x 21 keyed panel frames, bitwise); metric parity (12 development partitions re-scored, one per detector, alpha105_E); fixed-threshold calibration (12 detectors x 4 physical conditions, development only); notebook; independent checker; seal",
+    "minutes": {
+     "setup_pins": [
+      2,
+      3
+     ],
+     "candidate_parity": [
+      1,
+      2
+     ],
+     "metric_parity": [
+      7,
+      9
+     ],
+     "threshold_calibration": [
+      3,
+      6
+     ],
+     "notebook": [
+      1,
+      2
+     ],
+     "checker": [
+      3,
+      5
+     ],
+     "seal": [
+      1,
+      1
+     ]
+    },
+    "reads_reserved_data": false,
+    "wall_minutes": [
+     18,
+     28
+    ],
+    "A100_h": [
+     0.3,
+     0.47
+    ]
+   },
+   "5A-2_fresh_inputs": {
+    "what": "identity gate (fail-closed) -> 4 challenge conditions generated for 14 families (42 fields, 168 stacks, 4200 views) -> A7 labels at the view's effective angle -> integrity checks -> independent checker -> seal; no model, no prediction",
+    "minutes": {
+     "setup_identity_gate": [
+      3,
+      6
+     ],
+     "generation_incl_setup": [
+      4.5,
+      7.5
+     ],
+     "labels": [
+      2,
+      4
+     ],
+     "integrity": [
+      2,
+      3
+     ],
+     "checker": [
+      4,
+      8
+     ],
+     "notebook": [
+      1,
+      2
+     ],
+     "seal": [
+      1,
+      1
+     ]
+    },
+    "reads_reserved_data": true,
+    "wall_minutes": [
+     18,
+     32
+    ],
+    "A100_h": [
+     0.29,
+     0.53
+    ]
+   },
+   "5A-3_validation_evaluation": {
+    "what": "pins, identity receipt and generation seal re-verified; inputs; inference of 5 encoders (block-2 tokens reused by H1/e020 and H0/e050) and IMG h0/h1; scoring of 72 partitions; common-TP localization, fixed-threshold and descriptive budget analysis; contrasts and decision; notebook; independent checker; seal",
+    "minutes": {
+     "setup_pins": [
+      2,
+      3
+     ],
+     "inputs": [
+      3,
+      5
+     ],
+     "inference": [
+      6,
+      10
+     ],
+     "scoring_72_partitions": [
+      60,
+      91
+     ],
+     "localization_practical_descriptive": [
+      6,
+      12
+     ],
+     "summary_decision": [
+      3,
+      5
+     ],
+     "notebook": [
+      1,
+      3
+     ],
+     "checker": [
+      8,
+      15
+     ],
+     "seal": [
+      1,
+      2
+     ]
+    },
+    "reads_reserved_data": true,
+    "wall_minutes": [
+     90,
+     146
+    ],
+    "A100_h": [
+     1.5,
+     2.43
+    ]
+   }
+  },
+  "total_A100_h": [
+   2.09,
+   3.43
+  ],
+  "estimates": {
+   "scoring_minutes_72_partitions": {
+    "low": 59.56844036697248,
+    "point": 72.0,
+    "high": 90.72
+   },
+   "generation_minutes": [
+    3.4599999999999995,
+    4.4590000000000005
+   ],
+   "labels_cpu_seconds": [
+    487.20000000000005,
+    756.0
+   ],
+   "peak_host_memory_GB": [
+    16,
+    32
+   ],
+   "peak_gpu_memory_GB": {
+    "generation": 27.0,
+    "inference": [
+     5,
+     17
+    ]
+   },
+   "storage_GB": {
+    "generated_inputs_v3_data_root": 3.51,
+    "evidence_5A-1": [
+     0.2,
+     0.5
+    ],
+    "evidence_5A-2": [
+     0.05,
+     0.2
+    ],
+    "evidence_5A-3": [
+     4,
+     6
+    ]
+   },
+   "contingency": "one failed and resumed 5A-3 adds 0.8-2.6 A100-h (history: 3C needed three runs)",
+   "assumptions": [
+    "scoring time scales 1.8-2.6x from 525 to 1,050 frames per partition at 16 workers (linear matching and resampling, plus sorting and memory pressure); measured 525-frame rates 0.460-0.485 min per partition",
+    "generation at the development challenge rate (low) or at the bulk-measured field build of 3.81 s plus 0.64 s per stack (high), plus 1-3 min of CuPy and plan setup",
+    "one A100-SXM4-40GB (gpu&hbm40g), 32 CPUs, gpu_shared QOS, account m5483_g; the float32 parity and generation determinism of earlier jobs assumed this GPU type",
+    "the 2,000-draw resampling is unchanged; 14 indicator rows replace 7",
+    "no allocation is requested; the m5483_g balance was not checked"
+   ]
+  },
+  "extension_unseen_optics_E1": {
+   "what": "one pre-selected optical setting never used in SSL views (e.g. threefold astigmatism C23), 14 families x 3 angles; outside the primary comparison, descriptive",
+   "volumes": {
+    "stacks": 42,
+    "views": 1050,
+    "partitions": 12,
+    "detector_frame_evaluations": 12600
+   },
+   "A100_h": [
+    0.25,
+    0.45
+   ]
+  },
+  "final_test_reference": {
+   "what": "28 fresh-test families, all six conditions, same 12 detectors (only after a separate final lock)",
+   "volumes": {
+    "frames_per_condition": 2100,
+    "partitions": 72,
+    "detector_frame_evaluations": 151200,
+    "stacks": 420
+   },
+   "A100_h": [
+    3.5,
+    5.5
+   ]
+  }
+ },
+ "missing_artifacts": [
+  {
+   "artifact": "fresh-validation challenge stacks and labels (4 conditions x 1,050 views)",
+   "state": "absent by historical record (V2 bulk generated field 0 at baseline only); not inspected",
+   "remedy": "job 5A-2"
+  },
+  {
+   "artifact": "12 development cutoffs at 50 FP/frame",
+   "state": "not computed",
+   "remedy": "job 5A-1"
+  },
+  {
+   "artifact": "common-TP localization at the 0.5 operating point",
+   "state": "not computed in 3B",
+   "remedy": "job 5A-3 (new small analysis)"
+  },
+  {
+   "artifact": "identity receipt",
+   "state": "not run",
+   "remedy": "job 5A-2"
+  },
+  {
+   "artifact": "Stage 5A code: role-locked loader, identity gate, generation wrapper, calibration, decision extension, independent checker, notebook section, launchers",
+   "state": "not written",
+   "remedy": "implementation session after approval"
+  },
+  {
+   "artifact": "active validation_lock.json",
+   "state": "not issued (draft only)",
+   "remedy": "after approval and 5A-1/5A-2"
+  },
+  {
+   "artifact": "re-derived tensor-state digests",
+   "state": "copied from receipts",
+   "remedy": "job 5A-1"
+  }
+ ],
+ "fresh_validation_expectations": {
+  "source": "V2_STAGE_STATUS.md (bulk job 62815247; cohort v2-cohort-v2 correction); not checked against data",
+  "families": 14,
+  "per_system": 2,
+  "pools": 14,
+  "fields": 14,
+  "stacks": 42,
+  "views": 1050,
+  "recipe": "field 0, baseline optics, alpha 1/2/4 mrad, 25 depths; labelled in the bulk job",
+  "physical_challenge": "not generated",
+  "verified": "26/26 independent checks on 2026-12-07",
+  "cohort_digests_recorded": {
+   "splits/v2-cohort-v2_roles.csv": "621868022891ddea186d2802b96873a77fd3dc7613a4edb4a4c566250d4343ce",
+   "registry/families_v2-cohort-v2.csv": "8984eb226f6ac14db310d1a404f05ba2d0c8818aa3826a5024f17748e8aa676e",
+   "entity_membership": "26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a",
+   "registry/entities_v2-cohort-v1.csv": "6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4"
+  },
+  "distinct_from": "the 7 open development families (V1 split 'validation') and the 14 retired V1 test families"
+ },
+ "deferred_checks": [
+  {
+   "id": "I-1",
+   "job": "5A-2",
+   "check": "hash the cohort files under the V2 data root and compare with the V2 records: splits/v2-cohort-v2_roles.csv 621868022891ddea186d2802b96873a77fd3dc7613a4edb4a4c566250d4343ce, registry/families_v2-cohort-v2.csv 8984eb226f6ac14db310d1a404f05ba2d0c8818aa3826a5024f17748e8aa676e, entity membership 26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a, registry/entities_v2-cohort-v1.csv 6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4",
+   "on_fail": "STOP before any stack or label read"
+  },
+  {
+   "id": "I-2",
+   "job": "5A-2",
+   "check": "select fresh_validation by role from the roles file; exactly 14 families, 2 per crystal system",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-3",
+   "job": "5A-2",
+   "check": "zero shared key values and entity links between the 14 and every other role group (V1 train 21, V1 validation 7, retired V1 test 14, training expansion 42, orientation pools, fresh test 28)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-4",
+   "job": "5A-2",
+   "check": "project 17: zero members in 17_DINOexplora's training split; record membership in its validation/test splits and whether any artifact used here (A7 settings, preprocessing constants, dose range) was selected on those families",
+   "on_fail": "training member: STOP; selection use: report to Iman before scoring"
+  },
+  {
+   "id": "I-5",
+   "job": "5A-2",
+   "check": "no orientation pool, parent structure or relative of the 14 appears in any V1/V2/V3 training, head-fit, calibration, threshold or selection record (search by family_id and entity)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-6",
+   "job": "5A-2",
+   "check": "the retired V1 test families are absent from every 5A manifest and are not confused with the 14 fresh-validation families",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "A-1",
+   "job": "5A-2",
+   "check": "42 fresh-validation stacks present with the job 62815247 digests; 1,050 label records in the bulk label cache, read through a role filter on read",
+   "on_fail": "STOP; regeneration under the same recipe needs Iman's approval"
+  },
+  {
+   "id": "A-2",
+   "job": "5A-2",
+   "check": "generator version, backend and device of the field-0 stacks match the development nominal frames",
+   "on_fail": "record; Iman decides before scoring"
+  },
+  {
+   "id": "G-1",
+   "job": "5A-2",
+   "check": "generation integrity (see generation.checks) and sealed digests before any model reads the inputs",
+   "on_fail": "STOP; versioned repair; no outcome exists yet"
+  },
+  {
+   "id": "R-1",
+   "job": "5A-2",
+   "check": "the identity receipt is written and sealed; the 5A loader refuses to open a stack without its digest (fail-closed)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "P-1",
+   "job": "5A-1",
+   "check": "bitwise candidate parity on a keyed development panel for all 12 detectors and 6 conditions",
+   "on_fail": "STOP before validation"
+  },
+  {
+   "id": "P-2",
+   "job": "5A-1",
+   "check": "12 development partitions re-scored with metrics.json equal to the archive (|diff| <= 1e-12)",
+   "on_fail": "STOP before validation"
+  },
+  {
+   "id": "P-3",
+   "job": "5A-1",
+   "check": "tensor-state digests of the 12 heads and 5 encoders re-derived and equal to the receipts and V2 records",
+   "on_fail": "STOP"
+  }
+ ],
+ "links": {
+  "DEVELOPMENT_SUMMARY.md": {
+   "present": true,
+   "links": 11,
+   "relative": 10,
+   "broken": []
+  },
+  "PROPOSAL.md": {
+   "present": true,
+   "links": 4,
+   "relative": 4,
+   "broken": []
+  }
+ },
+ "reads": {
+  "count": 466
+ },
+ "outputs": {
+  "validation_lock.DRAFT.json": "30f4f345327f266ba93318a1bfce5bb73b15056fcd7630224d5f5c1f79e4c9eb"
+ }
+}

@@ -1,0 +1,1 @@
+8142730754dfd67dfa09a08b5d8052703b56206552440be80cf066890539092c  /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/encoder_a/freeze_r1/SHA256SUMS

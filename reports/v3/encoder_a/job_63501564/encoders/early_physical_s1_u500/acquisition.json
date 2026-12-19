@@ -1,0 +1,119 @@
+[
+  {
+    "target": "angle",
+    "panel": 0,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 0.998095238095238
+  },
+  {
+    "target": "defocus",
+    "panel": 0,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5285714285714286
+  },
+  {
+    "target": "angle",
+    "panel": 1,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 0.998095238095238
+  },
+  {
+    "target": "defocus",
+    "panel": 1,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5580952380952381
+  },
+  {
+    "target": "angle",
+    "panel": 2,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 0.9961904761904762
+  },
+  {
+    "target": "defocus",
+    "panel": 2,
+    "model": "early_physical_s1_u500",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5190476190476191
+  }
+]

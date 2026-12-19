@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_poisson_only_s1_u500/cache.json": "0de7e45114a53582cf65930e996939c2e0e5aa137ba3b97d364f722d5fdec735",
+    "encoders/early_poisson_only_s1_u500/feature_identity.json": "67f5008eabe88b4ef8e8afd4f18bc44af946684962a31516c9b2d5c43bdcbd71"
+  }
+}

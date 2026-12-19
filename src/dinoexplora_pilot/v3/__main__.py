@@ -12,6 +12,7 @@ Actions:
 - ``encoders``: Stage 3B, inside the A100 allocation only (``slurm/v3_stage03b_encoders.sbatch``).
 - ``hybrid``: Stage 3C-1 and 3C-M, inside the A100 allocation only (``slurm/v3_stage03c_hybrid.sbatch``).
 - ``replay``: Stage 3C replay r3, CPU only, inside the shared CPU allocation (``slurm/v3_stage03c_replay.sbatch``).
+- ``encoder-a``: V3.10 frozen encoder learning curve and diagnostics (PI-run A100 allocation).
 - ``probe``: Stage 3D (protocol 3D-F1), inside the A100 allocation only (``slurm/v3_stage03d_probe.sbatch``).
 
 .. code-block:: python
@@ -24,7 +25,7 @@ import argparse
 from collections.abc import Sequence
 
 ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout", "encoders", "hybrid", "replay",
-           "probe")
+           "probe", "encoder-a")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -60,6 +61,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = load_v3_config(config)
     if not args.run_id:
         parser.error(f"{args.action} needs --run-id job_<Slurm job ID>")
+    if args.action == "encoder-a":
+        from dinoexplora_pilot.v3.encoder_a import run
+
+        return run(config, args.run_id, args.workers or 8)
     if args.action == "probe":
         from dinoexplora_pilot.v3.stage03d import probe
 

@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_physical_s0_u500/cache.json": "5747b7acb87400cb1c5fe9f7fe9b5ef2030df355e1ca83761d7ad68e576d6713",
+    "encoders/early_physical_s0_u500/feature_identity.json": "2067cd6c5f944c90096807bc337b06d26cd7564bfed961a22a1f8c67cb47f764"
+  }
+}

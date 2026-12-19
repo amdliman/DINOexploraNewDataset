@@ -1,0 +1,6 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_poisson_only_s0_u500/spatial.parquet": "ea0495cfa5dbb783ae969f75a42777a649debb165fa9eae5eeefa0391e664dc2"
+  }
+}

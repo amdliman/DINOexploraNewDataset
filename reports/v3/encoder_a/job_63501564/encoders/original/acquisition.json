@@ -1,0 +1,119 @@
+[
+  {
+    "target": "angle",
+    "panel": 0,
+    "model": "original",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 1.0
+  },
+  {
+    "target": "defocus",
+    "panel": 0,
+    "model": "original",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5066666666666667
+  },
+  {
+    "target": "angle",
+    "panel": 1,
+    "model": "original",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 0.9961904761904762
+  },
+  {
+    "target": "defocus",
+    "panel": 1,
+    "model": "original",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5238095238095238
+  },
+  {
+    "target": "angle",
+    "panel": 2,
+    "model": "original",
+    "classes": [
+      1,
+      2,
+      4
+    ],
+    "train_counts": [
+      175,
+      175,
+      175
+    ],
+    "dev_counts": [
+      175,
+      175,
+      175
+    ],
+    "balanced_accuracy": 0.9961904761904762
+  },
+  {
+    "target": "defocus",
+    "panel": 2,
+    "model": "original",
+    "classes": [
+      -1,
+      1
+    ],
+    "train_counts": [
+      525,
+      525
+    ],
+    "dev_counts": [
+      525,
+      525
+    ],
+    "balanced_accuracy": 0.5342857142857143
+  }
+]

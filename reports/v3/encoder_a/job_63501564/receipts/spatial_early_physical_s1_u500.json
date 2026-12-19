@@ -1,0 +1,6 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_physical_s1_u500/spatial.parquet": "c1c6bffa93a1ae9e6e5a80780ebfe3d637c1f4dfc84fd77fc68208a1cc52843a"
+  }
+}

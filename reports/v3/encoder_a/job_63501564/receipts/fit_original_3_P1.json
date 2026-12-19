@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/original/3_P1/u500_head.pt": "0ec55b5bee44d9a380676c90a3bdcbfe2a76c4122b31c3b1b594543e95d1f2a5",
+    "encoders/original/3_P1/fit.json": "54a1ada3d4bbf0c9d128df465c66b80992415d0e7649a90403a1a2caa1975337",
+    "encoders/original/3_P1/history.csv": "b01c6c2e0c94f6cf69ba223d113bdc76d76fddad6b00d2f752ea9588362c12c0"
+  }
+}

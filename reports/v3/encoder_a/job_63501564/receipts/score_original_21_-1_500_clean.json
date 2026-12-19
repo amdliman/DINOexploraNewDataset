@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/original/full_e020/clean/scores.npz": "1a23c78cab10316c4a3aef5caaa8284543405e892de4f3b32378f483fa30d31b",
+    "scores/original/full_e020/clean/events.npz": "d30f88c55f04738c4a449b0901a665aaf3dfca676331da58e873406dfce90e15",
+    "scores/original/full_e020/clean/hits.npz": "399c90d30f529c787e1f7725f077b297b4297b1402be250a397256dc31ae429c"
+  }
+}

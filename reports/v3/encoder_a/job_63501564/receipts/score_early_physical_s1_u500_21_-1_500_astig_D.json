@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/early_physical_s1_u500/full_e020/astig_D/scores.npz": "a6df24e1f019be0ddb0ef25d270ae19986ec8eccd8b53c34272e174e5ec4e6b6",
+    "scores/early_physical_s1_u500/full_e020/astig_D/events.npz": "81dcf5e99a2b016187e726f7d37670572719e28660b3d4a0b153920ac24e3a8d",
+    "scores/early_physical_s1_u500/full_e020/astig_D/hits.npz": "9c99142b8f9e0216d589bd0589781626dec1418ec36b0145e8a8e6b4bd00ba3f"
+  }
+}

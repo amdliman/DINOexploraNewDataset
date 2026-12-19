@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "primary_physical_cells": 60,
+  "draws": 2000,
+  "readings": {
+    "physical": "USEFUL_TARGET_EXCLUDED",
+    "poisson_only": "USEFUL_TARGET_EXCLUDED"
+  },
+  "branch": "STOP"
+}

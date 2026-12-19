@@ -1,12 +1,32 @@
 # V3 stage status
 
-**V3.8 · December 19, 2026 · [Current handoff](prompts/README.md)**
+## V3.10 · Round A completed · 2026-12-19
 
-**Next authorized action** — Iman decides what follows the verified [Stage 3D](#stage-3d-verified-result-job-63479229-sealed-by-resume-63488917) result. Under the frozen rule the recommendation is **RETAIN_IMG**: the primary contrast IMG-Angle − IMG gives NO_MEANINGFUL_GAIN, NO_PRACTICAL_GAIN and NO_WEAK_RECOVERY_SHOWN (receipt branch B1). No further experiment is proposed. No job, training, SSL, 3C-2, Stages 4–5 or holdout access is authorized. The one-time `m5483` CPU exception is used up.
+**STOP after Round A.** With seven labeled training families, the upper 95% bound for physical SSL versus original DINO was +0.00062 IR-AP, below the registered +0.010 useful gain. Poisson-only SSL also fell below the target. The signed-shift test did not meet the criterion to open Round B. This conclusion applies to the tested encoders, H1 probe and seven open development families. Stage 5A remains paused with its local proposal preserved. The expanded training pool, retired V1 test and fresh validation/test families remain closed. [Registered decision rules](prompts/V3_10_DINO_Encoder_Decision.md) · [Sealed Round A report](reports/v3/encoder_a/job_63501564/REPORT.md)
+
+[Implementation and cost](reports/v3/encoder_a/HANDOFF.md) · [Registered protocol](reports/v3/encoder_a/freeze_r1/protocol.json) · [Source identities](reports/v3/encoder_a/freeze_r1/implementation.json) · [Local verification](reports/v3/encoder_a/verification.json)
+
+| Field | Revision and scope | Outcome and evidence |
+|---|---|---|
+| Implementation | `e61190d` + uncommitted V3.10-A-r1 sources pinned in the implementation manifest | Five encoders, 45 fresh H1 fits, 270 new condition scores, five archived full-label pairs, structural/acquisition/nuisance/spatial diagnostics, paired replay, notebook, separate checker and resumable launcher. |
+| Static validation | V3.10-A-r1, local source and frozen metadata | See the local verification record for syntax, lint, CLI, notebook, source pins, original split and matrix identity checks. |
+| Runtime testing | V3.10-A-r1, CPU fixtures and PI-submitted A100 job `63501564` | All 11 Round A fixtures and 22 prior regressions passed locally. The allocation repeated the 11 fixtures and completed in 32m 36s with exit code 0. Frozen feature identity, H1 parity across five encoders and six conditions, 300 score cells and the historical full-label decision all passed. [Run checks](reports/v3/encoder_a/job_63501564/checks.csv) · [Executed notebook](reports/v3/encoder_a/job_63501564/Round_A.executed.ipynb) |
+| Scientific validation | V3.10-A-r1, three registered seven-family training panels, seven open development families | Physical minus original IR-AP was −0.00068 [−0.00228, +0.00062]. Poisson-only minus original was −0.00025 [−0.00202, +0.00116]. Both exclude +0.010. The spatial gap intervals crossed zero for original and physical SSL. The independent checker reproduced the STOP branch from 60 primary physical-condition cells across all 2,000 family draws. [Report](reports/v3/encoder_a/job_63501564/REPORT.md) · [Independent verification](reports/v3/encoder_a/job_63501564/independent_check/summary.json) |
+| PI approval | Iman’s 2026-12-19 implementation approval and personal submission of job `63501564` | Execution approval covers Round A. Result sign-off is pending PI review. [Run provenance](reports/v3/encoder_a/job_63501564/provenance.json) |
+
+**Next authorized action** — Iman reviews the [sealed Round A result](reports/v3/encoder_a/job_63501564/REPORT.md). The registered decision ends this encoder investigation after A.
+
+## Archived status and decisions through V3.9
+
+The following record includes the preserved Stage 5A planning handoff. Its proposed next action is paused by V3.10.
+
+**V3.9 · December 19, 2026 · [Current handoff](prompts/README.md)**
+
+**Next authorized action** — Iman reviews [Stage 5A proposal r1](#stage-5a-proposal-r1-design-only-2026-12-19) and decides whether to approve the design and the proposed thresholds A8–A11 for implementation, or to defer and leave the 14 fresh-validation families unused. Stage 5A runtime and scientific validation are **unrun**. Nothing is authorized until Iman decides: no Stage 5A code, generation, reserved-data access, job, training or final test. The V3.9 decision (Iman, 2026-12-19) retains IMG and closes the tested DINO and probe-correlation investigations. The one-time `m5483` CPU exception is used up.
 
 **Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark. The verified Stage 3D result does not change this. A probe-correlation third channel did not help IMG: IMG-Angle − IMG IR-AP was −0.018 [−0.048, +0.006], and weakest-quarter recall at 50 FP/frame fell from 0.043 to 0.031. IMG stays unchanged.
 
-The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.8 governs the Stage 3D freeze and implementation. The V3.3–V3.7 documents, earlier results and sealed freezes keep their original scope.
+The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.8 governs the Stage 3D freeze and implementation. [V3.9](prompts/V3_9_Stage_5A_Readiness.md) governs the Stage 5A readiness proposal (design only). The V3.3–V3.7 documents, earlier results and sealed freezes keep their original scope.
 
 ### Verified history through job 63479229
 
@@ -50,7 +70,9 @@ NO_WEAK_RECOVERY_SHOWN, so the frozen rule retains IMG. The DINO investigation i
 | 3D · proposal r1 | **Proposal written; decided by the V3.8 amendments** (`reports/v3/stage_03d/proposal_r1/`, unchanged; metadata inventory 28 PASS, 0 FAIL, 3 INFO; no arrays read) | Expected branch **B1** (actual probe redundant with the angle template): IMG vs IMG-Fixed vs IMG-Angle, primary IMG-Angle − IMG; 4 new fits, IMG h0/h1 reused after parity R1–R4 | 1.25–1.7 A100-h expected (B2 + IMG refit worst case 1.7–2.25); no freeze, code or job |
 | 3D · freeze r1 + run | **PASS, verified** (job 63479229, sealed by resume 63488917 → `verified_job63479229/`); the first run failed in the independent checker only (two checker bugs, fixed). Freeze r1 (V3.8, Iman 2026-12-18) sealed before any code or outcome | Receipt **B1**. Primary IMG-Angle − IMG: **NO_MEANINGFUL_GAIN** (IR-AP −0.0184 [−0.0484, +0.0059]); **NO_PRACTICAL_GAIN** (B50 intensity-weighted recall −0.0101 [−0.0361, +0.0177]); **NO_WEAK_RECOVERY_SHOWN** (B50 weak recall −0.0112 [−0.0236, −0.0031]). Recommendation **RETAIN_IMG** | 38 partitions (4 new fits); ≈ 1.03 A100-h on `m5483_g` (1.35–1.8 estimated); section below |
 | 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
-| 4–5 | not started (frozen until Iman decides after 3C) | — | |
+| 4 | skipped (V3.9, Iman 2026-12-19: no Stage 4 search) | — | |
+| 5A · proposal r1 | **Proposal written** (design only; `reports/v3/stage_05a/proposal_r1/`; inventory 47 PASS, 0 FAIL, 4 INFO; no reserved data read, no job). Runtime and scientific validation **unrun** | Recommendation **PROCEED** with the design (defer is the alternative). Readiness: statistically feasible, 17/17 checkpoints byte-verified, **blocked for execution** pending approval, code, 5A-1 and 5A-2 | 2.1–3.4 A100-h estimated over three jobs, none launched; section below |
+| 5 final test | not started; the 28 fresh-test families stay sealed | — | needs a separate lock and approval |
 
 A proposal, an implemented stage and a verified scientific result are separate records.
 
@@ -2987,6 +3009,77 @@ nothing beyond the angle in this simulation.
 **Next authorized action** — Iman decides what follows the verified Stage 3D result. The frozen rule's output is
 RETAIN_IMG, and no further experiment is proposed. No job, training, allocation or data access is authorized until
 Iman decides.
+
+## Stage 5A proposal r1 (design only, 2026-12-19)
+
+[DEVELOPMENT_SUMMARY.md](reports/v3/stage_05a/proposal_r1/DEVELOPMENT_SUMMARY.md) · [PROPOSAL.md](reports/v3/stage_05a/proposal_r1/PROPOSAL.md) · [validation_lock.DRAFT.json](reports/v3/stage_05a/proposal_r1/validation_lock.DRAFT.json) · [inventory.json](reports/v3/stage_05a/proposal_r1/inventory.json)
+
+**Decision basis.** V3.9 (Iman, 2026-12-19, [prompt](prompts/V3_9_Stage_5A_Readiness.md) `e6ec1269…1680`):
+
+- IMG is retained, and the tested SSL, frozen-token hybrid and probe-correlation approaches are closed.
+- The Stage 4 search is skipped.
+- Stage 5A, an independent check of the bounded DINO negative, is planned only. Reserved data, fits and jobs
+  are excluded.
+
+**Question.** On the 14 `fresh_validation` families of cohort `v2-cohort-v2`, does archived physical SSL u500
+improve composite IR-AP by ≥ +0.010 over original DINO under the identical H1/e020 readout?
+
+**Done in this session** (metadata, source code and committed reports only):
+
+- Development scores: all six reproduce at 5 decimals from 68 committed `metrics.json` files.
+- 3B contrasts: rebuilt from `draws.npz`. They match `decision_inputs.json` (max diff < 1e-12); primary +0.00213
+  [−0.00156, +0.00429], seven-family SD 0.00153.
+- Checkpoints: all 17 model files (12 heads, 5 encoders) byte-verified by streamed SHA-256 against receipts,
+  snapshot manifests and V2 encoder records, with no deserialization. Six snapshot manifests equal their pins.
+- Resampling: the primary and stratified family-resampling matrices are drawn and pinned (`bfa2e20e…8ba8`,
+  `47c70a5b…b31d`).
+- Self-audit Q-01: no path under the V1, V2 or V3 data roots was opened.
+
+**Findings for the decision.**
+
+- **Statistical feasibility.**
+  - Expected 14-family half-width 0.0021 at development spread, giving U ≈ +0.0042.
+  - U stays below +0.010 for fresh-family spread up to ≈3.7× development.
+  - P(NO_MEANINGFUL_GAIN) if the true gain equals development: 1.00 at 1× spread, 0.95 at 2×, 0.45 at 4×.
+  - If the true gain is +0.010, a false NO_MEANINGFUL_GAIN happens 2.5% of the time.
+  - ADVANCE is not realistic: development weighted recall is −0.0058 against the required +0.03.
+- **Missing inputs.** The four physical conditions were never generated for the fresh families: V2 bulk job
+  62815247 produced field 0 at baseline optics only. Job 5A-2 would generate 168 stacks and 4,200 views
+  (≈3.35 GB).
+- **Cost (estimate, nothing launched).**
+  - 5A-1 development readiness: 0.30–0.47 A100-h.
+  - 5A-2 identity gate and generation: 0.29–0.53 A100-h.
+  - 5A-3 evaluation, 72 rows: 1.50–2.43 A100-h.
+  - **Total 2.1–3.4 A100-h**; one failed 5A-3 adds 0.8–2.6.
+  - The `m5483_g` balance was not checked.
+- **Risk.** The four u500 SSL encoders are group-writable on `$SCRATCH` (purgeable, not backed up). They are
+  the only copies.
+
+**Recommendation.** **PROCEED**: approve the design for implementation. **Defer** is the alternative if a new
+candidate (e.g. an IMG-derived weak-peak detector) needs the 14 families as its own validation set.
+
+**Readiness.** The design is feasible and the checkpoints are available. It is **blocked for execution** by,
+in order:
+
+1. Iman's approval of the design and the proposed A8–A11 values;
+2. Stage 5A code;
+3. job 5A-1 (parity, 50 FP/frame cutoffs, tensor-state re-derivation; development only);
+4. job 5A-2 (identity gate I-1–I-6, generation, seal);
+5. issuing an active `validation_lock.json`.
+
+### Record (AMDL handoff fields)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `7beb229` + uncommitted `reports/v3/stage_05a/proposal_r1/`: `PROPOSAL.md` `2cc1689d…`, `DEVELOPMENT_SUMMARY.md` `92bda6a6…`, `validation_lock.DRAFT.json` `30f4f345…`, `inventory.json` `24712ffb…`; builder `build_proposal_5a_r1.py` `2ea436b8…` (kept on Perlmutter per `.gitignore`) | Proposal r1 only. No Stage 5A code, loader, generator or launcher | done (not committed) | `reports/v3/stage_05a/proposal_r1/` |
+| Static validation | same; env `/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset` (numpy 2.5.4), login05, `CUDA_VISIBLE_DEVICES=` | Builder checks: reproduction, 3B rebuild, model byte digests, manifests, matrix counts (72 rows), arithmetic, links, JSON consistency, read audit; ruff on the builder | PASS: 47 PASS, 0 FAIL, 4 INFO; ruff clean. Tensor-state digests copied from receipts, not re-derived | `inventory.json` `checks` |
+| Runtime testing | — | Stage 5A jobs 5A-1, 5A-2, 5A-3 | **UNRUN**; no job prepared or submitted | — |
+| Scientific validation | — | Independent validation of the DINO result on 14 fresh families | **UNRUN**; no fresh-validation or fresh-test data opened; no reading exists | — |
+| PI approval | V3.9 (Iman, 2026-12-19) | Retain IMG; close DINO and probe-correlation work; prepare the 5A proposal only | design, thresholds A8–A11 and proceed/defer **pending** Iman's review. A validation run and a later one-time final test each need separate approval | `prompts/V3_9_Stage_5A_Readiness.md` |
+
+**Next authorized action** — Iman reviews the proposal and decides one thing: approve the Stage 5A design, with
+A8–A11 as proposed or amended, for implementation, or defer it. Until then no Stage 5A code, generation, reserved-data
+access, job or final test is authorized.
 
 ## Open issues and notes
 

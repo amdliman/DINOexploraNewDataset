@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/early_poisson_only_s0_u500/7_P2/u500_head/alpha105_E/scores.npz": "df75c29975a848cb46a6920ce2beaa46579e284204724eb386a120b3c9b4fdf6",
+    "scores/early_poisson_only_s0_u500/7_P2/u500_head/alpha105_E/events.npz": "2cc86996c0b18e4624ec6231c6204a020f7ea69d9601e64eccdeffec3987c5bc",
+    "scores/early_poisson_only_s0_u500/7_P2/u500_head/alpha105_E/hits.npz": "74721c00eed9e035542215333c494f6539035d8e0a2eaa387bae582810597cbe"
+  }
+}

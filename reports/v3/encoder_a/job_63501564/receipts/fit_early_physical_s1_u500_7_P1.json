@@ -1,0 +1,9 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_physical_s1_u500/7_P1/u180_head.pt": "0675ab59166faad6d8001d751d8e556277938c54e47c49e039efacb8a0477ed4",
+    "encoders/early_physical_s1_u500/7_P1/u500_head.pt": "a8e152f4195ed0ee0b8a53fc979ec1ae7e49ea3a389876dea838e908c13c9441",
+    "encoders/early_physical_s1_u500/7_P1/fit.json": "f734aa9163e3333c4b1336124c29bdb58112b2a9755029f2c873b93c041a8ba8",
+    "encoders/early_physical_s1_u500/7_P1/history.csv": "e1f48fb391e13553c2133f15b5940d1a5153349e52c2544e0fec991b06735abb"
+  }
+}

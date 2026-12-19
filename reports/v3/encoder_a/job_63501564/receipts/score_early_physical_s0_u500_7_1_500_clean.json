@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/early_physical_s0_u500/7_P1/u500_head/clean/scores.npz": "b6b470e58e2a629ad0754b9512d408bd21b1959e7a3d0000a83a4d4187b646fb",
+    "scores/early_physical_s0_u500/7_P1/u500_head/clean/events.npz": "97db49da9c856e7d067a84ece1b4be85687b0dfdbafaaf5658b66f6cd03fcfa8",
+    "scores/early_physical_s0_u500/7_P1/u500_head/clean/hits.npz": "005898cde43854aa58d73a801ef9a16e46611c63390a2194a5c3d8cfee42e39e"
+  }
+}

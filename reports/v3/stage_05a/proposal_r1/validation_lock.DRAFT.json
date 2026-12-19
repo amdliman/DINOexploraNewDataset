@@ -1,0 +1,2950 @@
+{
+ "status": "DRAFT_NOT_AUTHORIZED",
+ "protocol_id": "5A-V1 (draft r1)",
+ "written": "2026-12-19T18:10:58Z",
+ "notice": "Design draft only. Not an active validation lock; it authorizes no data access, generation, inference, scoring or job. An active lock needs Iman's approval, the development calibration and parity receipts, the identity receipt and the generation seal, and is then written and hashed as validation_lock.json in a new folder.",
+ "authority": {
+  "prompt": "e6ec126926ba2a18992a0b03aef1dc16a9511eaf66c31f06f0514e98a59e1680",
+  "prompt_path": "prompts/V3_9_Stage_5A_Readiness.md",
+  "master_sections": [
+   "8.8",
+   "9.1"
+  ],
+  "route": "confirmation of a bounded negative result (master 8.8, last bullet); requires Iman's approval"
+ },
+ "git": {
+  "head": "7beb22922184f02c835b373e6c1c8513dc4c7363",
+  "evidence_baseline": "23477685067bbbca580144b85fc5355ff08016c1"
+ },
+ "question": "On 14 fresh material families that never influenced development, does the archived physical SSL u500 recipe improve Bragg-center detection by at least +0.010 composite IR-AP over original DINO under the identical H1/e020 readout, with each encoder's own archived head?",
+ "scope": {
+  "tested": "archived encoders and heads only; unseen materials under the same simulated optics and dose as development",
+  "not_tested": [
+   "refitting, tuning, winner selection or added training",
+   "hybrids, probe channels, H2, alternate budgets, detector search",
+   "unseen optics (extension E1, separate)",
+   "end-to-end supervised DINO fine-tuning",
+   "experimental transfer",
+   "diffuse-order recovery",
+   "dose response (single dose)"
+  ],
+  "independence": "the 14 fresh-validation families; the 7 open development families and the retired V1 test families are excluded; the 28 fresh-test families stay sealed"
+ },
+ "development_reference": {
+  "reproduction_table": {
+   "original_H1_e020": {
+    "clean": 0.22934524027075986,
+    "nominal_counted": 0.22598966780160631,
+    "physical_composite": 0.21977743110776593
+   },
+   "physical_u500_H1_e020": {
+    "clean": 0.22860223078132708,
+    "nominal_counted": 0.22686464795137035,
+    "physical_composite": 0.22190922140628255
+   },
+   "poisson_u500_H1_e020": {
+    "clean": 0.22921674781941118,
+    "nominal_counted": 0.22774646824287614,
+    "physical_composite": 0.22252402755326461
+   },
+   "IMG_e050": {
+    "clean": 0.34205637698009617,
+    "nominal_counted": 0.33475144097013537,
+    "physical_composite": 0.3331822712888769
+   },
+   "IMG-Angle_e050": {
+    "clean": 0.3178529185213589,
+    "nominal_counted": 0.3150078980716543,
+    "physical_composite": 0.31480648169135034
+   },
+   "IMG-Fixed_e050": {
+    "clean": 0.3158492746529594,
+    "nominal_counted": 0.3140254008829777,
+    "physical_composite": 0.31190131393460613
+   }
+  },
+  "contrasts_3b_H1_e020": {
+   "primary": {
+    "estimate": 0.0021317902985166226,
+    "low_95": -0.00155672444551401,
+    "high_95": 0.00428544640126495,
+    "seeds": [
+     0.0023274732377621954,
+     0.0019361073592710498
+    ],
+    "families_positive": 5
+   },
+   "ap": {
+    "estimate": 0.0013028817980540175,
+    "low_95": -0.00045794233034869515,
+    "high_95": 0.0024435929490130986,
+    "seeds": [
+     0.001398024288904967,
+     0.0012077393072030679
+    ],
+    "families_positive": 4
+   },
+   "weakest": {
+    "estimate": -0.012623942669161337,
+    "low_95": -0.0143917343878484,
+    "high_95": -0.010804406062847632,
+    "seeds": [
+     -0.012802919946731495,
+     -0.012444965391591178
+    ],
+    "families_positive": 0
+   },
+   "intensity_recall": {
+    "estimate": -0.005819077667603312,
+    "low_95": -0.010144870179049945,
+    "high_95": -0.002976939116840993,
+    "seeds": [
+     -0.005903995796758599,
+     -0.005734159538448025
+    ],
+    "families_positive": 0
+   },
+   "poisson": {
+    "estimate": 0.0027465964454986835,
+    "low_95": -0.0009302855190389858,
+    "high_95": 0.004942258640136093,
+    "seeds": [
+     0.0031226640586338172,
+     0.00237052883236355
+    ],
+    "families_positive": 6
+   },
+   "physical_poisson": {
+    "estimate": -0.0006148061469820609,
+    "low_95": -0.000881713796992465,
+    "high_95": -0.00040559496482510393,
+    "seeds": [
+     -0.0007951908208716219,
+     -0.0004344214730925
+    ],
+    "families_positive": 0
+   },
+   "primary_clean": {
+    "estimate": -0.0007430094894328027,
+    "low_95": -0.004624737731351372,
+    "high_95": 0.003091978206630236,
+    "seeds": [
+     -0.0005190853186406996,
+     -0.0009669336602249057
+    ],
+    "families_positive": 3
+   },
+   "primary_nominal_counted": {
+    "estimate": 0.0008749801497640319,
+    "low_95": -0.0023451992739641323,
+    "high_95": 0.002987846564041547,
+    "seeds": [
+     0.0010330218521850953,
+     0.0007169384473429685
+    ],
+    "families_positive": 3
+   }
+  },
+  "note": "development values are reported separately and never pooled with validation"
+ },
+ "models": {
+  "encoders": [
+   {
+    "name": "original",
+    "recipe": "original",
+    "arm": "original",
+    "seed": -1,
+    "update": 0,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "bytes": 86531063,
+    "mode": "0o660",
+    "file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "recorded_file_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "state_sha256_recorded": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_physical_s0_u500",
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 0,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s0/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+    "recorded_file_sha256": "36cdc5a46de1267a6818682eb95407c28251e80ec44f4bf0e85f7f1f2436ada4",
+    "state_sha256_recorded": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_physical_s1_u500",
+    "recipe": "early_global_patch",
+    "arm": "physical",
+    "seed": 1,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/physical_s1/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+    "recorded_file_sha256": "d7d4482b71fec60e28e99490ae542c945d1b250b5cec631289135bebb5bcffb8",
+    "state_sha256_recorded": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_poisson_only_s0_u500",
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 0,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s0/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+    "recorded_file_sha256": "7a81bd17ea980873ece2a38fb215076ae8a8f94aabc74726200bf6dacee55872",
+    "state_sha256_recorded": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   },
+   {
+    "name": "early_poisson_only_s1_u500",
+    "recipe": "early_global_patch",
+    "arm": "poisson_only",
+    "seed": 1,
+    "update": 500,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/outputs/runs/v2/physical_transfer/job_62941819/poisson_only_s1/encoder_500.pt",
+    "bytes": 88692271,
+    "mode": "0o660",
+    "file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+    "recorded_file_sha256": "3a2ed568a946d2918e8c600ddddccf7dff5cb9b947fd8592fc084f4a950ddf30",
+    "state_sha256_recorded": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256); state digest from records, re-derivation deferred to the approved job"
+   }
+  ],
+  "detectors": [
+   {
+    "id": "original/H1/e020",
+    "encoder": "original",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03a",
+    "file": "heads/H1/epoch_020.pt",
+    "receipt": "receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "manifest_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "original/H0/e050",
+    "encoder": "original",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03a",
+    "file": "heads/H0/epoch_050.pt",
+    "receipt": "receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "manifest_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s0_u500/H1/e020",
+    "encoder": "early_physical_s0_u500",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s0_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_physical_s0_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "manifest_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s0_u500/H0/e050",
+    "encoder": "early_physical_s0_u500",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s0_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_physical_s0_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s0_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "manifest_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "9408b670f221c8c51c4cbfec012a2bb61b6c95d5302e6ccd23442084540157c1",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s1_u500/H1/e020",
+    "encoder": "early_physical_s1_u500",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s1_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_physical_s1_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "manifest_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_physical_s1_u500/H0/e050",
+    "encoder": "early_physical_s1_u500",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_physical_s1_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_physical_s1_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_physical_s1_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "manifest_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "3d534f6500c5984fd92f483326eaf1f852b3c88cf267982cc963989d19b7d4cf",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s0_u500/H1/e020",
+    "encoder": "early_poisson_only_s0_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s0_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_poisson_only_s0_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "manifest_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s0_u500/H0/e050",
+    "encoder": "early_poisson_only_s0_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s0_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_poisson_only_s0_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s0_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "manifest_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "c65fdadd66627b5dcafedf49425d8b138d80dbacfddc9bd12a50d839a4b57cca",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s1_u500/H1/e020",
+    "encoder": "early_poisson_only_s1_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "role": "primary_readout",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s1_u500/heads/H1/epoch_020.pt",
+    "receipt": "encoders/early_poisson_only_s1_u500/receipts/fit_H1.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/heads/H1/epoch_020.pt",
+    "bytes": 1185137,
+    "mode": "0o440",
+    "file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/receipts/fit_H1.json",
+    "receipt_file_key": "heads/H1/epoch_020.pt",
+    "receipt_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "manifest_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "parameters": 295680,
+    "initial_state_sha256": "bb3fcc7d502370ae6ea628be04de6ea52567694223026622d4ac51a841029ebb",
+    "updates_total": 500,
+    "updates_at": {
+     "20": 500
+    },
+    "encoder_state_in_receipt": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "early_poisson_only_s1_u500/H0/e050",
+    "encoder": "early_poisson_only_s1_u500",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "role": "historical_secondary",
+    "snapshot": "stage03b",
+    "file": "encoders/early_poisson_only_s1_u500/heads/H0/epoch_050.pt",
+    "receipt": "encoders/early_poisson_only_s1_u500/receipts/fit_H0.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": 2,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/heads/H0/epoch_050.pt",
+    "bytes": 396149,
+    "mode": "0o440",
+    "file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149/encoders/early_poisson_only_s1_u500/receipts/fit_H0.json",
+    "receipt_file_key": "heads/H0/epoch_050.pt",
+    "receipt_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "manifest_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "parameters": 98560,
+    "initial_state_sha256": "84342f3253bc6c621653465f88ab75313b92be3f8cfdfa3d37a1dc95a8ad5670",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "70720796b46fb659419d0c2257a51c9fdac2b2fc75dd329d40e1ee15e6bc8220",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "IMG_h0/e050",
+    "encoder": null,
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "role": "benchmark",
+    "snapshot": "stage03a",
+    "file": "heads/IMG/epoch_050.pt",
+    "receipt": "receipts/fit_IMG.json",
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "block": null,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/heads/IMG/epoch_050.pt",
+    "bytes": 231647,
+    "mode": "0o440",
+    "file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268/receipts/fit_IMG.json",
+    "receipt_file_key": "heads/IMG/epoch_050.pt",
+    "receipt_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "manifest_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "parameters": 56516,
+    "initial_state_sha256": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   },
+   {
+    "id": "IMG_h1/e050",
+    "encoder": null,
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "role": "benchmark",
+    "snapshot": "stage03c",
+    "file": "heads/IMG_h1/epoch_050.pt",
+    "receipt": "receipts/fit_IMG_h1.json",
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "block": null,
+    "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/heads/IMG_h1/epoch_050.pt",
+    "bytes": 231647,
+    "mode": "0o440",
+    "file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "receipt_path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/receipts/fit_IMG_h1.json",
+    "receipt_file_key": "heads/IMG_h1/epoch_050.pt",
+    "receipt_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "manifest_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "parameters": 56516,
+    "initial_state_sha256": "0ce486949c566d59d1818abfad894d0f94005b65702af57b9d38a97c02625253",
+    "updates_total": 1250,
+    "updates_at": {
+     "20": 500,
+     "50": 1250
+    },
+    "encoder_state_in_receipt": "8c03a861ed4a2182a67b1b1ca8892dc290f077b8791ae27d478f87c4057a3da5",
+    "verification": "full bytes (streamed SHA-256)"
+   }
+  ],
+  "dinov3_code_commit": "6876159a11b4df116f30f667f8c9888617df0751",
+  "pairing": "physical s0/s1 and poisson_only s0/s1 each against the one original; every DINO head shares probe seed 17, order seed 29, the same initial state and batch order; IMG h0 (17/29) and h1 (19/31) are reported separately and never paired with SSL seeds"
+ },
+ "inputs": {
+  "families": {
+   "expected": 14,
+   "per_crystal_system": 2,
+   "systems": [
+    "cubic",
+    "hexagonal",
+    "monoclinic",
+    "orthorhombic",
+    "tetragonal",
+    "triclinic",
+    "trigonal"
+   ],
+   "identity": "from splits/v2-cohort-v2_roles.csv role fresh_validation, after the identity gate; not read in this session",
+   "excluded": [
+    "7 open development families (V1 split 'validation')",
+    "14 retired V1 test families (consumed in V1; never reused)",
+    "21 V1 training and 42 training-expansion families",
+    "28 fresh-test families (sealed for a separate final lock)"
+   ]
+  },
+  "frames": {
+   "per_condition": 1050,
+   "rule": "every (family, nominal angle 1/2/4 mrad, depth index 0..24) of the fresh-validation field-0 pools; no subsampling"
+  },
+  "conditions": {
+   "clean": {
+    "composite_weight": null,
+    "source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "status": "HISTORICAL_EXPECTED_NOT_VERIFIED"
+   },
+   "nominal_counted": {
+    "composite_weight": null,
+    "source": "same stacks as clean; keyed count realization",
+    "status": "HISTORICAL_EXPECTED_NOT_VERIFIED"
+   },
+   "defocus_p_B": {
+    "composite_weight": 0.16666666666666666,
+    "source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "status": "MISSING_GENERATION_REQUIRED"
+   },
+   "defocus_m_C": {
+    "composite_weight": 0.16666666666666666,
+    "source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "status": "MISSING_GENERATION_REQUIRED"
+   },
+   "astig_D": {
+    "composite_weight": 0.3333333333333333,
+    "source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "status": "MISSING_GENERATION_REQUIRED"
+   },
+   "alpha105_E": {
+    "composite_weight": 0.3333333333333333,
+    "source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "status": "MISSING_GENERATION_REQUIRED"
+   }
+  },
+  "composite": {
+   "weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+   },
+   "rule": "inside every draw, per seed; clean and nominal counted are reported separately"
+  },
+  "realization": {
+   "dose_e_per_frame": 3776776.235382502,
+   "count_seed": 20261209,
+   "key": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id)",
+   "source": "reports/v3/stage_01/verified_job63282574/provenance.json"
+  },
+  "preserved_semantics": [
+   "effective-angle calibration and A7 masks per condition",
+   "field pairing (challenge fields differ from the nominal field)",
+   "decoders, offset refinement, ties, ranking and eligibility exactly as the Stage 3A/3B code at the lock revision",
+   "condition-specific references; no common-support substitution"
+  ],
+  "development_parity": "job 5A-1 must reproduce archived development candidates bitwise (keyed panel) and 12 archived development partitions' metrics exactly before any validation read"
+ },
+ "generation": {
+  "needed": "defocus_p_B, defocus_m_C, astig_D and alpha105_E do not exist for the fresh-validation families (V2 bulk generated field 0 at baseline optics only)",
+  "reference": "src/dinoexplora_pilot/v2/physical_transfer_data.py generate_challenge (lines 90-127)",
+  "design": {
+   "fields": {
+    "1": [
+     "defocus_p_B",
+     "defocus_m_C"
+    ],
+    "2": [
+     "astig_D"
+    ],
+    "3": [
+     "alpha105_E"
+    ]
+   },
+   "generator": "V1 generator and calibrated geometry; master seed 20261129, quartet draw 0, rho 0.95; condition specs configs/conditions/*.json",
+   "angles_mrad": [
+    1,
+    2,
+    4
+   ],
+   "depths": 25,
+   "stacks": 168,
+   "views": 4200,
+   "checks": [
+    "geometry equals the nominal field (pool, family, depth, q0, q step, probe position)",
+    "challenge fields never reuse the nominal atomic field",
+    "alpha105_E effective angle = 1.05 x nominal",
+    "4 x 1,050 views, one per logical ID and condition",
+    "A7 labels at the effective angle",
+    "stack digests sealed before any model sees the data"
+   ],
+   "output_root": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_v3/stage05a/fresh_validation_challenge_r1 (V3 root guard; refuses V1/V2 roots)",
+   "isolation": "new role-locked code path that requires the identity receipt; no development loader, manifest or cache is pointed at reserved data; manifests contain fresh_validation rows only"
+  }
+ },
+ "matrix": {
+  "rows": [
+   {
+    "row_id": "5A-R01",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R02",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R03",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R04",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R05",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R06",
+    "detector": "original/H1/e020",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "360314ba1f37d5152b581a46ef8e882665381515a067b7a99b550a68d351998a",
+    "head_tensor_state_sha256": "816f893743f6b0296be02d6b1c105167876f12fcd7c89ced1e3f09ebe83a0b5b",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R07",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R08",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R09",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R10",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R11",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R12",
+    "detector": "original/H0/e050",
+    "arm": "original",
+    "ssl_seed": null,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "b20fc4a049f4ff52de5f87e9e6999924ae4541b0536717b64f2af4c6d29d22e8",
+    "head_tensor_state_sha256": "77efb8ae130bf295af6569fe173698887e87f275e0a79f0c56b440046ecad424",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R13",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R14",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R15",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R16",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R17",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R18",
+    "detector": "early_physical_s0_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "d80be1151a4f3786180b3f76b809322ef81e3925326b5e18986fb8ee86f78d52",
+    "head_tensor_state_sha256": "6d920e8cd12a4c8e9cdf1466d1f08a180a67637f43ef91f1d6b098ca248e9453",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R19",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R20",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R21",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R22",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R23",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R24",
+    "detector": "early_physical_s0_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "2dd2dc6f8373b0f537f5c1e6281525cffa72306594b75c72e847462898050668",
+    "head_tensor_state_sha256": "6d9f2b76bea384a07d2d6c937da5b3ab7904c806fcf9ebd0753b95b7dcc3e4c5",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R25",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R26",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R27",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R28",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R29",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R30",
+    "detector": "early_physical_s1_u500/H1/e020",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "1435d42f9703a88d14929bae88937c432d659b744021c6bd974a49a0f3ff8a64",
+    "head_tensor_state_sha256": "43790929bd669f0f6c9b843bf5bfbef2e312aadc9967c5aac5b8bf1c4d534e5a",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R31",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R32",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R33",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R34",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R35",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R36",
+    "detector": "early_physical_s1_u500/H0/e050",
+    "arm": "physical",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "481a1796150de63db2d9e0118d64d66f1d1294217056c158b63a157a3f3c9085",
+    "head_tensor_state_sha256": "d7e5e0a2b5c8125ce5d2090ce49d992f0d1098e64b0236bb9870c1443f5d2730",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R37",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R38",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R39",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R40",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R41",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R42",
+    "detector": "early_poisson_only_s0_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "95cc8a57804768233f5c70d1f05d02e610c576857b0a8926ce982e265075fc28",
+    "head_tensor_state_sha256": "7c3bddd1104c72ae4a735e08e1d32d68f1e9e3815921f02a0b0b9fc497320fc8",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R43",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R44",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R45",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R46",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R47",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R48",
+    "detector": "early_poisson_only_s0_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 0,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "3eb1ba8dfcb0ce8862072588f10833558f42c43c5e48ab15af7324bf6f467c4b",
+    "head_tensor_state_sha256": "8d35f12b6cb54afefde9782396ceeaac13985c48b7d1475f1c563b7b9d23c914",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R49",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R50",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R51",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R52",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R53",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R54",
+    "detector": "early_poisson_only_s1_u500/H1/e020",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H1",
+    "epoch": 20,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "primary_readout",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "ab3a2e307e31f4cfb8405061264f8c1c60f68c5f9120b70ab505f66fad1a8f5d",
+    "head_tensor_state_sha256": "8c0a2513767d896e3634f9e1f8e83c1bc68c7e666bc27c884fcdfdb3b65548a2",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R55",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R56",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R57",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R58",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R59",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R60",
+    "detector": "early_poisson_only_s1_u500/H0/e050",
+    "arm": "poisson_only",
+    "ssl_seed": 1,
+    "head": "H0",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "historical_secondary",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "6a2fc862c93336cb7efa46ee630a7c0d1b54bc79f1a68d00abce9ef056b12609",
+    "head_tensor_state_sha256": "ee99cfab6863c88a1376971c1379db135ef465f9aeda1665c84a6e4fda3e70e0",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R61",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R62",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R63",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R64",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R65",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R66",
+    "detector": "IMG_h0/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "role": "benchmark",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+    "head_tensor_state_sha256": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R67",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "clean",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "fresh-validation nominal stacks (V2 bulk v2-bulk-v1, field 0, baseline optics)",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "clean plane",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R68",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "nominal_counted",
+    "composite_weight": null,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "same stacks as clean; keyed count realization",
+    "input_status": "HISTORICAL_EXPECTED_NOT_VERIFIED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R69",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "defocus_p_B",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R70",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "defocus_m_C",
+    "composite_weight": 0.16666666666666666,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R71",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "astig_D",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   },
+   {
+    "row_id": "5A-R72",
+    "detector": "IMG_h1/e050",
+    "arm": "IMG",
+    "ssl_seed": null,
+    "head": "IMG",
+    "epoch": 50,
+    "head_seed": {
+     "probe_seed": 19,
+     "order_seed": 31
+    },
+    "role": "benchmark",
+    "condition": "alpha105_E",
+    "composite_weight": 0.3333333333333333,
+    "frames_expected": 1050,
+    "families_expected": 14,
+    "input_source": "to be generated in job 5A-2 under the V3 data root (stage05a/fresh_validation_challenge_r1)",
+    "input_status": "MISSING_GENERATION_REQUIRED",
+    "realization": "key_rng('physical-transfer-evaluation', 20261209, condition, logical_id), dose 3776776.235382502 e-/frame",
+    "mask": "A7 at the view's effective semiangle (1.05 x nominal)",
+    "head_file_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+    "head_tensor_state_sha256": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "status": "PENDING_NOT_RUN"
+   }
+  ],
+  "count": 72,
+  "detector_frame_evaluations": 75600
+ },
+ "comparisons": [
+  {
+   "order": 0,
+   "name": "integrity",
+   "gate": "identity receipt, generation seal, development parity, 72/72 rows complete; otherwise INVALID, no scientific reading"
+  },
+  {
+   "order": 1,
+   "name": "primary",
+   "contrast": "physical - original",
+   "detector": "H1/e020",
+   "metric": "irap_px2__frame_balanced__linear",
+   "aggregation": "physical composite, seed-paired (s0, s1) inside each draw"
+  },
+  {
+   "order": 2,
+   "name": "advance_requirements",
+   "contrasts": "physical - original, H1/e020",
+   "items": [
+    "AP guard",
+    "weakest-quarter guard",
+    "intensity-weighted recall gain",
+    "clean guard",
+    "nominal-counted guard",
+    "localization guard"
+   ]
+  },
+  {
+   "order": 3,
+   "name": "physical_view_value",
+   "contrast": "physical - poisson_only",
+   "detector": "H1/e020",
+   "rule": "read only if the primary is ADVANCE"
+  },
+  {
+   "order": 4,
+   "name": "adaptation",
+   "contrast": "poisson_only - original",
+   "detector": "H1/e020",
+   "rule": "reported; supports adaptation only, not physical views"
+  },
+  {
+   "order": 5,
+   "name": "historical_readout",
+   "detector": "H0/e050",
+   "contrasts": [
+    "physical - original",
+    "poisson_only - original",
+    "physical - poisson_only"
+   ],
+   "rule": "secondary, descriptive"
+  },
+  {
+   "order": 6,
+   "name": "benchmark",
+   "detectors": [
+    "IMG_h0/e050",
+    "IMG_h1/e050"
+   ],
+   "rule": "absolute scores per seed and IMG - original (H1/e020) as a complete-detector gap; different architectures and budgets, not an SSL effect"
+  },
+  {
+   "order": 7,
+   "name": "practical_use",
+   "rule": "development-locked 50 FP/frame cutoffs; separate label"
+  },
+  {
+   "order": 8,
+   "name": "descriptive",
+   "items": [
+    "per condition",
+    "per nominal angle 1/2/4 mrad with actual burdens",
+    "label-matched B25/B50/B100 curves (not deployable)",
+    "crystal-system-stratified sensitivity"
+   ]
+  }
+ ],
+ "sampling": {
+  "unit": "material family; whole-family resampling with identical multiplicities for all arms, seeds, depths, angles and conditions",
+  "pooled_metrics": "recomputed inside each draw from pooled references and candidates (no averaging of family metrics)",
+  "order": "per partition pooled metric per row -> condition composite per row -> seed difference per row -> mean of the two seed differences per row",
+  "primary_matrix": {
+   "purpose": "v3-stage05a-fresh-validation-r1",
+   "seed": 20261219,
+   "draws": 2000,
+   "families": 14,
+   "rows": "row 0 all ones (point), rows 1..2000 multinomial multiplicities, then 14 indicator rows",
+   "column_order": "the 14 fresh-validation family_id strings sorted ascending (from the identity receipt)",
+   "weights_2001x14_float64_le_sha256": "bfa2e20eba57ea0422e86ac700decb61ba69eb8f84da79b382da0da43a568ba8",
+   "multiplicity_2015x14_float64_le_sha256": "60e1e905e33d8729fd78e29ce1a7e7c5d97ce321e0f44a52d57563a960ed17be",
+   "distinct_draws": 2000
+  },
+  "sensitivity_matrix": {
+   "purpose": "v3-stage05a-fresh-validation-r1-system-stratified",
+   "seed": 20261219,
+   "draws": 2000,
+   "picks": "integers(0, 2, size=(2000, 7, 2)): two picks with replacement among the two families of each crystal system",
+   "column_order": "systems in the order cubic, hexagonal, monoclinic, orthorhombic, tetragonal, triclinic, trigonal; inside a system the two family_id strings ascending",
+   "picks_int64_le_sha256": "47c70a5bf48851bef68465ef973c7d443946ff15734172e5f0da72ebfd7db31d",
+   "multiplicity_2000x14_float64_le_sha256": "3cb7127c3599dd8823ee43e7c53c095a0d3d76cf95353396476c00cde98da255",
+   "caveat": "with two families per stratum the plug-in variance is about half the unbiased value; the Rao-Wu rescaled interval (deviations from the point times sqrt(2)) is reported beside it; descriptive only"
+  },
+  "interval": "2.5 and 97.5 percentiles (numpy linear) over finite rows 1..2000",
+  "undefined": {
+   "draw": "NaN when a pooled denominator is zero; a composite or seed difference is NaN if any input row is NaN (no reweighting)",
+   "quantity": "UNDEFINED if fewer than 1,950 of 2,000 draws are finite or the point is not finite; a criterion on an UNDEFINED quantity is not met",
+   "reading": "a decision that depends on an UNDEFINED quantity is INCONCLUSIVE; a non-finite primary point is INVALID"
+  },
+  "no_redraws": "the draw count and seed are fixed; no re-run with more draws after outcomes",
+  "seven_family_weights": "not reused"
+ },
+ "decision": {
+  "function": "src/dinoexplora_pilot/v3/stage03b.py stage1_reading (lines 196-260), extended by the clean, nominal-counted and localization requirements below",
+  "planning_delta": 0.01,
+  "readings": {
+   "INVALID": "any integrity gate fails or a required arm or row is missing; no scientific verdict",
+   "NO_MEANINGFUL_GAIN": "primary U < +0.010 (valid evidence); for the tested protocol",
+   "ADVANCE": {
+    "all": [
+     {
+      "id": "A1",
+      "metric": "irap_px2__frame_balanced__linear",
+      "stat": "estimate",
+      "op": ">=",
+      "value": 0.01
+     },
+     {
+      "id": "A2",
+      "metric": "irap_px2__frame_balanced__linear",
+      "stat": "both_seeds",
+      "op": ">",
+      "value": 0.0
+     },
+     {
+      "id": "A3",
+      "metric": "irap_px2__frame_balanced__linear",
+      "stat": "low_95",
+      "op": ">",
+      "value": 0.0
+     },
+     {
+      "id": "A4",
+      "metric": "ap_px2",
+      "stat": "low_95",
+      "op": ">",
+      "value": -0.01
+     },
+     {
+      "id": "A5",
+      "metric": "recall_weakest_group_op_px2",
+      "stat": "low_95",
+      "op": ">",
+      "value": -0.03
+     },
+     {
+      "id": "A6",
+      "metric": "wrecall_op_px2__frame_balanced__linear",
+      "stat": "estimate",
+      "op": ">=",
+      "value": 0.03
+     },
+     {
+      "id": "A7",
+      "metric": "wrecall_op_px2__frame_balanced__linear",
+      "stat": "low_95",
+      "op": ">",
+      "value": 0.0
+     },
+     {
+      "id": "A8",
+      "metric": "irap_px2__frame_balanced__linear (clean)",
+      "stat": "low_95",
+      "op": ">",
+      "value": -0.01,
+      "status": "PROPOSED_PENDING_PI_APPROVAL"
+     },
+     {
+      "id": "A9",
+      "metric": "irap_px2__frame_balanced__linear (nominal_counted)",
+      "stat": "low_95",
+      "op": ">",
+      "value": -0.01,
+      "status": "PROPOSED_PENDING_PI_APPROVAL"
+     },
+     {
+      "id": "A10",
+      "metric": "common-TP MAE at the 0.5 operating point, composite (px)",
+      "stat": "high_95",
+      "op": "<",
+      "value": 0.05,
+      "status": "PROPOSED_PENDING_PI_APPROVAL"
+     },
+     {
+      "id": "A11",
+      "metric": "common-TP count / min(own TP counts), every seed and condition",
+      "stat": "estimate",
+      "op": ">=",
+      "value": 0.8,
+      "status": "PROPOSED_PENDING_PI_APPROVAL"
+     }
+    ]
+   },
+   "INCONCLUSIVE": "any other valid outcome; report the unmet criteria and their sizes",
+   "gain_beyond_target": "only a lower bound above +0.010 supports a gain exceeding the target throughout the interval",
+   "physical_view_value": "only after ADVANCE: physical - poisson_only with both seeds > 0 and L > 0"
+  },
+  "matchers": {
+   "operating_point_0.5": "3B maximum-cardinality matcher at 2 px",
+   "ir_ap_and_budget_curves": "ranked greedy matcher at 2 px"
+  },
+  "guards_note": "A8-A11 change only ADVANCE; they never turn an upper bound below +0.010 into another reading",
+  "multiplicity": "fixed hierarchy with gatekeeping; secondary and descriptive contrasts carry no verdict",
+  "same_threshold_as_development": true
+ },
+ "practical_use": {
+  "cutoffs": {
+   "original/H1/e020": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "original/H0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_physical_s0_u500/H1/e020": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_physical_s0_u500/H0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_physical_s1_u500/H1/e020": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_physical_s1_u500/H0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_poisson_only_s0_u500/H1/e020": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_poisson_only_s0_u500/H0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_poisson_only_s1_u500/H1/e020": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "early_poisson_only_s1_u500/H0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "IMG_h0/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   },
+   "IMG_h1/e050": {
+    "score_cutoff": null,
+    "status": "PENDING_DEVELOPMENT_CALIBRATION"
+   }
+  },
+  "calibration": {
+   "data": "the 7 open development families only, four physical conditions, each detector's archived development candidates",
+   "burden": "FPF(t) = sum_c w_c x FP_c(t) / 525 with w = (1/6, 1/6, 1/3, 1/3), FP counted by the ranked greedy matcher at 2 px among candidates with score >= t",
+   "selection": "t* = the smallest distinct candidate score with FPF(t*) <= 50 FP/frame",
+   "ties": "the cutoff sits on a distinct score; all candidates with score >= t* are kept, so a tied block is never split; if including a block would exceed 50 the cutoff moves to the next higher distinct score",
+   "unattainable": {
+    "exhausted": "if the complete list has FPF <= 50, t* = -inf (keep all) and the label EXHAUSTED_BELOW_TARGET is recorded with the achieved FPF",
+    "too_strict": "if FPF exceeds 50 at the highest score, t* = +inf and UNATTAINABLE_TOO_STRICT is recorded"
+   },
+   "lock": "a separately approved development calibration (job 5A-1) writes the 12 numerical cutoffs; they enter the active lock before any validation access and are never adjusted on validation"
+  },
+  "validation_report": [
+   "achieved FP/frame",
+   "precision",
+   "detection count",
+   "intensity-weighted recall (frame-balanced linear)",
+   "strongest-tenth recall",
+   "weakest-quarter recall",
+   "each by condition, composite and nominal angle 1/2/4 mrad with the actual subgroup burden"
+  ],
+  "label": {
+   "NO_PRACTICAL_GAIN": "physical - original weighted recall at the locked cutoffs: U < +0.03",
+   "PRACTICAL_GAIN": "estimate >= +0.03, both seeds > 0 and L > 0",
+   "UNRESOLVED": "otherwise",
+   "burden_mismatch_flag": "achieved composite FP/frame of the two arms differs by more than 5 FP/frame (descriptive flag)"
+  },
+  "label_matched_curves": "B25/B50/B100 cutoffs matched on validation labels are descriptive only and never called deployable"
+ },
+ "deferred_checks": [
+  {
+   "id": "I-1",
+   "job": "5A-2",
+   "check": "hash the cohort files under the V2 data root and compare with the V2 records: splits/v2-cohort-v2_roles.csv 621868022891ddea186d2802b96873a77fd3dc7613a4edb4a4c566250d4343ce, registry/families_v2-cohort-v2.csv 8984eb226f6ac14db310d1a404f05ba2d0c8818aa3826a5024f17748e8aa676e, entity membership 26750223533a964d16b9e3586f1b1abb6f10027793a59de174b0b94827f9be9a, registry/entities_v2-cohort-v1.csv 6743e3667a8b5f1d1b2a623c535193deafb3c47b9ea837dd8f7103cd56996ad4",
+   "on_fail": "STOP before any stack or label read"
+  },
+  {
+   "id": "I-2",
+   "job": "5A-2",
+   "check": "select fresh_validation by role from the roles file; exactly 14 families, 2 per crystal system",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-3",
+   "job": "5A-2",
+   "check": "zero shared key values and entity links between the 14 and every other role group (V1 train 21, V1 validation 7, retired V1 test 14, training expansion 42, orientation pools, fresh test 28)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-4",
+   "job": "5A-2",
+   "check": "project 17: zero members in 17_DINOexplora's training split; record membership in its validation/test splits and whether any artifact used here (A7 settings, preprocessing constants, dose range) was selected on those families",
+   "on_fail": "training member: STOP; selection use: report to Iman before scoring"
+  },
+  {
+   "id": "I-5",
+   "job": "5A-2",
+   "check": "no orientation pool, parent structure or relative of the 14 appears in any V1/V2/V3 training, head-fit, calibration, threshold or selection record (search by family_id and entity)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "I-6",
+   "job": "5A-2",
+   "check": "the retired V1 test families are absent from every 5A manifest and are not confused with the 14 fresh-validation families",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "A-1",
+   "job": "5A-2",
+   "check": "42 fresh-validation stacks present with the job 62815247 digests; 1,050 label records in the bulk label cache, read through a role filter on read",
+   "on_fail": "STOP; regeneration under the same recipe needs Iman's approval"
+  },
+  {
+   "id": "A-2",
+   "job": "5A-2",
+   "check": "generator version, backend and device of the field-0 stacks match the development nominal frames",
+   "on_fail": "record; Iman decides before scoring"
+  },
+  {
+   "id": "G-1",
+   "job": "5A-2",
+   "check": "generation integrity (see generation.checks) and sealed digests before any model reads the inputs",
+   "on_fail": "STOP; versioned repair; no outcome exists yet"
+  },
+  {
+   "id": "R-1",
+   "job": "5A-2",
+   "check": "the identity receipt is written and sealed; the 5A loader refuses to open a stack without its digest (fail-closed)",
+   "on_fail": "STOP"
+  },
+  {
+   "id": "P-1",
+   "job": "5A-1",
+   "check": "bitwise candidate parity on a keyed development panel for all 12 detectors and 6 conditions",
+   "on_fail": "STOP before validation"
+  },
+  {
+   "id": "P-2",
+   "job": "5A-1",
+   "check": "12 development partitions re-scored with metrics.json equal to the archive (|diff| <= 1e-12)",
+   "on_fail": "STOP before validation"
+  },
+  {
+   "id": "P-3",
+   "job": "5A-1",
+   "check": "tensor-state digests of the 12 heads and 5 encoders re-derived and equal to the receipts and V2 records",
+   "on_fail": "STOP"
+  }
+ ],
+ "failure_handling": [
+  {
+   "event": "identity gate fails (digest, count, overlap, project 17 training member)",
+   "action": "stop before any reserved array is read; no verdict; a new grouping needs Iman's approval"
+  },
+  {
+   "event": "fresh-validation stacks or labels missing or changed",
+   "action": "stop; report; regeneration under the same recipe only with approval; never substitute families"
+  },
+  {
+   "event": "generation job error",
+   "action": "resume the same registered run from its receipts"
+  },
+  {
+   "event": "generation integrity check fails",
+   "action": "stop before scoring; versioned repair; no outcome exists"
+  },
+  {
+   "event": "development parity fails (5A-1)",
+   "action": "stop before validation; diagnose with development data only"
+  },
+  {
+   "event": "a required arm, head or partition is missing or unreadable",
+   "action": "no scientific verdict; no substitution of another seed, epoch or head"
+  },
+  {
+   "event": "scoring or summary crash",
+   "action": "resume under the same plan fingerprint; completed steps reused only if identical"
+  },
+  {
+   "event": "independent checker fails after scoring",
+   "action": "keep the evidence; repair the checker only; a production change needs a versioned replay reported beside the original"
+  },
+  {
+   "event": "an engineering bug changes outcomes after they are seen",
+   "action": "versioned replay; report both; the corrected result is labelled post hoc; Iman decides"
+  },
+  {
+   "event": "a decision quantity is UNDEFINED",
+   "action": "reading INCONCLUSIVE; no extra draws"
+  },
+  {
+   "event": "ADVANCE or any other reading",
+   "action": "no automatic final test; a final lock needs separate approval"
+  }
+ ],
+ "reporting": [
+  "validation tables are separate from development tables; no pooling",
+  "all 72 rows, every contrast and failures reported with equal visibility",
+  "any change informed by validation makes the 14 families selection data for that change; it gets a new protocol version and cannot be called independent",
+  "simulation, single dose, seen optics and two SSL seeds stated with every result",
+  "IMG results on validation make these families non-independent for any later IMG-derived detector selection"
+ ],
+ "final_test_preservation": [
+  "the 28 fresh-test families stay unmaterialized and unlabelled during Stage 5A",
+  "NO_MEANINGFUL_GAIN on valid validation evidence: do not spend the final test on this comparison; keep it for a future, separately locked candidate",
+  "INCONCLUSIVE: no automatic escalation; Iman decides whether the same locked comparison merits the one-time 28-family test",
+  "ADVANCE: a final-test lock (models, inputs, rules unchanged from this lock) must be written, hashed and approved before any fresh-test generation",
+  "INVALID: repair and re-run validation under a new protocol version; the final test is untouched",
+  "nothing learned on validation is tuned into a model or rule that is later tested on the 28 families"
+ ],
+ "extension_unseen_optics_E1": {
+  "in_primary": false,
+  "rule": "one pre-selected optical setting absent from SSL views, chosen and locked before any validation outcome; descriptive; priced separately",
+  "status": "NOT_PROPOSED_FOR_THIS_LOCK"
+ },
+ "unknowns": [
+  "presence and integrity of the 42 fresh-validation nominal stacks and their 1,050 label records today (verified 2026-12-07 in job 62815247; not re-checked)",
+  "fresh-validation family identities, crystal systems and project 17 validation/test membership",
+  "whether any fresh-validation family is related (entity link, parent, orientation) to a family that trained or selected any archived model or constant",
+  "generator version and device of the fresh-validation field-0 stacks versus the development nominal frames",
+  "the 12 development cutoffs at 50 FP/frame",
+  "re-derived tensor-state digests of the 17 model files (copied from receipts here)",
+  "common-TP localization at the 0.5 operating point (not computed in 3B)"
+ ],
+ "not_authorized": [
+  "opening fresh-validation or fresh-test data",
+  "generation, inference, scoring or any job",
+  "an active validation lock",
+  "a final test",
+  "refitting, tuning or selecting models"
+ ]
+}

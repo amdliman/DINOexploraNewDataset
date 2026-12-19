@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/original/7_P1/u500_head/alpha105_E/scores.npz": "893182bcc316d58f0402f681117e66b8554f9f01ff1c996cd96e403dcb365600",
+    "scores/original/7_P1/u500_head/alpha105_E/events.npz": "8b1ec1e0405c7857b90320d792cc816bb3cfd6031d9236c8a38d4e62e17caa3d",
+    "scores/original/7_P1/u500_head/alpha105_E/hits.npz": "97e43c0a8e1af663d4b2a192fc213354d7a5dcbb44f3136e474fa31b6ed37940"
+  }
+}

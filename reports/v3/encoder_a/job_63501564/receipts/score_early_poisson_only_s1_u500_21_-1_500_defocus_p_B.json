@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/early_poisson_only_s1_u500/full_e020/defocus_p_B/scores.npz": "954719164c8605d51df7308ca89e414b0ab40171bd25bdef803bd78b5b6ff10d",
+    "scores/early_poisson_only_s1_u500/full_e020/defocus_p_B/events.npz": "f8d751fd5a8dbc85017f64ede97f1b90333b71cee8167731a53e06b53c446a24",
+    "scores/early_poisson_only_s1_u500/full_e020/defocus_p_B/hits.npz": "4fc76fd50796ed601d06a3118310828928612cb7c51b58d0a25e4118c55a68e7"
+  }
+}

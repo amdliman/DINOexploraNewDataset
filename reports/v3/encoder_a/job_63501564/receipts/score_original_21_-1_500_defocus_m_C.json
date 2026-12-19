@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "scores/original/full_e020/defocus_m_C/scores.npz": "73de58f9c73d1c0cad9ff1d3f296ee2b0068af239c620826f978407f7e2713ea",
+    "scores/original/full_e020/defocus_m_C/events.npz": "e7b90786dbc84a70a24d57afed32b1bc31df70496ad3ae3ad10a4d33866896f6",
+    "scores/original/full_e020/defocus_m_C/hits.npz": "98e2d048c7b95cf562e9229b356304ec3afaf4defaf656aeb0d617b559801914"
+  }
+}

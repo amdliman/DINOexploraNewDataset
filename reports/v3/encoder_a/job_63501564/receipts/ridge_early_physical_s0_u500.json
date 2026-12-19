@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "896de9a4c228b6ee88c9490b1e6a9006d3d6ff7c00192b116ead2a09844a638d",
+  "files": {
+    "encoders/early_physical_s0_u500/structure.csv": "03196e9c8ff8be5716125278c54abdfd2ae2c3393c607ac8f8da8dd0256f6f40",
+    "encoders/early_physical_s0_u500/acquisition.json": "c12d28dede6554f8f82294170965dc9bd63c9323fd8331fce34c7a18960b107b"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "revision": "V3.10-A-r1",
+  "source_base": "e61190d95237b6da005d85ccf9ebaa999f4e20ff",
+  "implementation_sha256": "3f2cad99716b9670160fe3701ef948035592d40d91fd79d1b87e025f346b2cd8",
+  "protocol_sha256": "f31e5d05051e7ff6ca05bb9f59d3422bff07fb097804994dac8534d928df3cf8",
+  "freeze_manifest_sha256": "8142730754dfd67dfa09a08b5d8052703b56206552440be80cf066890539092c",
+  "host": "login05",
+  "environment": "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset",
+  "python": "3.12.12",
+  "runtime_testing": {
+    "scope": "Synthetic CPU fixtures only. No DINO weights deserialized or experimental images or label arrays loaded.",
+    "round_a": {
+      "command": "CUDA_VISIBLE_DEVICES= MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m pytest -q tests/test_v3_encoder_a.py",
+      "outcome": "11 passed on final frozen implementation in 17.72 s",
+      "tests": [
+        "test_matrices_and_paired_orders",
+        "test_omitted_labels_cannot_change_h1_update",
+        "test_tokens_ridge_and_controls",
+        "test_signed_shift_support_donor_retention",
+        "test_screen_boundaries_and_invalidity",
+        "test_ranked_replay_and_independent_reconstruction",
+        "test_complete_analysis_matrix_with_equal_encoders",
+        "test_prefilter_and_receipt_resume",
+        "test_frozen_feature_extraction_fixture",
+        "test_spatial_ratio_and_notebook",
+        "test_isolated_checker_on_synthetic_job"
+      ]
+    },
+    "regressions": {
+      "command": "CUDA_VISIBLE_DEVICES= MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m pytest -q tests/test_v3_encoder_a.py tests/test_v3_stage03b.py tests/test_v3_stage03c_replay.py",
+      "outcome": "33 passed in 102.12 s, including 22 existing Stage 3B/replay regressions. The final evidence-publication change was subsequently tested with the full 11-test Round A suite."
+    },
+    "independent_verifier": "PASS on an explicitly synthetic job in a temporary directory, including isolated python -I, event-based reconstruction, all 2000 draws and the stopping branch. A separate asymmetric non-uniform-family and tied-score fixture compared both implementations.",
+    "notebook": "nbformat v4 validation passed. All three code cells executed through IPython on synthetic evidence and both PNG figures rendered. Full nbconvert/Jupyter execution with experimental evidence runs in the PI allocation."
+  },
+  "static_validation": {
+    "outcome": "PASS",
+    "commands": [
+      "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/ruff check src/dinoexplora_pilot/v3/encoder_a*.py src/dinoexplora_pilot/v3/__main__.py verification/v3_check_encoder_a.py tests/test_v3_encoder_a.py",
+      "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/ruff format --check src/dinoexplora_pilot/v3/encoder_a*.py verification/v3_check_encoder_a.py tests/test_v3_encoder_a.py",
+      "/pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m py_compile src/dinoexplora_pilot/v3/encoder_a*.py src/dinoexplora_pilot/v3/__main__.py verification/v3_check_encoder_a.py tests/test_v3_encoder_a.py",
+      "bash -n slurm/v3_encoder_a.sbatch",
+      "PYTHONPATH=src /pscratch/sd/i/iman/0_conda/DINOexploraNewDataset/bin/python -m dinoexplora_pilot.v3 --help",
+      "sha256sum --quiet -c reports/v3/encoder_a/freeze_r1/SHA256SUMS",
+      "git diff --check"
+    ],
+    "identity_checks": [
+      "All 49 freeze-manifest entries verified.",
+      "Training metadata reproduced the frozen 3/7/14 selectors. All 3 primary panels contain exactly one family per crystal system. Train/development frame identity hashes cover 1575/525 frames.",
+      "Round A score matrix matches the registered SHA-256 before and after CSV serialization (270 new + 30 archived cells).",
+      "Stage 3B source metadata and earlier freeze pins verified. All five H1 state identities match the sealed fit records. All 30 archived partition file sets are present.",
+      "Parquet schema-only checks passed for nominal training metadata, same-field training pairs, exposed development views, references, and archived Stage 2B diagnostic frames.",
+      "DINO subrepository revision matches 6876159a11b4df116f30f667f8c9888617df0751."
+    ]
+  },
+  "preservation": {
+    "pre_round_a_status_sha256": "854164722ed8cd687611e45f4f52780856399d16351ee91258e177e350a0d722",
+    "stage5a_proposal_files": {
+      "DEVELOPMENT_SUMMARY.md": "92bda6a668cc6c4d20b84945fe6d354bd76bdbefe324efacedbbad317cfdbebf",
+      "PROPOSAL.md": "2cc1689d4d52c25d8b28aece537412f21b9f9b943af0803366efd57cb404e919",
+      "build_proposal_5a_r1.py": "2ea436b8848c0836e5812a5a5e8f1de8da89787bca2dd2faa7c6ec8682ad9dfb",
+      "inventory.json": "24712ffbc7c9a2c9e61df14546da4126fef9d4f96b188d12d601714d1420d60e",
+      "validation_lock.DRAFT.json": "30f4f345327f266ba93318a1bfce5bb73b15056fcd7630224d5f5c1f79e4c9eb"
+    },
+    "stage5a": "Paused as an unmodified planning draft. The previous working-copy status text is retained byte-for-byte under the archived V3.9 heading.",
+    "git": "Fetched main from origin; local HEAD, FETCH_HEAD and origin/main equal e61190d. No stash, checkout, commit, push or index change."
+  },
+  "scientific_validation": {
+    "outcome": "UNRUN",
+    "pending": [
+      "A100 encoder/checkpoint identity and full-label parity, 45 fits and scores",
+      "Real-data diagnostics and historical known-answer reconstruction",
+      "Independent verification of Round A evidence, executed notebook and read-only job seal",
+      "Scientific interpretation and any subsequent PI decision"
+    ]
+  },
+  "pi_approval": "Implementation only. No job submission or scheduling changes. No holdout access or Round B implementation."
+}

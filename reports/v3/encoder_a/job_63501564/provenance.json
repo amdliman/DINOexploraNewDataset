@@ -1,0 +1,35 @@
+{
+  "git": {
+    "commit": "e61190d95237b6da005d85ccf9ebaa999f4e20ff",
+    "dirty": [
+      " M .gitignore",
+      " M V3_STAGE_STATUS.md",
+      " M src/dinoexplora_pilot/v3/__main__.py",
+      "?? notebooks/v3/Round_A.ipynb",
+      "?? reports/v3/encoder_a/",
+      "?? reports/v3/stage_05a/",
+      "?? slurm/v3_encoder_a.sbatch",
+      "?? src/dinoexplora_pilot/v3/encoder_a.py",
+      "?? src/dinoexplora_pilot/v3/encoder_a_diagnostics.py",
+      "?? src/dinoexplora_pilot/v3/encoder_a_scores.py",
+      "?? tests/test_v3_encoder_a.py",
+      "?? verification/v3_check_encoder_a.py"
+    ]
+  },
+  "python": "3.12.12",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "host": "nid001876",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130"
+  },
+  "slurm_job": "63501564",
+  "command": "python -m dinoexplora_pilot.v3 encoder-a --config /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot_v3.yaml --run-id job_63501564 --workers 8",
+  "workers": 8
+}
