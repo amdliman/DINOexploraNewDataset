@@ -12,9 +12,9 @@
 | Static validation | V3.10-A-r1, local source and frozen metadata | See the local verification record for syntax, lint, CLI, notebook, source pins, original split and matrix identity checks. |
 | Runtime testing | V3.10-A-r1, CPU fixtures and PI-submitted A100 job `63501564` | All 11 Round A fixtures and 22 prior regressions passed locally. The allocation repeated the 11 fixtures and completed in 32m 36s with exit code 0. Frozen feature identity, H1 parity across five encoders and six conditions, 300 score cells and the historical full-label decision all passed. [Run checks](reports/v3/encoder_a/job_63501564/checks.csv) · [Executed notebook](reports/v3/encoder_a/job_63501564/Round_A.executed.ipynb) |
 | Scientific validation | V3.10-A-r1, three registered seven-family training panels, seven open development families | Physical minus original IR-AP was −0.00068 [−0.00228, +0.00062]. Poisson-only minus original was −0.00025 [−0.00202, +0.00116]. Both exclude +0.010. The spatial gap intervals crossed zero for original and physical SSL. The independent checker reproduced the STOP branch from 60 primary physical-condition cells across all 2,000 family draws. [Report](reports/v3/encoder_a/job_63501564/REPORT.md) · [Independent verification](reports/v3/encoder_a/job_63501564/independent_check/summary.json) |
-| PI approval | Iman’s 2026-12-19 implementation approval and personal submission of job `63501564` | Execution approval covers Round A. Result sign-off is pending PI review. [Run provenance](reports/v3/encoder_a/job_63501564/provenance.json) |
+| PI approval | Iman’s 2026-12-19 implementation approval and personal submission of job `63501564` | On 2026-12-19, Iman accepted the registered Round A **STOP** decision for this job. [V3.11 review](prompts/V3_11_Round_A_Review_and_Closeout.md) · [Run provenance](reports/v3/encoder_a/job_63501564/provenance.json) |
 
-**Next authorized action** — Iman reviews the [sealed Round A result](reports/v3/encoder_a/job_63501564/REPORT.md). The registered decision ends this encoder investigation after A.
+**Next authorized action** — None. Iman’s acceptance closes this encoder investigation after Round A. No further run is authorized. Stage 5A remains paused.
 
 ## Archived status and decisions through V3.9
 
