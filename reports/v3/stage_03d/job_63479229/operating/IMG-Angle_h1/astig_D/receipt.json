@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "rules.npz": "10072138ca5855b789fed816c9de2e9668221260a2410d8b10bf3901ca73ebdf",
+    "parity_draws.npz": "d8458c0eb5196539c909c36ac2638f6c92ea7a0d49e73b0bb3fad90d8ecfc4d1",
+    "curve.csv": "8c7b12f9e12626880dd7c8b71a1f5651bb39ff34379dc63df3953cc5ba0b4d7f",
+    "reference_outcomes.parquet": "e421076de20c74a274aad340976f3b68fb2bf0b9f82acee69b3119de684e191a",
+    "parity.json": "73fec852776c4f8781e6462dd10737f1fa4304d148d22d5e509c9522aa6cbc33"
+  },
+  "summary": {
+    "id": "3D:IMG-Angle:h1:astig_D",
+    "unit": "IMG-Angle:h1",
+    "condition": "astig_D",
+    "folder": "astig_D",
+    "inputs": [
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/candidates/IMG-Angle_h1/e050/astig_D.parquet",
+        "sha256": "00b15de488d41833be098efebba748d87493742514f35a2bdf1fca98ede93461",
+        "manifest_sha256": "00b15de488d41833be098efebba748d87493742514f35a2bdf1fca98ede93461",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/astig_D/events.parquet",
+        "sha256": "1ea535998d8acc51e2e64b341ed21ada16222e12c0ab77eb39c1cd93f8a111dc",
+        "manifest_sha256": "1ea535998d8acc51e2e64b341ed21ada16222e12c0ab77eb39c1cd93f8a111dc",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/astig_D/matches.parquet",
+        "sha256": "7a62ebf01ee393e88299bf0c63599201195077e7672ade149ea79e3a8e3ab824",
+        "manifest_sha256": "7a62ebf01ee393e88299bf0c63599201195077e7672ade149ea79e3a8e3ab824",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/astig_D/metrics.json",
+        "sha256": "4d6f835cf53b482dfb38b663bffc6654033c61d38f82d2f09e14c032413cec09",
+        "manifest_sha256": "4d6f835cf53b482dfb38b663bffc6654033c61d38f82d2f09e14c032413cec09",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/astig_D/draws.npz",
+        "sha256": "2853738d9772aac322ccd90b1094827e9a3b10ba0cc4fd3662d9594947c5dac9",
+        "manifest_sha256": "2853738d9772aac322ccd90b1094827e9a3b10ba0cc4fd3662d9594947c5dac9",
+        "ok": true
+      }
+    ],
+    "invariant_greedy_le_op_violations": 0,
+    "competing_exceptions": 0,
+    "events": 787131,
+    "references": 254663,
+    "frames": 525,
+    "parity_metric_failures": [],
+    "parity": {
+      "counts_equal_freeze": true,
+      "join_one_to_one": true,
+      "rank_sequence": true,
+      "scores_non_increasing": true,
+      "primary_is_score_ge_threshold": true,
+      "ref_sentinel": true,
+      "ref_same_frame": true,
+      "ref_unique": true,
+      "rematch_ranked_ref": true,
+      "rematch_ranked_dist": true,
+      "rematch_op_px2": true,
+      "strata_equal_1a": true,
+      "metrics_1e-9": true
+    },
+    "parity_status": "PASS",
+    "first_failure": "",
+    "caps": {
+      "rate_above_budget": 0,
+      "next_not_above_budget": 0,
+      "cutoff_below_threshold": 0,
+      "exhausted_rows": 0,
+      "rate_mismatch_evaluate": 0.0,
+      "ok": true
+    },
+    "identity_gap": 2.220446049250313e-16,
+    "unique_scores": 755650,
+    "seconds": 26.176155118999304
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "partitions/IMG-Angle_h1/e050/nominal_counted/metrics.json": "8efac337174a81e219c5cda799008c45c6c9662695d339dfc96e998425d0785e",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/draws.npz": "bad47237cb29a004a6c1a94149b8a26e86d7bd97442644b94ddf45aab88fe536",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/light.npz": "a46de6d739ac614c2963aeef69f416d88bf82f952af2c3ca869568f79fb760d4",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/families.csv": "d2ef78cb69e6329599801b0f51f67081f1564b30559f5fbe101a4d080d665074",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/strata.csv": "2cbb074a24bd2df068c817d54ff189abd5fc0a5bfbd60f2759d2ce6a000789b5",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/curve.csv": "32972ce3e3ddb2809ba42693238f049681417a55b8f340b7fd6adb91a6684157",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/localization.csv": "b7903b042821a93d36b60c89830e4baf0fc38ed3c3d5fa36c6c50a0cda96ac42",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/events.parquet": "0927aaf309262d53c6d512a9b1bf496571e238e08366ab410211e0d885272202",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/matches.parquet": "b5191cbc0ebfb2a113ebbbaf13af69dbc4e851ecf735093fac6586242892a424",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/strength_IMG-Angle_h1.npz": "d9b0d50b879b926c28ff96f3fab76126500b5855a4378f9f084069c8128b4109",
+    "partitions/IMG-Angle_h1/e050/nominal_counted/extras.json": "35d6d2555fa72a122a6eb674d343d911aee49005f7b9d9623339f35aef6a2f12"
+  }
+}

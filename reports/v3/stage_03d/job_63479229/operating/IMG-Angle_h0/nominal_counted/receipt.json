@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "rules.npz": "a6ae6e0b707b6cdd9f0343975ccb87875a99e873ee429ca35cdfe8e5f5967e5b",
+    "parity_draws.npz": "9d9518ea7dba82d9f90d788fc9a603c586823081ac3ac09afdd50abfd676f292",
+    "curve.csv": "ae39987bc1a0eedb810aed8b2046b5b1ee94cb6798c828b0f81c68c50739be9e",
+    "reference_outcomes.parquet": "34ab6b11f6675d0323e0b0666c018521b2bc65718e37ab95c6542ea95c28fb05",
+    "parity.json": "a2d440c26336704a01f0f7205f2fed59951147ec463d3c40ca40c5b24494d0e0"
+  },
+  "summary": {
+    "id": "3D:IMG-Angle:h0:nominal_counted",
+    "unit": "IMG-Angle:h0",
+    "condition": "nominal_counted",
+    "folder": "nominal_counted",
+    "inputs": [
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/candidates/IMG-Angle_h0/e050/nominal_counted.parquet",
+        "sha256": "aea1f337d3213ad7a2b4b1978bfd76164f6b46365ea076d0aa68fef5d3b12aab",
+        "manifest_sha256": "aea1f337d3213ad7a2b4b1978bfd76164f6b46365ea076d0aa68fef5d3b12aab",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/nominal_counted/events.parquet",
+        "sha256": "7f3a831e6217855c7a68606d9f82dc537cda9eb940496e70e006c0ddbeec3bb4",
+        "manifest_sha256": "7f3a831e6217855c7a68606d9f82dc537cda9eb940496e70e006c0ddbeec3bb4",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/nominal_counted/matches.parquet",
+        "sha256": "057045fb24651007b7f9b08fdec673e216839009a45fe52430ca9c9e3ba15404",
+        "manifest_sha256": "057045fb24651007b7f9b08fdec673e216839009a45fe52430ca9c9e3ba15404",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/nominal_counted/metrics.json",
+        "sha256": "e46784ba282b6b1c44d73682e8ea82622ecb6561454995bf1ec28cb8b51346a6",
+        "manifest_sha256": "e46784ba282b6b1c44d73682e8ea82622ecb6561454995bf1ec28cb8b51346a6",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/nominal_counted/draws.npz",
+        "sha256": "89bf71cb7f2619f9f9e94a62dfb077015560fa52f8832d674f6e2374230bf51d",
+        "manifest_sha256": "89bf71cb7f2619f9f9e94a62dfb077015560fa52f8832d674f6e2374230bf51d",
+        "ok": true
+      }
+    ],
+    "invariant_greedy_le_op_violations": 0,
+    "competing_exceptions": 0,
+    "events": 750707,
+    "references": 253815,
+    "frames": 525,
+    "parity_metric_failures": [],
+    "parity": {
+      "counts_equal_freeze": true,
+      "join_one_to_one": true,
+      "rank_sequence": true,
+      "scores_non_increasing": true,
+      "primary_is_score_ge_threshold": true,
+      "ref_sentinel": true,
+      "ref_same_frame": true,
+      "ref_unique": true,
+      "rematch_ranked_ref": true,
+      "rematch_ranked_dist": true,
+      "rematch_op_px2": true,
+      "strata_equal_1a": true,
+      "metrics_1e-9": true
+    },
+    "parity_status": "PASS",
+    "first_failure": "",
+    "caps": {
+      "rate_above_budget": 0,
+      "next_not_above_budget": 0,
+      "cutoff_below_threshold": 0,
+      "exhausted_rows": 0,
+      "rate_mismatch_evaluate": 0.0,
+      "ok": true
+    },
+    "identity_gap": 2.220446049250313e-16,
+    "unique_scores": 719998,
+    "seconds": 64.43787107800017
+  }
+}

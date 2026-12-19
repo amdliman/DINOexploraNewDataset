@@ -1,0 +1,96 @@
+{
+  "stage": "3D",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "branch": "B1",
+  "primary": "C1",
+  "labels": {
+    "C1": {
+      "overall": {
+        "label": "NO_MEANINGFUL_GAIN",
+        "criteria": {
+          "1_irap_gain_0.010": false,
+          "2_both_seeds_positive": false,
+          "3_irap_low_above_0": false,
+          "4_ap_low_above_-0.010": false,
+          "5_b50_weak_low_above_-0.03": true,
+          "6_b50_strong_low_above_-0.03": false,
+          "7_b50_mae_high_below_0.05": false,
+          "8_b50_rate_matched_unexhausted": true
+        },
+        "failed": [
+          "1_irap_gain_0.010",
+          "2_both_seeds_positive",
+          "3_irap_low_above_0",
+          "4_ap_low_above_-0.010",
+          "6_b50_strong_low_above_-0.03",
+          "7_b50_mae_high_below_0.05"
+        ]
+      },
+      "practical": {
+        "B25": "NO_PRACTICAL_GAIN",
+        "B50": "NO_PRACTICAL_GAIN",
+        "B100": "UNRESOLVED"
+      },
+      "practical_conclusion": "NO_PRACTICAL_GAIN",
+      "weak": {
+        "label": "NO_WEAK_RECOVERY_SHOWN",
+        "parts": {
+          "end_geometric_coverage": false,
+          "equal_count_coverage_paired_minimum": false,
+          "b50_one_to_one_recall_rate_matched": false
+        }
+      },
+      "b50_rate_matched_unexhausted": true
+    },
+    "C2": {
+      "overall": {
+        "label": "INCONCLUSIVE",
+        "criteria": {
+          "1_irap_gain_0.010": false,
+          "2_both_seeds_positive": false,
+          "3_irap_low_above_0": false,
+          "4_ap_low_above_-0.010": false,
+          "5_b50_weak_low_above_-0.03": true,
+          "6_b50_strong_low_above_-0.03": false,
+          "7_b50_mae_high_below_0.05": false,
+          "8_b50_rate_matched_unexhausted": true
+        },
+        "failed": [
+          "1_irap_gain_0.010",
+          "2_both_seeds_positive",
+          "3_irap_low_above_0",
+          "4_ap_low_above_-0.010",
+          "6_b50_strong_low_above_-0.03",
+          "7_b50_mae_high_below_0.05"
+        ]
+      },
+      "practical": {
+        "B25": "NO_PRACTICAL_GAIN",
+        "B50": "NO_PRACTICAL_GAIN",
+        "B100": "NO_PRACTICAL_GAIN"
+      },
+      "practical_conclusion": "NO_PRACTICAL_GAIN",
+      "weak": {
+        "label": "NO_WEAK_RECOVERY_SHOWN",
+        "parts": {
+          "end_geometric_coverage": false,
+          "equal_count_coverage_paired_minimum": false,
+          "b50_one_to_one_recall_rate_matched": false
+        }
+      },
+      "b50_rate_matched_unexhausted": true
+    }
+  },
+  "recommendation": {
+    "recommend": "RETAIN_IMG",
+    "case": "primary not ADVANCE: retain IMG",
+    "attribution": "none",
+    "weak_peaks": false,
+    "primary": "C1"
+  },
+  "support": {
+    "C3": false
+  },
+  "reason": "the agent verifies the evidence; then STOP for Iman"
+}

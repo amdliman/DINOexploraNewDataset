@@ -1,0 +1,25 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: {'PASS': 12}
+[PASS] V1 freeze r1 pinned: 6 files, True
+[PASS] receipt sealed in the audit step: branch B1
+[PASS] production fixtures: 135/135; groups ['audit', 'branch', 'channel', 'coverage', 'decision', 'dry_run', 'fit', 'matrix', 'metrics', 'replay_r3']
+[PASS] step receipts: 72 receipts, 385 files, problems none
+[PASS] V1 pins and input digests: problems none
+[PASS] V1 filtered reads, no fresh family or test row: 21/7 families; 1575 frames
+[PASS] V3 audit classes: 19 classes; differ none; extra none
+[PASS] V3 integrity flags recomputed: {'A6_count_parity': True, 'A8_finite': True, 'A8_determinism': True, 'A9': True, 'A1-tmpl': True, 'library': True}
+[PASS] V3 branch, fits, partitions and aliases by rule: own B1 (claim False); receipt B1; 38 partitions; 0 aliases
+[PASS] V2 scale constants s and a: s 3.405744079e-05 vs 3.405744079e-05; a 2.054761118 vs 2.054761118
+[PASS] V2 independent channel 3 on keyed samples: 448 frames; max |dZ| 1.19e-07; index ok; M 0 differ; kernels 0 differ; errors none
+[PASS] parity P1, R1-R4: 37/37; refit False
+[PASS] V4 fits, batch order and the fit check: 4 fits; problems none
+[PASS] V5 keyed partitions re-matched and re-scored: ['3D:IMG-Fixed:h0:defocus_p_B', '3D:IMG-Fixed:h1:astig_D', '3D:IMG-Angle:h0:astig_D']; flags ok; worst {'cap': 0.0, 'metric': 1.2989609388114332e-14, 'mae': 1.0593024235561188e-09}; replication ok
+[PASS] V7 B50 row with the replay checker: max |diff| 7.1e-11
+[PASS] V6 primary contrast by a separate path: estimate -0.018376 [-0.048403, +0.005871]; max |diff| 0.0e+00
+[PASS] V8 known answers: 3168 arrays, 0 differ; {'B50 recall_weak': 0.0426, 'B50 wrecall': 0.3057, 'B50 recall_strong': 0.3602, 'B50 precision': 0.5236, 'B50 mae': 0.7397, 'END recall_weak': 0.3752, 'END fp_per_frame': 1374.6}
+[PASS] V9 conclusions and recommendation: {'C1': ('NO_MEANINGFUL_GAIN', 'NO_PRACTICAL_GAIN', 'NO_WEAK_RECOVERY_SHOWN'), 'C2': ('INCONCLUSIVE', 'NO_PRACTICAL_GAIN', 'NO_WEAK_RECOVERY_SHOWN')}; recommend RETAIN_IMG (weak peaks False); differ none
+[PASS] V9 inputs of the primary contrast: max |diff| 0.0e+00 
+[PASS] executed notebook: 80 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook Section 6E and Stage 3D figures: missing none
+PASS: 24/24 checks (30 s)

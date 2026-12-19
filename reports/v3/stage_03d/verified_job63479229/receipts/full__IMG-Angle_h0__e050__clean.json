@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "partitions/IMG-Angle_h0/e050/clean/metrics.json": "108224d400a485eb64918fc148125547e7e4a3a37b90508efd298d47b00f1b19",
+    "partitions/IMG-Angle_h0/e050/clean/draws.npz": "212d606af9bb6908b840a3243b543885761eb2cb951301a95b984a8665b98613",
+    "partitions/IMG-Angle_h0/e050/clean/light.npz": "726e930049add62b883b08b97b3f669a6a3fb6de9e2a1dfc1ddd16a42b05b62a",
+    "partitions/IMG-Angle_h0/e050/clean/families.csv": "02f185c6040b12e9dc40c3b845c5f1bf2cf02321e7e5fa152e116c69cac81f7a",
+    "partitions/IMG-Angle_h0/e050/clean/strata.csv": "8f3aff5a20df897525d6cb3f92071f8cf15a6b5d7939a2000500e47b5f1aa5e1",
+    "partitions/IMG-Angle_h0/e050/clean/curve.csv": "98e596b4bdf1f6c39b9bcf00e2b4cd092dad675a6547d7f84a88cd68d5154617",
+    "partitions/IMG-Angle_h0/e050/clean/localization.csv": "7edd84d8cc139a42127a26ede640855aaad646aeebb3a8f699245a9f5b850d44",
+    "partitions/IMG-Angle_h0/e050/clean/events.parquet": "aebb390f54043ad1e1c3aefd635ae231a490a2f781a553930f5da01a2b3a0645",
+    "partitions/IMG-Angle_h0/e050/clean/matches.parquet": "889118bd18464dc97d805af545be1d283996ef86773b9b39171bfc6d298080fc",
+    "partitions/IMG-Angle_h0/e050/clean/strength_IMG-Angle_h0.npz": "96ca7cff43dd3cba75e272896b7a8bb3c79f92fc4908ab1d7c9bd5b836a05075",
+    "partitions/IMG-Angle_h0/e050/clean/extras.json": "3082e404168772cd7ff7b6103e0fd15b929214de96ee9fabcf426b0d8f56fb8c"
+  }
+}

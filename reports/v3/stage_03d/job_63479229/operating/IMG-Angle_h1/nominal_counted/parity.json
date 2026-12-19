@@ -1,0 +1,72 @@
+{
+  "id": "3D:IMG-Angle:h1:nominal_counted",
+  "unit": "IMG-Angle:h1",
+  "condition": "nominal_counted",
+  "folder": "nominal_counted",
+  "inputs": [
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/candidates/IMG-Angle_h1/e050/nominal_counted.parquet",
+      "sha256": "1dae8fb22fa8ced07330af89b5bbd4e9db6e7a68360f903301feda82dc38a6bf",
+      "manifest_sha256": "1dae8fb22fa8ced07330af89b5bbd4e9db6e7a68360f903301feda82dc38a6bf",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/nominal_counted/events.parquet",
+      "sha256": "0927aaf309262d53c6d512a9b1bf496571e238e08366ab410211e0d885272202",
+      "manifest_sha256": "0927aaf309262d53c6d512a9b1bf496571e238e08366ab410211e0d885272202",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/nominal_counted/matches.parquet",
+      "sha256": "b5191cbc0ebfb2a113ebbbaf13af69dbc4e851ecf735093fac6586242892a424",
+      "manifest_sha256": "b5191cbc0ebfb2a113ebbbaf13af69dbc4e851ecf735093fac6586242892a424",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/nominal_counted/metrics.json",
+      "sha256": "8efac337174a81e219c5cda799008c45c6c9662695d339dfc96e998425d0785e",
+      "manifest_sha256": "8efac337174a81e219c5cda799008c45c6c9662695d339dfc96e998425d0785e",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h1/e050/nominal_counted/draws.npz",
+      "sha256": "bad47237cb29a004a6c1a94149b8a26e86d7bd97442644b94ddf45aab88fe536",
+      "manifest_sha256": "bad47237cb29a004a6c1a94149b8a26e86d7bd97442644b94ddf45aab88fe536",
+      "ok": true
+    }
+  ],
+  "invariant_greedy_le_op_violations": 0,
+  "competing_exceptions": 0,
+  "events": 780648,
+  "references": 253815,
+  "frames": 525,
+  "parity_metric_failures": [],
+  "parity": {
+    "counts_equal_freeze": true,
+    "join_one_to_one": true,
+    "rank_sequence": true,
+    "scores_non_increasing": true,
+    "primary_is_score_ge_threshold": true,
+    "ref_sentinel": true,
+    "ref_same_frame": true,
+    "ref_unique": true,
+    "rematch_ranked_ref": true,
+    "rematch_ranked_dist": true,
+    "rematch_op_px2": true,
+    "strata_equal_1a": true,
+    "metrics_1e-9": true
+  },
+  "parity_status": "PASS",
+  "first_failure": "",
+  "caps": {
+    "rate_above_budget": 0,
+    "next_not_above_budget": 0,
+    "cutoff_below_threshold": 0,
+    "exhausted_rows": 0,
+    "rate_mismatch_evaluate": 0.0,
+    "ok": true
+  },
+  "identity_gap": 2.220446049250313e-16,
+  "unique_scores": 749626,
+  "seconds": 65.22404963799636
+}

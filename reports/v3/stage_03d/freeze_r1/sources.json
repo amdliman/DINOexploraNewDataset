@@ -1,0 +1,168 @@
+{
+ "stage": "3D",
+ "protocol_id": "3D-F1",
+ "revision": "freeze_r1",
+ "written": "2026-12-19T04:45:11Z",
+ "git": {
+  "head": "c936576ee93f97eb09c0d9c7c931f5e03096335c",
+  "status_porcelain": [
+   "?? reports/v3/stage_03d/freeze_r1/",
+   "?? verification/v3_build_proposal_3d_r1.py",
+   "?? verification/v3_stage03d_freeze_r1.py"
+  ],
+  "revisions": {
+   "v3_7_scope": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+   "proposal_r1": "b0574c441adcad4446a3f0c7477c7a6f6615fc84",
+   "v3_8_amendments": "c936576ee93f97eb09c0d9c7c931f5e03096335c"
+  }
+ },
+ "prompts": {
+  "v3_8": {
+   "path": "prompts/V3_8_Stage_3D_Implementation.md",
+   "sha256_at_c936576": "972308298b2499a3bd85b8c79dbbe44dea330115b3c523d422f67fa47f49f95b"
+  },
+  "v3_7": {
+   "path": "prompts/V3_7_Probe_Conditioned_IMG_Design.md",
+   "sha256_at_c936576": "2944608ceafd6b697f091c1ab05117f0ec15f6e1ddb5fe9761cfe38634ea785c"
+  },
+  "master": {
+   "path": "prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+   "sha256_at_c936576": "c6326af97997c84e73b707574c6954188aa36cabb91ce891f4ecb01d4deee74d"
+  }
+ },
+ "live_files_not_pinned": {
+  "V3_STAGE_STATUS.md": {
+   "reason": "live record; pinned only at immutable revisions",
+   "sha256_at": {
+    "v3_7_scope": "7df20597484be0d920808182c15a27d48843f3a74b48c7bbc9ee7ca4e0992443",
+    "proposal_r1": "873646930f56473d2c40539b4b089cdc4ee931d79fc53bc31b9fb0723cd01736",
+    "v3_8_amendments": "873646930f56473d2c40539b4b089cdc4ee931d79fc53bc31b9fb0723cd01736"
+   }
+  },
+  "prompts/README.md": {
+   "reason": "live session index; pinned only at immutable revisions",
+   "sha256_at": {
+    "v3_7_scope": "6f4052738631b18aa5590b2b8b09d1c0f9dac351ab9cce4aebf54748b24ab9d3",
+    "proposal_r1": "6f4052738631b18aa5590b2b8b09d1c0f9dac351ab9cce4aebf54748b24ab9d3",
+    "v3_8_amendments": "53e66aaa8be9197856d930658abb83fba467700134619bcc9fa0718616277a47"
+   }
+  }
+ },
+ "reconciliation": {
+  "status_in_proposal_sources": "9a58f3ce89f9eb62dc5449da69649932494ef597b45a8cf32c20c20ced4a7506",
+  "status_at_500f6ac": "7df20597484be0d920808182c15a27d48843f3a74b48c7bbc9ee7ca4e0992443",
+  "status_at_b0574c4": "873646930f56473d2c40539b4b089cdc4ee931d79fc53bc31b9fb0723cd01736",
+  "finding": "9a58f3ce... is neither committed version. It is reproduced exactly by the b0574c4 status text with the four proposal digests and the builder digest of the earlier build (ced83b99..., 86dca5c0..., 1ebe50b7..., baf5a50e..., builder 9039637c...): the uncommitted intermediate status written before the final digest refresh. The earlier-build record files themselves were overwritten and their digests remain unverified intermediates.",
+  "reproduced": true,
+  "pre_session_status": "7df20597484be0d920808182c15a27d48843f3a74b48c7bbc9ee7ca4e0992443 (= 500f6ac)"
+ },
+ "proposal_r1": {
+  "files": {
+   "PROPOSAL.md": {
+    "sha256": "baf5a50e8b92bd13a55943ace6a7291e33f5da5c8ce93dedf67594a43eaa23aa",
+    "sha256_at_b0574c4": "baf5a50e8b92bd13a55943ace6a7291e33f5da5c8ce93dedf67594a43eaa23aa"
+   },
+   "matrix.json": {
+    "sha256": "30a45040dcfca57890a8fb50a160435a529fa2b7006245d619cf485d6b534d9f",
+    "sha256_at_b0574c4": "30a45040dcfca57890a8fb50a160435a529fa2b7006245d619cf485d6b534d9f"
+   },
+   "sources.json": {
+    "sha256": "642e4a2b1f1233759122d02108c9b5f456e02f7a7de887ae891ec9286c9c4c10",
+    "sha256_at_b0574c4": "642e4a2b1f1233759122d02108c9b5f456e02f7a7de887ae891ec9286c9c4c10"
+   },
+   "inventory.json": {
+    "sha256": "9af833051b904bd36479f9e015775ee2696491ae446ca77b58ca1077da896fc7",
+    "sha256_at_b0574c4": "9af833051b904bd36479f9e015775ee2696491ae446ca77b58ca1077da896fc7"
+   }
+  },
+  "builder": {
+   "path": "reports/v3/stage_03d/proposal_r1/build_proposal_3d_r1.py",
+   "sha256": "2110748d9de50787ea0418a735aa70d2ec0dc76b3979e571e597eac90e734e38",
+   "recorded": "2110748d9de50787ea0418a735aa70d2ec0dc76b3979e571e597eac90e734e38",
+   "git_ignored": true
+  },
+  "builder_copy": {
+   "path": "verification/v3_build_proposal_3d_r1.py",
+   "sha256": "77f2ee88ef4b01ccc7a883fe78b067ac7489ba6640b9ee1b21bc5ab4e10a2b36",
+   "changes": "output folder argument; refuses the sealed proposal folder",
+   "rebuild": "2026-12-19T04:32Z into a scratch folder: matrix.json identical except git_head and written; inventory identical except G-01 (HEAD moved), G-02 (working tree) and timestamps; sources.json identical except git, timestamps and the live status and index digests"
+  }
+ },
+ "freeze_generator": {
+  "path": "verification/v3_stage03d_freeze_r1.py",
+  "sha256": "63a4563224141518011119097933f417f42e0a51f01aedb7d5080b5695ef64fb"
+ },
+ "snapshots": {
+  "stage01a": {
+   "path": "reports/v3/stage_01/verified_job63282574",
+   "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "observed": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "ok": true
+  },
+  "stage03a": {
+   "path": "reports/v3/stage_03a/verified_job63381268",
+   "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "observed": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "ok": true
+  },
+  "stage03c": {
+   "path": "reports/v3/stage_03c/verified_job63426720",
+   "sha256sums_sha256": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "observed": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "ok": true
+  },
+  "replay_r3": {
+   "path": "reports/v3/stage_03c_replay/verified_job63454506",
+   "sha256sums_sha256": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "observed": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "ok": true
+  },
+  "freeze_r3": {
+   "path": "reports/v3/stage_03c/freeze_r3",
+   "sha256sums_sha256": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863",
+   "observed": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863",
+   "ok": true
+  }
+ },
+ "data": {
+  "dose": 3776776.235382502,
+  "count_seed": 20261209,
+  "dose_source": "reports/v3/stage_01/verified_job63282574/provenance.json",
+  "v1_manifest": {
+   "sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+   "read": "filters split in (train, validation)"
+  },
+  "probe_frames": {
+   "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe/frames.parquet",
+   "sha256": "9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1",
+   "read": "identity columns only before the receipt"
+  },
+  "development_challenge": {
+   "path": "reports/v2/physical_transfer/job_62941819/development_challenge.parquet",
+   "sha256": "4c4b44140387ba7f4aba163a576509348cc968b56f3143a89ad840ad67699fd1",
+   "identity": "physical_inputs.json development_views"
+  },
+  "family_weights": {
+   "path": "reports/v2/physical_transfer/job_62941819/family_weights.npz",
+   "sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7"
+  }
+ },
+ "reused_code_at_c936576": {
+  "src/dinoexplora_pilot/views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+  "src/dinoexplora_pilot/counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+  "src/dinoexplora_pilot/v2/controls.py": "da5a674a8886c6d11a3836fa1622f60149575b7fd547907f63eca7f6c0bcf21d",
+  "src/dinoexplora_pilot/v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+  "src/dinoexplora_pilot/v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+  "src/dinoexplora_pilot/probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+  "src/dinoexplora_pilot/v3/readout.py": "b375fcab1e5b323f12a01b2a81a11ed7b80aa52d6b913b0e032425aff8751d0e",
+  "src/dinoexplora_pilot/v3/stage03a.py": "07191dffdaa0962304ebd9e55fb9a2981d78aeaa2da7d899141e80b86b248e18",
+  "src/dinoexplora_pilot/v3/stage03b.py": "68e6c838d39452a4dc01a9f10f9de942b401a3bc75d5f5b28612802c2d5cca7c",
+  "src/dinoexplora_pilot/v3/stage03c.py": "27e3b690df0b119c9587e16b8c5a70fe73153d08340cbd5c78487832c22bec6d",
+  "src/dinoexplora_pilot/v3/replay03c.py": "658e5fc74bacd8f663e4bd6092300c6cdf01b3402f45f7c3efc432483fe1a624",
+  "src/dinoexplora_pilot/v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+  "src/dinoexplora_pilot/v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+  "src/dinoexplora_pilot/v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+  "src/dinoexplora_pilot/v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76"
+ },
+ "implementation": "pinned separately at run time: plan.json (module digests) and the branch receipt"
+}

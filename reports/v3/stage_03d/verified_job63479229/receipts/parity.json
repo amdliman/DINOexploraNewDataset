@@ -1,0 +1,69 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "parity/parity.csv": "addbba291f343627965d2e3ba3a3da5ed4a7aac9a39ac1c28ee1750edba35768",
+    "parity/inputs.json": "3e0c36230780f9ca19a4a4ea51f818626676e42cde80d1301efa0dfca354d764",
+    "parity/reuse_rescoring.csv": "cea1e87a668b0cc7855cdad3f9cb2f2b857b81ede124751fa4e2b05dcc45be10"
+  },
+  "record": {
+    "frames": 1575,
+    "order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+    "s_train": 27.65226573271272,
+    "pos_weight": 25.785448578526985,
+    "S_pixels": 15946754,
+    "B_pixels": 79703378,
+    "S_mismatch_train": 0,
+    "S_mismatch_development": 0,
+    "references_train": 576791,
+    "I_ref_floor": 0.7319219365791698,
+    "perfect_offsets_real": [
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a1/d020",
+        "references": 672,
+        "anchors": 672,
+        "in_S": 672,
+        "references_reached": 672,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      },
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a2/d020",
+        "references": 672,
+        "anchors": 672,
+        "in_S": 672,
+        "references_reached": 672,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      },
+      {
+        "frame": "054903ca-f968-4b39-b520-db2c2bf3c3a1/a4/d020",
+        "references": 668,
+        "anchors": 668,
+        "in_S": 668,
+        "references_reached": 668,
+        "max_error_px": 1.9218919114341082e-08,
+        "float32_storage": true,
+        "ok": true
+      }
+    ],
+    "perfect_offsets_real_ok": true,
+    "probe_seed": 17,
+    "order_seed": 29,
+    "batch": 64,
+    "optimizer": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "integrity_ok": true,
+    "reuse_ok": true,
+    "gpu_ok": true,
+    "refit": false
+  }
+}

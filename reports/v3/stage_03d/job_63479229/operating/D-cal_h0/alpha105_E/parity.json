@@ -1,0 +1,72 @@
+{
+  "id": "3D:D-cal:h0:alpha105_E",
+  "unit": "D-cal:h0",
+  "condition": "alpha105_E",
+  "folder": "alpha105_E",
+  "inputs": [
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/candidates/D-cal_h0/e050/alpha105_E.parquet",
+      "sha256": "39038ec7082fb7a4a9c0924c2ca880167a190c01f4be7a4421148de1ecf48d1e",
+      "manifest_sha256": "39038ec7082fb7a4a9c0924c2ca880167a190c01f4be7a4421148de1ecf48d1e",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/D-cal_h0/e050/alpha105_E/events.parquet",
+      "sha256": "d6f46c6e32c4878c2e8017d18d62a647654bdb491b30dd7d84cdf72802a82479",
+      "manifest_sha256": "d6f46c6e32c4878c2e8017d18d62a647654bdb491b30dd7d84cdf72802a82479",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/D-cal_h0/e050/alpha105_E/matches.parquet",
+      "sha256": "4da330d96b1aa66f12d67b607c050a9cd3bbdd339999f8ff74d39a4857e85826",
+      "manifest_sha256": "4da330d96b1aa66f12d67b607c050a9cd3bbdd339999f8ff74d39a4857e85826",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/D-cal_h0/e050/alpha105_E/metrics.json",
+      "sha256": "b1bd8dcf3d8e053ce126ea135754b0012849ce71e525f58bd294a6ca9d7e7e7f",
+      "manifest_sha256": "b1bd8dcf3d8e053ce126ea135754b0012849ce71e525f58bd294a6ca9d7e7e7f",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/D-cal_h0/e050/alpha105_E/draws.npz",
+      "sha256": "ed397c3d3fa291fe04ac18873fa4776c05c35e00fa4ee3ca5ff96ac0f08ec5c4",
+      "manifest_sha256": "ed397c3d3fa291fe04ac18873fa4776c05c35e00fa4ee3ca5ff96ac0f08ec5c4",
+      "ok": true
+    }
+  ],
+  "invariant_greedy_le_op_violations": 0,
+  "competing_exceptions": 0,
+  "events": 756729,
+  "references": 253700,
+  "frames": 525,
+  "parity_metric_failures": [],
+  "parity": {
+    "counts_equal_freeze": true,
+    "join_one_to_one": true,
+    "rank_sequence": true,
+    "scores_non_increasing": true,
+    "primary_is_score_ge_threshold": true,
+    "ref_sentinel": true,
+    "ref_same_frame": true,
+    "ref_unique": true,
+    "rematch_ranked_ref": true,
+    "rematch_ranked_dist": true,
+    "rematch_op_px2": true,
+    "strata_equal_1a": true,
+    "metrics_1e-9": true
+  },
+  "parity_status": "PASS",
+  "first_failure": "",
+  "caps": {
+    "rate_above_budget": 0,
+    "next_not_above_budget": 0,
+    "cutoff_below_threshold": 0,
+    "exhausted_rows": 0,
+    "rate_mismatch_evaluate": 0.0,
+    "ok": true
+  },
+  "identity_gap": 2.220446049250313e-16,
+  "unique_scores": 725841,
+  "seconds": 24.578707195993047
+}

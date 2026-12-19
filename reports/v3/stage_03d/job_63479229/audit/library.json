@@ -1,0 +1,50 @@
+{
+  "1": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field0/baseline/879a4841-a07f-494b-b5cc-3855128018f2_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "47a728ef5087c1a331fd47c132803b189ed385f7ef1be42ae6cb097a1fadb63e",
+    "stacks": 21,
+    "kernel_sha256": "8d95bbd31bcc7f57dc9860515f8e271c8ec0d2b68a586cd11603d93008c21ef8"
+  },
+  "1.05": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field3/alpha105_E/879a4841-a07f-494b-b5cc-3855128018f2_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "426cda710c4f93995acbb0765a883437ad2d51d5e614adf7cd709a7a9ebb6656",
+    "stacks": 21,
+    "kernel_sha256": "2c4ffe4aa771f68df07f4660c8b3591f4b81b7fcd088905d46946e5ff42b6da5"
+  },
+  "2": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field0/baseline/3e94d67b-eea6-4e56-af11-1e0cb84753bb_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "c3733fa7d2b65d010cc86e91bd0c01d0830d532583e71f9b13a0d3c4c8b324bd",
+    "stacks": 21,
+    "kernel_sha256": "e478d49440a1848cb3d1dd1be84ccd6e5398a89820ce1a4de9173eafabdd8152"
+  },
+  "2.1": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field3/alpha105_E/3e94d67b-eea6-4e56-af11-1e0cb84753bb_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "c3d5fd764b300c344b150c66d5feaeeb575eff8478b04911e99976e1bb18cc2f",
+    "stacks": 21,
+    "kernel_sha256": "a424c04bf5cef020e29cce2ab841d1a11dac8678d0cc887ae285cef0f1927913"
+  },
+  "4": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field0/baseline/25e30d9e-4a49-4aeb-a912-26aa58a3d916_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "0cad73fc7019a574fdf15a6b0d78c5edab5ff57708b7a3c5e436e7ee74e1df54",
+    "stacks": 21,
+    "kernel_sha256": "3da3bba6de861b04d1b91f3fc7c15a0eeff360710f43f496b896c61cf6afabc4"
+  },
+  "4.2": {
+    "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/abtem_corrected_v1/partial_thermal/rho_grid_v1/sim/f248f1b7-8c86-494a-95d6-7f4b0379156a/draw0/rho0.95/field3/alpha105_E/25e30d9e-4a49-4aeb-a912-26aa58a3d916_training.h5",
+    "family_id": "fam-00963a6f651d",
+    "uuid": "f248f1b7-8c86-494a-95d6-7f4b0379156a",
+    "file_sha256": "42685eba1ff9d9d0a307b059926b85697af08626e21b8ebb52e4feb0f04247c5",
+    "stacks": 21,
+    "kernel_sha256": "65c6a9bb4db5fc6c65f097440c5305c30e2e193396c121d08d355825bd45005b"
+  }
+}

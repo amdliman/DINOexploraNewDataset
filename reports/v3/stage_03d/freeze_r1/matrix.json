@@ -1,0 +1,1098 @@
+{
+ "stage": "3D",
+ "protocol_id": "3D-F1",
+ "revision": "freeze_r1",
+ "written": "2026-12-19T04:45:11Z",
+ "status": "FROZEN_FOR_IMPLEMENTATION; RUN_NOT_APPROVED",
+ "conditions": [
+  "clean",
+  "nominal_counted",
+  "defocus_p_B",
+  "defocus_m_C",
+  "astig_D",
+  "alpha105_E"
+ ],
+ "physical_weights": {
+  "defocus_p_B": 0.16666666666666666,
+  "defocus_m_C": 0.16666666666666666,
+  "astig_D": 0.3333333333333333,
+  "alpha105_E": 0.3333333333333333
+ },
+ "composite": "physical_mean",
+ "reported_separately": [
+  "clean",
+  "nominal_counted"
+ ],
+ "arms": {
+  "IMG": {
+   "channel3": "X3 (log window)",
+   "kernel": null,
+   "weights": "IMG",
+   "training": "reused after parity"
+  },
+  "IMG-Fixed": {
+   "channel3": "Z(M, P_fixed)",
+   "kernel": "fixed",
+   "weights": "IMG-Fixed",
+   "training": "new"
+  },
+  "IMG-Angle": {
+   "channel3": "Z(M, P_angle)",
+   "kernel": "angle",
+   "weights": "IMG-Angle",
+   "training": "new"
+  },
+  "IMG-Matched": {
+   "channel3": "Z(M, P_matched)",
+   "kernel": "matched",
+   "weights": "IMG-Angle",
+   "training": "none: IMG-Angle weights, inference-time swap (B2 only)"
+  },
+  "D-cal": {
+   "channel3": "Z(M, P_nominal)",
+   "kernel": "nominal",
+   "weights": "IMG-Angle",
+   "training": "none: IMG-Angle weights",
+   "conditions": [
+    "alpha105_E"
+   ]
+  }
+ },
+ "seeds": {
+  "h0": {
+   "probe_seed": 17,
+   "order_seed": 29
+  },
+  "h1": {
+   "probe_seed": 19,
+   "order_seed": 31
+  }
+ },
+ "fits": {
+  "IMG-Fixed_h0": {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "probe_seed": 17,
+   "order_seed": 29,
+   "updates": 1250,
+   "epochs": 50,
+   "batch": 64,
+   "checkpoint_epoch": 50,
+   "initial_state": "= IMG of the same seed",
+   "batch_order": "= IMG of the same seed"
+  },
+  "IMG-Fixed_h1": {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "probe_seed": 19,
+   "order_seed": 31,
+   "updates": 1250,
+   "epochs": 50,
+   "batch": 64,
+   "checkpoint_epoch": 50,
+   "initial_state": "= IMG of the same seed",
+   "batch_order": "= IMG of the same seed"
+  },
+  "IMG-Angle_h0": {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "probe_seed": 17,
+   "order_seed": 29,
+   "updates": 1250,
+   "epochs": 50,
+   "batch": 64,
+   "checkpoint_epoch": 50,
+   "initial_state": "= IMG of the same seed",
+   "batch_order": "= IMG of the same seed"
+  },
+  "IMG-Angle_h1": {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "probe_seed": 19,
+   "order_seed": 31,
+   "updates": 1250,
+   "epochs": 50,
+   "batch": 64,
+   "checkpoint_epoch": 50,
+   "initial_state": "= IMG of the same seed",
+   "batch_order": "= IMG of the same seed"
+  }
+ },
+ "img_reuse": {
+  "h0": {
+   "snapshot": "stage03a",
+   "path": "reports/v3/stage_03a/verified_job63381268",
+   "fit": "IMG",
+   "probe_seed": 17,
+   "order_seed": 29,
+   "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+   "batch_order_50": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+   "epoch_050_state": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+   "updates": 1250,
+   "order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+   "candidates": "candidates/IMG/e050/<condition>.parquet",
+   "partitions": "partitions/IMG/e050/<condition>/",
+   "replay_r3_rules": {
+    "defocus_p_B": "partitions/A_IMG_h0_defocus_p_B/rules.npz",
+    "defocus_m_C": "partitions/A_IMG_h0_defocus_m_C/rules.npz",
+    "astig_D": "partitions/A_IMG_h0_astig_D/rules.npz",
+    "alpha105_E": "partitions/A_IMG_h0_alpha105_E/rules.npz"
+   },
+   "seed_check": true
+  },
+  "h1": {
+   "snapshot": "stage03c",
+   "path": "reports/v3/stage_03c/verified_job63426720",
+   "fit": "IMG_h1",
+   "probe_seed": 19,
+   "order_seed": 31,
+   "initial_state": "0ce486949c566d59d1818abfad894d0f94005b65702af57b9d38a97c02625253",
+   "batch_order_50": "946cc27f386869eaa5a66cac51820ac59146a3d08ba2c1ed3cd5d9e50abb7a29",
+   "epoch_050_state": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+   "updates": 1250,
+   "order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+   "candidates": "candidates/IMG_h1/e050/<condition>.parquet",
+   "partitions": "partitions/IMG_h1/e050/<condition>/",
+   "replay_r3_rules": {
+    "defocus_p_B": "partitions/A_IMG_h1_defocus_p_B/rules.npz",
+    "defocus_m_C": "partitions/A_IMG_h1_defocus_m_C/rules.npz",
+    "astig_D": "partitions/A_IMG_h1_astig_D/rules.npz",
+    "alpha105_E": "partitions/A_IMG_h1_alpha105_E/rules.npz"
+   },
+   "seed_check": true
+  }
+ },
+ "branch_order": [
+  "B0",
+  "B3",
+  "B4",
+  "B2",
+  "B1"
+ ],
+ "branches": {
+  "B0": {
+   "order": 1,
+   "enabled": true,
+   "action": "stop_failure_record",
+   "fits": [],
+   "partitions": 0,
+   "primary": null,
+   "contrasts": [],
+   "fit_check": null
+  },
+  "B3": {
+   "order": 2,
+   "enabled": false,
+   "action": "stop_for_review",
+   "fits": [],
+   "partitions": 0,
+   "primary": null,
+   "contrasts": [],
+   "fit_check": null,
+   "note": "disabled: distinct Matched training inputs contradict the locked design; no six-fit expansion"
+  },
+  "B4": {
+   "order": 3,
+   "enabled": true,
+   "action": "run",
+   "fits": [
+    "IMG-Fixed_h0",
+    "IMG-Fixed_h1"
+   ],
+   "partitions": 24,
+   "primary": "C2",
+   "contrasts": [
+    "C2"
+   ],
+   "fit_check": "IMG-Fixed_h0"
+  },
+  "B2": {
+   "order": 4,
+   "enabled": true,
+   "action": "run",
+   "fits": [
+    "IMG-Fixed_h0",
+    "IMG-Fixed_h1",
+    "IMG-Angle_h0",
+    "IMG-Angle_h1"
+   ],
+   "partitions": 50,
+   "primary": "C4",
+   "contrasts": [
+    "C4",
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "D-cal"
+   ],
+   "fit_check": "IMG-Angle_h0"
+  },
+  "B1": {
+   "order": 5,
+   "enabled": true,
+   "action": "run",
+   "fits": [
+    "IMG-Fixed_h0",
+    "IMG-Fixed_h1",
+    "IMG-Angle_h0",
+    "IMG-Angle_h1"
+   ],
+   "partitions": 38,
+   "primary": "C1",
+   "contrasts": [
+    "C1",
+    "C2",
+    "C3",
+    "D-cal"
+   ],
+   "fit_check": "IMG-Angle_h0"
+  }
+ },
+ "contrasts": {
+  "C1": {
+   "left": "IMG-Angle",
+   "right": "IMG",
+   "label": "IMG-Angle - IMG",
+   "vs_img": true
+  },
+  "C2": {
+   "left": "IMG-Fixed",
+   "right": "IMG",
+   "label": "IMG-Fixed - IMG",
+   "vs_img": true
+  },
+  "C3": {
+   "left": "IMG-Angle",
+   "right": "IMG-Fixed",
+   "label": "IMG-Angle - IMG-Fixed (angle increment)",
+   "vs_img": false
+  },
+  "C4": {
+   "left": "IMG-Matched",
+   "right": "IMG",
+   "label": "IMG-Matched - IMG (inference-time swap)",
+   "vs_img": true
+  },
+  "C5": {
+   "left": "IMG-Matched",
+   "right": "IMG-Fixed",
+   "label": "IMG-Matched - IMG-Fixed",
+   "vs_img": false
+  },
+  "C6": {
+   "left": "IMG-Matched",
+   "right": "IMG-Angle",
+   "label": "IMG-Matched - IMG-Angle",
+   "vs_img": false
+  },
+  "D-cal": {
+   "left": "D-cal",
+   "right": "IMG-Angle",
+   "label": "D-cal - IMG-Angle on alpha105_E (kernel sensitivity)",
+   "vs_img": false,
+   "conditions": [
+    "alpha105_E"
+   ]
+  }
+ },
+ "partitions": [
+  {
+   "id": "3D:IMG:h0:clean",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "clean",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/clean"
+  },
+  {
+   "id": "3D:IMG:h0:nominal_counted",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/nominal_counted"
+  },
+  {
+   "id": "3D:IMG:h0:defocus_p_B",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG:h0:defocus_m_C",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG:h0:astig_D",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "astig_D",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/astig_D"
+  },
+  {
+   "id": "3D:IMG:h0:alpha105_E",
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "weights": "IMG_h0",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h0/alpha105_E"
+  },
+  {
+   "id": "3D:IMG:h1:clean",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "clean",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/clean"
+  },
+  {
+   "id": "3D:IMG:h1:nominal_counted",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/nominal_counted"
+  },
+  {
+   "id": "3D:IMG:h1:defocus_p_B",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG:h1:defocus_m_C",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG:h1:astig_D",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "astig_D",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/astig_D"
+  },
+  {
+   "id": "3D:IMG:h1:alpha105_E",
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "weights": "IMG_h1",
+   "kernel": null,
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "reused_after_parity",
+   "folder": "IMG_h1/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:clean",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "clean",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/clean"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:nominal_counted",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:defocus_p_B",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:defocus_m_C",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:astig_D",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "astig_D",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/astig_D"
+  },
+  {
+   "id": "3D:IMG-Fixed:h0:alpha105_E",
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "weights": "IMG-Fixed_h0",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h0/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:clean",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "clean",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/clean"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:nominal_counted",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:defocus_p_B",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:defocus_m_C",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:astig_D",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "astig_D",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/astig_D"
+  },
+  {
+   "id": "3D:IMG-Fixed:h1:alpha105_E",
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "weights": "IMG-Fixed_h1",
+   "kernel": "fixed",
+   "branches": [
+    "B1",
+    "B2",
+    "B4"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Fixed_h1/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:clean",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "clean",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/clean"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:nominal_counted",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:defocus_p_B",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:defocus_m_C",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:astig_D",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "astig_D",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/astig_D"
+  },
+  {
+   "id": "3D:IMG-Angle:h0:alpha105_E",
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h0",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h0/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:clean",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "clean",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/clean"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:nominal_counted",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:defocus_p_B",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:defocus_m_C",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:astig_D",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "astig_D",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/astig_D"
+  },
+  {
+   "id": "3D:IMG-Angle:h1:alpha105_E",
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h1",
+   "kernel": "angle",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "new_fit",
+   "folder": "IMG-Angle_h1/alpha105_E"
+  },
+  {
+   "id": "3D:D-cal:h0:alpha105_E",
+   "arm": "D-cal",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h0",
+   "kernel": "nominal",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "D-cal_h0/alpha105_E"
+  },
+  {
+   "id": "3D:D-cal:h1:alpha105_E",
+   "arm": "D-cal",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h1",
+   "kernel": "nominal",
+   "branches": [
+    "B1",
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "D-cal_h1/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:clean",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "clean",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/clean"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:nominal_counted",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:defocus_p_B",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:defocus_m_C",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:astig_D",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "astig_D",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/astig_D"
+  },
+  {
+   "id": "3D:IMG-Matched:h0:alpha105_E",
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h0",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h0/alpha105_E"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:clean",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "clean",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/clean"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:nominal_counted",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/nominal_counted"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:defocus_p_B",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/defocus_p_B"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:defocus_m_C",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/defocus_m_C"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:astig_D",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "astig_D",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/astig_D"
+  },
+  {
+   "id": "3D:IMG-Matched:h1:alpha105_E",
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "weights": "IMG-Angle_h1",
+   "kernel": "matched",
+   "branches": [
+    "B2"
+   ],
+   "source": "swap",
+   "folder": "IMG-Matched_h1/alpha105_E"
+  }
+ ],
+ "operating": {
+  "budgets": [
+   25,
+   50,
+   100,
+   650
+  ],
+  "main_budget": 50,
+  "sensitivity_budgets": [
+   25,
+   100
+  ],
+  "diagnostic_budget": 650,
+  "fixed_rules": [
+   "R050",
+   "END"
+  ],
+  "threshold": 0.5,
+  "radius_px": 2.0,
+  "rate_tolerance": {
+   "floor": 1.0,
+   "relative": 0.002
+  },
+  "curve": {
+   "fine": [
+    0,
+    100,
+    1
+   ],
+   "coarse": [
+    110,
+    2000,
+    10
+   ]
+  }
+ },
+ "coverage": {
+  "K": [
+   100,
+   800
+  ],
+  "decisive": "paired_minimum",
+  "radius_px": 2.0,
+  "order": "stored rank (float32 score descending, ties by decoder rank)"
+ },
+ "overlap_bins": [
+  0.0,
+  1.0,
+  1.5,
+  2.0,
+  "inf"
+ ],
+ "figures": {
+  "crop": {
+   "rows": [
+    64,
+    192
+   ],
+   "cols": [
+    64,
+    192
+   ]
+  },
+  "condition": "nominal_counted",
+  "hash_prefix": "stage3d-figure-r1|",
+  "crowded_angle": 4,
+  "curve_fp_range": [
+   5,
+   1000
+  ]
+ },
+ "v2_sample": {
+  "frames_per_population": 64,
+  "hash_prefix": "stage3d-v2-sample|",
+  "tolerance": 1e-06
+ },
+ "fit_check_updates": 25,
+ "counts": {
+  "B0": 0,
+  "B3": 0,
+  "B4": 24,
+  "B2": 50,
+  "B1": 38
+ }
+}

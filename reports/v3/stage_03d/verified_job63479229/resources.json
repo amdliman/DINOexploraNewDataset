@@ -1,0 +1,14 @@
+{
+  "minutes": 0.9437482898336991,
+  "workers": 16,
+  "peak_gpu_memory_GB": 0.0,
+  "peak_host_memory_GB": 1.947292,
+  "peak_children_memory_GB": 1.941148,
+  "fit_seconds": {
+    "IMG-Fixed_h0": 504.2310261419916,
+    "IMG-Fixed_h1": 505.3444589560095,
+    "IMG-Angle_h0": 505.98650395599543,
+    "IMG-Angle_h1": 505.39588811801514
+  },
+  "evidence_GB": 1.476801177
+}

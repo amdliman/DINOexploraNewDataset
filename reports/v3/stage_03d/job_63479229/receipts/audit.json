@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "audit/samples/train.npz": "cc22c7d15093cd1a551755f3722af53cace9907f5018868ea05fab58864b3ded",
+    "audit/samples/clean.npz": "3da98d55b7a99aafac9d18031a2e9ab76e6a0f83265c092dc6487e7c9d6a970e",
+    "audit/samples/nominal_counted.npz": "4b8fd2be7f85dd0384d2feabe48f9b990436d3b846a757569500320b1240129a",
+    "audit/samples/defocus_p_B.npz": "63de8f948ee2c4312a20313921f68d2ef0ab44741c8595b069602d55c21b265d",
+    "audit/samples/defocus_m_C.npz": "cef903065b0512fe8eed09943a1352abf951e4b7f76eeae4e1b0a63945c0cd0f",
+    "audit/samples/astig_D.npz": "5e92fe34b3e0264c0396162bc337a18e6c606a416f4c682ef8b83365b89ac4fb",
+    "audit/samples/alpha105_E.npz": "724bb95032eedc519b0f1b0f689f89c7312c60987586d54cab2219dabfd96640",
+    "audit/frames.parquet": "b70b97b42408c6caa29e4affd062fc32da8bc18aa628746da5574e3a99895260",
+    "audit/responses.parquet": "43532082d8acec5a15b3200520bc37f6d7f060e2b5bc3c0a6d950e2fc25eb624",
+    "audit/kernels.csv": "5d29622f53aa544f189a38c6e74b1046d3684f17189ec5c1e43349c33561fabf",
+    "audit/zabs.csv": "020641709815f3f192befc79c02046c46b33288ae3967bd455033c8807e81067",
+    "audit/determinism.csv": "2acbb4bc0288811d8590bac29a5f05fee39b1d6b8f27abdbfd1117aa255a538c",
+    "audit/inputs.json": "6dd262cf2625db93c9c8f958fd2eda5e6db24861bdda1f3d3f1e112635dcaba2",
+    "audit/library.json": "00714c6edfb520fadf365f8db7b583b5df3bfe5111a15f84b5c99207f45bff20",
+    "audit/branch_receipt.json": "d819c421978f2fe2aa9e0bfb62820e8437404fe1815384c053b21d0a437dbd32"
+  },
+  "receipt_sha256": "d819c421978f2fe2aa9e0bfb62820e8437404fe1815384c053b21d0a437dbd32",
+  "branch": "B1"
+}

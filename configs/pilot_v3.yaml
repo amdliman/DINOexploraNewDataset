@@ -486,3 +486,67 @@ stage03c_replay:
     family_agreement: 5             # ... and the same largest category in >= 5 of 7 families
     support_share: 0.25             # step (b): cheapest category with share >= 0.25 (competing < ranking < generation)
   workers: 16
+
+stage03d:
+  # Stage 3D (protocol 3D-F1; V3.8; design freeze r1). IMG with a probe-correlation third channel: IMG-Fixed and
+  # IMG-Angle trained at IMG's paired seeds (h0/h1), IMG-Matched and D-cal as inference-time swaps with IMG-Angle
+  # weights, reused IMG after parity. The label-free audit seals the branch receipt before any target, reference,
+  # prediction or checkpoint is read and before any fit. Implementation approved 2026-12-18; a run is NOT approved:
+  # Iman decides separately and submits. No SSL, 3C-2, Stage 4/5, reserved families or retired test rows.
+  gpu_name: NVIDIA A100-SXM4-40GB   # R2/R3 parity needs the GPU type of jobs 63381268 and 63426720
+  freeze:
+    # The sealed design (DESIGN.md, AMENDMENTS.md, matrix.json, decision_rules.json, receipt_schema.json, sources.json).
+    folder: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/freeze_r1
+    sha256sums_sha256: 8b782d70d56f1255ea5c6c08e995455596086bec72e231fd72605d048a86fd2b
+  prompt:
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/prompts/V3_8_Stage_3D_Implementation.md
+    sha256: 972308298b2499a3bd85b8c79dbbe44dea330115b3c523d422f67fa47f49f95b
+  snapshots:
+    stage01a:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574
+      sha256sums_sha256: bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766
+    stage03a:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268
+      sha256sums_sha256: ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8
+    stage03c:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720
+      sha256sums_sha256: 54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d
+    replay_r3:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c_replay/verified_job63454506
+      sha256sums_sha256: 13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8
+  probe_frames:
+    # The pinned V1 probe frame table (the 1,575 training and 525 development frames); identity columns only
+    # before the receipt (it also holds label summaries, which the audit never reads).
+    path: /pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/labels/probe/frames.parquet
+    sha256: 9bbcb3158019ecb93252d2c9267ab014bbeb6e82b1795050c0f30831b04501d1
+  development_challenge_sha256: 4c4b44140387ba7f4aba163a576509348cc968b56f3143a89ad840ad67699fd1
+  dose: 3776776.235382502           # the archived evaluation dose (1A provenance); recomputed and required equal
+  count_seed: 20261209              # key_rng("physical-transfer-evaluation", 20261209, condition, logical_id)
+  head_seeds:
+    h0: {probe_seed: 17, order_seed: 29}
+    h1: {probe_seed: 19, order_seed: 31}
+  epochs: 50                        # 1,250 updates at batch 64; e050 is the only checkpoint read
+  fit_check_updates: 25
+  audit:
+    tau_round: 1.0e-5               # redundant: max relative L2 <= tau_round
+    tau_info: 1.0e-2                # distinguishable: 95th-percentile relative L2 >= tau_info
+    r50_px: 0.5
+    centroid_px: 0.05
+    key_match_mrad: 1.0e-9
+    z_abs_report: 10.0
+    determinism_frames: 16
+  operating:
+    budgets: [25, 50, 100, 650]     # B50 main development budget; B25/B100 sensitivity; B650 diagnosis
+    main_budget: 50
+    threshold: 0.5                  # R050 (reported); END = complete list
+    radius_px: 2.0
+    rate_tolerance: {floor: 1.0, relative: 0.002}
+    curve: {fine: [0, 100, 1], coarse: [110, 2000, 10]}
+  coverage_K: [100, 800]            # diagnostics; the paired per-frame minimum length is decisive
+  v2_sample: 64                     # keyed frames per population whose channel 3 is stored for the checker
+  img_reuse_limitation:
+    # Predeclared: only an R2/R3 failure with P1, R1, R4 and the GPU type passing may refit IMG h0 and h1 together
+    # (+2 fits, +12 partitions, ~+0.35-0.4 A100-h), and only if the run's approval sets this to true.
+    allow_refit: false
+  latency: {warmup: 3, batches: [1, 64]}
+  workers: 16

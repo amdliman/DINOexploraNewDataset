@@ -1,0 +1,72 @@
+{
+  "id": "3D:IMG-Angle:h0:astig_D",
+  "unit": "IMG-Angle:h0",
+  "condition": "astig_D",
+  "folder": "astig_D",
+  "inputs": [
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/candidates/IMG-Angle_h0/e050/astig_D.parquet",
+      "sha256": "31a3697651f939265575e6bd32e58483a15520a775eecacee3016e5a20d64357",
+      "manifest_sha256": "31a3697651f939265575e6bd32e58483a15520a775eecacee3016e5a20d64357",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/astig_D/events.parquet",
+      "sha256": "90a79e535a5d3591091965c43c05c911e668ba5afc3db29763d1220935a7318a",
+      "manifest_sha256": "90a79e535a5d3591091965c43c05c911e668ba5afc3db29763d1220935a7318a",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/astig_D/matches.parquet",
+      "sha256": "498fc1cc08a5de036bf6b3bf67a3358ea9c7f55183819d4b832957e7f49c68c0",
+      "manifest_sha256": "498fc1cc08a5de036bf6b3bf67a3358ea9c7f55183819d4b832957e7f49c68c0",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/astig_D/metrics.json",
+      "sha256": "befb6879963688d88b099f4a6679e2f3d31642f443ef9f055624963fc24c6b44",
+      "manifest_sha256": "befb6879963688d88b099f4a6679e2f3d31642f443ef9f055624963fc24c6b44",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03d/job_63479229/partitions/IMG-Angle_h0/e050/astig_D/draws.npz",
+      "sha256": "ecaf5651a86daf2efb3d732ffe960bf46704471dc629ce968e7ec7b9ea4507c5",
+      "manifest_sha256": "ecaf5651a86daf2efb3d732ffe960bf46704471dc629ce968e7ec7b9ea4507c5",
+      "ok": true
+    }
+  ],
+  "invariant_greedy_le_op_violations": 0,
+  "competing_exceptions": 0,
+  "events": 757842,
+  "references": 254663,
+  "frames": 525,
+  "parity_metric_failures": [],
+  "parity": {
+    "counts_equal_freeze": true,
+    "join_one_to_one": true,
+    "rank_sequence": true,
+    "scores_non_increasing": true,
+    "primary_is_score_ge_threshold": true,
+    "ref_sentinel": true,
+    "ref_same_frame": true,
+    "ref_unique": true,
+    "rematch_ranked_ref": true,
+    "rematch_ranked_dist": true,
+    "rematch_op_px2": true,
+    "strata_equal_1a": true,
+    "metrics_1e-9": true
+  },
+  "parity_status": "PASS",
+  "first_failure": "",
+  "caps": {
+    "rate_above_budget": 0,
+    "next_not_above_budget": 0,
+    "cutoff_below_threshold": 0,
+    "exhausted_rows": 0,
+    "rate_mismatch_evaluate": 0.0,
+    "ok": true
+  },
+  "identity_gap": 2.220446049250313e-16,
+  "unique_scores": 726816,
+  "seconds": 64.57043516502017
+}

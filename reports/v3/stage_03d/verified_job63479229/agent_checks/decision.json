@@ -1,0 +1,54 @@
+{
+ "stage": "3D (probe-correlation third channel for IMG, freeze r1, protocol 3D-F1)",
+ "job": "job_63479229 (first run 63479229 failed in the independent checker only; sealed by resume 63488917)",
+ "verified_by": "agent, 2026-12-19",
+ "engineering": "PASS (verified): production 12/12, fixtures 135/135, parity 37/37 (IMG h0/h1 reused, no refit), independent checker 24/24 (run in the allocation by the resume, checker 0fa041aa after the repair of two checker bugs; the failed log is kept in independent_check_failed_63479229/), agent 16/16 (agent_checks.csv; python -I, no production import), 728/728 sealed job digests. Resume identity: 45 production code digests in plan.json and the configuration (2e7693cf) equal the live tree; 72 receipts carry the provenance plan digest; git c936576; freeze r1 (8b782d70), the 1A/3A/3C/replay r3 snapshots and family_weights.npz equal the plan pins. Executed notebook: 80 code cells, 0 errors, sources equal to notebooks/v3 (Section 6E, 5 Stage 3D figures). GPU account m5483_g, QoS gpu_shared, 1 A100 and 32 CPUs billed for 58:51 (63479229) + 3:10 (63488917) = about 1.03 A100-h against the 1.35-1.8 estimate; four fits 504-506 s each; host peak 15.9 GB, GPU 13.3 GB; evidence 1.48 GB. No new SSL, no Stage 3C-2, 4 or 5 data, no reserved families.",
+ "scientific_decision": "Branch B1 (label-free receipt). Primary C1 IMG-Angle - IMG: overall NO_MEANINGFUL_GAIN, practical NO_PRACTICAL_GAIN (B50; B25 NO_PRACTICAL_GAIN, B100 UNRESOLVED), weak recovery NO_WEAK_RECOVERY_SHOWN. Recommendation: RETAIN_IMG (primary not ADVANCE). Secondary contrasts are gatekept and descriptive: C2 IMG-Fixed - IMG INCONCLUSIVE, NO_PRACTICAL_GAIN, NO_WEAK_RECOVERY_SHOWN; C3 support false. Matched-probe claim not allowed in B1.",
+ "audit": {
+  "branch": "B1: A1-train identical; A2 distinguishable (fixed vs angle template, p95 1.061); A3 identical or redundant in every condition (actual probe vs angle template, max 1.76e-06); A4 identical; A5 redundant; A7 distinguishable (nominal vs angle on alpha105_E, p95 0.3416); 0 aliases",
+  "channel_3": "Z = asinh(C/s)/a with s 3.40574e-05, a 2.05476 from 3,150 clean training maps",
+  "physics": "for the phase-only aberrations simulated here the vacuum probe intensity equals the aperture disc, so the actual-probe template is redundant with the effective-angle template; B1 was the expected branch"
+ },
+ "primary_C1": {
+  "overall": "composite frame-balanced linear IR-AP at 2 px -0.0184 [-0.0484, +0.0059], seeds -0.0440/+0.0073, 3/7 families positive; UB < +0.010: NO_MEANINGFUL_GAIN. Failed criteria 1, 2, 3, 4 (AP -0.0045 [-0.0197, +0.0089]), 6 (B50 strongest-tenth +0.0040 [-0.0492, +0.0565]) and 7 (B50 common-TP MAE +0.0562 px [+0.0136, +0.0785]); criteria 5 and 8 pass",
+  "by_condition_irap": "clean -0.0242 [-0.0525, -0.0004]; nominal_counted -0.0197 [-0.0500, +0.0057]; physical mean -0.0184 [-0.0484, +0.0059]",
+  "practical": "intensity-weighted recall B25 -0.0253 [-0.0488, +0.0003] NO_PRACTICAL_GAIN; B50 -0.0101 [-0.0361, +0.0177] NO_PRACTICAL_GAIN (deciding budget); B100 +0.0047 [-0.0212, +0.0332] UNRESOLVED (UB above +0.03)",
+  "weak": "END geometric coverage -0.0253 [-0.0340, -0.0151]; equal-count coverage at the paired minimum +0.0008 [-0.0073, +0.0104]; B50 one-to-one weakest-quarter recall -0.0112 [-0.0236, -0.0031], 0/7 families positive: NO_WEAK_RECOVERY_SHOWN. Criterion 5 (LB > -0.03) passes, but IMG's 0.0426 falls to 0.0313, the V3.8 case where the safeguard allows a substantial relative loss",
+  "by_angle_B50_weak": "1.05 mrad -0.0137 [-0.0274, -0.0016]; 2.10 mrad -0.0187 [-0.0443, -0.0049] 0/7; 4.20 mrad -0.0013 [-0.0023, -0.0001]",
+  "burden": "every B25/B50/B100 cell rate-matched (max |dFP| <= 0.0019) and unexhausted; at END IMG-Angle emits fewer detections: -123 FP/frame [-150, -100], 0/7"
+ },
+ "secondary_descriptive": {
+  "C2_fixed_minus_IMG": "IR-AP -0.0213 [-0.0665, +0.0185], seeds +0.0138/-0.0563, 3/7: INCONCLUSIVE (UB >= +0.010); AP -0.0103; B50 weak -0.0078 [-0.0137, -0.0034]; strongest-tenth -0.0197 [-0.1019, +0.0594]; MAE +0.0911 px [+0.0399, +0.1473]; intensity-weighted NO_PRACTICAL_GAIN at B25, B50 and B100; END coverage -0.0381; equal-count coverage -0.0089 [-0.0161, -0.0022]: NO_WEAK_RECOVERY_SHOWN",
+  "C3_angle_minus_fixed": "IR-AP +0.0029 [-0.0290, +0.0447], seeds -0.0578/+0.0636: support false (angle benefit not attributed). Descriptive only, after a failed primary",
+  "D_cal": "nominal minus angle template on alpha105_E (kernel sensitivity only): IR-AP -0.0027 [-0.0035, -0.0012]; B50 intensity-weighted -0.0031 [-0.0056, -0.0016]; weak +0.0004 [-0.0002, +0.0014]",
+  "B650_descriptive": "C1 strongest-tenth +0.0191 [-0.0127, +0.0414]; weak -0.0060 [-0.0127, +0.0022]; intensity-weighted +0.0065 [-0.0107, +0.0236]"
+ },
+ "operating_points_composite": {
+  "IR-AP": "IMG 0.3332, IMG-Angle 0.3148, IMG-Fixed 0.3119",
+  "B50": "intensity-weighted / weak / strongest-tenth recall: IMG 0.3057 / 0.0426 / 0.3602 (precision 0.5236, MAE 0.7397 px); IMG-Angle 0.2956 / 0.0313 / 0.3642; IMG-Fixed 0.2817 / 0.0347 / 0.3406",
+  "END": "IMG 1374.6 FP/frame, weak 0.3752; IMG-Angle 1251, weak 0.3498; IMG-Fixed 1240"
+ },
+ "diagnostics": {
+  "transitions": "C1 h0 astig_D at B50: 7,734 references recovered vs 10,982 lost (weakest quarter 435 vs 1,398); alpha105_E similar",
+  "seeds": "IR-AP seed differences disagree in sign for C1 (-0.044/+0.007) and C2 (+0.014/-0.056)",
+  "losses": "last-epoch training loss: Fixed h0 1.8243 vs IMG 1.8140, h1 1.8255 vs 1.7702; Angle h0 1.8112 vs 1.8140, h1 1.7686 vs 1.7702",
+  "latency": "batch 1 median per frame: numpy float64 correlation 3.9 ms, torch GPU correlation 0.21 ms, IMG forward 0.86 ms, decode 5.9 ms"
+ },
+ "recommendation": {
+  "rule": "freeze r1 Section 11: primary not ADVANCE -> retain IMG",
+  "recommend": "RETAIN_IMG",
+  "weak_peaks": false,
+  "attribution": "none (gatekeeping: secondary contrasts are not interpreted after a failed primary)"
+ },
+ "summary": "Adding a probe-correlation third channel to IMG did not improve Bragg detection. With the template at the effective convergence angle (the branch's primary arm), IR-AP fell by 0.018 [-0.048, +0.006], the intensity-weighted recall at 50 FP/frame did not rise (-0.010, UB +0.018 against the +0.03 planning value), and weakest-quarter recall at that budget fell from 0.043 to 0.031 (-0.011 [-0.024, -0.003]). Localization on common true positives was worse (+0.056 px). A fixed 2 mrad template behaved the same or worse. The actual-probe template was identical to the angle template in every condition, so no matched-probe arm was needed or trained. The frozen rule retains IMG.",
+ "caveats": [
+  "Simulated data at one dose; the A7 task on seven open development families that also informed Stages 2-3C and this design; no independent or experimental confirmation; Stage 5 data untouched.",
+  "Two head seeds per arm; the seed differences disagree in sign for C1 and C2, so a single-seed reading would mislead in either direction. Intervals resample families conditional on the seeds.",
+  "The effective angle is known in simulation; experimental calibration is untested. D-cal shows a small loss with the nominal template on alpha105_E.",
+  "B1 forbids a matched-probe claim; the redundancy holds for the phase-only aberrations simulated here and may not hold for real probes with partial coherence or amplitude structure.",
+  "B25/B50/B100 cutoffs are set with development labels and are not deployable thresholds.",
+  "Weak and strong strata use the A7 potential-derived reference height, a strength proxy, not a calibrated measured intensity.",
+  "Each arm swaps IMG's third input copy for the correlation channel and keeps IMG's training protocol (same start, batch order and 1,250 updates); a longer schedule or another way of fusing the channel was not tested."
+ ],
+ "agent_checks": "16/16 PASS (agent_checks.csv, agent_check_3d.py, python -I, no production import): job seal and exit statuses (1 then 0; checker 24/24; failed log kept); resume identity (45 code files, configuration, 72 receipts, git); pins; notebook identity (80 code cells, 0 errors, 5 figures); no family leakage (21 training, 7 development, 0 shared); audit classes and branch B1 by hand; decision contrasts C1, C2, C3 and D-cal rebuilt from rules (max |diff| 0); rate matching (max |dFP| <= 0.0019); common-TP MAE at B50 rebuilt (max |diff| 2.8e-16); candidate ranks from coordinates (254,663 references, 0 differ); equal-count coverage rebuilt (|diff| 0); transitions equal; IMG rows equal replay r3 (3,072 arrays bitwise); fits (1,250 finite updates on IMG's batch order); labels and recommendation by hand equal production."
+}

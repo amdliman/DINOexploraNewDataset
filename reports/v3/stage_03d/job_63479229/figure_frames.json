@@ -1,0 +1,22 @@
+{
+  "1mrad": {
+    "index": 246,
+    "logical_id": "55767653-d292-469e-959b-beed66a0d406/a1/d440",
+    "references": 710
+  },
+  "2mrad": {
+    "index": 39,
+    "logical_id": "0637dad1-5d03-470a-b693-166b0f3c53bf/a2/d300",
+    "references": 618
+  },
+  "4mrad": {
+    "index": 286,
+    "logical_id": "55767653-d292-469e-959b-beed66a0d406/a4/d240",
+    "references": 735
+  },
+  "crowded_4mrad": {
+    "index": 281,
+    "logical_id": "55767653-d292-469e-959b-beed66a0d406/a4/d140",
+    "references": 738
+  }
+}

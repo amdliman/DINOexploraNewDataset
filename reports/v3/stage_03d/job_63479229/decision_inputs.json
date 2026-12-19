@@ -1,0 +1,395 @@
+{
+  "branch": "B1",
+  "primary": "C1",
+  "contrasts": [
+    "C1",
+    "C2",
+    "C3",
+    "D-cal"
+  ],
+  "aliases": [],
+  "matched_claim": {
+    "allowed": false,
+    "why": "Matched redundant or ambiguous: no exposure-specific claim"
+  },
+  "img_source": "reused after parity",
+  "labels": {
+    "C1": {
+      "overall": {
+        "label": "NO_MEANINGFUL_GAIN",
+        "criteria": {
+          "1_irap_gain_0.010": false,
+          "2_both_seeds_positive": false,
+          "3_irap_low_above_0": false,
+          "4_ap_low_above_-0.010": false,
+          "5_b50_weak_low_above_-0.03": true,
+          "6_b50_strong_low_above_-0.03": false,
+          "7_b50_mae_high_below_0.05": false,
+          "8_b50_rate_matched_unexhausted": true
+        },
+        "failed": [
+          "1_irap_gain_0.010",
+          "2_both_seeds_positive",
+          "3_irap_low_above_0",
+          "4_ap_low_above_-0.010",
+          "6_b50_strong_low_above_-0.03",
+          "7_b50_mae_high_below_0.05"
+        ]
+      },
+      "practical": {
+        "B25": "NO_PRACTICAL_GAIN",
+        "B50": "NO_PRACTICAL_GAIN",
+        "B100": "UNRESOLVED"
+      },
+      "practical_conclusion": "NO_PRACTICAL_GAIN",
+      "weak": {
+        "label": "NO_WEAK_RECOVERY_SHOWN",
+        "parts": {
+          "end_geometric_coverage": false,
+          "equal_count_coverage_paired_minimum": false,
+          "b50_one_to_one_recall_rate_matched": false
+        }
+      },
+      "b50_rate_matched_unexhausted": true
+    },
+    "C2": {
+      "overall": {
+        "label": "INCONCLUSIVE",
+        "criteria": {
+          "1_irap_gain_0.010": false,
+          "2_both_seeds_positive": false,
+          "3_irap_low_above_0": false,
+          "4_ap_low_above_-0.010": false,
+          "5_b50_weak_low_above_-0.03": true,
+          "6_b50_strong_low_above_-0.03": false,
+          "7_b50_mae_high_below_0.05": false,
+          "8_b50_rate_matched_unexhausted": true
+        },
+        "failed": [
+          "1_irap_gain_0.010",
+          "2_both_seeds_positive",
+          "3_irap_low_above_0",
+          "4_ap_low_above_-0.010",
+          "6_b50_strong_low_above_-0.03",
+          "7_b50_mae_high_below_0.05"
+        ]
+      },
+      "practical": {
+        "B25": "NO_PRACTICAL_GAIN",
+        "B50": "NO_PRACTICAL_GAIN",
+        "B100": "NO_PRACTICAL_GAIN"
+      },
+      "practical_conclusion": "NO_PRACTICAL_GAIN",
+      "weak": {
+        "label": "NO_WEAK_RECOVERY_SHOWN",
+        "parts": {
+          "end_geometric_coverage": false,
+          "equal_count_coverage_paired_minimum": false,
+          "b50_one_to_one_recall_rate_matched": false
+        }
+      },
+      "b50_rate_matched_unexhausted": true
+    }
+  },
+  "rows": {
+    "C1": {
+      "irap": {
+        "seed0": -0.044048674157508794,
+        "seed1": 0.007297094962455564,
+        "estimate": -0.018375789597526615,
+        "low_95": -0.04840263890953482,
+        "high_95": 0.005871283434567511,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.044048674157508794,
+          0.007297094962455564
+        ],
+        "undefined_draws": 0
+      },
+      "ap": {
+        "seed0": -0.01771812043697163,
+        "seed1": 0.008751894925641768,
+        "estimate": -0.004483112755664931,
+        "low_95": -0.01972172579481175,
+        "high_95": 0.008941895300774674,
+        "defined_draws": 2000,
+        "families_positive": 4,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.01771812043697163,
+          0.008751894925641768
+        ],
+        "undefined_draws": 0
+      },
+      "weak_b50": {
+        "seed0": -0.015110804238010034,
+        "seed1": -0.007356964733352497,
+        "estimate": -0.011233884485681266,
+        "low_95": -0.02359668905592044,
+        "high_95": -0.0031153268157691743,
+        "defined_draws": 2000,
+        "families_positive": 0,
+        "interval_vs_zero": "below zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.015110804238010034,
+          -0.007356964733352497
+        ],
+        "undefined_draws": 0
+      },
+      "strong_b50": {
+        "seed0": -0.045134348402246005,
+        "seed1": 0.05313742087640544,
+        "estimate": 0.004001536237079717,
+        "low_95": -0.04920690141386241,
+        "high_95": 0.056511059232484506,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.045134348402246005,
+          0.05313742087640544
+        ],
+        "undefined_draws": 0
+      },
+      "mae_b50": {
+        "estimate": 0.05617982236382301,
+        "low_95": 0.013597246971788698,
+        "high_95": 0.0784500563406837,
+        "seeds": [
+          0.1109349206668527,
+          0.0014247240607933218
+        ]
+      },
+      "wrecall_B25": {
+        "seed0": -0.049490884088923714,
+        "seed1": -0.0010395283569966107,
+        "estimate": -0.025265206222960163,
+        "low_95": -0.048758923966395945,
+        "high_95": 0.0003154655785029111,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.049490884088923714,
+          -0.0010395283569966107
+        ],
+        "undefined_draws": 0
+      },
+      "wrecall_B50": {
+        "seed0": -0.03871394092687819,
+        "seed1": 0.0185395031348653,
+        "estimate": -0.010087218896006445,
+        "low_95": -0.03608890597427203,
+        "high_95": 0.017680661034908285,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.03871394092687819,
+          0.0185395031348653
+        ],
+        "undefined_draws": 0
+      },
+      "wrecall_B100": {
+        "seed0": -0.022364859705039153,
+        "seed1": 0.0317728700745068,
+        "estimate": 0.004704005184733823,
+        "low_95": -0.021218261207949896,
+        "high_95": 0.03317173415272053,
+        "defined_draws": 2000,
+        "families_positive": 4,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.022364859705039153,
+          0.0317728700745068
+        ],
+        "undefined_draws": 0
+      },
+      "end_coverage": {
+        "estimate": -0.02534319331843765,
+        "low_95": -0.034019505782877484,
+        "high_95": -0.0151130353768794,
+        "seeds": [
+          -0.02361337768401539,
+          -0.02707300895285991
+        ]
+      },
+      "min_coverage": {
+        "estimate": 0.0007613432377499374,
+        "low_95": -0.00730265630087414,
+        "high_95": 0.01037259891153279,
+        "defined_draws": 2000,
+        "families_positive": 5,
+        "interval_vs_zero": "includes zero",
+        "seeds": [
+          -0.002358678750176128,
+          0.003881365225676003
+        ]
+      }
+    },
+    "C2": {
+      "irap": {
+        "seed0": 0.013751222546619424,
+        "seed1": -0.05631313725516102,
+        "estimate": -0.021280957354270796,
+        "low_95": -0.06648706842851144,
+        "high_95": 0.018524506612379973,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.013751222546619424,
+          -0.05631313725516102
+        ],
+        "undefined_draws": 0
+      },
+      "ap": {
+        "seed0": 0.011185474940276247,
+        "seed1": -0.03177760898777243,
+        "estimate": -0.010296067023748093,
+        "low_95": -0.03525046696085159,
+        "high_95": 0.01387807777897812,
+        "defined_draws": 2000,
+        "families_positive": 2,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.011185474940276247,
+          -0.03177760898777243
+        ],
+        "undefined_draws": 0
+      },
+      "weak_b50": {
+        "seed0": -0.006778963636093989,
+        "seed1": -0.008876902506477484,
+        "estimate": -0.007827933071285736,
+        "low_95": -0.013683502099191003,
+        "high_95": -0.0034064387686063326,
+        "defined_draws": 2000,
+        "families_positive": 0,
+        "interval_vs_zero": "below zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          -0.006778963636093989,
+          -0.008876902506477484
+        ],
+        "undefined_draws": 0
+      },
+      "strong_b50": {
+        "seed0": 0.04123599541356848,
+        "seed1": -0.0805815014585528,
+        "estimate": -0.019672753022492162,
+        "low_95": -0.10189262523572364,
+        "high_95": 0.059391912788978714,
+        "defined_draws": 2000,
+        "families_positive": 2,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.04123599541356848,
+          -0.0805815014585528
+        ],
+        "undefined_draws": 0
+      },
+      "mae_b50": {
+        "estimate": 0.09111885703651622,
+        "low_95": 0.039935918624360855,
+        "high_95": 0.14734381525295556,
+        "seeds": [
+          0.05295543509514664,
+          0.1292822789778858
+        ]
+      },
+      "wrecall_B25": {
+        "seed0": 0.006587653954660877,
+        "seed1": -0.060706157890712514,
+        "estimate": -0.02705925196802582,
+        "low_95": -0.06243859911260086,
+        "high_95": 0.010674140492056923,
+        "defined_draws": 2000,
+        "families_positive": 3,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.006587653954660877,
+          -0.060706157890712514
+        ],
+        "undefined_draws": 0
+      },
+      "wrecall_B50": {
+        "seed0": 0.018163467064088,
+        "seed1": -0.06621803062353196,
+        "estimate": -0.02402728177972198,
+        "low_95": -0.06758091770902559,
+        "high_95": 0.018236031336119632,
+        "defined_draws": 2000,
+        "families_positive": 2,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.018163467064088,
+          -0.06621803062353196
+        ],
+        "undefined_draws": 0
+      },
+      "wrecall_B100": {
+        "seed0": 0.023224841152608366,
+        "seed1": -0.0677495584594589,
+        "estimate": -0.022262358653425268,
+        "low_95": -0.06514591615680258,
+        "high_95": 0.022011215921768468,
+        "defined_draws": 2000,
+        "families_positive": 2,
+        "interval_vs_zero": "includes zero",
+        "interval_vs_planning_delta": "",
+        "seeds": [
+          0.023224841152608366,
+          -0.0677495584594589
+        ],
+        "undefined_draws": 0
+      },
+      "end_coverage": {
+        "estimate": -0.03807836385909258,
+        "low_95": -0.04518616303194675,
+        "high_95": -0.03051659046815227,
+        "seeds": [
+          -0.01333176902237998,
+          -0.06282495869580518
+        ]
+      },
+      "min_coverage": {
+        "estimate": -0.008863074128948276,
+        "low_95": -0.016117308778277793,
+        "high_95": -0.0022045323235020827,
+        "defined_draws": 2000,
+        "families_positive": 1,
+        "interval_vs_zero": "below zero",
+        "seeds": [
+          -0.0038534150110572925,
+          -0.013872733246839259
+        ]
+      }
+    }
+  },
+  "support": {
+    "C3": false
+  },
+  "recommendation": {
+    "recommend": "RETAIN_IMG",
+    "case": "primary not ADVANCE: retain IMG",
+    "attribution": "none",
+    "weak_peaks": false,
+    "primary": "C1"
+  },
+  "limits": "simulated single-dose A7 task on the seven reused open development families; development cutoffs are not deployable"
+}

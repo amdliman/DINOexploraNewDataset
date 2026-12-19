@@ -1,16 +1,16 @@
 # V3 stage status
 
-**V3.7 · December 18, 2026 · [Current handoff](prompts/README.md)**
+**V3.8 · December 19, 2026 · [Current handoff](prompts/README.md)**
 
-**Next authorized action** — Iman reviews [Stage 3D proposal r1](reports/v3/stage_03d/proposal_r1/PROPOSAL.md) and decides: approve (freeze r1 and implementation for review only, no job), amend, or retain IMG and stop. The expected branch is B1: the saved probe matches the angle template at every evaluated view (metadata), so the smallest informative experiment compares IMG with IMG-Fixed and IMG-Angle, using 4 new fits (1.25–1.7 A100-h expected, 2.25 worst plausible). No freeze, implementation, training, job, SSL, 3C-2, Stages 4–5 or holdout access is authorized. The one-time `m5483` CPU exception is used up; plans use `m5483_g`.
+**Next authorized action** — Iman decides what follows the verified [Stage 3D](#stage-3d-verified-result-job-63479229-sealed-by-resume-63488917) result. Under the frozen rule the recommendation is **RETAIN_IMG**: the primary contrast IMG-Angle − IMG gives NO_MEANINGFUL_GAIN, NO_PRACTICAL_GAIN and NO_WEAK_RECOVERY_SHOWN (receipt branch B1). No further experiment is proposed. No job, training, SSL, 3C-2, Stages 4–5 or holdout access is authorized. The one-time `m5483` CPU exception is used up.
 
-**Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
+**Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark. The verified Stage 3D result does not change this. A probe-correlation third channel did not help IMG: IMG-Angle − IMG IR-AP was −0.018 [−0.048, +0.006], and weakest-quarter recall at 50 FP/frame fell from 0.043 to 0.031. IMG stays unchanged.
 
-The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.7 applies to the next task. The V3.3–V3.6 documents, earlier results and sealed freezes keep their original scope.
+The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.8 governs the Stage 3D freeze and implementation. The V3.3–V3.7 documents, earlier results and sealed freezes keep their original scope.
 
-### Verified history through job 63454506
+### Verified history through job 63479229
 
-Updated 2026-12-18: Stages 1A, 1B, 2A and 2B verified (jobs 63282574, 63290017, 63305208 and 63313377, the last
+Updated 2026-12-19: Stages 1A, 1B, 2A and 2B verified (jobs 63282574, 63290017, 63305208 and 63313377, the last
 sealed by its resume 63316669). Stage 2B decision: PRIORITIZE_READOUT. Stage 2C done from saved evidence (no job):
 freeze r1 (`reports/v3/stage_02c/freeze_r1/`) stays sealed as the historical record, and **freeze r2**
 (`freeze_r2/`, the V3.3 revision) is sealed and authoritative. **Stage 3A verified** (job 63381268 →
@@ -28,7 +28,11 @@ not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access. **Stage 
 job 63454506, sealed by resume 63459764 → `reports/v3/stage_03c_replay/verified_job63454506/`). This was a CPU
 rescoring of saved predictions at common FP budgets. Panel A reads LOSS_BOUNDED_WITHIN_0.03, and Panel B answers
 **NO** to physical SSL at 25–100 FP/frame. The predeclared next direction is the matched-probe input comparison.
-V3.7 requests a proposal only. The DINO investigation is closed for the tested protocols.
+V3.7 requested a proposal only (proposal r1). V3.8 (Iman, 2026-12-18) approved its amendments; **freeze r1** was
+sealed and implemented. **Stage 3D verified** (job 63479229, sealed by resume 63488917 →
+`reports/v3/stage_03d/verified_job63479229/`): the label-free audit selected branch B1, because the actual probe is
+redundant with the effective-angle template. IMG-Angle − IMG gives NO_MEANINGFUL_GAIN, NO_PRACTICAL_GAIN and
+NO_WEAK_RECOVERY_SHOWN, so the frozen rule retains IMG. The DINO investigation is closed for the tested protocols.
 
 ## State
 
@@ -43,7 +47,8 @@ V3.7 requests a proposal only. The DINO investigation is closed for the tested p
 | 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
 | 3C-1 + 3C-M | **PASS, verified** (job 63426720 → `verified_job63426720/`); earlier jobs 63397116 (seed similarity: LoRA keys) and 63407028 (parity false negative) failed, both repaired | **INCONCLUSIVE** at e050 (primary): HYB-orig − IMG +0.0172 [−0.0050, +0.0447]; HYB-orig − HYB-wf −0.0016 [−0.0223, +0.0175]; weakest guard fails. e020 (diagnostic) NO_MEANINGFUL_GAIN. 4 mrad recovery not supported | result below |
 | 3C replay · r3 | **PASS, verified** (job 63454506, sealed by resume 63459764 → `verified_job63454506/`); the first run failed in one checker audit only (checker bug, fixed). Freeze r3 (A1–A8, Iman 2026-12-18) sealed before any code or outcome | Panel A **LOSS_BOUNDED_WITHIN_0.03** (HYB-orig − IMG weak recall at B650 −0.0064 [−0.0208, +0.0137]); Panel B **NO_PRACTICAL_GAIN** at B25/B50/B100, so the answer is **NO**; recommendation step (a): matched-probe input comparison (see 3D). Registered 3B and 3C-1 unchanged | 44 partitions (24 A + 20 B); ≈0.022 CPU node-h on `m5483` shared (one-time exception, used) |
-| 3D · proposal r1 | **Proposal written, PI approval pending** (`reports/v3/stage_03d/proposal_r1/`; metadata inventory 28 PASS, 0 FAIL, 3 INFO; no arrays read) | Expected branch **B1** (actual probe redundant with the angle template): IMG vs IMG-Fixed vs IMG-Angle, primary IMG-Angle − IMG; 4 new fits, IMG h0/h1 reused after parity R1–R4 | 1.25–1.7 A100-h expected (B2 + IMG refit worst case 1.7–2.25); no freeze, code or job |
+| 3D · proposal r1 | **Proposal written; decided by the V3.8 amendments** (`reports/v3/stage_03d/proposal_r1/`, unchanged; metadata inventory 28 PASS, 0 FAIL, 3 INFO; no arrays read) | Expected branch **B1** (actual probe redundant with the angle template): IMG vs IMG-Fixed vs IMG-Angle, primary IMG-Angle − IMG; 4 new fits, IMG h0/h1 reused after parity R1–R4 | 1.25–1.7 A100-h expected (B2 + IMG refit worst case 1.7–2.25); no freeze, code or job |
+| 3D · freeze r1 + run | **PASS, verified** (job 63479229, sealed by resume 63488917 → `verified_job63479229/`); the first run failed in the independent checker only (two checker bugs, fixed). Freeze r1 (V3.8, Iman 2026-12-18) sealed before any code or outcome | Receipt **B1**. Primary IMG-Angle − IMG: **NO_MEANINGFUL_GAIN** (IR-AP −0.0184 [−0.0484, +0.0059]); **NO_PRACTICAL_GAIN** (B50 intensity-weighted recall −0.0101 [−0.0361, +0.0177]); **NO_WEAK_RECOVERY_SHOWN** (B50 weak recall −0.0112 [−0.0236, −0.0031]). Recommendation **RETAIN_IMG** | 38 partitions (4 new fits); ≈ 1.03 A100-h on `m5483_g` (1.35–1.8 estimated); section below |
 | 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
 | 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
@@ -51,6 +56,18 @@ A proposal, an implemented stage and a verified scientific result are separate r
 
 ## Identities
 
+- **Stage 3D verified (2026-12-19).** Sealed job `reports/v3/stage_03d/job_63479229/` (728 files, unchanged).
+  Verified copy `reports/v3/stage_03d/verified_job63479229/` (735 files). Its `SHA256SUMS` has sha256
+  `f1bc0e38f8d2f05f8699db27bb99c0d50d9aa84c74dc57d5e5c6ed80929f643c`, and the job's seal is kept as `job_SHA256SUMS`.
+  `agent_checks/` contains `agent_check_3d.py` (`0569be81…`), its log, `agent_checks.csv` (16/16),
+  `agent_rebuilt.json`, `job_sha256_check.log` (728/728) and `decision.json` (`874e6952…`). Plan digest `9317ac49…`;
+  configuration `2e7693cf…`; checker `0fa041aa…`; git `c936576`, nothing committed.
+- **Stage 3D freeze r1 and implementation (V3.8, 2026-12-18; run as job 63479229 and verified).** git HEAD `c936576` (= origin/main after the
+  fetch; fast-forward, local work preserved), nothing committed. Freeze r1 `SHA256SUMS` sha256
+  `8b782d70d56f1255ea5c6c08e995455596086bec72e231fd72605d048a86fd2b` (protocol `3D-F1`, 6 files, read-only). V3.8
+  prompt `972308298b2499a3bd85b8c79dbbe44dea330115b3c523d422f67fa47f49f95b`. Configuration `2e7693cf…` (was
+  `92dbe815…`). File digests are in the Stage 3D section below; `.gitignore` keeps `SHA256SUMS` out of git, as for
+  freezes r2 and r3.
 - **Stage 3C replay r3 verified (2026-12-18).** Sealed job `reports/v3/stage_03c_replay/job_63454506/` (303 files,
   unchanged). Verified copy `reports/v3/stage_03c_replay/verified_job63454506/` (311 files). Its `SHA256SUMS` has
   sha256 `13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8`, and the job's seal is kept as
@@ -279,6 +296,43 @@ A proposal, an implemented stage and a verified scientific result are separate r
   - The batch log reports "8 CPUs" because `nproc` honours the exported `OMP_NUM_THREADS=8`. The 16 workers ran as
     planned.
   - Verified (section "Stage 3C replay r3 verified result").
+- 2026-12-19, job 63479229 (Stage 3D, protocol 3D-F1, nid001873, A100-SXM4-40GB, `m5483_g` `gpu_shared`; submitted by
+  Iman as `sbatch slurm/v3_stage03d_probe.sbatch`): FAILED after 58:51 (≈ 0.98 A100-h), exit 1, in the independent
+  checker only.
+  - **Ran and passed:** the stage in 56.5 min (pins, fixtures 135/135, label-free audit and sealed receipt **B1**,
+    s = 3.40574e-05, a = 2.05476; parity P1/R1–R4 37/37, IMG h0/h1 reused; 4 fits of 504–506 s; fit check;
+    predictions; 26 scoring partitions; operating analysis of 38 partitions; production checks 12/12); the notebook
+    (80 code cells, 0 errors, 5 Section 6E figures); 14 of the 16 checks the checker reached before the crash.
+  - **First causal issue: two checker bugs, not production errors.**
+    - *A8 recomputation.* The checker cast every `z_*_finite` column with `astype(bool)`. After the parquet round
+      trip a kernel that does not apply to a population (swap outside the A5 populations, nominal outside
+      `alpha105_E`) is null, and `None` became `False`. So it rebuilt A8_finite = False and branch B0 against the
+      receipt's B1. All 4,725 frames have every applicable flag True, and the nulls sit exactly at the
+      non-applicable kernels.
+    - *Pool pickling.* `_sibling()` loaded the replay checker by path without registering it in `sys.modules`, and
+      `python -I` keeps the script folder off `sys.path`. So `pool.map(crp.dense_partition, …)` could not pickle its
+      task function (V5). Reproduced with the job's checker; the repaired one pickles.
+  - **Repair:** `verification/v3_check_stage03d.py` `5221cf5a…` → `0fa041aa…`. The sibling is registered by name. A8
+    now requires a True flag for every applicable kernel and no flag for the others. An `--out` option was added for
+    agent runs outside the job folder. New regression test (`tests/test_v3_stage03d.py` 12/12, `c57c9529…`). The
+    checker is not in the plan fingerprint; the 45 production files and the config (`2e7693cf…`) equal the job's
+    plan, so the run resumes.
+  - **Local check of the repair:** the repaired checker on the saved evidence (`python -I`, CPU, 4 workers, 58 s,
+    4.9 GB) passes **24/24**, including V5/V7 (3 partitions re-matched, caps exact, metrics ≤ 1.3e-14), V6, V8
+    (3,168 arrays equal to replay r3) and V9. Output kept outside the job folder.
+  - **Failed evidence kept:** `job_63479229/independent_check_failed_63479229/` (checker `5221cf5a…`, `log.txt`),
+    `slurm_63479229.out` and `exit_status_63479229.txt`.
+  - **Resources:** 0.98 A100-h against 1.35–1.8 estimated; 32 CPUs billed; host peak 15.9 GB, GPU 13.3 GB;
+    evidence 1.46 GB.
+  - The job's readings were not interpreted until the resume passed (next entry).
+- 2026-12-19, job 63488917 (resume of 63479229, nid003732, A100-SXM4-40GB, `m5483_g` `gpu_shared`; submitted by Iman
+  as `sbatch slurm/v3_stage03d_probe.sbatch 63479229`): COMPLETED in 3 min 10 s, exit 0.
+  - Reused every step under the identical plan, code and configuration fingerprints (stage 0.9 min, host peak 1.9 GB,
+    no GPU memory), then re-ran the notebook (80 code cells, 0 errors) and the repaired checker (24/24 PASS in 30 s).
+  - Sealed `job_63479229/` (728 files). `exit_status_63479229.txt` (1) and `exit_status_63488917.txt` (0) are both kept.
+  - Resources: 1 A100 and 32 CPUs billed for 3:10 (≈ 0.05 A100-h). Total for Stage 3D ≈ 1.03 A100-h, against the
+    1.35–1.8 estimate.
+  - Verified (section "Stage 3D verified result").
 
 ## Stage 1A verified result (job 63282574)
 
@@ -2659,13 +2713,291 @@ or B4, 0.9–1.35 A100-h) and 6 fits (B3, not applicable with the locked trainin
 | Static validation | same | Metadata inventory on the login node (`CUDA_VISIBLE_DEVICES=`, about 8 s; V1 manifest filtered to train/validation; no HDF5 array, checkpoint or prediction read); ruff on the builder; matrix consistency M-01; proposal cross-read against matrix.json | PASS: 28 PASS, 0 FAIL, 3 INFO (G-02 working tree, D-14 generator provenance, D-15 per-specimen φ12); ruff clean | `inventory.json`; PROPOSAL.md §15 |
 | Runtime testing | — | Audit A1–A8, fixtures F1–F6, IMG parity R1–R4, fits, scoring, independent checker V1–V8, latency | **unrun** (requires approval of a later job) | — |
 | Scientific validation | — | Primary IMG-Angle − IMG (expected B1) and secondaries | **none**: no Stage 3D result exists | — |
-| PI approval | — | Proposal r1 design, and decisions 1–6 in PROPOSAL.md §1 | **pending** | — |
+| PI approval | — | Proposal r1 design, and decisions 1–6 in PROPOSAL.md §1 | **decided** by the V3.8 amendments (Iman, 2026-12-18) | `prompts/V3_8_Stage_3D_Implementation.md` |
 
-**Next authorized action** — Iman reviews proposal r1 and decides. Approval would cover freezing r1 and implementing
-it for review only. Running the job needs a separate approval. Nothing further is authorized until Iman decides.
+**Next authorized action (proposal r1, historical):** Iman reviewed proposal r1; the V3.8 amendments approved freezing
+and implementing it for review only. See the next section.
+
+## Stage 3D freeze r1 and implementation (V3.8, protocol 3D-F1, 2026-12-18; run as job 63479229 and verified, see the next section)
+
+Iman approved the V3.8 amendments on 2026-12-18 for **freezing and implementation only**. Running the job needs a
+separate approval. No real-data array, checkpoint, simulation, training, inference, rescoring, GPU work, allocation
+or submission happened in this session.
+
+**Question.** Can IMG find more weak Bragg centers at a comparable false-positive burden when channel 3 carries a
+probe correlation? The design separates three sources: a fixed filter (IMG-Fixed, 2.00 mrad template), the
+effective convergence angle (IMG-Angle, template at α_eff, known in simulation) and the actual vacuum probe
+(IMG-Matched, B2 only, an inference-time swap on IMG-Angle weights). D-cal applies the nominal-angle template on
+`alpha105_E` (1.05/2.10/4.20 mrad) to test kernel sensitivity only. Everything else of IMG is unchanged.
+
+### Freeze r1 (sealed before any experiment code)
+
+`reports/v3/stage_03d/freeze_r1/` (read-only). `SHA256SUMS` sha256
+`8b782d70d56f1255ea5c6c08e995455596086bec72e231fd72605d048a86fd2b`: `DESIGN.md` `42f5e4cd…`, `AMENDMENTS.md`
+`c011a896…`, `matrix.json` `1a664900…`, `decision_rules.json` `7a98ce32…`, `receipt_schema.json` `1731c287…`,
+`sources.json` `21ff814d…`. Generator `verification/v3_stage03d_freeze_r1.py` `63a45632…` (its digest is inside
+`sources.json`). The freeze records the six V3.8 decisions, the corrected R1 (order digest from the verified 3A/3C
+`inputs.json`; initial state and e050 batch order against each head's `fit.json`), the original keyed count draw
+(dose `3776776.235382502`, seed `20261209`, the view's own probe sum), branches B0–B4 (B3 disabled; B4 rows added),
+counts B1 38, B2 50, B4 24, B0/B3 0, alias rules, the three conclusions and the receipt schema. Proposal r1 is
+unchanged (equal to `b0574c4`). The V3.8 prompt is pinned at `97230829…` (= its blob at `c936576`).
+
+**Proposal builder.** The original `reports/v3/stage_03d/proposal_r1/build_proposal_3d_r1.py` stays in place
+(git-ignored, digest as recorded). A path-correct copy that refuses to write into `proposal_r1/` is
+`verification/v3_build_proposal_3d_r1.py` `77f2ee88…`. Rebuilt into the scratchpad: 27 PASS, 1 FAIL (G-01, HEAD
+moved since the proposal, expected), 3 INFO. No historical evidence was regenerated.
+
+### Method of the future job (one allocation; resumable steps bound to the plan fingerprint)
+
+0. Pins: freeze r1, prompt, configuration = frozen rules, 1A/3A/3C/replay r3/freeze r3 snapshots, probe frame
+   table, challenge, family resamples, reused IMG records. 1. Fixtures (3D, replay r3 and Stage 1 metrics) before
+   any data. 2. Label-free audit: identity columns and HDF5 probe stacks only; s and a from the 3,150 clean training
+   maps first; final float32 channel 3 compared on the same measured frame; classes A1–A10; then the **sealed branch
+   receipt** before any target, reference, prediction, checkpoint or fit. B0/B3 stop here with a stop record.
+   3. Parity (P1 inputs bitwise; R1 order, initial state and batch order; R4 reused files and one rescoring; R2
+   25-update prefix replay of IMG h0/h1; R3 e050 candidates). 4. The branch's fits at IMG's seeds (h0 17/29,
+   h1 19/31; 1,250 updates; e050) and the 25-update fit check. 5. Predictions (aliases logged), latency and the
+   predetermined figure frames. 6. Unchanged Stage 3A scorer; replay r3's operating analysis at B25/B50/B100/B650,
+   R050 and END; coverage ranks; IMG known answers against replay r3. 7. Contrasts, the three conclusions and the
+   recommendation; scientific decision PENDING. Then the notebook (replay mode) and the independent checker.
+
+### Files (new or changed, uncommitted)
+
+| Path | Status | sha256 |
+|---|---|---|
+| `src/dinoexplora_pilot/v3/stage03d.py` | new | `b294da32…` |
+| `src/dinoexplora_pilot/v3/fixtures03d.py` | new | `d979f5e5…` |
+| `src/dinoexplora_pilot/v3/__main__.py` | changed (`probe` action) | `a179343b…` |
+| `src/dinoexplora_pilot/v3/report.py` | changed (`load_job_3d`, five `fig_3d_*`) | `0a0de239…` |
+| `configs/pilot_v3.yaml` | changed (`stage03d` section; was `92dbe815…`) | `2e7693cf…` |
+| `notebooks/v3/DINOv3_V3_Intensity_Aware_SSL_Assessment.ipynb` | changed (Section 6E, `V3_REPORT_DIR_3D`, 3D row in the cell-0 stage table) | `d2ee9e4a…` |
+| `verification/v3_check_stage03d.py` | new (independent checker, V1–V9, branch-aware) | `0fa041aa…` (job 63479229 ran `5221cf5a…`; repaired, see the attempt log) |
+| `verification/v3_stage03d_freeze_r1.py` | new (freeze generator) | `63a45632…` |
+| `verification/v3_build_proposal_3d_r1.py` | new (path-correct builder copy) | `77f2ee88…` |
+| `tests/test_v3_stage03d.py` | new (12 tests after the 63479229 regression test) | `c57c9529…` (was `56856c6e…`) |
+| `slurm/v3_stage03d_probe.sbatch` | new | `8c680de8…` |
+| `reports/v3/stage_03d/freeze_r1/` | new, sealed | see above |
+
+### Agent checks (login node, CPU only, `CUDA_VISIBLE_DEVICES=`; synthetic inputs only)
+
+- ruff (line length 120): clean on every new or changed Python file.
+- `run_stage03d_fixtures(frozen matrix, frozen schema)`: **27/27 PASS** (channel F1–F7, audit classes and receipt,
+  branch rules, matrix counts/keys/aliases/locked primary, decision boundaries including *IR-AP passes but weak
+  recall deteriorates*, coverage, a 3-update fit loop, synthetic dry runs of every branch and the failure paths).
+- `tests/test_v3_stage03d.py`: **11/11 PASS**. Freeze sealed and configuration = frozen rules; plan counts; replay
+  settings; the checker's own implementations equal production on synthetic inputs (correlation, transform, count
+  draw, keyed order and batch digests, classes, branch rule and aliases over 676 class combinations × 2 integrity
+  states, overall/practical labels over 300 random rows, the recommendation map over every label combination,
+  seed-paired contrast); checker runs under `python -I`; launcher `bash -n`; all five Section 6E figures render
+  from a synthetic job folder.
+- V3 regression suite (metrics, 1B, 2A, 2B, 3A, 3B, 3C, replay r3, 3D): **108/108 PASS** (202 s; 7 pre-existing warnings).
+- Notebook: JSON valid (nbformat 4.5), every code cell parses, Section 6E at cell 89 before Section 7,
+  `%matplotlib inline` unchanged in cell 2; the seven 6E code cells executed on a synthetic job dict (5 figures).
+- Checker: imports without `dinoexplora_pilot` (`python -I`); siblings `v3_check_stage03c_replay.py`,
+  `v3_check_stage02.py`, `v3_check_stage01.py` load by path.
+- `python -m dinoexplora_pilot.v3 --help` lists `probe`. Launcher: `bash -n` passes.
+
+### Resource plan (`m5483_g`, refreshed)
+
+| Branch | Wall time | A100-h | Against r1 |
+|---|---|---|---|
+| B1 (expected) | 80–110 min (pins/fixtures 3–5, audit 6–10, parity 6–9, 4 fits 34–35, fit check 1, predictions 3–4, scoring 7–12, operating 5–8, notebook + checker 15–25) | 1.35–1.8 | 1.25–1.7 expected: +0.1 at both ends (the audit and the in-allocation notebook and checker) |
+| B2 | 90–120 min | 1.5–2.0 | within the 2.25 worst |
+| B2 + IMG refit (only for a predeclared reuse limitation) | about 140 min | about 2.4 | **exceeds the 2.25 worst by about 0.15** |
+| B4 | 55–75 min | 0.9–1.25 | lower |
+| B0/B3 stop | 20–30 min | 0.3–0.4 | lower |
+
+Request: 1 A100-SXM4-40GB (`gpu&hbm40g`), 32 CPUs, `shared` QOS, `--time=03:30:00` (the cap; 3.5 A100-h at most).
+Storage 1.5–2.2 GB in the job folder (≤ 4.5 GB with the verified copy). Host memory 12–16 GB (audit peak about
+10 GB); GPU ≤ 17 GB. The expired `m5483` CPU exception is not used.
+
+### Launch command (historical: both runs done; do not resubmit)
+
+```bash
+cd /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+sbatch slurm/v3_stage03d_probe.sbatch
+```
+
+Resume after a failure: `sbatch slurm/v3_stage03d_probe.sbatch <original_numeric_job_id>`. The job folder is sealed
+read-only only when the stage, the notebook and the independent checker all pass.
+
+**Expected evidence** in `reports/v3/stage_03d/job_<id>/`: `plan.json`, `provenance.json`, `fixtures.csv`,
+`checks.csv`, `audit/` (`branch_receipt.json`, `frames.parquet`, `responses.parquet`, `kernels.csv`, `zabs.csv`,
+`determinism.csv`, `inputs.json`, `library.json`, `samples/`), `stop_record.json` (B0/B3 only), `parity/`, `heads/`,
+`fit_check.json`, `candidates/`, `partitions/`, `prediction_audit.csv`, `latency.csv`, `figure_frames.json`,
+`figure_inputs.npz`, `operating/`, `coverage/`, `operating_parity.csv`, `known_answers.csv`, `scores.csv`,
+`operating.csv`, `contrasts.csv`, `rate_match.csv`, `localization.csv`, `coverage.csv`, `transitions.csv`,
+`curves.csv`, `family_effects.csv`, `decision_inputs.json`, `decision.json`, `stage.json`, `REPORT.md`,
+`resources.json`, `receipts/`, `figures/3d_{audit,curves,contrasts,crops,transitions}.png`, the executed notebook,
+`independent_check/` and `SHA256SUMS`.
+
+### Unresolved assumptions (to watch in the run)
+
+1. **B3 trigger.** B3 fires if the training Matched and Angle channels are not bitwise identical. Metadata says the
+   training probes equal the angle templates; this is untested on arrays.
+2. **A9 geometry at 1 mrad.** The r50 tolerance against α/(λ dq) ≈ 2.54 px is verified on synthetic disks only; a
+   real-probe miss would stop the run as B0.
+3. **Joins.** The V1 manifest ↔ probe frame table ↔ 1A frame tables join is untested on real rows.
+4. **P1 parity** relies on the batched `features.model_inputs` path matching 3A's preprocessing bitwise.
+5. **A5 swap partner** is the first frame of the next specimen at the same nominal angle (cyclic in sorted family
+   ID), as frozen.
+6. **R2** assumes a replay without the audit reproduces the 3A/3C histories; the 3C run already did this once.
+7. Experimental α calibration is unavailable; D-cal measures kernel sensitivity in simulation only.
+8. The replay curves pool angles, so the per-angle figure uses the frozen budgets (B25–B650) rather than a full
+   curve.
+
+### Handoff fields (implementation session, historical — superseded by the verified record below)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `c936576` + uncommitted files above | Freeze r1; stage, fixtures, CLI action, report figures, notebook Section 6E, configuration, independent checker, test, launcher | **done** (not committed) | files above; freeze `8b782d70…` |
+| Static validation | same | ruff; notebook parse; `bash -n`; isolated checker import; CLI help | **PASS** | this section |
+| Runtime testing | same; checker `0fa041aa…` after the repair | Synthetic: fixtures 27/27, 3D tests 12/12, V3 regression 108/108. Real data: job 63479229 (audit, parity, 4 fits, predictions, scoring, operating analysis, notebook, checker) | Job 63479229 **FAILED** in the independent checker only (two checker bugs, repaired; production 12/12 and the notebook passed). The repaired checker passes 24/24 on the saved evidence locally. Resume **pending** | `reports/v3/stage_03d/job_63479229/`; attempt log |
+| Scientific validation | — | Primary IMG-Angle − IMG (receipt B1), the three conclusions | **pending**: production rule outputs exist but are not interpreted until the resumed checker passes and the agent verifies the sealed folder | — |
+| PI approval | Iman, 2026-12-18 (V3.8); run submitted by Iman (job 63479229) | Amendments, freeze, implementation and the B1 run | implementation approved and done; run submitted; **resume pending** | `prompts/V3_8_Stage_3D_Implementation.md`; job 63479229 |
+
+**Next authorized action (historical; done 2026-12-19):** Iman resumed with `sbatch slurm/v3_stage03d_probe.sbatch
+63479229` (job 63488917). The verification follows.
+
+## Stage 3D verified result (job 63479229, sealed by resume 63488917)
+
+Verified 2026-12-19 by the agent. Evidence: `reports/v3/stage_03d/verified_job63479229/` (decision record
+`agent_checks/decision.json`).
+
+### Verification
+
+- **Identity.** The resumed Slurm ID 63488917 maps to the original run folder `job_63479229/`. Exit statuses: 1 for
+  the first run (checker only) and 0 for the resume. The resume reused every step. Its 72 receipts carry the plan
+  digest (`9317ac49…`), and the 45 production code digests, the configuration (`2e7693cf…`) and git `c936576` equal
+  the live tree. Freeze r1 (`8b782d70…`), the 1A/3A/3C/replay r3 snapshots and `family_weights.npz` equal the plan
+  pins.
+- **Checks:**
+  - production 12/12, fixtures 135/135, parity 37/37 (IMG h0/h1 reused without a refit), and the fit check (a
+    25-update replay of IMG-Angle h0);
+  - independent checker 24/24 in the allocation (`python -I`, no production imports). It derives the branch itself,
+    computes channel 3 independently on 448 keyed frames (max |dZ| 1.2e-07), re-matches and re-scores three
+    partitions, rebuilds the primary contrast by a separate path, and checks 3,168 known-answer arrays and the labels;
+  - agent 16/16 (`agent_checks.csv`) and 728/728 job digests.
+- **Agent checks (independent route, CPU, 67 s and 149 MB on the login node; `python -I`, no production import):**
+  - audit classes A1–A7 and the branch re-derived by hand from the receipt tables: B1;
+  - no family overlap between training (21) and development (7);
+  - C1, C2, C3 and D-cal rebuilt from the per-partition rule tables for the 8 decision keys at all 2,008 rows (max
+    |diff| 0); rate matching max |dFP| ≤ 0.0019 in every budget cell;
+  - common-TP MAE at B50 rebuilt (max |diff| 2.8e-16); candidate ranks recomputed from coordinates for 254,663
+    references (0 differ); equal-count coverage rebuilt (|diff| 0); transitions equal;
+  - IMG's reused rows equal replay r3 (3,072 arrays bitwise; display values match);
+  - each new fit has 1,250 finite updates on IMG's e050 batch order;
+  - the three conclusions and the recommendation, re-applied by hand from freeze r1 Section 11, equal production;
+  - the executed notebook equals the live sources (80 code cells, 0 errors, 5 figures).
+- **Assumptions watched in the run** (implementation section). B3 did not fire: the training Matched and Angle
+  channels are bitwise identical (A1-train). The audit passed, so there was no B0 stop. The joins, P1 parity and the
+  R2 replay held (parity 37/37). D-cal remains a simulation-only sensitivity test.
+- **Resources.** `m5483_g` `gpu_shared`: 1 A100 and 32 CPUs billed for 58:51 + 3:10, ≈ 1.03 A100-h against the
+  1.35–1.8 estimate. Four fits of 504–506 s each. Host peak 15.9 GB (12–16 estimated), GPU 13.3 GB (≤ 17); evidence
+  1.48 GB.
+- **Deviations from the freeze.**
+  - Design and readings: none.
+  - Engineering: the checker's A8 recomputation and its pool pickling were repaired between the runs (attempt log).
+    The checker is not in the plan fingerprint.
+
+### Result (development families; simulated single dose)
+
+**Audit (label-free, sealed before any label, prediction or fit): branch B1.**
+
+- The actual-probe template equals the effective-angle template in every condition (A3 max difference 1.76e-06).
+  The fixed 2 mrad template differs from it (A2 p95 1.061), and on `alpha105_E` the nominal template differs from the
+  effective-angle one (A7 p95 0.342).
+- No matched-probe arm was trained, and no exposure-specific claim is allowed.
+- Explanation (physics, not tested separately): the simulated aberrations are phase-only, so the vacuum probe's
+  diffraction-plane intensity is the aperture disc whatever the aberration. The redundancy was the expected outcome.
+
+**Primary C1 = IMG-Angle − IMG.** Values are physical composite, h0/h1 means, with 95% family-resampling intervals
+and the number of families out of 7 with a positive difference.
+
+| Quantity | IMG | IMG-Angle | IMG-Fixed | C1 Angle − IMG | C2 Fixed − IMG (descriptive) |
+|---|---|---|---|---|---|
+| IR-AP (frame-balanced, linear, 2 px) | 0.3332 | 0.3148 | 0.3119 | **−0.0184 [−0.0484, +0.0059]**; seeds −0.044 / +0.007; 3/7 | −0.0213 [−0.0665, +0.0185]; seeds +0.014 / −0.056; 3/7 |
+| AP (2 px) | | | | −0.0045 [−0.0197, +0.0089] | −0.0103 [−0.0353, +0.0139] |
+| B50 intensity-weighted recall | 0.3057 | 0.2956 | 0.2817 | −0.0101 [−0.0361, +0.0177]; 3/7 | −0.0240 [−0.0676, +0.0182]; 2/7 |
+| B50 weakest-quarter recall | 0.0426 | 0.0313 | 0.0347 | −0.0112 [−0.0236, −0.0031]; 0/7 | −0.0078 [−0.0137, −0.0034]; 0/7 |
+| B50 strongest-tenth recall | 0.3602 | 0.3642 | 0.3406 | +0.0040 [−0.0492, +0.0565] | −0.0197 [−0.1019, +0.0594] |
+| B50 MAE (px; arms over own TPs, contrasts on common TPs) | 0.7397 | 0.7991 | 0.8249 | +0.0562 [+0.0136, +0.0785] | +0.0911 [+0.0399, +0.1473] |
+| END FP/frame | 1,374.6 | 1,251 | 1,240 | −123 [−150, −100]; 0/7 | −135 [−163, −112]; 0/7 |
+
+- **Overall: NO_MEANINGFUL_GAIN.** The IR-AP upper bound (+0.0059) is below +0.010. Criteria 1–4, 6 and 7 fail.
+  Criterion 5 (B50 weak LB > −0.03) and criterion 8 (rate-matched, unexhausted) pass. By condition, IR-AP is −0.0242
+  [−0.0525, −0.0004] clean, −0.0197 [−0.0500, +0.0057] nominal counted and −0.0184 physical.
+- **Practical: NO_PRACTICAL_GAIN.** B50 decides: its upper bound, +0.0177, is below the +0.03 planning value.
+  Sensitivity: B25 −0.0253 [−0.0488, +0.0003] gives NO_PRACTICAL_GAIN. B100 +0.0047 [−0.0212, +0.0332] is
+  UNRESOLVED, because its upper bound exceeds +0.03.
+- **Weak recovery: NO_WEAK_RECOVERY_SHOWN.**
+  - All three parts fail. END geometric coverage −0.0253 [−0.0340, −0.0151]; equal-count coverage at the paired
+    minimum +0.0008 [−0.0073, +0.0104]; B50 one-to-one weak recall −0.0112 [−0.0236, −0.0031].
+  - The −0.03 safeguard passes, yet IMG's weak recall falls from 0.0426 to 0.0313, about a quarter. This is the case
+    V3.8 anticipated.
+  - By angle (B50 weak recall, pooled cutoff): 1.05 mrad −0.0137 [−0.0274, −0.0016]; 2.10 mrad −0.0187 [−0.0443,
+    −0.0049] (0/7); 4.20 mrad −0.0013 [−0.0023, −0.0001].
+- **Recommendation: RETAIN_IMG** (primary not ADVANCE). Gatekeeping applies, so the secondary contrasts are
+  descriptive only:
+  - C2 is INCONCLUSIVE overall (upper bound +0.0185 ≥ +0.010), NO_PRACTICAL_GAIN at B25, B50 and B100, and
+    NO_WEAK_RECOVERY_SHOWN (equal-count coverage −0.0089 [−0.0161, −0.0022]).
+  - C3 (Angle − Fixed) IR-AP is +0.0029 [−0.0290, +0.0447], seeds −0.058 / +0.064, so there is no support and no
+    angle attribution.
+- **D-cal** (nominal − angle template on `alpha105_E`, kernel sensitivity only): IR-AP −0.0027 [−0.0035, −0.0012];
+  B50 intensity-weighted recall −0.0031 [−0.0056, −0.0016]; weak +0.0004 [−0.0002, +0.0014]. A mis-set angle costs
+  little in simulation.
+- **Diagnostics** (descriptive):
+  - Transitions, C1 h0 `astig_D` at B50: 7,734 references recovered against 10,982 lost, and in the weakest quarter
+    435 against 1,398. `alpha105_E` is similar.
+  - The IR-AP seed differences disagree in sign for both C1 and C2.
+  - At B650, C1 strongest-tenth recall is +0.0191 [−0.0127, +0.0414] and weak recall −0.0060 [−0.0127, +0.0022].
+  - Last-epoch training losses are close to IMG's (Angle h0/h1 1.8112 / 1.7686 against 1.8140 / 1.7702).
+  - Batch-1 latency per frame: float64 correlation 3.9 ms (numpy) or 0.21 ms (torch GPU), against an IMG forward of
+    0.86 ms and decoding of 5.9 ms.
+
+**Measured conclusion.** Under this protocol a probe-correlation third channel does not help IMG find weak Bragg
+centers at matched false-positive burden. With the effective-angle template it lowers weak recall at 50 FP/frame and
+worsens localization. Neither a fixed 2 mrad filter nor the effective angle gives a gain, and the actual probe added
+nothing beyond the angle in this simulation.
+
+**Limitations.**
+
+- Simulated data at one dose; seven development families that also informed Stages 2–3C and this design; no
+  independent or experimental confirmation; Stage 5 data untouched.
+- Two head seeds per arm, and their IR-AP differences disagree in sign. Intervals resample families conditional on
+  the seeds.
+- The effective angle is known in simulation; experimental calibration is untested.
+- B1 rules out a matched-probe claim. The redundancy holds for the phase-only aberrations simulated here and may not
+  hold for real probes with partial coherence or amplitude structure.
+- Budget cutoffs use development labels and are not deployable thresholds. Per-angle values use the pooled cutoff.
+- Strata use the A7 reference-strength proxy, not calibrated measured intensity.
+- Each arm swaps IMG's third input copy for the correlation channel and keeps IMG's training protocol (1,250 updates,
+  same start and batch order). A longer schedule or another way of fusing the channel was not tested.
+
+### Record (AMDL handoff fields)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `c936576` + uncommitted working tree (Identities); freeze r1 `8b782d70…`; checker `0fa041aa…` | Protocol 3D-F1, V3.8 amendments | done (not committed) | Stage 3D freeze r1 and implementation section; `freeze_r1/DESIGN.md` |
+| Static validation | same | ruff, notebook parse, `bash -n`, isolated checker import, CLI help (before the job); fixtures 135/135 inside the job | PASS | implementation section; `verified_job63479229/fixtures.csv` |
+| Runtime testing | same; jobs 63479229 and 63488917 (resume), run by Iman | Audit and receipt, parity, 4 fits, fit check, predictions, scoring, operating analysis, notebook Section 6E, independent checker, seal | PASS after the resume: production 12/12, independent 24/24, agent 16/16, 728/728 job digests. The first run's checker failure is kept as evidence | `reports/v3/stage_03d/verified_job63479229/`; attempt log |
+| Scientific validation | same | Receipt branch; the three conclusions and the recommendation by freeze r1 Section 11, re-applied by hand to rebuilt contrasts | done: **B1**; C1 **NO_MEANINGFUL_GAIN**, **NO_PRACTICAL_GAIN**, **NO_WEAK_RECOVERY_SHOWN**; **RETAIN_IMG**. C2 INCONCLUSIVE (descriptive); C3 not supported | `verified_job63479229/agent_checks/decision.json`; this section |
+| PI approval | Iman, 2026-12-18 (V3.8); runs submitted by Iman (63479229, resume 63488917) | Amendments, freeze, implementation and the B1 run only; no SSL, 3C-2, Stage 4–5, independent validation or testing | run approved and complete; the next direction is **pending** Iman's decision | `prompts/V3_8_Stage_3D_Implementation.md` |
+
+**Next authorized action** — Iman decides what follows the verified Stage 3D result. The frozen rule's output is
+RETAIN_IMG, and no further experiment is proposed. No job, training, allocation or data access is authorized until
+Iman decides.
 
 ## Open issues and notes
 
+- **Resolved (job 63479229): 3D cost above r1's worst case.** The B2 + IMG-refit path (about 2.4 A100-h against r1's
+  2.25) did not occur: the audit selected B1 and IMG was reused. Stage 3D cost ≈ 1.03 A100-h over two runs.
+- **3D notebook stage table (cell 0).** The 3D row still reads "run approval pending". It was left unchanged so
+  that the executed copy in the verified folder still equals the live source (agent check 5); updating it is a
+  separate, cosmetic change.
+- **3D per-angle curves.** Replay r3 writes angle-pooled curves only. Section 6E therefore shows per-angle recall at
+  the frozen budgets (B25–B650), not a full per-angle curve. A full curve would need a scorer change and a new
+  protocol.
 - **Notebook stage table (cell 0).** The 3A and 3B rows predate their verified results. They were left unchanged in
   the replay edit (only the 3C-R3 row was added). Updating them is a separate, cosmetic notebook change.
 

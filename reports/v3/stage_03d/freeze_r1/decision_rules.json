@@ -1,0 +1,369 @@
+{
+ "protocol_id": "3D-F1",
+ "audit": {
+  "tolerances": {
+   "tau_round": 1e-05,
+   "tau_info": 0.01,
+   "r50_px": 0.5,
+   "centroid_px": 0.05,
+   "key_match_mrad": 1e-09,
+   "z_abs_report": 10.0,
+   "determinism_frames": 16
+  },
+  "rel_l2": "||a - b||_2 / ||b||_2 over all 65,536 pixels, float64 accumulation; b = the reference named second; a zero denominator is invalid input (B0)",
+  "percentile": "numpy.percentile(values, 95) (linear interpolation) over the population's members",
+  "classes": [
+   [
+    "identical",
+    "every member bitwise equal"
+   ],
+   [
+    "redundant",
+    "max rel L2 <= tau_round"
+   ],
+   [
+    "distinguishable",
+    "p95 rel L2 >= tau_info"
+   ],
+   [
+    "ambiguous",
+    "otherwise; never a claim"
+   ]
+  ],
+  "response_metrics": "descriptive only (no branch role)",
+  "items": {
+   "A1-ch": {
+    "level": "final",
+    "population": "T and every D_c",
+    "compare": "channels 1-2 of every arm = X1-X2; IMG input = X",
+    "fail": "B0"
+   },
+   "A1-tmpl": {
+    "level": "kernel",
+    "population": "21 stacks per training key",
+    "compare": "stack probe vs template",
+    "pass": [
+     "identical",
+     "redundant"
+    ],
+    "fail": "B0"
+   },
+   "A1-train": {
+    "level": "final",
+    "population": "T",
+    "compare": "Matched vs Angle",
+    "pass": [
+     "identical"
+    ],
+    "fail": "B3"
+   },
+   "A2": {
+    "level": "final",
+    "population": "T at 1 and 4 mrad (1,050 frames)",
+    "compare": "Angle vs Fixed",
+    "pass": [
+     "distinguishable"
+    ],
+    "fail": "B4"
+   },
+   "A3": {
+    "level": "final",
+    "population": "each D_c",
+    "compare": "Matched vs Angle",
+    "b2_if": "distinguishable in >= 1 condition"
+   },
+   "A4": {
+    "level": "kernel",
+    "population": "21 nominal + 21 alpha105_E development stacks",
+    "compare": "own probe vs template at its key",
+    "b2_requires": [
+     "identical",
+     "redundant"
+    ]
+   },
+   "A5a": {
+    "level": "final",
+    "population": "D_astig_D",
+    "compare": "own vs next specimen's astig_D probe (cyclic sorted family_id), same nominal angle",
+    "b2_requires": [
+     "identical",
+     "redundant"
+    ]
+   },
+   "A5b": {
+    "level": "final",
+    "population": "D_defocus_p_B and D_defocus_m_C, each",
+    "compare": "own vs the opposite-sign defocus probe of the same logical frame",
+    "b2_requires": [
+     "identical",
+     "redundant"
+    ]
+   },
+   "A6": {
+    "level": "input",
+    "population": "every counted D_c",
+    "compare": "preprocess(M) vs production evaluation_images, bitwise",
+    "fail": "B0"
+   },
+   "A7": {
+    "level": "final",
+    "population": "D_alpha105_E",
+    "compare": "Nominal vs Angle (D-cal)",
+    "role": "reported; expected distinguishable"
+   },
+   "A8": {
+    "level": "values",
+    "population": "all",
+    "compare": "finite C and Z; s, a finite > 0; 16 keyed frames recomputed bitwise; |Z| > 10 share",
+    "fail": "B0"
+   },
+   "A9": {
+    "level": "geometry",
+    "population": "every template",
+    "compare": "r50 and centroid",
+    "fail": "B0"
+   },
+   "A10": {
+    "level": "integrity",
+    "population": "inputs",
+    "compare": "splits within {train, validation}; 21 + 7 disjoint families; 1,575 / 525 frames; manifest and challenge digests; stack file SHA-256 = manifest",
+    "fail": "B0"
+   }
+  }
+ },
+ "branch_rule": [
+  {
+   "branch": "B0",
+   "if_any": [
+    "pins",
+    "fixtures",
+    "A1-ch",
+    "A1-tmpl",
+    "A6",
+    "A8",
+    "A9",
+    "A10",
+    "missing_library_key",
+    "leakage"
+   ]
+  },
+  {
+   "branch": "B3",
+   "if": "A1-train != identical"
+  },
+  {
+   "branch": "B4",
+   "if": "A2 != distinguishable"
+  },
+  {
+   "branch": "B2",
+   "if_all": [
+    "A3 distinguishable in >= 1 condition",
+    "A4 in {identical, redundant}",
+    "A5a in {identical, redundant}",
+    "A5b in {identical, redundant} (both)"
+   ]
+  },
+  {
+   "branch": "B1",
+   "if": "otherwise"
+  }
+ ],
+ "matched_withheld": "A3 distinguishable but A4 or A5 fails: branch B1, receipt records the failing item",
+ "alias": "only if the model weights and the complete evaluation tensors (525 frames x 3 channels) are bitwise identical; logged; never rescored",
+ "parity": {
+  "P1": {
+   "test": "audit X = production inputs",
+   "tolerance": "bitwise"
+  },
+  "R1": {
+   "test": "order_sha256 (3A, 3C inputs.json); 3A record keys; initial_state and batch_order['50'] (fit.json)",
+   "tolerance": "exact"
+  },
+  "R2": {
+   "test": "25-update prefix replay, IMG h0 and h1",
+   "tolerance": "exact state digests"
+  },
+  "R3": {
+   "test": "e050 inference replay on six conditions",
+   "tolerance": "bitwise candidates"
+  },
+  "R4": {
+   "test": "reused partition files and scorer",
+   "tolerance": "manifest digests; rescoring <= 1e-12"
+  },
+  "KA": {
+   "test": "IMG operating rows vs replay r3 rules.npz",
+   "tolerance": "bitwise (NaN = NaN)"
+  },
+  "integrity_failure": "stop",
+  "reuse_limitation": {
+   "when": "R2 or R3 fails with P1, R1, R4 and GPU type passing",
+   "requires": "stage03d.img_reuse_limitation.allow_refit = true in the approved run",
+   "action": "refit IMG h0 and h1 together; never mix",
+   "default": false
+  }
+ },
+ "uncertainty": {
+  "unit": "family",
+  "draws": 2000,
+  "rows": "point, 2,000 draws, 7 single-family rows",
+  "seed_pairing": "h0 and h1 paired differences averaged inside every draw",
+  "interval": "2.5 and 97.5 percentiles (linear) over finite draws 1..2000",
+  "undefined": "excluded and counted; a NaN bound never meets a criterion",
+  "composite": {
+   "defocus_p_B": 0.16666666666666666,
+   "defocus_m_C": 0.16666666666666666,
+   "astig_D": 0.3333333333333333,
+   "alpha105_E": 0.3333333333333333
+  }
+ },
+ "conclusions": {
+  "overall": {
+   "primary_metric": "irap_px2__frame_balanced__linear",
+   "advance_all": [
+    {
+     "id": 1,
+     "metric": "irap_px2__frame_balanced__linear",
+     "stat": "estimate",
+     "op": ">=",
+     "value": 0.01
+    },
+    {
+     "id": 2,
+     "metric": "irap_px2__frame_balanced__linear",
+     "stat": "both_seeds",
+     "op": ">",
+     "value": 0.0
+    },
+    {
+     "id": 3,
+     "metric": "irap_px2__frame_balanced__linear",
+     "stat": "low_95",
+     "op": ">",
+     "value": 0.0
+    },
+    {
+     "id": 4,
+     "metric": "ap_px2",
+     "stat": "low_95",
+     "op": ">",
+     "value": -0.01
+    },
+    {
+     "id": 5,
+     "metric": "B50|all|recall_weak",
+     "stat": "low_95",
+     "op": ">",
+     "value": -0.03
+    },
+    {
+     "id": 6,
+     "metric": "B50|all|recall_strong",
+     "stat": "low_95",
+     "op": ">",
+     "value": -0.03
+    },
+    {
+     "id": 7,
+     "metric": "B50 common-TP mae_difference",
+     "stat": "high_95",
+     "op": "<",
+     "value": 0.05
+    },
+    {
+     "id": 8,
+     "metric": "B50 rate match",
+     "stat": "matched_unexhausted",
+     "op": "==",
+     "value": true
+    }
+   ],
+   "no_meaningful_gain": {
+    "metric": "irap_px2__frame_balanced__linear",
+    "stat": "high_95",
+    "op": "<",
+    "value": 0.01
+   },
+   "otherwise": "INCONCLUSIVE"
+  },
+  "practical": {
+   "budget": 50,
+   "repeat": [
+    25,
+    100
+   ],
+   "metric": "wrecall",
+   "gain": 0.03,
+   "gain_rule": "estimate >= 0.03, both seeds > 0, low_95 > 0, rate-matched and unexhausted",
+   "none_rule": "high_95 < 0.03 with rates matched and unexhausted",
+   "labels": [
+    "PRACTICAL_GAIN",
+    "NO_PRACTICAL_GAIN",
+    "UNRESOLVED"
+   ]
+  },
+  "weak_recovery": {
+   "all_low_95_above_zero": [
+    "END weakest-quarter geometric coverage",
+    "equal-count weakest-quarter coverage at the paired minimum",
+    "B50 weakest-quarter one-to-one recall (rate-matched)"
+   ],
+   "diagnostic_K": [
+    100,
+    800
+   ],
+   "labels": [
+    "WEAK_RECOVERY",
+    "NO_WEAK_RECOVERY_SHOWN"
+   ]
+  },
+  "support": "IR-AP low_95 > 0 and both seed points > 0",
+  "gatekeeping": "secondaries interpreted only after a primary ADVANCE; never replace a failed primary",
+  "recommendation": [
+   [
+    "primary not ADVANCE",
+    "RETAIN_IMG"
+   ],
+   [
+    "B1 ADVANCE and C3 supported",
+    "IMG-Angle"
+   ],
+   [
+    "B1 ADVANCE, C3 not supported, C2 ADVANCE",
+    "IMG-Fixed"
+   ],
+   [
+    "B1 ADVANCE, C3 not supported, C2 not ADVANCE",
+    "IMG-Angle (attribution unresolved)"
+   ],
+   [
+    "B2 ADVANCE, C5 and C6 supported, A4/A5 valid",
+    "IMG-Matched (inference-time swap, simulation only)"
+   ],
+   [
+    "B2 ADVANCE otherwise",
+    "read as B1 with C1 as the gatekept overall label"
+   ],
+   [
+    "B4 ADVANCE",
+    "IMG-Fixed"
+   ]
+  ],
+  "weak_peak_qualifier": "a replacement is recommended for weak peaks only if the recommended arm passes the overall and the weak-recovery rules against IMG; otherwise an overall gain without weak recovery is reported explicitly"
+ },
+ "known_answers_display": {
+  "B50": {
+   "recall_weak": 0.0426,
+   "wrecall": 0.3057,
+   "recall_strong": 0.3602,
+   "precision": 0.5236,
+   "mae": 0.7397
+  },
+  "END": {
+   "recall_weak": 0.3752,
+   "fp_per_frame": 1374.6
+  },
+  "role": "display only; decisive comparison is KA (bitwise vs replay r3 rules.npz)"
+ }
+}

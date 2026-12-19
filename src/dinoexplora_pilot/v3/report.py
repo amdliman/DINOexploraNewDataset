@@ -2531,3 +2531,317 @@ def fig_3cr_families(family_effects: pd.DataFrame) -> Figure:
     fig.suptitle("Single-family contrast values (seed-paired; solid line: composite point; dotted: zero)",
                  fontsize=9, color=INK)
     return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3D: probe-conditioned IMG (protocol 3D-F1)
+# ---------------------------------------------------------------------------------------------------------------------
+
+TABLES_3D = {"scores": "scores.csv", "operating": "operating.csv", "contrasts": "contrasts.csv",
+             "rate_match": "rate_match.csv", "localization": "localization.csv", "coverage": "coverage.csv",
+             "transitions": "transitions.csv", "curves": "curves.csv", "family_effects": "family_effects.csv",
+             "fixtures": "fixtures.csv", "checks": "checks.csv", "latency": "latency.csv",
+             "known_answers": "known_answers.csv", "operating_parity": "operating_parity.csv",
+             "prediction_audit": "prediction_audit.csv", "parity": "parity/parity.csv",
+             "kernels": "audit/kernels.csv", "zabs": "audit/zabs.csv", "determinism": "audit/determinism.csv"}
+JSON_3D = {"stage": "stage.json", "decision": "decision.json", "plan": "plan.json", "provenance": "provenance.json",
+           "resources": "resources.json", "decision_inputs": "decision_inputs.json", "fit_check": "fit_check.json",
+           "figure_frames": "figure_frames.json", "stop_record": "stop_record.json",
+           "failure_record": "failure_record.json", "receipt": "audit/branch_receipt.json"}
+# Categorical slots 1-5 in fixed order: identity follows the arm, never its rank.
+ARM_COLORS_3D = {"IMG": "#191919", "IMG-Fixed": "#257de0", "IMG-Angle": "#f47230", "IMG-Matched": "#00b894",
+                 "D-cal": "#f2a600"}
+# Audit items: (population filter, comparison column suffix, label).
+AUDIT_ITEMS_3D = (("train", None, "matched_angle", "A1-train: matched vs angle"),
+                  ("train", (1.0, 4.0), "angle_fixed", "A2: angle vs fixed (1, 4 mrad)"),
+                  *((c, None, "matched_angle", f"A3 {c}: matched vs angle")
+                    for c in ("clean", "nominal_counted", "defocus_p_B", "defocus_m_C", "astig_D", "alpha105_E")),
+                  ("astig_D", None, "matched_swap", "A5a astig_D: matched vs swap"),
+                  ("defocus_p_B", None, "matched_swap", "A5b defocus_p_B: matched vs swap"),
+                  ("defocus_m_C", None, "matched_swap", "A5b defocus_m_C: matched vs swap"),
+                  ("alpha105_E", None, "nominal_angle", "A7 alpha105_E: nominal vs angle"))
+
+
+def load_job_3d(folder: Path | str) -> dict[str, Any]:
+    """Every saved table and record of a Stage 3D job (absent outputs are missing keys; a B0/B3 stop has few).
+
+    .. code-block:: python
+
+        job3d = load_job_3d(os.environ["V3_REPORT_DIR_3D"])
+        job3d["receipt"]["branch"]
+    """
+    folder = Path(folder)
+    job: dict[str, Any] = {"folder": folder}
+    for key, name in TABLES_3D.items():
+        if (folder / name).exists():
+            job[key] = pd.read_csv(folder / name, dtype={"scope": str}) \
+                if (folder / name).stat().st_size > 1 else pd.DataFrame()
+    for key, name in JSON_3D.items():
+        if (folder / name).exists():
+            job[key] = json.loads((folder / name).read_text())
+    if (folder / "audit" / "frames.parquet").exists():
+        job["frames"] = pd.read_parquet(folder / "audit" / "frames.parquet")
+    return job
+
+
+def fig_3d_audit(frames: pd.DataFrame, kernels: pd.DataFrame, tau_round: float = 1e-5, tau_info: float = 1e-2,
+                 floor: float = 1e-9) -> Figure:
+    """The label-free audit: per-frame relative L2 of channel 3 between kernels for every class item (bitwise equal
+    frames drawn at ``floor``; the class thresholds dotted), and the template disk radius r50 against alpha / (lambda dq).
+
+    .. code-block:: python
+
+        fig_3d_audit(job3d["frames"], job3d["kernels"])
+    """
+    fig = Figure(figsize=(12.5, 4.6), layout="constrained")
+    ax, bx = fig.subplots(1, 2, width_ratios=(3.2, 1))
+    labels = []
+    for i, (pop, angles, comp, label) in enumerate(AUDIT_ITEMS_3D):
+        sel = frames[frames.population == pop]
+        if angles is not None:
+            sel = sel[sel.nominal_alpha_mrad.isin(angles)]
+        if f"rel_{comp}" not in sel or not len(sel):
+            labels.append(f"{label} (not run)")
+            continue
+        v = np.maximum(sel[f"rel_{comp}"].to_numpy(np.float64), floor)
+        jitter = (np.arange(len(v)) % 21 - 10) / 40
+        ax.plot(v, i + jitter, ".", ms=2, color=ARM_COLORS_3D["IMG-Angle"], alpha=0.35)
+        ax.plot([np.percentile(v, 95)] * 2, [i - 0.35, i + 0.35], color=INK, linewidth=1.6)
+        labels.append(f"{label} ({int(sel[f'identical_{comp}'].astype(bool).sum())}/{len(sel)} bitwise)")
+    for t, name in ((tau_round, "tau_round"), (tau_info, "tau_info")):
+        ax.axvline(t, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.text(t, -0.9, name, fontsize=7, color=MUTED, ha="center")
+    ax.set_xscale("log")
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=7)
+    ax.invert_yaxis()
+    ax.set_xlabel(f"relative L2 of channel 3 per frame (bitwise equal at {floor:g}; bar: 95th percentile)",
+                  fontsize=8, color=INK)
+    _style(ax)
+    a9 = kernels[kernels["item"] == "A9"] if "item" in kernels else pd.DataFrame()
+    if len(a9):
+        bx.plot(a9.expected_px, a9.r50_px, "o", color=ARM_COLORS_3D["IMG-Angle"], ms=4)
+        lim = [0, float(max(a9.expected_px.max(), a9.r50_px.max())) * 1.1]
+        bx.plot(lim, lim, color=MUTED, linewidth=0.8)
+        bx.set_xlim(lim)
+        bx.set_ylim(lim)
+    bx.set_xlabel("expected disk radius alpha / (lambda dq) (px)", fontsize=8, color=INK)
+    bx.set_ylabel("template r50 (px)", fontsize=8, color=INK)
+    bx.set_title("A9: template geometry", fontsize=9, color=INK)
+    _style(bx)
+    fig.suptitle("Label-free probe audit: is channel 3 different between kernels? (classes: identical, redundant "
+                 "<= tau_round, distinguishable p95 >= tau_info)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3d_curves(curves: pd.DataFrame, operating: pd.DataFrame, weights: Mapping[str, float],
+                  fp_range: Sequence[float] = (5, 1000), budgets: Sequence[float] = (25, 50, 100, 650)) -> Figure:
+    """Matched-FP recall curves (physical composite, seed means, point row; log axis over ``fp_range``) for every
+    arm, and per angle at the frozen budgets (the replay curves pool the angles; angle strata exist at the rules).
+
+    .. code-block:: python
+
+        fig_3d_curves(job3d["curves"], job3d["operating"], job3d["plan"]["physical_weights"])
+    """
+    comp = composite_curves_3cr(curves.assign(panel="3D"), weights)
+    metrics = (("recall", "overall recall"), ("wrecall", "intensity-weighted recall"),
+               ("recall_strong", "strongest-10% recall"), ("recall_weak", "weakest-quarter recall"))
+    arms = [a for a in ARM_COLORS_3D if (comp.arm == a).any()]
+    fig = Figure(figsize=(13, 6.4), layout="constrained")
+    axes = fig.subplots(2, 4)
+    for col, (m, title) in enumerate(metrics):
+        ax = axes[0, col]
+        for arm in arms:
+            g = comp[(comp.arm == arm) & np.isfinite(comp.budget)].sort_values("budget")
+            g = g[(g.fp_per_frame >= fp_range[0]) & (g.fp_per_frame <= fp_range[1])]
+            ax.plot(g.fp_per_frame, g[m], color=ARM_COLORS_3D[arm], linewidth=2, label=arm)
+        for b in budgets:
+            ax.axvline(b, color=MUTED, linewidth=0.7, linestyle=":")
+        ax.set_xscale("log")
+        ax.set_xlim(*fp_range)
+        ax.set_title(f"composite: {title}", fontsize=9, color=INK)
+        _style(ax)
+    axes[0, 0].set_ylabel("recall (composite)", fontsize=8, color=INK)
+    axes[0, 0].legend(fontsize=7, frameon=False, loc="upper left")
+    sel = operating[(operating.condition == "physical_mean") & operating.unit.str.endswith(":mean")
+                    & operating.rule.isin([f"B{int(b)}" for b in budgets])]
+    for col, angle in enumerate(("1", "2", "4")):
+        ax = axes[1, col]
+        s = sel[sel.scope == angle].pivot_table(index=["unit", "rule"], columns="metric", values="estimate")
+        for arm in arms:
+            g = s.loc[f"{arm}:mean"] if f"{arm}:mean" in s.index.get_level_values(0) else None
+            if g is None:
+                continue
+            g = g.sort_values("fp_per_frame")
+            ax.plot(g.fp_per_frame, g.wrecall, "o-", color=ARM_COLORS_3D[arm], linewidth=1.6, ms=4)
+            ax.plot(g.fp_per_frame, g.recall_weak, "s--", color=ARM_COLORS_3D[arm], linewidth=1, ms=3, mfc="white")
+        ax.set_xscale("log")
+        ax.set_title(f"{angle} mrad at B25-B650: intensity-weighted (solid), weakest quarter (dashed)", fontsize=8,
+                     color=INK)
+        _style(ax)
+    axes[1, 0].set_ylabel("recall (composite, angle stratum)", fontsize=8, color=INK)
+    axes[1, 3].set_visible(False)
+    fig.supxlabel("achieved FP per frame (log scale; dotted: B25, B50 main, B100, B650)", fontsize=8, color=INK)
+    fig.suptitle("Recall at matched false-positive rates (seed means, point row; ranked matcher, 2 px)", fontsize=9,
+                 color=INK)
+    return fig
+
+
+def fig_3d_contrasts(contrasts: pd.DataFrame, primary: str) -> Figure:
+    """Seed-paired composite contrasts for every arm - comparator of the branch: IR-AP and AP, and at B50 the
+    intensity-weighted, weakest-quarter and strongest-10% recall and the MAE; reference values dotted; seeds open.
+
+    .. code-block:: python
+
+        fig_3d_contrasts(job3d["contrasts"], job3d["receipt"]["primary"])
+    """
+    c = contrasts[contrasts.scope == "all"]
+    c = c[(c.condition == "physical_mean") | ((c.contrast == "D-cal") & (c.condition == "alpha105_E"))]
+    panels = (("-", "irap_px2__frame_balanced__linear", "IR-AP (+0.010)", 0.010),
+              ("-", "ap_px2", "AP (-0.010)", -0.010),
+              ("B50", "wrecall", "B50 intensity-weighted recall (+0.03)", 0.03),
+              ("B50", "recall_weak", "B50 weakest-quarter recall (-0.03)", -0.03),
+              ("B50", "recall_strong", "B50 strongest-10% recall (-0.03)", -0.03),
+              ("B50", "mae", "B50 MAE px (+0.05)", 0.05))
+    ids = list(dict.fromkeys(c.contrast))
+    fig = Figure(figsize=(13, 0.42 * len(ids) + 1.8), layout="constrained")
+    axes = fig.subplots(1, len(panels), sharey=True)
+    for ax, (rule, metric, title, line) in zip(axes, panels, strict=True):
+        g = c[(c.rule == rule) & (c.metric == metric)].assign(label=lambda t: t.contrast)
+        for i, cid in enumerate(ids):
+            r = g[g.label == cid]
+            if not len(r):
+                continue
+            color = INK if cid == primary else MUTED
+            _forest(ax, [cid], r, i, color)
+            seeds = [r[s].iloc[0] for s in ("seed0", "seed1") if s in r and np.isfinite(r[s].iloc[0])]
+            ax.plot(seeds, [i] * len(seeds), "o", ms=3, mfc="white", mec=color, mew=0.8)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.axvline(line, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(title, fontsize=8, color=INK)
+        _style(ax)
+    labels = {cid: c[c.contrast == cid].label.iloc[0] for cid in ids}
+    axes[0].set_yticks(range(len(ids)))
+    axes[0].set_yticklabels([f"{cid}{' (primary)' if cid == primary else ''}: {labels[cid]}" for cid in ids],
+                            fontsize=7)
+    axes[0].invert_yaxis()
+    fig.suptitle("Paired contrasts (physical composite; D-cal on alpha105_E only; seed-paired 95% family intervals; "
+                 "dotted: the frozen criterion)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3d_crops(folder_3d: Path | str, folder_1a: Path | str, selection: Mapping[str, Mapping[str, Any]],
+                 left: str, aliases: Sequence[Mapping[str, str]] = (), right: str = "IMG", seed: str = "h0",
+                 rule: str = "B50", crop: Sequence[int] = (64, 192, 64, 192), radius_px: float = 2.0,
+                 condition: str = "nominal_counted") -> Figure:
+    """The four predetermined ``nominal_counted`` frames: channel 1, the arm's channel 3, and at ``rule`` the
+    references recovered by ``left`` (not found by ``right``), lost, and the arm's spurious candidates (score at or
+    above its cutoff with no reference within 2 px). Aliased partitions read their target's outputs.
+
+    .. code-block:: python
+
+        fig_3d_crops(JOB_3D, JOB, job3d["figure_frames"], "IMG-Angle", job3d["receipt"]["aliases"])
+    """
+    folder_3d, folder_1a = Path(folder_3d), Path(folder_1a)
+    target = {a["partition"]: a["alias_of"] for a in aliases}
+
+    def folder_name(arm: str) -> str:
+        # Partition ids are "3D:<arm>:<seed>:<condition>"; an alias reads the outputs of its target.
+        pid = f"3D:{arm}:{seed}:{condition}"
+        _, a, s, _ = target.get(pid, pid).split(":")
+        return f"{a}_{s}"
+
+    r0, r1, c0, c1 = crop
+    with np.load(folder_3d / "figure_inputs.npz") as z:
+        x, idx = z["x"], z["index"].tolist()
+        kernel = "z_fixed" if left == "IMG-Fixed" else "z_angle"
+        z3 = z[kernel] if kernel in z.files else None
+    refs = pd.read_parquet(folder_1a / "evidence" / "references" / f"{condition}.parquet",
+                           columns=["frame_index", "row", "col"])
+
+    def hits(arm: str) -> tuple[np.ndarray, float]:
+        part = folder_3d / "operating" / folder_name(arm) / condition
+        s = pd.read_parquet(part / "reference_outcomes.parquet", columns=["s_found"]).s_found.to_numpy(np.float64)
+        with np.load(part / "rules.npz") as rz:
+            t = float(rz[f"{rule}|all|threshold"][0])
+        return ~np.isnan(s) & (s >= t), t
+
+    hit_l, t_l = hits(left)
+    hit_r, _ = hits(right)
+    cand_l = pd.read_parquet(folder_3d / "candidates" / folder_name(left) / "e050" / f"{condition}.parquet",
+                             columns=["frame_index", "score", "row", "col"])
+    fig = Figure(figsize=(10, 2.7 * len(selection)), layout="constrained")
+    axes = np.atleast_2d(fig.subplots(len(selection), 3, squeeze=False))
+    for i, (name, rec) in enumerate(selection.items()):
+        fi = int(rec["index"])
+        k = idx.index(fi)
+        sel = (refs.frame_index == fi).to_numpy()
+        fr = refs[sel]
+        rec_, lost = (hit_l & ~hit_r)[sel], (~hit_l & hit_r)[sel]
+        c = cand_l[(cand_l.frame_index == fi) & (cand_l.score >= t_l)]
+        d = np.hypot(c.row.to_numpy()[:, None] - fr.row.to_numpy()[None], c.col.to_numpy()[:, None]
+                     - fr.col.to_numpy()[None]) if len(fr) else np.full((len(c), 1), np.inf)
+        spurious = c[(d.min(axis=1) if d.size else np.full(len(c), np.inf)) > radius_px]
+        extent = (c0 - 0.5, c1 - 0.5, r1 - 0.5, r0 - 0.5)
+        axes[i, 0].imshow(x[k, 0, r0:r1, c0:c1], cmap="gray", extent=extent)
+        axes[i, 0].set_title(f"{name}: channel 1 ({rec['logical_id']})", fontsize=7, color=INK)
+        if z3 is not None:
+            axes[i, 1].imshow(z3[k, r0:r1, c0:c1], cmap="gray", extent=extent)
+        axes[i, 1].set_title(f"{left} channel 3 ({kernel[2:]} kernel)", fontsize=7, color=INK)
+        ax = axes[i, 2]
+        ax.imshow(x[k, 0, r0:r1, c0:c1], cmap="gray", extent=extent)
+        ax.scatter(fr.col[rec_], fr.row[rec_], s=30, facecolor="none", edgecolor=ARM_COLORS_3D["IMG-Matched"],
+                   linewidth=1.3, label=f"recovered by {left}")
+        ax.scatter(fr.col[lost], fr.row[lost], s=30, facecolor="none", edgecolor=ARM_COLORS_3D["IMG-Angle"],
+                   linewidth=1.3, label=f"lost (found by {right} only)")
+        ax.scatter(spurious.col, spurious.row, s=16, marker="x", color=ARM_COLORS_3D["IMG-Fixed"], linewidth=1,
+                   label="spurious (no reference within 2 px)")
+        ax.set_xlim(c0 - 0.5, c1 - 0.5)
+        ax.set_ylim(r1 - 0.5, r0 - 0.5)
+        ax.set_title(f"{rule}, seed {seed}: +{int(rec_.sum())} / -{int(lost.sum())} of {len(fr)} references; "
+                     f"{len(spurious)} spurious (whole frame)", fontsize=7, color=INK)
+    for ax in axes.ravel():
+        ax.set_xticks([])
+        ax.set_yticks([])
+    handles, labels = axes[0, 2].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
+    fig.suptitle(f"Predetermined {condition} frames (rows {r0}-{r1}, cols {c0}-{c1}): {left} against {right}",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3d_transitions(transitions: pd.DataFrame, contrast_id: str) -> Figure:
+    """References recovered (found by the arm only) and lost (found by the comparator only) at B50, summed over
+    seeds and conditions, by angle and by overlap bin d_nn / (2 r); all references and the weakest quarter.
+
+    .. code-block:: python
+
+        fig_3d_transitions(job3d["transitions"], "C1")
+    """
+    t = transitions[transitions.contrast == contrast_id]
+    fig = Figure(figsize=(12, 3.6), layout="constrained")
+    axes = fig.subplots(1, 2, sharey=False)
+    bins = ("[0,1)", "[1,1.5)", "[1.5,2)", "[2,inf)")
+    for ax, stratum in zip(axes, ("all", "weak"), strict=True):
+        g = t[t.stratum == stratum].groupby(["angle", "overlap"])[["recovered", "lost", "references"]].sum()
+        pos, labels = 0, []
+        for angle in (1, 2, 4):
+            for b in bins:
+                if (angle, b) in g.index:
+                    r = g.loc[(angle, b)]
+                    ax.bar(pos - 0.2, r.recovered, width=0.4, color=ARM_COLORS_3D["IMG-Matched"])
+                    ax.bar(pos + 0.2, -r.lost, width=0.4, color=ARM_COLORS_3D["IMG-Angle"])
+                labels.append(f"{angle} mrad\n{b}")
+                pos += 1
+            pos += 0.5
+        ticks = [i + 0.5 * (i // len(bins)) for i in range(len(labels))]
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(labels, fontsize=6)
+        ax.axhline(0, color=MUTED, linewidth=0.8)
+        ax.set_title(f"{'all references' if stratum == 'all' else 'weakest quarter'}: recovered (up), lost (down)",
+                     fontsize=8, color=INK)
+        _style(ax)
+    axes[0].set_ylabel("references (seeds and conditions summed)", fontsize=8, color=INK)
+    fig.suptitle(f"{contrast_id} at B50 by angle and overlap bin d_nn / (2 r(alpha_eff)) (point row)", fontsize=9,
+                 color=INK)
+    return fig

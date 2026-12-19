@@ -1,0 +1,94 @@
+{
+  "stage": "3D",
+  "title": "Stage 3D: a probe-correlation third channel for IMG (fixed filter, effective angle, actual probe)",
+  "run_id": "job_63479229",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-03D-fixtures",
+      "status": "PASS",
+      "expected": "every 3D, replay r3 and Stage 1 metric fixture",
+      "observed": "135/135",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-03D-pins",
+      "status": "PASS",
+      "expected": "freeze r1 SHA256SUMS and files; configuration = frozen rules; prompt; 1A/3A/3C/replay snapshots; probe frames; challenge; family resamples; reused IMG records",
+      "observed": "freeze 8b782d70d56f",
+      "evidence": "plan.json, provenance.json"
+    },
+    {
+      "id": "V3-03D-audit",
+      "status": "PASS",
+      "expected": "label-free audit: tables, kernels, channel 3, classes, A1-A10",
+      "observed": "s 3.406e-05, a 2.055; A4 identical; A1-train identical; A2 distinguishable; A3/clean identical; A3/nominal_counted identical; A3/defocus_p_B redundant; A3/defocus_m_C redundant; A3/astig_D redundant; A3/alpha105_E identical; A5a redundant; A5b/defocus_p_B redundant; A5b/defocus_m_C redundant; A7 distinguishable",
+      "evidence": "audit/"
+    },
+    {
+      "id": "V3-03D-receipt",
+      "status": "PASS",
+      "expected": "receipt sealed before any label, prediction, checkpoint or fit; frozen schema",
+      "observed": "branch B1: A1-train identical, A2 distinguishable, A3 not distinguishable in any condition",
+      "evidence": "audit/branch_receipt.json"
+    },
+    {
+      "id": "V3-03D-parity",
+      "status": "PASS",
+      "expected": "P1 inputs bitwise; R1 order/record/start/batch order; R4 files, specification, rescoring; R2 prefix replay; R3 candidates",
+      "observed": "37 tests; IMG reused",
+      "evidence": "parity/parity.csv"
+    },
+    {
+      "id": "V3-03D-fits",
+      "status": "PASS",
+      "expected": "1,250 updates; finite; IMG's start and e050 batch order per seed; the state changes every update",
+      "observed": "4 fits: IMG-Fixed_h0 504 s, IMG-Fixed_h1 505 s, IMG-Angle_h0 506 s, IMG-Angle_h1 505 s",
+      "evidence": "heads/*/fit.json"
+    },
+    {
+      "id": "V3-03D-fit-check",
+      "status": "PASS",
+      "expected": "25-update replay of the checked fit equals its history",
+      "observed": "IMG-Angle_h0",
+      "evidence": "fit_check.json"
+    },
+    {
+      "id": "V3-03D-predict",
+      "status": "PASS",
+      "expected": "every scored partition decoded; finite maps; anchors inside the effective-angle mask; aliases logged",
+      "observed": "26 tables, 0 aliases",
+      "evidence": "prediction_audit.csv"
+    },
+    {
+      "id": "V3-03D-scoring",
+      "status": "PASS",
+      "expected": "every scored partition sealed with the unchanged Stage 3A scorer",
+      "observed": "26/26 (0 this run)",
+      "evidence": "partitions/, receipts/"
+    },
+    {
+      "id": "V3-03D-operating",
+      "status": "PASS",
+      "expected": "replay r3 parity (joins, rematch, metrics 1e-9), caps, invariants and coverage ranks per partition",
+      "observed": "38/38",
+      "evidence": "operating_parity.csv"
+    },
+    {
+      "id": "V3-03D-known-answers",
+      "status": "PASS",
+      "expected": "IMG h0/h1 rules and registered draws = replay r3 bitwise (shared keys, 4 physical conditions)",
+      "observed": "16/16",
+      "evidence": "known_answers.csv"
+    },
+    {
+      "id": "V3-03D-integrity",
+      "status": "PASS",
+      "expected": "every registered table written; receipts bound to the plan",
+      "observed": "missing none",
+      "evidence": "receipts/"
+    }
+  ],
+  "failure": ""
+}

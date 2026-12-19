@@ -1,0 +1,194 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Stage 3D branch receipt",
+ "protocol_id": "3D-F1",
+ "type": "object",
+ "required": [
+  "protocol_id",
+  "schema",
+  "freeze_sha256sums",
+  "plan_sha256",
+  "implementation",
+  "inputs",
+  "constants",
+  "fixtures",
+  "integrity",
+  "classes",
+  "branch",
+  "reasons",
+  "fits",
+  "partitions",
+  "aliases",
+  "primary",
+  "contrasts",
+  "matched_claim",
+  "fit_check",
+  "written"
+ ],
+ "properties": {
+  "protocol_id": {
+   "const": "3D-F1"
+  },
+  "schema": {
+   "const": "3D-receipt-1"
+  },
+  "freeze_sha256sums": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "plan_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "implementation": {
+   "type": "object",
+   "description": "module path -> SHA-256 of the running code"
+  },
+  "inputs": {
+   "type": "object",
+   "description": "label-free input identities (files, counts, splits)"
+  },
+  "constants": {
+   "type": "object",
+   "required": [
+    "s",
+    "a",
+    "dose",
+    "count_seed",
+    "maps"
+   ],
+   "properties": {
+    "s": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "a": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "dose": {
+     "const": 3776776.235382502
+    },
+    "count_seed": {
+     "const": 20261209
+    },
+    "maps": {
+     "const": 3150
+    }
+   }
+  },
+  "fixtures": {
+   "type": "object",
+   "required": [
+    "passed",
+    "total"
+   ]
+  },
+  "integrity": {
+   "type": "object",
+   "description": "A1-ch, A1-tmpl, A6, A8, A9, A10, keys, leakage: bool"
+  },
+  "classes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "class",
+     "n",
+     "n_identical",
+     "max_rel_l2",
+     "p95_rel_l2"
+    ],
+    "properties": {
+     "class": {
+      "enum": [
+       "identical",
+       "redundant",
+       "distinguishable",
+       "ambiguous"
+      ]
+     },
+     "n": {
+      "type": "integer"
+     },
+     "n_identical": {
+      "type": "integer"
+     },
+     "max_rel_l2": {
+      "type": "number"
+     },
+     "p95_rel_l2": {
+      "type": "number"
+     }
+    }
+   },
+   "description": "item[/population] -> class record (A1-tmpl/<key>, A1-train, A2, A3/<cond>, A4, A5a, A5b/<cond>, A7)"
+  },
+  "branch": {
+   "enum": [
+    "B0",
+    "B3",
+    "B4",
+    "B2",
+    "B1"
+   ]
+  },
+  "reasons": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "fits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "partitions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "aliases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "partition",
+     "alias_of",
+     "why"
+    ]
+   }
+  },
+  "primary": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "contrasts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "matched_claim": {
+   "type": "object",
+   "required": [
+    "allowed",
+    "why"
+   ]
+  },
+  "fit_check": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "written": {
+   "type": "string"
+  }
+ }
+}

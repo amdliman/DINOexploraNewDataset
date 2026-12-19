@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "rules.npz": "1bc308ae5da56a9c681968d57cdf5b6d5d514419cc2533d85f4370ef3fabace8",
+    "parity_draws.npz": "77b8b53d94e5e7cc162d99ac7a98395aad60ff5e449f4ee46c293ce9a3dc49c5",
+    "curve.csv": "009b78ad1c4b75daf6d02245994d1f6773d0d85fa40da3371f47bf7f749f04f9",
+    "reference_outcomes.parquet": "e0bdc6aaf90d6a0fc2862498f58bfe0aa93e5126e46ce0f0e5e326384bb071b5",
+    "parity.json": "6dbe11a52a8fd8dc757cce1a5daf14b4a42633075f905778bc1b06da7dafa946"
+  },
+  "summary": {
+    "id": "3D:IMG:h1:defocus_m_C",
+    "unit": "IMG:h1",
+    "condition": "defocus_m_C",
+    "folder": "defocus_m_C",
+    "inputs": [
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/candidates/IMG_h1/e050/defocus_m_C.parquet",
+        "sha256": "a21ec27461ca1cd1632a00789f300feae2d8460646d5e5a81ebb7ae7737f7c94",
+        "manifest_sha256": "a21ec27461ca1cd1632a00789f300feae2d8460646d5e5a81ebb7ae7737f7c94",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_m_C/events.parquet",
+        "sha256": "bdfb435ebdb887224131518990cade886b906a0cace448deff12c32c1da5382c",
+        "manifest_sha256": "bdfb435ebdb887224131518990cade886b906a0cace448deff12c32c1da5382c",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_m_C/matches.parquet",
+        "sha256": "9bf8c4f6995212d70c03beb639cd97ba349e56f6a9caa0f690806112f4b15975",
+        "manifest_sha256": "9bf8c4f6995212d70c03beb639cd97ba349e56f6a9caa0f690806112f4b15975",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_m_C/metrics.json",
+        "sha256": "f28b2e0238f742e18e1c64a3279073657d2ef3ec1bf3e914ed950ac741452b3f",
+        "manifest_sha256": "f28b2e0238f742e18e1c64a3279073657d2ef3ec1bf3e914ed950ac741452b3f",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/IMG_h1/e050/defocus_m_C/draws.npz",
+        "sha256": "5a53b7d8ae5110a09f3caa77ab1eca344fdbf3bfbff3d25ff0ee5c253f90c40d",
+        "manifest_sha256": "5a53b7d8ae5110a09f3caa77ab1eca344fdbf3bfbff3d25ff0ee5c253f90c40d",
+        "ok": true
+      }
+    ],
+    "invariant_greedy_le_op_violations": 0,
+    "competing_exceptions": 0,
+    "events": 871484,
+    "references": 253839,
+    "frames": 525,
+    "parity_metric_failures": [],
+    "parity": {
+      "counts_equal_freeze": true,
+      "join_one_to_one": true,
+      "rank_sequence": true,
+      "scores_non_increasing": true,
+      "primary_is_score_ge_threshold": true,
+      "ref_sentinel": true,
+      "ref_same_frame": true,
+      "ref_unique": true,
+      "rematch_ranked_ref": true,
+      "rematch_ranked_dist": true,
+      "rematch_op_px2": true,
+      "strata_equal_1a": true,
+      "metrics_1e-9": true
+    },
+    "parity_status": "PASS",
+    "first_failure": "",
+    "caps": {
+      "rate_above_budget": 0,
+      "next_not_above_budget": 0,
+      "cutoff_below_threshold": 0,
+      "exhausted_rows": 0,
+      "rate_mismatch_evaluate": 0.0,
+      "ok": true
+    },
+    "identity_gap": 2.220446049250313e-16,
+    "unique_scores": 833290,
+    "seconds": 72.44758790999185
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "9317ac498f6d2737e64c1d5c064598168753c94f8d3bd5c463a0034ce0c024e8",
+  "files": {
+    "partitions/IMG-Fixed_h1/e050/clean/metrics.json": "cdc852f6f6ab61757542239ddccc6090ead3b9c7b2f033d1ba8ea38515384509",
+    "partitions/IMG-Fixed_h1/e050/clean/draws.npz": "b57171f44166a52b17623e3bb31ebf37c0283502c0711034105d7c393dcbcce4",
+    "partitions/IMG-Fixed_h1/e050/clean/light.npz": "23a523474f1deadd188d64efec6b920749b3c487fd3491c85e710443928a76e2",
+    "partitions/IMG-Fixed_h1/e050/clean/families.csv": "e15c69a53df830e8388ebac2d99ecad403c046d2db4e7504bc32cad22c57501f",
+    "partitions/IMG-Fixed_h1/e050/clean/strata.csv": "6b2f4a33e3938d2bb7d5e9ca18e223f00fc8ce37433548335d520c8cf753e487",
+    "partitions/IMG-Fixed_h1/e050/clean/curve.csv": "5ec33fefd0340ee30f8e8ccd1edb74dc70983f8c56d9c286462b72b0344c3190",
+    "partitions/IMG-Fixed_h1/e050/clean/localization.csv": "9f2cb6d97c5073820e1131073f229448547e7c7bf04fff671b050df4b8d2b0f6",
+    "partitions/IMG-Fixed_h1/e050/clean/events.parquet": "c292821837db993dfae7a99a34a6cf764005c4677f848acbeaa5837dbc546458",
+    "partitions/IMG-Fixed_h1/e050/clean/matches.parquet": "9ba135884e230ed713848c2bdda8b4144da166e716eac848dc1a3eff7d1878b1",
+    "partitions/IMG-Fixed_h1/e050/clean/strength_IMG-Fixed_h1.npz": "1bc10bd0494c48c19f2186f337c17050c5fceea910588036d8f3738d78cd2094",
+    "partitions/IMG-Fixed_h1/e050/clean/extras.json": "a19feeb26b6f1203914baf5b3ec3522d12391cb313db5888b542a6fa9c9dcd2c"
+  }
+}

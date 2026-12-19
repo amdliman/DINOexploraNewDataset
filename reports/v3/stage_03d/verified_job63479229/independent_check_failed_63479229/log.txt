@@ -1,0 +1,36 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: {'PASS': 12}
+[PASS] V1 freeze r1 pinned: 6 files, True
+[PASS] receipt sealed in the audit step: branch B1
+[PASS] production fixtures: 135/135; groups ['audit', 'branch', 'channel', 'coverage', 'decision', 'dry_run', 'fit', 'matrix', 'metrics', 'replay_r3']
+[PASS] step receipts: 72 receipts, 385 files, problems none
+[PASS] V1 pins and input digests: problems none
+[PASS] V1 filtered reads, no fresh family or test row: 21/7 families; 1575 frames
+[PASS] V3 audit classes: 19 classes; differ none; extra none
+[FAIL] V3 integrity flags recomputed: {'A6_count_parity': True, 'A8_finite': False, 'A8_determinism': True, 'A9': True, 'A1-tmpl': True, 'library': True}
+[FAIL] V3 branch, fits, partitions and aliases by rule: own B0 (claim False); receipt B1; 38 partitions; 0 aliases
+[PASS] V2 scale constants s and a: s 3.405744079e-05 vs 3.405744079e-05; a 2.054761118 vs 2.054761118
+[PASS] V2 independent channel 3 on keyed samples: 448 frames; max |dZ| 1.19e-07; index ok; M 0 differ; kernels 0 differ; errors none
+[PASS] parity P1, R1-R4: 37/37; refit False
+[PASS] V4 fits, batch order and the fit check: 4 fits; problems none
+Traceback (most recent call last):
+  File "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/verification/v3_check_stage03d.py", line 897, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/verification/v3_check_stage03d.py", line 711, in main
+    dense = pool.map(crp.dense_partition, tasks)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/u1/i/iman/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/u1/i/iman/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+  File "/global/u1/i/iman/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 540, in _handle_tasks
+    put(task)
+  File "/global/u1/i/iman/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/global/u1/i/iman/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/reduction.py", line 51, in dumps
+    cls(buf, protocol).dump(obj)
+_pickle.PicklingError: Can't pickle <function dense_partition at 0x7f33de604400>: import of module 'v3_check_stage03c_replay' failed
