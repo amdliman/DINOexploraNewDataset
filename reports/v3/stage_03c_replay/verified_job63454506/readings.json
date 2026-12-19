@@ -1,0 +1,162 @@
+{
+  "panel_A": {
+    "contrast": "HYB-orig - IMG",
+    "metric": "weakest-quarter recall",
+    "rule": "B650",
+    "estimate": -0.006365800397334906,
+    "low_95": -0.02076627520067388,
+    "high_95": 0.013747048655045538,
+    "seeds": [
+      -0.009328087997138329,
+      -0.0034035127975314827
+    ],
+    "families_positive": 1,
+    "reading": "LOSS_BOUNDED_WITHIN_0.03",
+    "at_R050": {
+      "estimate": -0.059792039635891456,
+      "low_95": -0.08233385460660221,
+      "high_95": -0.0451255014815231
+    },
+    "change_cap_minus_R050": {
+      "estimate": 0.05342623923855655,
+      "low_95": 0.036941017046862014,
+      "high_95": 0.07215898379327959
+    },
+    "share_of_R050_gap_removed": 0.8935343160042712,
+    "rate_matched_point": true,
+    "share_draws_rate_matched": 1.0,
+    "flag": ""
+  },
+  "panel_B": {
+    "contrast": "physical - original",
+    "metric": "intensity-weighted recall",
+    "planning": 0.03,
+    "budgets": {
+      "B25": {
+        "estimate": -0.0020049556998735785,
+        "low_95": -0.003779536394970179,
+        "high_95": -2.8107477622940635e-05,
+        "seeds": [
+          -0.0019077433763265428,
+          -0.002102168023420614
+        ],
+        "families_positive": 2,
+        "rate_matched_point": true,
+        "share_draws_rate_matched": 1.0,
+        "flag": "",
+        "reading": "NO_PRACTICAL_GAIN",
+        "physical_minus_poisson": {
+          "estimate": -0.00045255281504964773,
+          "low_95": -0.0010066077293425651,
+          "high_95": 0.00016574954156368948,
+          "seeds": [
+            -0.0004782340497005988,
+            -0.00042687158039869666
+          ],
+          "supported": false
+        }
+      },
+      "B50": {
+        "estimate": -0.0020511718337677953,
+        "low_95": -0.004763306342815063,
+        "high_95": -0.00017150725504057226,
+        "seeds": [
+          -0.002008113470575529,
+          -0.002094230196960062
+        ],
+        "families_positive": 1,
+        "rate_matched_point": true,
+        "share_draws_rate_matched": 1.0,
+        "flag": "",
+        "reading": "NO_PRACTICAL_GAIN",
+        "physical_minus_poisson": {
+          "estimate": -0.0005515917108063206,
+          "low_95": -0.0010091987860121516,
+          "high_95": -0.00011772906095046387,
+          "seeds": [
+            -0.0007060187450765865,
+            -0.0003971646765360548
+          ],
+          "supported": false
+        }
+      },
+      "B100": {
+        "estimate": -0.00194735263476159,
+        "low_95": -0.004866890900305815,
+        "high_95": 0.00026537934150253073,
+        "seeds": [
+          -0.001840283825165212,
+          -0.002054421444357968
+        ],
+        "families_positive": 3,
+        "rate_matched_point": true,
+        "share_draws_rate_matched": 1.0,
+        "flag": "",
+        "reading": "NO_PRACTICAL_GAIN",
+        "physical_minus_poisson": {
+          "estimate": -0.00010615731756191682,
+          "low_95": -0.0005291071029065516,
+          "high_95": 0.0002706679945751924,
+          "seeds": [
+            -0.00013967898669070555,
+            -7.263564843312809e-05
+          ],
+          "supported": false
+        }
+      }
+    },
+    "answer": "NO",
+    "registered_3b": "NO_MEANINGFUL_GAIN (H1/e020 IR-AP; unchanged by this replay)"
+  },
+  "recommendation": {
+    "arm": "IMG (h0, h1 mean)",
+    "rule": "B650",
+    "weak_miss_fraction": 0.7988592887290125,
+    "shares": {
+      "generation": 0.782127867018024,
+      "ranking": 0.2178606029315239,
+      "competing": 1.153005045231097e-05
+    },
+    "family_largest": [
+      "generation",
+      "generation",
+      "generation",
+      "generation",
+      "generation",
+      "generation",
+      "generation"
+    ],
+    "step": "a",
+    "category": "generation",
+    "recommendation": "matched-probe input comparison (alternatives Section 2)",
+    "context": {
+      "B25": {
+        "generation": 0.6424947124575525,
+        "ranking": 0.35749852087407313,
+        "competing": 6.766668374307633e-06
+      },
+      "B50": {
+        "generation": 0.6525944094164913,
+        "ranking": 0.34739871754647694,
+        "competing": 6.873037031787684e-06
+      },
+      "B100": {
+        "generation": 0.6659444518670165,
+        "ranking": 0.33404853449509025,
+        "competing": 7.013637893233064e-06
+      },
+      "4mrad_B650": {
+        "generation": 0.7229118125535343,
+        "ranking": 0.27705568988938944,
+        "competing": 3.249755707613261e-05
+      }
+    },
+    "status": "rule output; a separate PI decision is required before any experiment"
+  },
+  "registered": {
+    "3B": "NO_MEANINGFUL_GAIN",
+    "3C-1": "INCONCLUSIVE"
+  },
+  "scientific_decision": "PENDING",
+  "note": "readings are descriptive; verification decides"
+}

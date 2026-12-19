@@ -11,6 +11,7 @@ Actions:
   the imbalance-gate HOLD (resume with ``--imbalance-approval``).
 - ``encoders``: Stage 3B, inside the A100 allocation only (``slurm/v3_stage03b_encoders.sbatch``).
 - ``hybrid``: Stage 3C-1 and 3C-M, inside the A100 allocation only (``slurm/v3_stage03c_hybrid.sbatch``).
+- ``replay``: Stage 3C replay r3, CPU only, inside the shared CPU allocation (``slurm/v3_stage03c_replay.sbatch``).
 
 .. code-block:: python
 
@@ -21,7 +22,7 @@ Actions:
 import argparse
 from collections.abc import Sequence
 
-ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout", "encoders", "hybrid")
+ACTIONS = ("fixtures", "reevaluate", "rescore", "diagnose", "represent", "readout", "encoders", "hybrid", "replay")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -35,11 +36,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("action", choices=ACTIONS)
     parser.add_argument("--config", default=None, help="default: configs/pilot_v3.yaml")
     parser.add_argument("--run-id", default=None,
-                        help="reevaluate/rescore/diagnose/represent/readout/encoders/hybrid: job_<Slurm job ID> "
+                        help="reevaluate/rescore/diagnose/represent/readout/encoders/hybrid/replay: job_<Slurm job ID> "
                              "(resume: the original ID)")
     parser.add_argument("--budget-minutes", type=float, default=None, help="reevaluate: scoring budget")
     parser.add_argument("--workers", type=int, default=None,
-                        help="reevaluate/rescore/diagnose/represent/readout/encoders/hybrid: CPU processes")
+                        help="reevaluate/rescore/diagnose/represent/readout/encoders/hybrid/replay: CPU processes")
     parser.add_argument("--imbalance-approval", default=None,
                         help="readout: Iman's written approval of a HOLD imbalance gate (recorded verbatim)")
     args = parser.parse_args(argv)
@@ -56,6 +57,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = load_v3_config(config)
     if not args.run_id:
         parser.error(f"{args.action} needs --run-id job_<Slurm job ID>")
+    if args.action == "replay":
+        from dinoexplora_pilot.v3.replay03c import replay
+
+        return replay(config, args.run_id, args.workers or int(cfg["stage03c_replay"]["workers"]))
     if args.action == "hybrid":
         from dinoexplora_pilot.v3.stage03c import hybrid
 

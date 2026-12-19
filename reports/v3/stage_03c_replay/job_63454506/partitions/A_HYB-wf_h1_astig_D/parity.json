@@ -1,0 +1,72 @@
+{
+  "id": "A:HYB-wf:h1:HYB-wf_h1/e050:astig_D",
+  "unit": "A:HYB-wf:h1",
+  "condition": "astig_D",
+  "folder": "A_HYB-wf_h1_astig_D",
+  "inputs": [
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/candidates/HYB-wf_h1/e050/astig_D.parquet",
+      "sha256": "7618383952b81921c6922a58c00a982f8b12519e761cc39364b097cf43b94e24",
+      "manifest_sha256": "7618383952b81921c6922a58c00a982f8b12519e761cc39364b097cf43b94e24",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/astig_D/events.parquet",
+      "sha256": "4bb9385a2addf05d6caea908432c475dfc0116789795ce4361202ec40f258ebe",
+      "manifest_sha256": "4bb9385a2addf05d6caea908432c475dfc0116789795ce4361202ec40f258ebe",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/astig_D/matches.parquet",
+      "sha256": "ca35a6e5343c79326c6a7a787e562adddc84b476a1563bbbb1fd3b3345c903ed",
+      "manifest_sha256": "ca35a6e5343c79326c6a7a787e562adddc84b476a1563bbbb1fd3b3345c903ed",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/astig_D/metrics.json",
+      "sha256": "9ca4d9e4a765579587a00232467cfe70efa7bc0d43e5bf858466f724aa3f4d5a",
+      "manifest_sha256": "9ca4d9e4a765579587a00232467cfe70efa7bc0d43e5bf858466f724aa3f4d5a",
+      "ok": true
+    },
+    {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/astig_D/draws.npz",
+      "sha256": "8ab356a19f4e5e2a4e38f39ba4c3c9fc7da19d9e9eb68547708d7a23a9852fbe",
+      "manifest_sha256": "8ab356a19f4e5e2a4e38f39ba4c3c9fc7da19d9e9eb68547708d7a23a9852fbe",
+      "ok": true
+    }
+  ],
+  "invariant_greedy_le_op_violations": 0,
+  "competing_exceptions": 0,
+  "events": 775998,
+  "references": 254663,
+  "frames": 525,
+  "parity_metric_failures": [],
+  "parity": {
+    "counts_equal_freeze": true,
+    "join_one_to_one": true,
+    "rank_sequence": true,
+    "scores_non_increasing": true,
+    "primary_is_score_ge_threshold": true,
+    "ref_sentinel": true,
+    "ref_same_frame": true,
+    "ref_unique": true,
+    "rematch_ranked_ref": true,
+    "rematch_ranked_dist": true,
+    "rematch_op_px2": true,
+    "strata_equal_1a": true,
+    "metrics_1e-9": true
+  },
+  "parity_status": "PASS",
+  "first_failure": "",
+  "caps": {
+    "rate_above_budget": 0,
+    "next_not_above_budget": 0,
+    "cutoff_below_threshold": 0,
+    "exhausted_rows": 0,
+    "rate_mismatch_evaluate": 0.0,
+    "ok": true
+  },
+  "identity_gap": 2.220446049250313e-16,
+  "unique_scores": 751620,
+  "seconds": 17.222102935018484
+}

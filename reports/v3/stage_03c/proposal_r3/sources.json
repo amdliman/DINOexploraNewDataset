@@ -1,0 +1,93 @@
+{
+ "stage": "3C replay",
+ "revision": "r3 (proposal)",
+ "written": "2026-12-18",
+ "git_head": "85799868b17bd7771a88cd5d2b29888c5e1a9c21",
+ "governing_files": {
+  "prompts/README.md": "0f5a58a9f1ee0098cbc8ce8294c67798ccc1c998aa585bc95ba57627548f84e6",
+  "prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md": "a43b8a9c2b8b0daa9d1c95c2b5bce00c444221c8cf6141a9e782243148451410",
+  "prompts/Stage_3C_Weak_Peak_Replay_Proposal.md": "e5fd79a7790347597863edb27e3df2ff42aaf0073eb41ee752546375ca7d664e",
+  "prompts/v3_stage03c_replay_verify_session_prompt.md": "5afec7a2c737b1866a40ba598af2c26b83f608d2560918af0ac2055ce99387d0",
+  "prompts/Bragg_Detection_Alternatives.md": "2deb5251bbb7c5dbcd436f8e00863b6e4b20884cd85dc155143ef8108f1ff1bf",
+  "prompts/DINO_Independent_Confirmation_Proposal.md": "e8297d871e61ca9ce00fd6dcffb40e8ad7565831487b76fcfb4239e60e77cb08",
+  "prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md": "2eabcb626d0ed218bbcc76db621a0ac2d350409baada61d3e67639c6cd953fd1",
+  "prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md": "3765b70a531bc664b152cdda5e8e16550a20559de7f2aacad2ea5af0a3a1c2ac",
+  "configs/pilot_v3.yaml": "c630ea633d4601a9f71963dec69d0d717b3195ca9317de84ec4adaa6d83d1622",
+  "reports/v3/stage_03c/freeze_r2/SHA256SUMS": "1869d1b957fc9b5f90c4073672d6fb691f424cb3141a1a7f19bf90e7664a5fba",
+  "reports/v3/stage_03b/verified_job63389149/agent_checks/decision.json": "9c7b0bfe8d83ccf6db10b9fbc4b0a68175bcadb1b3febbcad46f5d95ca826cce",
+  "reports/v3/stage_03c/verified_job63426720/agent_checks/decision.json": "6d345803aefa22be528182a87b2bec13552adc1eba6504da576d67570d36c02b",
+  "reports/v3/stage_03c/verified_job63426720/reuse_record.json": "b14504f33ca0934d63d821e99aeeb40b6f33f721239f4a8f33b4d039a0b34ff1"
+ },
+ "reused_code_at_head": {
+  "src/dinoexplora_pilot/detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+  "src/dinoexplora_pilot/v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+  "src/dinoexplora_pilot/v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+  "src/dinoexplora_pilot/v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+  "src/dinoexplora_pilot/v3/stage03a.py": "07191dffdaa0962304ebd9e55fb9a2981d78aeaa2da7d899141e80b86b248e18",
+  "src/dinoexplora_pilot/v3/stage03b.py": "68e6c838d39452a4dc01a9f10f9de942b401a3bc75d5f5b28612802c2d5cca7c",
+  "src/dinoexplora_pilot/v3/stage03c.py": "27e3b690df0b119c9587e16b8c5a70fe73153d08340cbd5c78487832c22bec6d",
+  "src/dinoexplora_pilot/v3/__main__.py": "7171451200a7718c3e3aba9a56baa68b149165cdbc3f90e2389a91c59408a50d"
+ },
+ "snapshots": {
+  "stage01a": {
+   "path": "reports/v3/stage_01/verified_job63282574",
+   "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "entries": 923,
+   "pin_source": "configs/pilot_v3.yaml"
+  },
+  "stage03a": {
+   "path": "reports/v3/stage_03a/verified_job63381268",
+   "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "entries": 1458,
+   "pin_source": "configs/pilot_v3.yaml"
+  },
+  "stage03b": {
+   "path": "reports/v3/stage_03b/verified_job63389149",
+   "sha256sums_sha256": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac",
+   "entries": 1429,
+   "pin_source": "configs/pilot_v3.yaml"
+  },
+  "stage03c": {
+   "path": "reports/v3/stage_03c/verified_job63426720",
+   "sha256sums_sha256": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "entries": 2289,
+   "pin_source": "first full value; V3_STAGE_STATUS.md records the prefix 54f8595ae74b4be4"
+  }
+ },
+ "family_weights": {
+  "path": "reports/v2/physical_transfer/job_62941819/family_weights.npz",
+  "sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7",
+  "pinned_in": "1A provenance.json source_files",
+  "families": [
+   "fam-43f09fd63cf1",
+   "fam-479e20b0bec6",
+   "fam-8a45b5b507ab",
+   "fam-8eb34b00cc10",
+   "fam-a7319c781628",
+   "fam-bc28f2a50bf9",
+   "fam-f62099b03c96"
+  ],
+  "shape": [
+   2001,
+   7
+  ],
+  "draws_with_an_absent_family": 1991,
+  "max_multiplicity": 5
+ },
+ "inventory": {
+  "inventory.json": "75c1c687fa5321610ee8b23d878009053e80c0a768abb31224ad6f9ae9f74de9",
+  "inventory_r3.py": "0e37fba2791ad804d81186c5d1bc61cb8dbb6d04ef427b3bb3882cfc3dc9ab2e",
+  "checks": {
+   "checks": 445,
+   "pass": 445,
+   "fail": 0
+  },
+  "written_utc": "2026-12-18T18:48:41Z"
+ },
+ "not_used": [
+  "no checkpoints, encoders or heads",
+  "no heatmaps or inference",
+  "no fresh validation or final-test families",
+  "no clean or nominal_counted partitions"
+ ]
+}

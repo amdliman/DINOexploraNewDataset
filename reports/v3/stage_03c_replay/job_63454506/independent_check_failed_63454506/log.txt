@@ -1,0 +1,32 @@
+[PASS] production package not imported: absent
+[PASS] job engineering status: PASS
+[PASS] production checks: 8/8
+[PASS] production fixtures: 13/13 in ['guard', 'prompt', 'property']
+[PASS] freeze r3 pinned: True
+[PASS] frozen matrix shape: 44 partitions, 11 units, 6 contrasts
+[PASS] partition receipts: mismatches none
+[PASS] consumed files re-hashed: 228 files; mismatches none; unlisted none
+[PASS] family resamples: (2001, 7)
+[PASS] partition strata_equal_1a: 44/44; failing none
+[PASS] partition join: 44/44; failing none
+[PASS] partition references_unique: 44/44; failing none
+[PASS] partition greedy_rematch_sample: 44/44; failing none
+[PASS] partition operating_cardinality_sample: 44/44; failing none
+[PASS] partition reference_outcomes_equal_own: 44/44; failing none
+[PASS] dense reconstruction: cap: max |diff| 0.00e+00 (('B:poisson_only:s1', 'defocus_p_B') cap:B850|threshold)
+[PASS] dense reconstruction: metric: max |diff| 1.84e-14 (('A:HYB-orig:h1', 'astig_D') metric:END|wrecall)
+[PASS] dense reconstruction: mae: max |diff| 2.05e-09 (('B:physical:s1', 'astig_D') mae:B25|mae)
+[PASS] reference distances and weights: max |d| 6.0e-08
+[FAIL] explicit replication audit (B650): rows [0, 1, 2001]; mismatches [(1, (0.5414727926254272, 649.9980952380953, 0.23774892059166353), (0.5414734482765198, 649.9980952380953, 0.23774892059166353)), (2001, (0.5891302824020386, 650.0, 0.17708333333333334), (0.5891359448432922, 650.0, 0.17708333333333334))]
+[PASS] frozen contrasts rebuilt: max |diff| 4.4e-16 B1 END wrecall
+[PASS] rate matching rebuilt (point row): differs none
+[PASS] readings rebuilt: Panel A LOSS_BOUNDED_WITHIN_0.03; Panel B {'B25': 'NO_PRACTICAL_GAIN', 'B50': 'NO_PRACTICAL_GAIN', 'B100': 'NO_PRACTICAL_GAIN'}; answer NO
+[PASS] recommendation rebuilt (freeze 5.3): step a, generation; max share diff 0.0e+00
+[PASS] point-row transitions rebuilt: differs none
+[PASS] matched-coverage localization (point row): max |diff| 5.3e-16
+[PASS] registered 3B/3C decision inputs: max |diff| 6.4e-15 irap_point point; decision_parity ok 11/11
+[PASS] executed notebook: 73 code cells, 0 unexecuted, 0 error outputs
+[PASS] notebook Section 6D and replay figures: missing none
+[PASS] report and decision: PENDING
+[PASS] production package still not imported: absent
+independent check FAIL in 97 s

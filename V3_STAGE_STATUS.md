@@ -2,13 +2,13 @@
 
 **V3.6 · December 18, 2026 · [Current handoff](prompts/README.md)**
 
-**Next authorized action** — report the [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) from existing evidence and prepare the [written r3 CPU replay proposal](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md). Do not repeat job 63426720. No new implementation, job, SSL, 3C-2 or holdout access is authorized by this update.
+**Next authorized action** — Iman decides on the closing recommendation of the verified Stage 3C replay (job 63454506 → [`verified_job63454506/`](reports/v3/stage_03c_replay/verified_job63454506/agent_checks/decision.json)). The DINO investigation is closed. The predeclared rule (freeze r3 Section 5.3) recommends the **matched-probe input comparison** ([alternatives §2](prompts/Bragg_Detection_Alternatives.md)), because 78% of IMG's weakest-quarter misses at 650 FP/frame are candidate-generation failures, the largest category in all 7 families. Iman can (1) ask for a registered, costed proposal for that comparison (design only, no job), or (2) retain IMG and stop. Nothing is authorized until Iman decides: no training, SSL, 3C-2, Stage 4–5, independent validation or testing, or holdout access. The one-time `m5483` CPU exception is used up.
 
-**Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The original-DINO hybrid is a separate inconclusive result. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
+**Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
 
 The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.6 applies to the next task. The V3.3–V3.5 amendments, earlier results and sealed freezes keep their original scope.
 
-### Verified history through job 63426720
+### Verified history through job 63454506
 
 Updated 2026-12-18: Stages 1A, 1B, 2A and 2B verified (jobs 63282574, 63290017, 63305208 and 63313377, the last
 sealed by its resume 63316669). Stage 2B decision: PRIORITIZE_READOUT. Stage 2C done from saved evidence (no job):
@@ -24,7 +24,11 @@ sealed as **freeze r2** (`reports/v3/stage_03c/freeze_r2/`). **Stage 3C-1 + 3C-M
 the attempt log). Registered D reading: **INCONCLUSIVE at e050** (primary; HYB-orig − IMG composite IR-AP +0.0172
 [−0.0050, +0.0447], both seeds > 0, 3/7 families. HYB-orig minus the wrong-frame control was −0.0016 [−0.0223,
 +0.0175]; the weakest-quarter guard fails) and NO_MEANINGFUL_GAIN at e020 (diagnostic). 4 mrad recovery beyond IMG is
-not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access.
+not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access. **Stage 3C replay r3 verified** (freeze r3;
+job 63454506, sealed by resume 63459764 → `reports/v3/stage_03c_replay/verified_job63454506/`). This was a CPU
+rescoring of saved predictions at common FP budgets. Panel A reads LOSS_BOUNDED_WITHIN_0.03, and Panel B answers
+**NO** to physical SSL at 25–100 FP/frame. The predeclared next direction is the matched-probe input comparison,
+pending Iman's decision. The DINO investigation is closed.
 
 ## State
 
@@ -38,7 +42,7 @@ not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access.
 | 3A | **PASS, verified** (job 63381268 → `verified_job63381268/`) | **HEAD_SELECTED**: H\* = H1/e020 (tie with H0 e050 on IR-AP; wins the rp25 tie-break); H_I = H2/e020 PROVISIONAL; 4 mrad mechanism UNRESOLVED | result below |
 | 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
 | 3C-1 + 3C-M | **PASS, verified** (job 63426720 → `verified_job63426720/`); earlier jobs 63397116 (seed similarity: LoRA keys) and 63407028 (parity false negative) failed, both repaired | **INCONCLUSIVE** at e050 (primary): HYB-orig − IMG +0.0172 [−0.0050, +0.0447]; HYB-orig − HYB-wf −0.0016 [−0.0223, +0.0175]; weakest guard fails. e020 (diagnostic) NO_MEANINGFUL_GAIN. 4 mrad recovery not supported | result below |
-| 3C replay · proposed r3 | [Design handoff](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md) only. No r3 freeze, run or result recorded here. | Compare weak recovery at a common FP cap and check the archived H1 models separately. | 44 proposed partitions |
+| 3C replay · r3 | **PASS, verified** (job 63454506, sealed by resume 63459764 → `verified_job63454506/`); the first run failed in one checker audit only (checker bug, fixed). Freeze r3 (A1–A8, Iman 2026-12-18) sealed before any code or outcome | Panel A **LOSS_BOUNDED_WITHIN_0.03** (HYB-orig − IMG weak recall at B650 −0.0064 [−0.0208, +0.0137]); Panel B **NO_PRACTICAL_GAIN** at B25/B50/B100, so the answer is **NO**; recommendation step (a): matched-probe input comparison (**pending** Iman). Registered 3B and 3C-1 unchanged | 44 partitions (24 A + 20 B); ≈0.022 CPU node-h on `m5483` shared (one-time exception, used) |
 | 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
 | 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
@@ -46,6 +50,28 @@ A proposal, an implemented stage and a verified scientific result are separate r
 
 ## Identities
 
+- **Stage 3C replay r3 verified (2026-12-18).** Sealed job `reports/v3/stage_03c_replay/job_63454506/` (303 files,
+  unchanged). Verified copy `reports/v3/stage_03c_replay/verified_job63454506/` (311 files). Its `SHA256SUMS` has
+  sha256 `13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8`, and the job's seal is kept as
+  `job_SHA256SUMS`. `agent_checks/` contains `agent_check_3cr.py`, its log, `agent_checks.csv` (20/20),
+  `agent_rebuilt.json`, `examples.csv`, `job_sha256_check.log` (303/303) and `decision.json`. Plan digest
+  `13eb8f12…`; configuration `92dbe815…`; checker `a8fe6d18…`.
+- **Stage 3C replay r3 implementation (2026-12-18).** git HEAD `8579986`, nothing committed. **Freeze r3**
+  `reports/v3/stage_03c/freeze_r3/SHA256SUMS` sha256
+  `6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863` (4 files, read-only: `DESIGN.md` `6ebb9907…`,
+  `matrix.json` `d7b15997…`, `sources.json` `f4a56abd…`, `build_freeze_r3.py` `f571cf9c…`), pinned in
+  `stage03c_replay.freeze`. New: `replay03c.py` `658e5fc7…`, `fixtures03c_replay.py` `503ba804…`, checker
+  `v3_check_stage03c_replay.py` `a8fe6d18…` (job 63454506 ran `26d3650a…`; see the attempt log), test `test_v3_stage03c_replay.py` `5256d2cc…`, sbatch
+  `v3_stage03c_replay.sbatch` `6b6d4464…`. Changed: `__main__.py` `2512672d…`, `report.py` `34f51281…`, config
+  `92dbe815…`, notebook `e35ed885…`. Proposal r3 is unchanged and is superseded by freeze r3 as the controlling design.
+- **Stage 3C replay proposal r3 (2026-12-18, design only).** Fast-forwarded `359a7d2` → `8579986` (origin/main; the
+  working tree was clean, nothing local overwritten). New, uncommitted: `reports/v3/stage_03c/proposal_r3/` with
+  `PROPOSAL.md` `14d19601…`, `DECISION.md` `169f7748…`, `matrix.json` `8b4a4ba6…`, `sources.json` `bc847f20…`,
+  `inventory.json` `75c1c687…` and the two scripts `inventory_r3.py` `0e37fba2…` and `build_proposal_r3.py`
+  `00c042ba…` (the `.py` files stay on Perlmutter per `.gitignore`). Full 3C snapshot manifest digest, recorded for
+  the first time: `54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d`. `sacctmgr` shows a CPU
+  association `m5483` (default account; `shared`, `debug`, `regular`, `interactive`, `holiday_cpu`), which answers the
+  1B open question at the association level; the CPU-hour balance was not checked.
 - **V3.6 prompt update (2026-12-18).** The reviewed GitHub baseline is [359a7d2](https://github.com/amdliman/DINOexploraNewDataset/commit/359a7d2c004b8b5e3424067dc9c5faad9458ef7d). It contains the Stage 3C implementation and verification summaries referred to as uncommitted in the historical session notes below. The new decision plan has SHA-256 `a43b8a9c2b8b0daa9d1c95c2b5bce00c444221c8cf6141a9e782243148451410`. No job artifacts, code or configuration changed in this documentation update.
 - **Stage 3C-1 verification session (2026-12-18, historical).** git HEAD `aed7cd2`, nothing committed. The 3C working
   tree is now staged in the git index (not by the agent), still uncommitted. Job 63426720 ran exactly the files listed
@@ -217,6 +243,41 @@ A proposal, an implemented stage and a verified scientific result are separate r
   the notebook replay without errors, folder sealed (2,281 files). It reproduces 63407028 bitwise; only wall-clock
   fields differ. Verified (section "Stage 3C-1 + 3C-M verified result"). Stage 3C-1 spend over the three runs:
   5.84 A100-h (1.30 + 2.24 + 2.30), against 2.4–3.0 for one run.
+- 2026-12-18, job 63454506 (Stage 3C replay r3, nid004080, CPU `m5483` shared): FAILED after 5 min 53 s, exit 1, in
+  the independent checker only.
+  - **Ran and passed:**
+    - replay in 2.6 min: fixtures 13/13, pins, 44/44 partitions with parity PASS, production checks 8/8;
+    - the notebook (73 code cells, 0 errors);
+    - 28 of 29 independent checks, including the dense reconstruction of every rule at all 2,008 rows (cap keys
+      exact, metrics ≤ 1.8e-14) and decision parity 11/11.
+  - **First causal issue: a checker bug, not a replay error.** The explicit-replication audit (A:IMG:h0 astig_D, B650,
+    rows 0, 1 and 2001) compared its replicated cutoff with the saved `threshold` key, the internal level boundary.
+    That key can sit on an absent family's score level. The frozen reported cutoff (freeze r3 Section 4.2) is the
+    saved `cutoff` key.
+    - At rows 1 and 2001, `cutoff` equals the explicit value exactly (0.5414734483 and 0.5891359448), and FP/frame
+      and weak recall agree.
+    - `threshold` ≤ `cutoff` in all 2,008 rows; they differ in 669 rows, all with an omitted family.
+    - The retained set is the same, because the levels in between hold only absent-family events.
+  - **Repair:** `verification/v3_check_stage03c_replay.py` (`26d3650a…` → `a8fe6d18…`) now compares the `cutoff` key.
+    The corrected audit passes on this partition's real saved outputs (local spot check, 19 s, 32 MB). Ruff passes,
+    and the 4 synthetic tests pass. The checker is not in the plan fingerprint, and the 43 production code files and
+    the config (`92dbe815…`) are unchanged, so the run resumes.
+  - **Failed evidence kept:** `job_63454506/independent_check_failed_63454506/`, `slurm_63454506.out` and
+    `exit_status_63454506.txt`.
+  - **Resources:** Slurm allocated and billed 34 CPUs (17 physical cores), not the 32 in the freeze estimate. The run
+    cost ≈ 0.013 CPU node-h; replay step MaxRSS 21 GB.
+  - The job's readings were not interpreted until the resume passed (next entry).
+- 2026-12-18, job 63459764 (resume of 63454506, nid004097, CPU `m5483` shared; submitted by Iman as
+  `sbatch slurm/v3_stage03c_replay.sbatch 63454506`): COMPLETED in 3 min 58 s, exit 0.
+  - Reused all 44 receipts under the identical plan, code and configuration fingerprints, then re-ran the summary
+    (0.7 min), the notebook (73 code cells, 0 errors) and the repaired checker (31/31 PASS in 82 s, including the
+    explicit B650 audit at rows 0, 1 and 2001).
+  - Sealed `job_63454506/` (303 files). `exit_status_63454506.txt` (1) and `exit_status_63459764.txt` (0) are both kept.
+  - Resources: 34 CPUs billed, step MaxRSS 7.5 GB, ≈ 0.009 CPU node-h. Total for the replay ≈ 0.022 CPU node-h, against
+    the 0.06–0.13 estimate. No GPU.
+  - The batch log reports "8 CPUs" because `nproc` honours the exported `OMP_NUM_THREADS=8`. The 16 workers ran as
+    planned.
+  - Verified (section "Stage 3C replay r3 verified result").
 
 ## Stage 1A verified result (job 63282574)
 
@@ -2288,15 +2349,264 @@ resample families only, so they are conditional on the two head seeds.
 
 The current [session index](prompts/README.md) directs the agent to summarize the existing evidence and prepare one bounded diagnostic proposal. The analysis would reuse saved predictions without retraining. It cannot change the registered 3B or 3C-1 decisions. See the [replay verification handoff](prompts/v3_stage03c_replay_verify_session_prompt.md) only after a separately approved replay returns a job ID.
 
-| Field | Current record |
-|---|---|
-| Implementation | Prompt and navigation changes only. No r3 code or frozen matrix. |
-| Static validation | The proposed replay still requires local inventory and fixtures. |
-| Runtime testing | No new scientific job. |
-| Scientific validation | Previous verified conclusions retained. Matched-cap weak recall remains unmeasured. |
-| PI approval | Design handoff only. Iman decides on implementation, execution and any subsequent research separately. |
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `8579986` + uncommitted `proposal_r3/` | Written r3 design, matrix, sources and source-linked SSL decision record. No r3 code, freeze or launcher | done (proposal only) | `reports/v3/stage_03c/proposal_r3/PROPOSAL.md`, `DECISION.md` |
+| Static validation | same | Metadata inventory of the 44 partitions and shared inputs. It covers manifest digests and membership, parquet footers, small-JSON re-hash and the family-weights pin. It rebuilds the V3.6 table from 52 `metrics.json` and the proposal's bin totals. Ruff on both scripts | **PASS** 445/445; bulk-file hashes, joins, parity and fixtures **unrun** (job steps) | `proposal_r3/inventory.json` |
+| Runtime testing | — | No replay job | **unrun** | — |
+| Scientific validation | 3B job 63389149, 3C-1 job 63426720 | SSL question answered from existing evidence: NO_MEANINGFUL_GAIN (H1/e020 +0.0021 [−0.0016, +0.0043] < +0.010); hybrid INCONCLUSIVE. Matched-cap weak recall and the weak-miss anatomy are unmeasured | existing verified conclusions retained; replay diagnostics **pending** | `proposal_r3/DECISION.md` |
+| PI approval | V3.6 (`a43b8a9c…`) | Design handoff only; r3 implementation, freeze and execution not approved | **pending** Iman's decision (approve, amend or skip) | `prompts/README.md`, `proposal_r3/PROPOSAL.md` Section 10 |
+
+**Next authorized action (historical; Iman approved r3 with amendments on 2026-12-18, see the next section):** Iman
+reviews proposal r3. If approved, the next session writes `freeze_r3/` before any new outcome is seen, implements the
+CPU replay, runs only local static checks and tiny fixtures, and hands over one `sbatch` command. If skipped, close
+the SSL question on the existing evidence and keep IMG.
+
+## Stage 3C replay r3 implementation (protocol 3C-R3, 2026-12-18; verified, see the next section)
+
+### Scope
+
+- **Approval (Iman, 2026-12-18).** "I approve the proposed r3 replay with the following refinements." It authorizes:
+  - 650 FP/frame primary, all 44 partitions;
+  - secondary budgets 25, 50, 100 and 850, with complete recall-versus-FP curves;
+  - at every budget: overall, intensity-weighted, strongest-10% and weakest-quarter recall, precision, and
+    localization with matched coverage;
+  - generation, ranking and competing misses kept separate;
+  - an explicit answer on physical SSL at practical FP rates, with the registered conclusions preserved;
+  - a **one-time** exception for CPU account `m5483` with QoS `shared`, Iris checked first, and no automatic switch to
+    the GPU account;
+  - freeze before scoring, implementation, lightweight checks and the exact submission command;
+  - after verification: close the DINO investigation and recommend exactly one direction.
+
+  It excludes new SSL training, 3C-2, and independent validation or testing. Iman submits the job.
+- **Freeze r3** (`reports/v3/stage_03c/freeze_r3/`, sealed before any replay code or outcome) records these as
+  amendments A1–A8 and controls the run. Nothing in it is trained, inferred or simulated. Only saved predictions of
+  the verified 3A, 3B and 3C snapshots and the 1A references are read, and they are never modified.
+- **Iris (2026-12-18 22:18 UTC):** `m5483` 0.0 of 100.0 node-h charged; `m5483_g` 7.1 of 100.0.
+
+### Method (one CPU allocation, resumable, receipts bound to the plan fingerprint)
+
+`python -m dinoexplora_pilot.v3 replay --run-id job_<id>` (`replay03c.replay`):
+
+1. **Fixtures** (13: the nine verification-prompt cases, three property tests, one guard) before any data is read.
+2. **Pins:**
+   - the freeze r3 seal and configuration equal to the frozen rules;
+   - the 1A, 3A, 3B and 3C manifest digests;
+   - `family_weights.npz` and its 1A provenance entry;
+   - both `decision_inputs.json`.
+3. **Partitions:** 44 partitions in 16 single-threaded workers, one receipt each. Each worker:
+   - re-hashes every consumed file against its manifest;
+   - checks the frozen counts (frames, events, references, primary at 0.5);
+   - runs historical parity: joins, greedy and op rematch, metrics at all 2,001 rows, strata;
+   - records reference outcomes (s_found, s_near, distances, weak and strong flags);
+   - evaluates the seven rules at 2,008 rows (point row, 2,000 draws, 7 single-family rows) by bisection on whole
+     score groups;
+   - draws the complete curves at the point row.
+4. **Summary:**
+   - decision parity against the 3B and 3C `decision_inputs.json`;
+   - contrasts A1–A3 and B1–B3 at every rule, with rate matching and matched-coverage localization;
+   - point-row transitions, family effects and angles;
+   - Panel A and Panel B readings, the Section 5.3 recommendation, and `REPORT.md`, with the scientific decision
+     PENDING.
+5. **Downstream:** notebook Section 6D in replay mode, the independent checker (`python -I`, no production imports,
+   dense cumulative reconstruction, its own matcher), then the seal.
+
+### Files (new or changed for the replay)
+
+- New:
+  - `src/dinoexplora_pilot/v3/replay03c.py`;
+  - `src/dinoexplora_pilot/v3/fixtures03c_replay.py`;
+  - `verification/v3_check_stage03c_replay.py`;
+  - `tests/test_v3_stage03c_replay.py`;
+  - `slurm/v3_stage03c_replay.sbatch`;
+  - the empty output root `reports/v3/stage_03c_replay/`.
+- Changed:
+  - `__main__.py`: the `replay` action;
+  - `report.py`: appended the `*_3cr` loaders and four figures (curves, contrasts, categories, families);
+  - `configs/pilot_v3.yaml`: the `stage03c_replay` section, which equals the frozen rules;
+  - the master notebook: stage-table row, `V3_REPORT_DIR_3CR`, and Section 6D (9 cells before Section 7).
+
+### Agent checks (login node, CPU only, `CUDA_VISIBLE_DEVICES=`; no allocation used)
+
+- Ruff `check` on all new and changed Python: PASS. The new files are not `ruff format`-formatted, like the existing
+  V3 modules.
+- Fixtures: 13/13 PASS.
+- Real inputs, without scoring: pins, shared inputs and the manifests of all 44 × 5 partition files: PASS (17 s).
+  Configuration equals the freeze.
+- Synthetic end to end (`tests/test_v3_stage03c_replay.py`, 4 tests in 101 s). It uses a fake project that mirrors
+  the frozen matrix, scored by the production scorer:
+  - fixtures and settings;
+  - parity and rules: END equals final recall at every row; caps are monotone; B25 binds;
+  - `_execute` (8/8 checks), identical resume, and the independent checker (29/29);
+  - a negative test: B650 weak recall + 1e-6 makes the checker fail on dense reconstruction, while the receipts still
+    pass.
+- **CPU node imports.** The replay imports py4DSTEM, which loads cupy, numba and torch. CuPy 14 and the other
+  libraries only `dlopen` `libcuda` (no `NEEDED` entry). In a private user and mount namespace with every `libcuda`
+  masked, as on a driverless CPU node, the whole stack imports (`torch.cuda.is_available()` False) and the four tests
+  pass (116 s).
+- `bash -n` on the launcher: PASS. Every sealed input job folder exists.
+- **Not run by the agent:** the replay on real data, notebook execution on real output, and the independent checker on
+  real output.
+
+### Launch command (historical: both runs done; do not resubmit)
+
+```bash
+cd /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset
+sbatch slurm/v3_stage03c_replay.sbatch            # done: job 63454506 (FAILED, checker bug; attempt log)
+sbatch slurm/v3_stage03c_replay.sbatch 63454506   # done: job 63459764, resume; sealed job_63454506/ (verified)
+```
+
+- **Resume:** reused the 44 receipts, re-ran the summary, notebook and fixed checker, and sealed `job_63454506/` in 3 min 58 s (≈ 0.009 CPU node-h).
+
+- **Request:** `-A m5483 -C cpu -q shared`, 1 task, 32 CPUs (16 physical cores), `--mem=62464M`, 2 h. No GPU.
+- **Charge:** 1/8 node × wall time, ≈0.06–0.13 CPU node-h expected, at most 0.25.
+- **Output:** `reports/v3/stage_03c_replay/job_<id>/`, sealed read-only with `SHA256SUMS` on success; Slurm log
+  `reports/v3/stage_03c_replay/v3-stage03c-replay_<id>.out`.
+
+### Record (AMDL handoff fields; implementation session, historical — superseded by the verified record below)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `8579986` + uncommitted working tree (digests in Identities); freeze r3 `6d9713d3…` | Protocol 3C-R3, amendments A1–A8 | done | Files and Method above; `reports/v3/stage_03c/freeze_r3/DESIGN.md` |
+| Static validation | same | ruff; 13 fixtures; pins, shared inputs and 220 partition-file manifests on the real snapshots; configuration equals the freeze; `bash -n` | PASS | Agent checks above |
+| Runtime testing | same; checker `a8fe6d18…` after the repair | Synthetic: 4 tests (end to end, resume, independent checker, negative test), also with `libcuda` masked. Real data: job 63454506 | synthetic PASS. Job 63454506 **FAILED** in one checker audit (checker bug, fixed; replay, production 8/8 and the notebook passed). Resume **pending** | `reports/v3/stage_03c_replay/job_63454506/`; attempt log |
+| Scientific validation | — | Panel A at B650, Panel B at B25/50/100, error anatomy, the Section 5.3 recommendation | **pending**: outputs exist but are unverified and not interpreted until the checker passes | — |
+| PI approval | Iman, 2026-12-18 (approval message quoted in freeze r3 Section 0) | r3 replay with A1–A8; one-time `m5483` shared exception for this replay only; no SSL training, 3C-2, independent validation or testing | approved for implementation and Iman's own submission; closing recommendation **pending** verification | `freeze_r3/DESIGN.md` Sections 0–1 |
+
+**Next authorized action (historical; done 2026-12-18):** Iman resumed with `sbatch slurm/v3_stage03c_replay.sbatch
+63454506` (job 63459764). The verification session follows.
+
+## Stage 3C replay r3 verified result (job 63454506, sealed by resume 63459764)
+
+Verified 2026-12-18 by the agent following
+[the replay verification handoff](prompts/v3_stage03c_replay_verify_session_prompt.md). Evidence:
+`reports/v3/stage_03c_replay/verified_job63454506/` (decision record `agent_checks/decision.json`).
+
+### Verification
+
+- **Identity.** The resumed Slurm ID 63459764 maps to the original run folder `job_63454506/`. Exit statuses: 1 for
+  the first run (checker only) and 0 for the resume. The resume reused 44 receipts. Its plan, the 43 production code
+  digests and the configuration (`92dbe815…`) equal the live tree. The 1A/3A/3B/3C snapshot seals, freeze r3
+  (`6d9713d3…`) and `family_weights.npz` equal the plan pins. 231 consumed files were re-hashed against their manifests
+  (1.18 GB).
+- **Checks:**
+  - production 8/8 and fixtures 13/13 (the nine prompt cases, three property tests, one guard);
+  - independent checker 31/31 in the allocation (`python -I`, no production imports): dense cumulative
+    reconstruction of every rule at all 2,008 rows, its own greedy rematch on a frame sample across both panels and
+    every angle, seed and condition, the explicit B650 audit (point row, an omit+repeat draw, a single-family row), and
+    full-precision 3B/3C decision inputs;
+  - agent 20/20 (`agent_checks.csv`).
+- **Agent checks (independent route, CPU, 23 s on the login node):**
+  - dense brute-force caps on four partitions (A:IMG:h0 and A:HYB-orig:h0 astig_D; B:original and B:physical:s0
+    defocus_p_B), at the point row, draw 1 (omits and repeats families) and the single-family row 2001, for all five
+    caps. Cutoff, threshold, next rate, exhaustion, counts, recall strata and 4 mrad values equal `rules.npz` exactly.
+    No tie is split, and the next group exceeds B;
+  - `s_found`, `s_near` and `n_near` recomputed from coordinates (inclusive 2 px) equal `reference_outcomes`;
+  - category fractions at B650, R050, END and B25 are exact, with 0 competing exceptions;
+  - transitions (A1 B650, B1 B25) are exact. One example of each weak category and of each transition direction is in
+    `examples.csv`;
+  - 13 composite contrasts rebuilt from the per-partition tables (max |diff| 0);
+  - rate matching, the Section 5.1–5.3 readings re-applied by hand, and decision parity against the registered files
+    (max |diff| 0);
+  - the executed notebook equals the live sources (73 cells, 0 errors).
+- **Matchers at 0.5.** The R050 rule uses the greedy matcher. It recovers the same weakest-quarter references as the
+  registered op-0.5 matcher in 43/44 partitions. The exception is HYB-wf h1 defocus_p_B, where greedy is lower by
+  ≤ 2.2e-4; it is outside A1. A1 at R050 therefore equals the registered guard exactly. The B650 − R050 change
+  compares the same matcher on both sides.
+- **No GPU, training, inference, simulation, checkpoint access or reserved data.** CPU `m5483` shared; 34 CPUs billed
+  (17 cores, not the 16 in the freeze); 5:53 + 3:58 ≈ 0.022 CPU node-h against the 0.06–0.13 estimate. Replay step
+  MaxRSS 21 GB (≤ 28 GB estimate).
+- **Deviations from the freeze or proposal.**
+  - Design and readings: none.
+  - Engineering: the checker's B650 audit read the internal `threshold` key instead of the frozen reported `cutoff`.
+    It was repaired between runs; the checker is not in the plan fingerprint (attempt log).
+  - Cosmetic: overlapping x tick labels in two panels of `3cr_families.png`.
+
+### Result (descriptive; development families; the registered conclusions are unchanged)
+
+**Panel A: the hybrid at a common false-positive burden** (physical composite, h0/h1 means)
+
+| Rule | FP/frame IMG / HYB-orig / HYB-wf | Weak recall IMG / HYB-orig / HYB-wf | HYB-orig − IMG weak recall | HYB-orig − HYB-wf weak recall |
+|---|---|---|---|---|
+| R050 (registered cutoff, same matcher) | 874.7 / 659.4 / 746.2 | 0.257 / 0.197 / 0.221 | −0.0598 [−0.0823, −0.0451] 0/7 | −0.0236 [−0.0385, −0.0123] 0/7 |
+| **B650** (primary) | 650 / 650 / 650 | 0.201 / 0.195 / 0.195 | **−0.0064 [−0.0208, +0.0137]** 1/7 | −0.0004 [−0.0138, +0.0131] 3/7 |
+| END | 1,375 / 1,262 / 1,277 | 0.375 / 0.352 / 0.355 | −0.0234 [−0.0461, +0.0055] 1/7 | −0.0036 [−0.0186, +0.0136] 2/7 |
+
+- **Reading: LOSS_BOUNDED_WITHIN_0.03** (L > −0.03; not equivalence). The paired change B650 − R050 is +0.0534
+  [+0.0369, +0.0722] (7/7 families), so 89% of the registered 0.5 gap reflects the hybrid emitting fewer detections.
+  Every cell was rate-matched at the point row and in 100% of draws; no list was exhausted.
+- **The hybrid's remaining weak loss at B650 is coverage.** HYB-orig has more generation misses, +0.0234 [−0.0055,
+  +0.0461] (6/7), and fewer ranking misses, −0.0170 [−0.0309, −0.0034]. At 4 mrad (pooled cutoff) weak recall is
+  −0.0206 [−0.0375, +0.0042], with generation +0.0379 [+0.0132, +0.0578] (6/7). At B25–B100 the weak-recall gap is
+  −0.007 to −0.010, with intervals below 0, while weak recall itself is only 0.02–0.06 there.
+- **Strong peaks (diagnostic, ungated).** At B650, HYB-orig − IMG strongest-10% recall is +0.0580 [+0.0113, +0.1041]
+  (6/7) and intensity-weighted +0.0282 [+0.0003, +0.0603]. The trained wrong-frame control matches it: HYB-orig −
+  HYB-wf strongest-10% is −0.0141 [−0.0457, +0.0222], and HYB-wf − IMG is +0.0722 [+0.0327, +0.0965]. The gain is
+  therefore not frame-specific DINO information, consistent with the registered r2 verdict (INCONCLUSIVE). MAE at
+  matched coverage differs by +0.004 px [−0.036, +0.031].
+
+**Panel B: does physical SSL improve detection at practical FP rates?** (H1/e020, five archived encoders)
+
+| Budget | Physical − original, intensity-weighted recall | Seeds | Reading | Poisson − original | Physical − Poisson (supported?) |
+|---|---|---|---|---|---|
+| B25 | −0.0020 [−0.0038, −0.0000] 2/7 | −0.0019, −0.0021 | NO_PRACTICAL_GAIN | −0.0016 [−0.0030, +0.0001] | −0.0005 [−0.0010, +0.0002] (no) |
+| B50 | −0.0021 [−0.0048, −0.0002] 1/7 | −0.0020, −0.0021 | NO_PRACTICAL_GAIN | −0.0015 [−0.0041, +0.0002] | −0.0006 [−0.0010, −0.0001] (no) |
+| B100 | −0.0019 [−0.0049, +0.0003] 3/7 | −0.0018, −0.0021 | NO_PRACTICAL_GAIN | −0.0018 [−0.0046, +0.0003] | −0.0001 [−0.0005, +0.0003] (no) |
+
+- **Answer: NO.** Every upper bound lies at least 0.029 below the +0.03 planning value. Both SSL recipes behave alike.
+  Count recall (+0.0013 to +0.0015) and precision (+0.0035 to +0.0068) rise by tenths of a percentage point, while
+  strongest-10% recall falls by 0.001–0.005. The registered 3B NO_MEANINGFUL_GAIN (H1/e020 IR-AP +0.0021 [−0.0016,
+  +0.0043] < +0.010) stands.
+
+**Error anatomy and the closing recommendation (freeze r3 Section 5.3).**
+
+- IMG's weakest-quarter misses at B650 (composite, h0/h1 mean) are **generation 0.782**, ranking 0.218 and competing
+  0.00001. Generation is the largest category in 7/7 families. This gives step (a): the **matched-probe input
+  comparison** (alternatives §2).
+- Context: the generation share is 0.64–0.67 at B25–B100 and 0.72 at 4 mrad. At the end of the list, 62.5% of IMG's
+  weak references still have no candidate within 2 px.
+- **Error the intervention would address:** weak references with no candidate anywhere in IMG's complete list. The
+  hypothesis is that a matched-probe correlation channel adds information that lets the decoder propose them.
+- **What would stop it** (to be locked in a proposal before any fit):
+  - no reliable probe at the intended inference site;
+  - matched and fixed responses indistinguishable, or varying only with angle; that would be angle conditioning, not
+    probe matching;
+  - matched − IMG complete-list weak coverage and ranked accuracy not improved without an uncontrolled rise in false
+    calls;
+  - matched no better than the fixed probe. Then credit generic filtering, not probe choice.
+- **Status.** The recommendation is the rule's output, not a decision. IMG remains the working detector and original
+  DINO the scientific reference. The hybrid is not pursued.
+
+**Limitations.**
+
+- Seven development families that also informed Stages 2–3C; two seeds per arm.
+- Simulated data at one dose (3.78e6 e⁻); no independent or experimental confirmation; reserved data untouched.
+- Strata use the A7 reference-strength proxy.
+- Caps use development labels and are not deployable thresholds.
+- Per-angle values use the pooled cutoff and are not separately rate-matched.
+- "Generation failure" is relative to the saved decoder's post-NMS list. It does not show that a peak is physically
+  invisible.
+- Recalled weak A7 peaks are not evidence of diffuse-order recovery.
+
+### Record (AMDL handoff fields)
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `8579986` + uncommitted working tree (Identities); freeze r3 `6d9713d3…`; checker `a8fe6d18…` | Protocol 3C-R3, amendments A1–A8 | done | Stage 3C replay r3 implementation section; `freeze_r3/DESIGN.md` |
+| Static validation | same | ruff, 13 fixtures, 4 synthetic tests, pins and manifests on real snapshots (before the job); fixtures 13/13 inside the job | PASS | implementation section; `verified_job63454506/fixtures.csv` |
+| Runtime testing | same; jobs 63454506 and 63459764 (resume), run by Iman | Replay of 44 partitions, summary, notebook Section 6D, independent checker, seal | PASS after the resume: production 8/8, independent 31/31, agent 20/20, 303/303 job digests; the first run's checker failure is kept as evidence | `reports/v3/stage_03c_replay/verified_job63454506/`; attempt log |
+| Scientific validation | same | Readings by freeze r3 Sections 5.1–5.3, re-applied by hand to rebuilt composites; error anatomy rebuilt from coordinates | done: Panel A **LOSS_BOUNDED_WITHIN_0.03**; Panel B **NO** (NO_PRACTICAL_GAIN at B25/B50/B100); recommendation step (a), matched-probe input comparison. Registered 3B and 3C-1 conclusions unchanged | `verified_job63454506/agent_checks/decision.json`; this section |
+| PI approval | Iman, 2026-12-18 (freeze r3 Section 0) | r3 replay and its closing recommendation only; no SSL training, 3C-2, Stage 4–5, independent validation or testing | replay approved and complete; the recommended next direction is **pending** Iman's decision | `freeze_r3/DESIGN.md` Sections 0–1 |
+
+**Next authorized action:** Iman decides on the closing recommendation. Option 1 is a registered, costed proposal for
+the matched-probe input comparison: design only, written against alternatives §2 and §4, with no job. Option 2 is
+to retain IMG and stop. The DINO investigation is closed either way. No experiment, training or allocation is
+authorized until Iman decides.
 
 ## Open issues and notes
+
+- **Notebook stage table (cell 0).** The 3A and 3B rows predate their verified results. They were left unchanged in
+  the replay edit (only the 3C-R3 row was added). Updating them is a separate, cosmetic notebook change.
 
 - **Resolved (job 63426720):** the 3C checker ran end to end for the first time and passed 32/32.
 - **3C D labels.** The production rule was aligned with freeze r2's wording before any 3C result (directional labels

@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "job": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c_replay/job_63454506",
+  "checks": 31,
+  "failed": [
+    "explicit replication audit (B650)"
+  ],
+  "seconds": 97.3,
+  "partition_seconds_max": 49.1,
+  "python": "3.12.12",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1"
+}

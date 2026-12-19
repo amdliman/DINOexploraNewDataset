@@ -1,0 +1,10 @@
+{
+  "minutes": 0.6917538541999723,
+  "workers": 16,
+  "partition_seconds_median": 27.707547607002198,
+  "partition_seconds_max": 79.53265978398849,
+  "peak_parent_memory_GB": 1.249112,
+  "peak_children_memory_GB": 0.839328,
+  "output_GB": 0.363344155,
+  "gpu": "none"
+}

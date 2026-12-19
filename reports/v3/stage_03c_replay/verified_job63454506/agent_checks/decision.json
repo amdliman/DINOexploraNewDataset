@@ -1,0 +1,52 @@
+{
+  "stage": "3C-R3 (Stage 3C replay r3)",
+  "job": "job_63454506 (first run 63454506 failed in the independent checker only; sealed by resume 63459764)",
+  "verified_by": "agent, 2026-12-18",
+  "engineering": "PASS (verified): production 8/8, fixtures 13/13, independent checker 31/31 (run in the allocation by the resume, checker a8fe6d18 after the repair), agent 20/20 (agent_checks.csv; python -I, no production import), 303/303 sealed job digests. Resume identity: the 43 production code digests in plan.json and the configuration (92dbe815) equal the live tree; all 44 receipts carry the provenance plan digest; the 1A/3A/3B/3C snapshot seals, freeze r3 (6d9713d3) and family_weights.npz equal the plan pins. Executed notebook: 73 code cells, 0 errors, sources equal to notebooks/v3 (Section 6D and the four 3cr_* figures). CPU account m5483, QoS shared, no GPU: 34 logical CPUs (17 cores) billed for 5:53 (63454506) + 3:58 (63459764) = about 0.022 CPU node-h against the 0.06-0.13 estimate; replay step 2.6 min, MaxRSS 21 GB (estimate <= 28 GB); output 0.36 GB. No training, inference, simulation, checkpoint access or reserved data.",
+  "scientific_decision": "Panel A LOSS_BOUNDED_WITHIN_0.03 (descriptive); Panel B NO_PRACTICAL_GAIN at B25, B50 and B100, so the answer to the direct SSL question is NO; Section 5.3 recommendation: step (a), candidate generation, matched-probe input comparison (rule output; a separate PI decision is required). Registered 3B NO_MEANINGFUL_GAIN and 3C-1 INCONCLUSIVE unchanged.",
+  "registered_unchanged": {
+    "3B": "H1/e020 physical - original IR-AP +0.0021 [-0.0016, +0.0043] < +0.010: NO_MEANINGFUL_GAIN; Poisson - original +0.0027 [-0.0009, +0.0049]; physical - Poisson -0.0006 [-0.0009, -0.0004]",
+    "3C-1": "e050 HYB-orig - IMG IR-AP +0.0172 [-0.0050, +0.0447]; weakest-quarter guard -0.0598 [-0.0823, -0.0451]: INCONCLUSIVE"
+  },
+  "panel_A": {
+    "primary": "HYB-orig - IMG weakest-quarter recall at B650: -0.0064 [-0.0208, +0.0137], seeds -0.0093/-0.0034, 1/7 families positive; L > -0.03: LOSS_BOUNDED_WITHIN_0.03 (not equivalence)",
+    "same_matcher_at_0.5": "R050 (greedy ranked matcher) -0.0598 [-0.0823, -0.0451] 0/7; equal to the registered op-0.5 guard because greedy and op recover the same weakest-quarter references at 0.5 in 43/44 partitions (the exception, HYB-wf h1 defocus_p_B, is outside A1; greedy below op by <= 2.2e-4)",
+    "change": "B650 - R050 +0.0534 [+0.0369, +0.0722] 7/7; share of the 0.5 gap removed at matched burden 0.89",
+    "burden": "at 0.5: IMG 874.7, HYB-orig 659.4, HYB-wf 746.2 FP/frame; at B650 all 650.0; every A and B cell rate-matched at the point row and in 100% of draws; no exhausted list",
+    "weak_recall": "IMG / HYB-orig / HYB-wf: R050 0.257 / 0.197 / 0.221; B650 0.201 / 0.195 / 0.195; END 0.375 / 0.352 / 0.355",
+    "remaining_loss": "at B650 HYB-orig has more weak generation misses (+0.0234 [-0.0055, +0.0461] 6/7) and fewer ranking misses (-0.0170 [-0.0309, -0.0034]); END weak recall -0.0234 [-0.0461, +0.0055]; at 4 mrad (pooled cutoff) weak recall -0.0206 [-0.0375, +0.0042] with generation +0.0379 [+0.0132, +0.0578] 6/7",
+    "low_budgets": "weak recall HYB-orig - IMG at B25/B50/B100: -0.0066 [-0.0167, -0.0016], -0.0092 [-0.0203, -0.0029], -0.0102 [-0.0217, -0.0028] (weak recall itself 0.02-0.06 there)",
+    "other_quantities_B650": "HYB-orig - IMG: strongest-10% +0.0580 [+0.0113, +0.1041] 6/7; intensity-weighted +0.0282 [+0.0003, +0.0603] 5/7; count recall +0.0176 [-0.0032, +0.0332]; precision +0.0083 [-0.0014, +0.0174]; MAE at matched coverage +0.0036 px [-0.0363, +0.0310] (common share 0.225)",
+    "wrong_frame_control_B650": "HYB-orig - HYB-wf: weak -0.0004 [-0.0138, +0.0131], strongest-10% -0.0141 [-0.0457, +0.0222], intensity-weighted -0.0011 [-0.0159, +0.0131]; HYB-wf - IMG strongest-10% +0.0722 [+0.0327, +0.0965] 6/7. The hybrid's strong-peak advantage at matched burden is shared by the trained wrong-frame control, so it is not frame-specific DINO information (descriptive, not gated)"
+  },
+  "panel_B": {
+    "question": "Does physical SSL improve downstream detection at practical FP rates (H1/e020, five archived encoders)?",
+    "B25": "physical - original intensity-weighted recall -0.0020 [-0.0038, -0.0000], seeds -0.0019/-0.0021, 2/7: NO_PRACTICAL_GAIN; physical - Poisson -0.0005 [-0.0010, +0.0002]: not supported",
+    "B50": "-0.0021 [-0.0048, -0.0002], seeds -0.0020/-0.0021, 1/7: NO_PRACTICAL_GAIN; physical - Poisson -0.0006 [-0.0010, -0.0001]: not supported",
+    "B100": "-0.0019 [-0.0049, +0.0003], seeds -0.0018/-0.0021, 3/7: NO_PRACTICAL_GAIN; physical - Poisson -0.0001 [-0.0005, +0.0003]: not supported",
+    "answer": "NO",
+    "poisson_only_minus_original": "intensity-weighted -0.0016, -0.0015, -0.0018 at B25/B50/B100 (upper bounds <= +0.0003): the two SSL recipes behave alike",
+    "other_quantities": "physical - original count recall +0.0013 to +0.0015 and precision +0.0035 to +0.0068 (intervals above 0, 4-5/7) with strongest-10% -0.0012 to -0.0049 and weakest-quarter -0.0002: changes of the order of 0.1-0.5 percentage points, far below the +0.03 planning value; MAE at matched coverage +0.0054 px [+0.0004, +0.0126] at B25",
+    "B650": "intensity-weighted -0.0009 [-0.0053, +0.0023]"
+  },
+  "recommendation": {
+    "rule": "freeze r3 Section 5.3 on IMG's own weakest-quarter misses at B650 (composite point row, h0/h1 mean)",
+    "shares": "generation 0.782, ranking 0.218, competing 0.00001; generation is the largest category in 7/7 single-family rows",
+    "step": "(a)",
+    "action": "matched-probe input comparison (prompts/Bragg_Detection_Alternatives.md Section 2): IMG (X, X, X) vs fixed probe (X, X, C(M, P0)) vs matched probe (X, X, C(M, P)), same training protocol",
+    "context": "generation share at B25/B50/B100 0.642/0.653/0.666; at 4 mrad (B650) 0.723. At END, 62.5% of IMG's weak references have no candidate within 2 px anywhere in the saved list",
+    "status": "rule output for a separate PI decision; authorizes nothing. IMG remains the working detector and original DINO the scientific reference; the hybrid is not pursued"
+  },
+  "summary": "At a common false-positive burden of 650 per frame, the hybrid's registered weak-peak loss largely disappears: HYB-orig - IMG weakest-quarter recall moves from -0.060 at the 0.5 cutoff to -0.006 [-0.021, +0.014], so 89% of the 0.5 gap was a difference in how many detections each model emits. The hybrid's strong-peak gain at that burden is matched by the wrong-frame control. At practical rates (25-100 FP/frame) physical SSL does not improve intensity-weighted recall (-0.002, upper bounds <= +0.0003 against the +0.03 planning value), and it behaves like the Poisson-only control. IMG's weak misses are mostly candidate-generation failures (78% at B650, all seven families), so the predeclared rule points to the matched-probe input comparison.",
+  "caveats": [
+    "Retrospective and descriptive: development labels set every cap cutoff; none is a deployable threshold.",
+    "Seven open development families, which also informed Stages 2-3C and this design; intervals resample families conditional on the head and SSL seeds; two seeds per arm.",
+    "Simulated data at one dose (3.78e6 electrons); no independent or experimental confirmation; Stage 5 data untouched.",
+    "Weak and strong strata use the A7 potential-derived reference height (I_ref), a strength proxy, not calibrated measured intensity.",
+    "A candidate-generation failure is specific to the saved decoder (its post-NMS candidate list). It does not prove that a peak is physically invisible or absent from the network's heatmap. A nearby candidate can occur by chance in crowded patterns, so the ranking share may include chance neighbours.",
+    "Per-angle results use the pooled cutoff, so 1, 2 and 4 mrad are not separately rate-matched (4 mrad A1 FP difference +22 [-23, +75] FP/frame).",
+    "LOSS_BOUNDED_WITHIN_0.03 is not equivalence. The strong-peak and intensity-weighted Panel A contrasts are ungated diagnostics and cannot revise the registered INCONCLUSIVE.",
+    "Recalled weak A7 peaks are not evidence of diffuse-order recovery."
+  ],
+  "agent_checks": "20/20 PASS (agent_checks.csv, agent_check_3cr.py, python -I, no production import): job seal and exit statuses; resume fingerprints; receipts; pins; notebook identity; no GPU; frozen matrix and seed schemes; dense brute-force caps on 4 partitions (A:IMG:h0 and A:HYB-orig:h0 astig_D, B:original and B:physical:s0 defocus_p_B) at the point row, an omit+repeat draw and a single-family row for all five caps: cutoff, threshold, next rate, exhaustion, counts, recalls and 4 mrad values equal rules.npz exactly, no split tie, next group > B; s_found/s_near/n_near from coordinates (inclusive 2 px) equal reference_outcomes; category fractions at B650/R050/END/B25 exact, 0 competing exceptions; transitions A1 B650 and B1 B25 exact, with one example of each weak category and of each direction (examples.csv); 13 composite contrasts rebuilt from rules.npz (max |diff| 0); rate matching; readings and the recommendation re-applied by hand; decision parity against the registered files (max |diff| 0); greedy vs op at 0.5; angle sums and exhaustion."
+}

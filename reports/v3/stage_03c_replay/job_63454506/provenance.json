@@ -1,0 +1,30 @@
+{
+  "git": {
+    "commit": "85799868b17bd7771a88cd5d2b29888c5e1a9c21",
+    "dirty": [
+      " M V3_STAGE_STATUS.md",
+      " M configs/pilot_v3.yaml",
+      " M notebooks/v3/DINOv3_V3_Intensity_Aware_SSL_Assessment.ipynb",
+      " M src/dinoexplora_pilot/v3/__main__.py",
+      " M src/dinoexplora_pilot/v3/report.py",
+      "?? reports/v3/stage_03c/freeze_r3/",
+      "?? reports/v3/stage_03c/proposal_r3/",
+      "?? reports/v3/stage_03c_replay/",
+      "?? slurm/v3_stage03c_replay.sbatch",
+      "?? src/dinoexplora_pilot/v3/fixtures03c_replay.py",
+      "?? src/dinoexplora_pilot/v3/replay03c.py",
+      "?? tests/test_v3_stage03c_replay.py",
+      "?? verification/v3_check_stage03c_replay.py"
+    ]
+  },
+  "host": "nid004097",
+  "python": "3.12.12",
+  "config": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/configs/pilot_v3.yaml",
+  "config_sha256": "92dbe815ed383dc6c22484b7b2a07496a61c6a6f0ae0d70d7da04a7ebc949cca",
+  "plan_sha256": "13eb8f121c74fcdc6e9ddae7d21350d0a9d9b82afd80a8b7c778b5af0c961593",
+  "workers": 16,
+  "freeze": {
+    "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/freeze_r3",
+    "sha256sums_sha256": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863"
+  }
+}

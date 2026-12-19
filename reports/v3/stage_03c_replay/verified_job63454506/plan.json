@@ -1,0 +1,187 @@
+{
+  "stage": "3C-R3",
+  "run_id": "job_63454506",
+  "protocol_id": "3C-R3",
+  "settings": {
+    "freeze": {
+      "folder": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/freeze_r3",
+      "sha256sums_sha256": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863"
+    },
+    "snapshots": {
+      "stage01a": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574",
+        "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"
+      },
+      "stage03a": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268",
+        "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8"
+      },
+      "stage03b": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149",
+        "sha256sums_sha256": "a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac"
+      },
+      "stage03c": {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720",
+        "sha256sums_sha256": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d"
+      }
+    },
+    "family_weights": {
+      "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/family_weights.npz",
+      "sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7"
+    },
+    "budgets": [
+      25,
+      50,
+      100,
+      650,
+      850
+    ],
+    "primary_budget": 650,
+    "practical_budgets": [
+      25,
+      50,
+      100
+    ],
+    "threshold": 0.5,
+    "radius_px": 2.0,
+    "rate_tolerance": {
+      "floor": 1.0,
+      "relative": 0.002
+    },
+    "curve": {
+      "fine": [
+        0,
+        100,
+        1
+      ],
+      "coarse": [
+        110,
+        2000,
+        10
+      ]
+    },
+    "readings": {
+      "weak_reference": -0.03,
+      "intensity_recall_planning": 0.03,
+      "dominant_share": 0.5,
+      "family_agreement": 5,
+      "support_share": 0.25
+    }
+  },
+  "strata": {
+    "weakest_group_min_percentile": 0.75,
+    "strongest_group_max_percentile": 0.1,
+    "rank_bins": 10,
+    "relative_strength_edges": [
+      0.0,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ]
+  },
+  "physical_weights": {
+    "defocus_p_B": 0.16666666666666666,
+    "defocus_m_C": 0.16666666666666666,
+    "astig_D": 0.3333333333333333,
+    "alpha105_E": 0.3333333333333333
+  },
+  "partitions": [
+    "A:IMG:h0:IMG/e050:defocus_p_B",
+    "A:IMG:h0:IMG/e050:defocus_m_C",
+    "A:IMG:h0:IMG/e050:astig_D",
+    "A:IMG:h0:IMG/e050:alpha105_E",
+    "A:IMG:h1:IMG_h1/e050:defocus_p_B",
+    "A:IMG:h1:IMG_h1/e050:defocus_m_C",
+    "A:IMG:h1:IMG_h1/e050:astig_D",
+    "A:IMG:h1:IMG_h1/e050:alpha105_E",
+    "A:HYB-orig:h0:HYB-orig_h0/e050:defocus_p_B",
+    "A:HYB-orig:h0:HYB-orig_h0/e050:defocus_m_C",
+    "A:HYB-orig:h0:HYB-orig_h0/e050:astig_D",
+    "A:HYB-orig:h0:HYB-orig_h0/e050:alpha105_E",
+    "A:HYB-orig:h1:HYB-orig_h1/e050:defocus_p_B",
+    "A:HYB-orig:h1:HYB-orig_h1/e050:defocus_m_C",
+    "A:HYB-orig:h1:HYB-orig_h1/e050:astig_D",
+    "A:HYB-orig:h1:HYB-orig_h1/e050:alpha105_E",
+    "A:HYB-wf:h0:HYB-wf_h0/e050:defocus_p_B",
+    "A:HYB-wf:h0:HYB-wf_h0/e050:defocus_m_C",
+    "A:HYB-wf:h0:HYB-wf_h0/e050:astig_D",
+    "A:HYB-wf:h0:HYB-wf_h0/e050:alpha105_E",
+    "A:HYB-wf:h1:HYB-wf_h1/e050:defocus_p_B",
+    "A:HYB-wf:h1:HYB-wf_h1/e050:defocus_m_C",
+    "A:HYB-wf:h1:HYB-wf_h1/e050:astig_D",
+    "A:HYB-wf:h1:HYB-wf_h1/e050:alpha105_E",
+    "B:original:shared:H1/e020:defocus_p_B",
+    "B:original:shared:H1/e020:defocus_m_C",
+    "B:original:shared:H1/e020:astig_D",
+    "B:original:shared:H1/e020:alpha105_E",
+    "B:physical:s0:H1/e020:defocus_p_B",
+    "B:physical:s0:H1/e020:defocus_m_C",
+    "B:physical:s0:H1/e020:astig_D",
+    "B:physical:s0:H1/e020:alpha105_E",
+    "B:physical:s1:H1/e020:defocus_p_B",
+    "B:physical:s1:H1/e020:defocus_m_C",
+    "B:physical:s1:H1/e020:astig_D",
+    "B:physical:s1:H1/e020:alpha105_E",
+    "B:poisson_only:s0:H1/e020:defocus_p_B",
+    "B:poisson_only:s0:H1/e020:defocus_m_C",
+    "B:poisson_only:s0:H1/e020:astig_D",
+    "B:poisson_only:s0:H1/e020:alpha105_E",
+    "B:poisson_only:s1:H1/e020:defocus_p_B",
+    "B:poisson_only:s1:H1/e020:defocus_m_C",
+    "B:poisson_only:s1:H1/e020:astig_D",
+    "B:poisson_only:s1:H1/e020:alpha105_E"
+  ],
+  "code": {
+    "v3/__init__.py": "9736df0cc37678a852345803cf63e39bf259446c890085aba37d8ee57cfb0ea1",
+    "v3/__main__.py": "2512672d01c9b4d542b6e78d767d44748737fe3a05608758580b018e04af6263",
+    "v3/common.py": "fe577fcdbac8ce26cb5ff0feac9955abacf06d910d61a4593225b58c68d5af64",
+    "v3/diagnostics.py": "7a645f33068c8b187eda65cd8b8fe50a780b55c7f752bed1d30e71fe0b89b15a",
+    "v3/fixtures.py": "d126e1c54e00b21496426a6fd6918b8598cbe2793165a2302ea77b4acca4f251",
+    "v3/fixtures02.py": "02a7bfcc10519492fd3186253151cb9370c4499de5d3ceba39622005860fb93f",
+    "v3/fixtures02b.py": "85c9342ebcf72eebe0d9f296c294a21d65c2e5a09974bcbdf99d744db04ce31e",
+    "v3/fixtures03a.py": "c87363ce43d84734ea93a35b5ca80d91532197a903592b886c021cbb3de66c9f",
+    "v3/fixtures03b.py": "968aca309b984b8e5aea25318fbbaeb15c8c620b1b391ca6f96491e982f18c44",
+    "v3/fixtures03c.py": "b48514a751185585e1dd26c46b9fbf6956ae642b976ad15de4d9f7650c7da003",
+    "v3/fixtures03c_replay.py": "503ba8047867e485f54fc20fec31ea58be383e510353e66bae8e0f22ab9e18df",
+    "v3/hybrid.py": "acfb3206d845e6adad465e82fd95e1ce156be07e759021354cc08f586e17e355",
+    "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+    "v3/readout.py": "b375fcab1e5b323f12a01b2a81a11ed7b80aa52d6b913b0e032425aff8751d0e",
+    "v3/replay03c.py": "658e5fc74bacd8f663e4bd6092300c6cdf01b3402f45f7c3efc432483fe1a624",
+    "v3/report.py": "34f512819fa9556433c48de46876d58dc2eb06a5d21d7cfe0fba8e03997ac11f",
+    "v3/representation.py": "a6b47b6872d70479dc72d8eefb15625d513249f3c293c86c2a9151f76109a8b0",
+    "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+    "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0",
+    "v3/stage01b.py": "273e9162637579157abd0f995ec5c73e7f31299f386cbae6f0a7521edb82c114",
+    "v3/stage02.py": "ecdf11b2ffb1426a7d587b783834cb340140e71feacdd73162b96c004da55d76",
+    "v3/stage02b.py": "e4512c752fc6e1f494329faf0ec2a03d26edd33979cf9a702888f077092fe902",
+    "v3/stage03a.py": "07191dffdaa0962304ebd9e55fb9a2981d78aeaa2da7d899141e80b86b248e18",
+    "v3/stage03b.py": "68e6c838d39452a4dc01a9f10f9de942b401a3bc75d5f5b28612802c2d5cca7c",
+    "v3/stage03c.py": "27e3b690df0b119c9587e16b8c5a70fe73153d08340cbd5c78487832c22bec6d",
+    "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+    "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+    "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+    "labels.py": "d11adafa6ddcd8ad89c638b51a38c2ae1e41a512d872e0815364b35bee8390e7",
+    "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+    "stage06.py": "bdc32d93a83e83bb1a2514184eab7457f20dfdfde403fe9a00cf3cbcd82bf8e0",
+    "pilot.py": "025c2a8d3e515c5bbb04b37d3438c36cb09e54aaf300d3726299f25e1dde9620",
+    "backbone.py": "d243177ecfb70d9201b05413c8d351ba8a1379e62067ac355322b44f2afd1db5",
+    "lora.py": "7d2077f785e0e147e2f06b436772858b15ed0b5b4b7a6ec4f581cbd2f70eb12e",
+    "v2/metrics.py": "014e1223cd37e35f1fddfefcb1e01abd4ab245148642aa8557a498be6d38b674",
+    "v2/features.py": "7ddb340efd38fcba75ff848f8f7f214ed8ab2e9d4717d9de1823099c22cefa24",
+    "v2/stage02.py": "0d63554753547d3ede8eb6021c2b5e62035065b298a316a9bf56640706d9c5f1",
+    "v2/stage05_probe.py": "0b999fd5c6fe6cd88ba844ee50ddb13f9510f1a1225a8282a96d4f4f3c845cd2",
+    "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+    "v2/physical_transfer_eval.py": "c52aeb2c42cb898f621bf9c16d61eed3a7b0d6d49d62f93e0e3f643fa6927fdc",
+    "v2/patch.py": "5750eeca462ba42fc39a72cd2e293448d8020cca3ef08c7d42114e51429585bf",
+    "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+    "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9"
+  },
+  "v2_config_sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+  "resources": {
+    "request": "CPU m5483 shared: 1 task, 32 logical CPUs, 62464 MB, 2 h",
+    "estimate": "25-60 min; <= 28 GB peak; 0.3-0.6 GB",
+    "gpu": "none"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "13eb8f121c74fcdc6e9ddae7d21350d0a9d9b82afd80a8b7c778b5af0c961593",
+  "files": {
+    "rules.npz": "d38aa2286e03b3d60997734105daff4cee792e101add94c1747ce9df80eff956",
+    "parity_draws.npz": "1c636a39768eae52afdf141a31004828e967f24621486ebb92055c4fbcb3a352",
+    "curve.csv": "48115f89e7fa90704db5e156bbea5e23715f5c9965d50e03d1c603d432003fc7",
+    "reference_outcomes.parquet": "ff186cee32ab9a2cfcdf6ed36119d4700cac9d5e1c25f5191feadf3b22206f98",
+    "parity.json": "b3dfc957265d323d659d45d0e41aeb7b398e36310ee9f79cb5f58c76435dc05a"
+  },
+  "summary": {
+    "id": "A:HYB-wf:h1:HYB-wf_h1/e050:defocus_m_C",
+    "unit": "A:HYB-wf:h1",
+    "condition": "defocus_m_C",
+    "folder": "A_HYB-wf_h1_defocus_m_C",
+    "inputs": [
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/candidates/HYB-wf_h1/e050/defocus_m_C.parquet",
+        "sha256": "2713a12f56ecf63aaf6238f4733fd3297a1b7d8cbe7239f38f664e0d1723f3a9",
+        "manifest_sha256": "2713a12f56ecf63aaf6238f4733fd3297a1b7d8cbe7239f38f664e0d1723f3a9",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/defocus_m_C/events.parquet",
+        "sha256": "9490b87ed199761dc58d9f6fa0ae56a16341392fe6c7007a6b6fda3012efda8a",
+        "manifest_sha256": "9490b87ed199761dc58d9f6fa0ae56a16341392fe6c7007a6b6fda3012efda8a",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/defocus_m_C/matches.parquet",
+        "sha256": "6448490b49b8684f922497723668da9d5eb417a66b3a329271092948f6b9bbd0",
+        "manifest_sha256": "6448490b49b8684f922497723668da9d5eb417a66b3a329271092948f6b9bbd0",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/defocus_m_C/metrics.json",
+        "sha256": "7de844bd5a8566e77aa7f8cb6afe7c80a9b9077220fabbde7e261dfe3a4113cb",
+        "manifest_sha256": "7de844bd5a8566e77aa7f8cb6afe7c80a9b9077220fabbde7e261dfe3a4113cb",
+        "ok": true
+      },
+      {
+        "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720/partitions/HYB-wf_h1/e050/defocus_m_C/draws.npz",
+        "sha256": "ae2fd71f936c0623873b6e2c4d4b8293441478e93332ed4d442073060994b269",
+        "manifest_sha256": "ae2fd71f936c0623873b6e2c4d4b8293441478e93332ed4d442073060994b269",
+        "ok": true
+      }
+    ],
+    "invariant_greedy_le_op_violations": 0,
+    "competing_exceptions": 0,
+    "events": 778978,
+    "references": 253839,
+    "frames": 525,
+    "parity_metric_failures": [],
+    "parity": {
+      "counts_equal_freeze": true,
+      "join_one_to_one": true,
+      "rank_sequence": true,
+      "scores_non_increasing": true,
+      "primary_is_score_ge_threshold": true,
+      "ref_sentinel": true,
+      "ref_same_frame": true,
+      "ref_unique": true,
+      "rematch_ranked_ref": true,
+      "rematch_ranked_dist": true,
+      "rematch_op_px2": true,
+      "strata_equal_1a": true,
+      "metrics_1e-9": true
+    },
+    "parity_status": "PASS",
+    "first_failure": "",
+    "caps": {
+      "rate_above_budget": 0,
+      "next_not_above_budget": 0,
+      "cutoff_below_threshold": 0,
+      "exhausted_rows": 0,
+      "rate_mismatch_evaluate": 0.0,
+      "ok": true
+    },
+    "identity_gap": 2.220446049250313e-16,
+    "unique_scores": 753803,
+    "seconds": 16.989316901017446
+  }
+}

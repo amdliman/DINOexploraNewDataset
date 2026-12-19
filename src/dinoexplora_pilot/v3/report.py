@@ -20,6 +20,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 # Categorical slots 1-3 of the validated default palette, in fixed order: identity follows the arm, never its rank.
 ARM_COLORS = {"original": "#257de0", "physical": "#f47230", "poisson_only": "#00b894"}
@@ -2322,4 +2323,211 @@ def fig_3c_seed_similarity(layers: pd.DataFrame, tokens: pd.DataFrame) -> Figure
         _style(ax)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, frameon=False, fontsize=7)
     fig.suptitle("Archived SSL seed similarity (no SSL training; diagnostic)", fontsize=9, color=INK)
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Stage 3C replay r3: common false-positive budgets, error anatomy and the direct SSL check (saved predictions)
+# ---------------------------------------------------------------------------------------------------------------------
+
+TABLES_3CR = {"checks": "checks.csv", "fixtures": "fixtures.csv", "parity": "parity.csv",
+              "decision_parity": "decision_parity.csv", "operating": "operating.csv", "contrasts": "contrasts.csv",
+              "rate_match": "rate_match.csv", "localization": "localization_matched.csv",
+              "transitions": "transitions.csv", "curves": "curves.csv", "family_effects": "family_effects.csv"}
+RULES_3CR = ("B25", "B50", "B100", "B650", "B850", "R050", "END")
+# Arms keep their Stage 3B/3C identities (categorical slots 1-3 in fixed order).
+PANEL_ARMS_3CR = {"A": {"IMG": ARM_COLORS_3C["IMG"], "HYB-orig": ARM_COLORS_3C["HYB-orig"],
+                        "HYB-wf": ARM_COLORS_3C["HYB-wf"]},
+                  "B": {"original": ARM_COLORS["original"], "physical": ARM_COLORS["physical"],
+                        "poisson_only": ARM_COLORS["poisson_only"]}}
+# The four reference categories take categorical slots 1-4 in fixed order (identity, never rank).
+CATEGORY_COLORS_3CR = {"found": "#257de0", "generation": "#f47230", "ranking": "#00b894", "competing": "#f2a600"}
+CATEGORY_LABELS_3CR = {"found": "found", "generation": "candidate generation", "ranking": "confidence ranking",
+                       "competing": "competing assignment"}
+CONTRAST_COLORS_3CR = {"A1": "#257de0", "A2": "#f47230", "A3": "#00b894", "B1": "#257de0", "B2": "#f47230",
+                       "B3": "#00b894"}
+
+
+def load_job_3cr(folder: Path | str) -> dict[str, Any]:
+    """Every saved table and record of a Stage 3C replay job (partitions are read on demand).
+
+    .. code-block:: python
+
+        job3cr = load_job_3cr(os.environ["V3_REPORT_DIR_3CR"])
+        job3cr["readings"]["panel_B"]["answer"]
+    """
+    folder = Path(folder)
+    job: dict[str, Any] = {"folder": folder}
+    for key, name in TABLES_3CR.items():
+        if (folder / name).exists():
+            job[key] = pd.read_csv(folder / name, dtype={"scope": str}) \
+                if (folder / name).stat().st_size > 1 else pd.DataFrame()
+    for key in ("stage", "decision", "plan", "provenance", "resources", "inputs", "readings"):
+        if (folder / f"{key}.json").exists():
+            job[key] = json.loads((folder / f"{key}.json").read_text())
+    return job
+
+
+def composite_curves_3cr(curves: pd.DataFrame, weights: Mapping[str, float]) -> pd.DataFrame:
+    """Point-row curves on the physical composite (condition-weighted at each common budget), seed means per arm.
+
+    A budget row is defined only when all four conditions define it. ``budget`` is ``inf`` at the end of the list.
+
+    .. code-block:: python
+
+        comp = composite_curves_3cr(job3cr["curves"], job3cr["plan"]["physical_weights"])
+    """
+    c = curves.copy()
+    c["budget"] = np.where(c.end_of_list.astype(bool), np.inf, c.budget.astype(np.float64))
+    metrics = [m for m in ("fp_per_frame", "precision", "recall", "wrecall", "recall_weak", "recall_strong", "mae")
+               if m in c]
+    w = c.condition.map(weights).to_numpy(np.float64)
+    for m in metrics:
+        c[m] = c[m].to_numpy(np.float64) * w
+    per_seed = c.groupby(["panel", "arm", "seed", "budget"])[metrics].sum(min_count=len(weights)).reset_index()
+    return per_seed.groupby(["panel", "arm", "budget"])[metrics].mean().reset_index()
+
+
+def fig_3cr_curves(curves: pd.DataFrame, weights: Mapping[str, float], budgets: Sequence[float] = (25, 50, 100, 650,
+                                                                                                    850)) -> Figure:
+    """Complete recall-versus-FP curves (physical composite, seed means, point row): overall, intensity-weighted,
+    strongest-tenth and weakest-quarter recall for both panels; the frozen budgets dotted, the end of the list ringed.
+
+    .. code-block:: python
+
+        fig_3cr_curves(job3cr["curves"], job3cr["plan"]["physical_weights"])
+    """
+    comp = composite_curves_3cr(curves, weights)
+    metrics = (("recall", "overall recall"), ("wrecall", "intensity-weighted recall"),
+               ("recall_strong", "strongest-10% recall"), ("recall_weak", "weakest-quarter recall"))
+    fig = Figure(figsize=(13, 6.2), layout="constrained")
+    axes = fig.subplots(2, 4, sharex=True, sharey=True)
+    for row, panel in enumerate(("A", "B")):
+        for col, (m, title) in enumerate(metrics):
+            ax = axes[row, col]
+            for arm, color in PANEL_ARMS_3CR[panel].items():
+                g = comp[(comp.panel == panel) & (comp.arm == arm)].sort_values("budget")
+                g = g[g.fp_per_frame > 0]
+                ax.plot(g.fp_per_frame, g[m], color=color, linewidth=2, label=arm)
+                end = g[np.isinf(g.budget)]
+                ax.plot(end.fp_per_frame, end[m], "o", ms=6, mfc="white", mec=color, mew=1.6)
+            for b in budgets:
+                ax.axvline(b, color=MUTED, linewidth=0.7, linestyle=":")
+            ax.set_xscale("log")
+            ax.set_title(f"Panel {panel}: {title}", fontsize=9, color=INK)
+            _style(ax)
+        axes[row, 0].set_ylabel("recall (composite)", fontsize=8, color=INK)
+        axes[row, 0].legend(fontsize=7, frameon=False, loc="upper left")
+    fig.supxlabel("achieved FP per frame (log scale; dotted: the frozen budgets 25, 50, 100, 650, 850)", fontsize=8,
+                  color=INK)
+    fig.suptitle("Recall versus false positives per frame (point row; open circle: end of the list; ranked matcher, "
+                 "2 px)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3cr_contrasts(contrasts: pd.DataFrame, weak_reference: float = -0.03, planning: float = 0.03) -> Figure:
+    """Seed-paired composite contrasts at every rule: Panel A weakest-quarter recall (reference dotted at -0.03),
+    Panel B intensity-weighted recall (planning value dotted at +0.03); the two seeds as small open markers.
+
+    .. code-block:: python
+
+        fig_3cr_contrasts(job3cr["contrasts"])
+    """
+    c = contrasts[(contrasts.condition == "physical_mean") & (contrasts.scope == "all")].copy()
+    fig = Figure(figsize=(12, 3.8), layout="constrained")
+    axes = fig.subplots(1, 2, sharey=True)
+    panels = ((("A1", "A2", "A3"), "recall_weak", "Panel A: weakest-quarter recall", weak_reference),
+              (("B1", "B2", "B3"), "wrecall", "Panel B: intensity-weighted recall", planning))
+    for ax, (ids, metric, title, line) in zip(axes, panels, strict=True):
+        for k, cid in enumerate(ids):
+            # _forest places rows by label: here the rule.
+            g = c[(c.contrast == cid) & (c.metric == metric)].drop(columns="label").assign(label=lambda t: t.rule)
+            off = 0.22 * (k - 1)
+            name = c[c.contrast == cid]["label"].iloc[0] if (c.contrast == cid).any() else cid
+            _forest(ax, list(RULES_3CR), g, off, CONTRAST_COLORS_3CR[cid], label=f"{cid}: {name}")
+            for i, rule in enumerate(RULES_3CR):
+                r = g[g.label == rule]
+                if len(r):
+                    seeds = [r[s].iloc[0] for s in ("seed0", "seed1") if s in r and np.isfinite(r[s].iloc[0])]
+                    ax.plot(seeds, [i + off] * len(seeds), "o", ms=3, mfc="white", mec=CONTRAST_COLORS_3CR[cid],
+                            mew=0.8)
+        ax.axvline(0, color=MUTED, linewidth=0.8)
+        ax.axvline(line, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(f"{title} (dotted {line:+.2f})", fontsize=9, color=INK)
+        ax.legend(fontsize=7, frameon=False, loc="lower right")
+        _style(ax)
+    axes[0].set_yticks(range(len(RULES_3CR)))
+    axes[0].set_yticklabels(RULES_3CR, fontsize=8)
+    axes[0].invert_yaxis()
+    fig.suptitle("Paired contrasts at common FP budgets (physical composite; seed-paired 95% family intervals; "
+                 "B650 primary for A, B25-B100 practical for B)", fontsize=9, color=INK)
+    return fig
+
+
+def fig_3cr_categories(operating: pd.DataFrame, units: Sequence[str],
+                       rules: Sequence[str] = ("B25", "B100", "B650", "R050", "END")) -> Figure:
+    """Weakest-quarter references by category (found, candidate generation, confidence ranking, competing assignment)
+    for every arm and rule: composite, seed means, point row; segments separated by a surface gap.
+
+    .. code-block:: python
+
+        fig_3cr_categories(job3cr["operating"], ["A:IMG:mean", "A:HYB-orig:mean", "B:physical:mean"])
+    """
+    sel = operating[(operating.condition == "physical_mean") & (operating.scope == "all")]
+    fig = Figure(figsize=(12, 0.32 * len(units) * len(rules) + 1.2), layout="constrained")
+    ax = fig.subplots()
+    labels, y = [], 0
+    for u in units:
+        for r in rules:
+            vals = sel[(sel.unit == u) & (sel.rule == r)].set_index("metric").estimate
+            left = 0.0
+            for cat, color in CATEGORY_COLORS_3CR.items():
+                v = float(vals.get(f"cat_weak_{cat}", np.nan))
+                if np.isfinite(v) and v > 0:
+                    ax.barh(y, v, left=left, height=0.72, color=color, edgecolor="white", linewidth=1.5)
+                    left += v
+            labels.append(f"{u.removesuffix(':mean')} {r}")
+            y += 1
+        y += 0.6
+    ax.set_yticks([i + 0.6 * (i // len(rules)) for i in range(len(labels))])
+    ax.set_yticklabels(labels, fontsize=7)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("fraction of weakest-quarter references", fontsize=8, color=INK)
+    _style(ax)
+    handles = [Patch(color=c, label=CATEGORY_LABELS_3CR[k]) for k, c in CATEGORY_COLORS_3CR.items()]
+    fig.legend(handles=handles, loc="outside lower center", ncol=4, frameon=False, fontsize=8)
+    fig.suptitle("Where weak references are lost (physical composite, seed means, point row; ranked matcher, 2 px)",
+                 fontsize=9, color=INK)
+    return fig
+
+
+def fig_3cr_families(family_effects: pd.DataFrame) -> Figure:
+    """Single-family values of the key contrasts (one dot per development family; the composite point as a bar).
+
+    .. code-block:: python
+
+        fig_3cr_families(job3cr["family_effects"])
+    """
+    keys = list(dict.fromkeys(zip(family_effects.contrast, family_effects.rule, family_effects.metric, strict=True)))
+    ncols = 6
+    nrows = -(-len(keys) // ncols)
+    fig = Figure(figsize=(13, 2.6 * nrows + 0.4), layout="constrained")
+    axes = np.atleast_2d(fig.subplots(nrows, ncols, sharey=True)).ravel()
+    for ax in axes[len(keys):]:
+        ax.set_visible(False)
+    families = family_effects.drop_duplicates("family_index").sort_values("family_index").family_id.tolist()
+    for ax, (cid, rule, metric) in zip(axes, keys, strict=False):
+        g = family_effects[(family_effects.contrast == cid) & (family_effects.rule == rule)
+                           & (family_effects.metric == metric)].sort_values("family_index")
+        ax.plot(g.value, g.family_index, "o", ms=5, color=INK)
+        ax.axvline(float(g.point.iloc[0]), color=MUTED, linewidth=1.6)
+        ax.axvline(0, color=MUTED, linewidth=0.8, linestyle=":")
+        ax.set_title(f"{cid} {rule}\n{metric}", fontsize=8, color=INK)
+        _style(ax)
+    axes[0].set_yticks(range(len(families)))
+    axes[0].set_yticklabels(families, fontsize=7)
+    axes[0].invert_yaxis()
+    fig.suptitle("Single-family contrast values (seed-paired; solid line: composite point; dotted: zero)",
+                 fontsize=9, color=INK)
     return fig

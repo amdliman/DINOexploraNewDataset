@@ -445,3 +445,44 @@ stage03c:
     weakest_metric: recall_weakest_group_op_px2
     weakest_guard: -0.03            # lower 95% bound of HYB-orig - IMG weakest-quarter recall must stay above this
   workers: 16
+
+stage03c_replay:
+  # Stage 3C replay r3 (protocol 3C-R3; PI approval 2026-12-18 with amendments A1-A8; design freeze r3). CPU only:
+  # saved candidates, events, matches, metrics and draws of 44 verified partitions; no inference, training,
+  # simulation, checkpoint, 3C-2 or held-out frame. One-time exception: CPU account m5483, QOS shared (Iris
+  # 2026-12-18T22:18:34Z: m5483 0.0 of 100.0 node-h charged); the standing GPU account rule (m5483_g) is unchanged.
+  freeze:
+    # The sealed r3 design (DESIGN.md, matrix.json, sources.json and their builder); proposal r3 stays unchanged.
+    folder: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/freeze_r3
+    sha256sums_sha256: 6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863
+  snapshots:
+    stage01a:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_01/verified_job63282574
+      sha256sums_sha256: bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766
+    stage03a:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03a/verified_job63381268
+      sha256sums_sha256: ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8
+    stage03b:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03b/verified_job63389149
+      sha256sums_sha256: a3d63bafeea5289b72db0c903dcc9ac50622b82673e78856bc8f1c39dd409bac
+    stage03c:
+      path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v3/stage_03c/verified_job63426720
+      sha256sums_sha256: 54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d
+  family_weights:
+    # The (2001, 7) whole-family resamples pinned in the 1A provenance (row 0 = point row).
+    path: /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/family_weights.npz
+    sha256: 9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7
+  budgets: [25, 50, 100, 650, 850]  # FP/frame caps (indivisible exact-score groups, every replicated frame counted)
+  primary_budget: 650               # Panel A diagnostic reading
+  practical_budgets: [25, 50, 100]  # Panel B direct SSL question
+  threshold: 0.5                    # R050: the registered fixed cutoff (ranked matcher), reported beside the caps
+  radius_px: 2.0                    # inclusive
+  rate_tolerance: {floor: 1.0, relative: 0.002}   # rate-matched when |rate difference| <= max(1.0, 0.002 B)
+  curve: {fine: [0, 100, 1], coarse: [110, 2000, 10]}   # point-row curves (start, stop inclusive, step) + end of list
+  readings:
+    weak_reference: -0.03           # Panel A: HYB-orig - IMG weakest-quarter recall at B650
+    intensity_recall_planning: 0.03 # Panel B: physical - original intensity-weighted recall at B25/B50/B100
+    dominant_share: 0.5             # recommendation step (a): dominant IMG weak-miss share ...
+    family_agreement: 5             # ... and the same largest category in >= 5 of 7 families
+    support_share: 0.25             # step (b): cheapest category with share >= 0.25 (competing < ranking < generation)
+  workers: 16

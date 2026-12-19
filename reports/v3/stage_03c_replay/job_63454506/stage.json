@@ -1,0 +1,66 @@
+{
+  "stage": "3C-R3",
+  "title": "Stage 3C replay r3: common false-positive budgets, error anatomy and the direct SSL check (saved predictions)",
+  "run_id": "job_63454506",
+  "engineering": "PASS",
+  "scientific_decision": "PENDING",
+  "checks": [
+    {
+      "id": "V3-3CR-fixtures",
+      "status": "PASS",
+      "expected": "every replay fixture",
+      "observed": "13/13",
+      "evidence": "fixtures.csv"
+    },
+    {
+      "id": "V3-3CR-pins",
+      "status": "PASS",
+      "expected": "freeze r3 SHA256SUMS and files; configuration = frozen rules; 1A/3A/3B/3C manifests; family resamples (= 1A provenance); both decision_inputs.json",
+      "observed": "freeze 6d9713d3bf43; stage01a bbaa7ee62814, stage03a ad3e837aaae0, stage03b a3d63bafeea5, stage03c 54f8595ae74b",
+      "evidence": "plan.json, inputs.json"
+    },
+    {
+      "id": "V3-3CR-inputs",
+      "status": "PASS",
+      "expected": "every consumed file re-hashed and equal to its snapshot manifest",
+      "observed": "231/231 files",
+      "evidence": "inputs.json"
+    },
+    {
+      "id": "V3-3CR-parity",
+      "status": "PASS",
+      "expected": "joins, ranks, global rows, ranked and op_px2 rematch, strata, registered metrics (1e-9)",
+      "observed": "44/44 partitions; failed panels none",
+      "evidence": "parity.csv"
+    },
+    {
+      "id": "V3-3CR-decision-parity",
+      "status": "PASS",
+      "expected": "3B H1/e020 (6) and 3C e050 (4) decision inputs: estimate, bounds, seeds within 1e-9, families exact",
+      "observed": "10/10 equal (delta_rp not applicable); max |diff| 0.0e+00",
+      "evidence": "decision_parity.csv"
+    },
+    {
+      "id": "V3-3CR-invariants",
+      "status": "PASS",
+      "expected": "greedy TP <= op TP at 0.5 in every frame; no competing-assignment exception; categories sum to 1 and found = recall in every cell",
+      "observed": "greedy > op in 0 frames; 0 exceptions; max identity gap 2.2e-16",
+      "evidence": "parity.csv"
+    },
+    {
+      "id": "V3-3CR-caps",
+      "status": "PASS",
+      "expected": "achieved rate <= B; next group > B unless exhausted; cutoff >= last group score; the evaluated rate equals the bisection's",
+      "observed": "44/44 partitions",
+      "evidence": "parity.csv"
+    },
+    {
+      "id": "V3-3CR-integrity",
+      "status": "PASS",
+      "expected": "one receipt per partition bound to the plan; every summary table written",
+      "observed": "44/44 receipts; missing tables none",
+      "evidence": "partitions/*/receipt.json"
+    }
+  ],
+  "failure": ""
+}
