@@ -5,13 +5,14 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 
 ## Where to start
 
-**[Current VS Code handoff](prompts/README.md) · V3.6 · December 18, 2026**
+**[Current VS Code handoff](prompts/README.md) · V3.7 · December 18, 2026**
 
-The tested self-supervised adaptations gave no practically meaningful gain under the locked Bragg-center detectors on seven development families. With H1/e020, physical SSL minus original DINO was +0.0021 IR-AP (95% family interval −0.0016 to +0.0043). The project target is +0.010. The separate frozen-DINO hybrid study was inconclusive. Use the full-resolution image CNN as the practical benchmark.
+The tested DINOv3 fine-tuning recipes gave no practically meaningful gain under the locked detectors on seven simulated development families. Physical SSL minus original DINO was +0.0021 IR-AP with H1/e020 (95% family interval −0.0016 to +0.0043). The target was +0.010. The separate frozen-DINO hybrid result remains inconclusive.
 
-- [The decision record](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains what the experiments establish.
-- [Current status](V3_STAGE_STATUS.md) records verified runs, identifiers and scope.
-- [The proposed CPU replay](prompts/Stage_3C_Weak_Peak_Replay_Proposal.md) distinguishes missing candidates from low-ranked candidates. The next task is a design review.
+**Next step** · Prepare [one costed proposal for probe inputs to IMG](prompts/V3_7_Probe_Conditioned_IMG_Design.md). The [verified replay](reports/v3/stage_03c_replay/verified_job63454506/REPORT.md) found that 62.5% of weak references had no nearby candidate in IMG's complete list. Compare generic filtering, convergence-angle information and the actual vacuum probe while keeping the image detector fixed. Design only. No training or holdout access.
+
+- [V3 status](V3_STAGE_STATUS.md) records verified runs, scope and the current decision.
+- [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains the evidence for retaining the image CNN as the practical benchmark.
 - [V1 pilot](STAGE_STATUS.md) and [V2 studies](V2_STAGE_STATUS.md) document the earlier evidence.
 
 ## Layout

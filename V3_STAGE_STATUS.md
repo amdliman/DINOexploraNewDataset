@@ -1,12 +1,12 @@
 # V3 stage status
 
-**V3.6 · December 18, 2026 · [Current handoff](prompts/README.md)**
+**V3.7 · December 18, 2026 · [Current handoff](prompts/README.md)**
 
-**Next authorized action** — Iman decides on the closing recommendation of the verified Stage 3C replay (job 63454506 → [`verified_job63454506/`](reports/v3/stage_03c_replay/verified_job63454506/agent_checks/decision.json)). The DINO investigation is closed. The predeclared rule (freeze r3 Section 5.3) recommends the **matched-probe input comparison** ([alternatives §2](prompts/Bragg_Detection_Alternatives.md)), because 78% of IMG's weakest-quarter misses at 650 FP/frame are candidate-generation failures, the largest category in all 7 families. Iman can (1) ask for a registered, costed proposal for that comparison (design only, no job), or (2) retain IMG and stop. Nothing is authorized until Iman decides: no training, SSL, 3C-2, Stage 4–5, independent validation or testing, or holdout access. The one-time `m5483` CPU exception is used up.
+**Next authorized action** — Prepare [Stage 3D proposal r1](prompts/V3_7_Probe_Conditioned_IMG_Design.md) for review. The [verified replay](reports/v3/stage_03c_replay/verified_job63454506/agent_checks/decision.json) found no candidate within 2 px for 62.5% of all weak IMG references even at the end of the list. Compare unchanged IMG with fixed, angle-based and actual-probe correlation inputs. Plan the input checks, eliminate redundant fits and cost the smallest informative comparison. This is a design handoff only. No implementation, training, jobs, SSL, 3C-2, Stages 4–5 or holdout access. The one-time `m5483` CPU exception is used up.
 
 **Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
 
-The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.6 applies to the next task. The V3.3–V3.5 amendments, earlier results and sealed freezes keep their original scope.
+The [master prompt](prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) retains its compatible filename. V3.7 applies to the next task. The V3.3–V3.6 documents, earlier results and sealed freezes keep their original scope.
 
 ### Verified history through job 63454506
 
@@ -27,8 +27,8 @@ the attempt log). Registered D reading: **INCONCLUSIVE at e050** (primary; HYB-o
 not supported. 3C-2 remains deferred. No new SSL or Stage 4–5 access. **Stage 3C replay r3 verified** (freeze r3;
 job 63454506, sealed by resume 63459764 → `reports/v3/stage_03c_replay/verified_job63454506/`). This was a CPU
 rescoring of saved predictions at common FP budgets. Panel A reads LOSS_BOUNDED_WITHIN_0.03, and Panel B answers
-**NO** to physical SSL at 25–100 FP/frame. The predeclared next direction is the matched-probe input comparison,
-pending Iman's decision. The DINO investigation is closed.
+**NO** to physical SSL at 25–100 FP/frame. The predeclared next direction is the matched-probe input comparison.
+V3.7 requests a proposal only. The DINO investigation is closed for the tested protocols.
 
 ## State
 
@@ -42,7 +42,8 @@ pending Iman's decision. The DINO investigation is closed.
 | 3A | **PASS, verified** (job 63381268 → `verified_job63381268/`) | **HEAD_SELECTED**: H\* = H1/e020 (tie with H0 e050 on IR-AP; wins the rp25 tie-break); H_I = H2/e020 PROVISIONAL; 4 mrad mechanism UNRESOLVED | result below |
 | 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
 | 3C-1 + 3C-M | **PASS, verified** (job 63426720 → `verified_job63426720/`); earlier jobs 63397116 (seed similarity: LoRA keys) and 63407028 (parity false negative) failed, both repaired | **INCONCLUSIVE** at e050 (primary): HYB-orig − IMG +0.0172 [−0.0050, +0.0447]; HYB-orig − HYB-wf −0.0016 [−0.0223, +0.0175]; weakest guard fails. e020 (diagnostic) NO_MEANINGFUL_GAIN. 4 mrad recovery not supported | result below |
-| 3C replay · r3 | **PASS, verified** (job 63454506, sealed by resume 63459764 → `verified_job63454506/`); the first run failed in one checker audit only (checker bug, fixed). Freeze r3 (A1–A8, Iman 2026-12-18) sealed before any code or outcome | Panel A **LOSS_BOUNDED_WITHIN_0.03** (HYB-orig − IMG weak recall at B650 −0.0064 [−0.0208, +0.0137]); Panel B **NO_PRACTICAL_GAIN** at B25/B50/B100, so the answer is **NO**; recommendation step (a): matched-probe input comparison (**pending** Iman). Registered 3B and 3C-1 unchanged | 44 partitions (24 A + 20 B); ≈0.022 CPU node-h on `m5483` shared (one-time exception, used) |
+| 3C replay · r3 | **PASS, verified** (job 63454506, sealed by resume 63459764 → `verified_job63454506/`); the first run failed in one checker audit only (checker bug, fixed). Freeze r3 (A1–A8, Iman 2026-12-18) sealed before any code or outcome | Panel A **LOSS_BOUNDED_WITHIN_0.03** (HYB-orig − IMG weak recall at B650 −0.0064 [−0.0208, +0.0137]); Panel B **NO_PRACTICAL_GAIN** at B25/B50/B100, so the answer is **NO**; recommendation step (a): matched-probe input comparison (see 3D). Registered 3B and 3C-1 unchanged | 44 partitions (24 A + 20 B); ≈0.022 CPU node-h on `m5483` shared (one-time exception, used) |
+| 3D · proposal r1 | [Design requested](prompts/V3_7_Probe_Conditioned_IMG_Design.md) | Can IMG recover more weak centers at the same FP burden, and how much probe information is needed? | Written proposal and costs only. No freeze or job. |
 | 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
 | 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
@@ -2347,7 +2348,7 @@ resample families only, so they are conditional on the two head seeds.
 
 ## V3.6 follow-up after the verified hybrid study
 
-The current [session index](prompts/README.md) directs the agent to summarize the existing evidence and prepare one bounded diagnostic proposal. The analysis would reuse saved predictions without retraining. It cannot change the registered 3B or 3C-1 decisions. See the [replay verification handoff](prompts/v3_stage03c_replay_verify_session_prompt.md) only after a separately approved replay returns a job ID.
+The V3.6 session index directed the agent to summarize the existing evidence and prepare one bounded diagnostic proposal. The analysis would reuse saved predictions without retraining. It cannot change the registered 3B or 3C-1 decisions. See the [replay verification handoff](prompts/v3_stage03c_replay_verify_session_prompt.md) only after a separately approved replay returns a job ID.
 
 | Field | Revision | Scope | Outcome | Evidence |
 |---|---|---|---|---|
@@ -2598,10 +2599,16 @@ Verified 2026-12-18 by the agent following
 | Scientific validation | same | Readings by freeze r3 Sections 5.1–5.3, re-applied by hand to rebuilt composites; error anatomy rebuilt from coordinates | done: Panel A **LOSS_BOUNDED_WITHIN_0.03**; Panel B **NO** (NO_PRACTICAL_GAIN at B25/B50/B100); recommendation step (a), matched-probe input comparison. Registered 3B and 3C-1 conclusions unchanged | `verified_job63454506/agent_checks/decision.json`; this section |
 | PI approval | Iman, 2026-12-18 (freeze r3 Section 0) | r3 replay and its closing recommendation only; no SSL training, 3C-2, Stage 4–5, independent validation or testing | replay approved and complete; the recommended next direction is **pending** Iman's decision | `freeze_r3/DESIGN.md` Sections 0–1 |
 
-**Next authorized action:** Iman decides on the closing recommendation. Option 1 is a registered, costed proposal for
+**Decision at replay close (historical, superseded by V3.7 below).** Iman decides on the closing recommendation. Option 1 is a registered, costed proposal for
 the matched-probe input comparison: design only, written against alternatives §2 and §4, with no job. Option 2 is
 to retain IMG and stop. The DINO investigation is closed either way. No experiment, training or allocation is
 authorized until Iman decides.
+
+## Stage 3D proposal requested (V3.7, 2026-12-18)
+
+Prepare the [probe input comparison](prompts/V3_7_Probe_Conditioned_IMG_Design.md) under `reports/v3/stage_03d/proposal_r1/`. This is a new design, separate from the sealed 3C replay. Its first question is whether the saved probe contributes anything beyond the effective convergence angle. A fixed 2 mrad template tests generic filtering. A template based on angle alone controls for disk size. If the actual probe is redundant at fixed angle, drop the exposure-specific claim and retain the angle comparison when feasible. If training tensors are identical, plan one fit per seed with paired evaluation inputs.
+
+The replay's recommendation, checks and registered conclusions above are unchanged. The new prompt governs future proposals only. Record the design, input provenance, outstanding checks, paired comparisons and cost before requesting a decision. No results exist for Stage 3D.
 
 ## Open issues and notes
 

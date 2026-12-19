@@ -3,9 +3,9 @@
 **Assignment for the coding agent working in VS Code on NERSC Perlmutter**  
 **Project:** `DINOexploraNewDataset`  
 **Execution model:** Agent implements; Iman runs; agent verifies; then advance.  
-**V3.6** updates the earlier V3.3 master and its V3.4 and V3.5 task pointers. Keep this filename for compatibility.
+**V3.7** updates the active task after the verified Stage 3C replay. Keep this filename for compatibility.
 
-**Current task · V3.6 · December 18, 2026** — [Start here](README.md). Read the [DINO decision](V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) and [CPU replay proposal](Stage_3C_Weak_Peak_Replay_Proposal.md). Job 63426720 is verified. Give the scoped SSL answer now and prepare the written r3 proposal only. Section 11 governs the next session. No new model run or holdout access.
+**Current task · V3.7 · December 18, 2026** — [Start here](README.md). Follow [Stage 3D proposal r1](V3_7_Probe_Conditioned_IMG_Design.md) and Section 11. Write one costed design for the probe-input comparison with IMG. Stop before implementation or job submission. The DINO investigation is closed for the tested protocols.
 
 **Historical task (V3.5, December 17, 2026)** covered Stage 3C-1 + 3C-M under `prompts/V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md` (sha256 `3765b70a531b…`), design freeze `reports/v3/stage_03c/freeze_r2/` (SHA256SUMS sha256 `1869d1b957fc…`); see Section 11. The V3.4 Stage 3B task is complete (job 63389149, verified as `reports/v3/stage_03b/verified_job63389149/`) and kept as history, as is the V3.3 Stage 3A task (job 63381268, verified as `reports/v3/stage_03a/verified_job63381268/`).
 
@@ -17,7 +17,7 @@
 
 ## 0. Read this first: the execution contract
 
-> **V3.6 update.** The original stage schedule below records the research plan. Stages 1A through 3C-1 and 3C-M are complete. The V3.6 decision and Section 11 supersede older immediate tasks. The previous stage sequence does not authorize Stage 3C-2 or Stages 4–5. Preserve all prior scientific rules and evidence.
+> **V3.7 update.** Stages 1A through 3C-1, 3C-M and replay r3 are complete. The original schedule records the research plan. Section 11 governs the current session. Preserve the scientific rules and evidence for completed work. Stage 3C-2 and Stages 4–5 remain closed to execution.
 
 **First session (historical; completed and verified as job 63282574).** Implement Section 5 for Stage 1A under the execution rules in Section 3. Section 5.6 lists the Stage 1A handoff; Section 11 now holds the current task. Sections 6–9 describe later sessions. The first job asks whether the latest physical SSL encoders recover a larger share of eligible A7 reference strength than original DINO and the paired Poisson-only controls. It uses existing fitted weights and open development data.
 
@@ -193,7 +193,7 @@ Keep the original 1,575 labeled head-training frames fixed initially (21 × 3 an
 
 ## 4. Stage plan (implement sequentially)
 
-The completed Stage 3B comparison answers the adaptation question for the tested recipes. The proposed [Stage 3C replay](Stage_3C_Weak_Peak_Replay_Proposal.md) concerns operating points and missing peaks. It is the only follow-up currently proposed for the next session. The remaining stages below require separate decisions.
+The completed Stage 3B comparison and the [verified replay](../reports/v3/stage_03c_replay/verified_job63454506/REPORT.md) answer the adaptation question for the tested recipes. The next task is a [proposal for an image detector with probe information](V3_7_Probe_Conditioned_IMG_Design.md). The remaining stages below require separate decisions.
 
 | Stage | Primary question | Work Iman runs | Exit condition |
 |---|---|---|---|
@@ -458,7 +458,7 @@ Report all Stage 1 metrics, all six conditions and composite, angle strata, conf
 
 ### 7.4. Outputs and subsequent stages
 
-**Current disposition under V3.6.** Keep H1/e020 as H*, H2/e020 as provisional H_I and IMG as the application benchmark. Stage 3B found NO_MEANINGFUL_GAIN for the archived SSL encoders. The verified 3C-1 hybrid result was INCONCLUSIVE. The implementation text and V3.4–V3.5 launch instructions below are historical. Follow Section 11 for the next handoff.
+**Current disposition under V3.7.** Keep H1/e020 as H*, H2/e020 as provisional H_I and IMG as the application benchmark. Stage 3B found NO_MEANINGFUL_GAIN for the archived SSL recipes. The verified 3C-1 hybrid result remains INCONCLUSIVE. Replay r3 found no practical SSL gain at 25, 50 or 100 FP/frame. The earlier implementation and launch instructions below are historical. Follow Section 11.
 
 Keep every r1 output: head_protocol.json, head_fits.csv, learning_curves.csv, head_parameter_audit.csv, target_audit.csv, score_calibration.csv, strength_calibration.csv, decoder_fixtures.csv, scores.csv, contrasts.csv, content_margins.csv, mechanism.csv, head_selection.json, frozen weights and digests, raw candidate/match/reference tables, figures, executed notebook, report and SHA256SUMS. Add task_gradient_audit.csv, offset_collision_audit.csv, and explicit H3c integer-anchor and refined-coordinate contrasts. Independently reconstruct selection and key metrics from saved evidence without production imports. No unrun check is PASS.
 
@@ -510,7 +510,7 @@ The classical template and the archived image-FCN rows remain reported reference
 
 ## 8. Stage 4 — Improve SSL and ExPLoRA using controlled, budgeted ablations
 
-> **Deferred under V3.6.** Keep the hypotheses below for reference. Do not run this matrix by default. Neither a favorable diagnostic nor an unqualified request to resume an earlier job reopens SSL training.
+> **Deferred under V3.7.** Keep the hypotheses below for reference. Do not run this matrix by default. Neither a favorable diagnostic nor an unqualified request to resume an earlier job reopens SSL training.
 
 **Prerequisite:** verified Stage 3, approved selection and metric criteria, and Iman says continue. This stage can span several agent sessions/user jobs (4A, 4B, 4C). Implement each substage only after the preceding job is verified. Reuse the existing trainer, checkpoint/restart logic, simulation/view archive and paired sampler. Do not regenerate the entire dataset or train every candidate at once. Start with 21 families and the original fixed head-labeled set. Preserve the existing global DINO+KoLeo, same-view iBOT-style masked patch objective and the V2 early-layer coordinate-loss controls as distinct recipes.
 
@@ -634,7 +634,7 @@ Log per optimizer update: DINO, KoLeo, iBOT, uniform/weighted local, Gram and to
 
 ## 9. Stage 5 — Independent validation, physical relevance and final assessment notebook
 
-> **Reserved under V3.6.** See the [independent confirmation brief](DINO_Independent_Confirmation_Proposal.md) if Iman requests a separate study of the current result on unseen materials. No validation or test access is authorized.
+> **Reserved under V3.7.** See the [independent confirmation brief](DINO_Independent_Confirmation_Proposal.md) if Iman requests a separate study of the current result on unseen materials. No validation or test access is authorized.
 
 **Prerequisite:** Stage 4 selection record (or explicit approval to confirm a bounded negative result). Do not access the reserved families before freezing the experimental protocol. Work in two or more sessions if needed: 5A fresh validation; 5B final test and experimental assessment; 5C final reporting/replay. Iman submits the jobs, returns results and explicitly continues between steps.
 
@@ -703,6 +703,8 @@ In 1A the launcher runs scoring once, renders an executed notebook from those ar
 
 ## 10. Instructions for your response at the end of every coding session
 
+**Design-only sessions.** Report the proposal files, sources checked, unresolved assumptions, cost range and decision needed from Iman. Omit launch commands and job-output instructions. The execution checklist below applies to separately approved implementation and verification sessions.
+
 Do not give me pages of generic explanations. Save technical details in the code, notebook and `V3_STAGE_STATUS.md`. Your handoff should be compact, specific and consistent with earlier project sessions:
 
 1. **Current stage / scope:** what you implemented or verified; explicitly state that later stages were not started.
@@ -714,7 +716,15 @@ Do not give me pages of generic explanations. Save technical details in the code
 
 If a critical choice must be made, prefer the simplest defensible option already consistent with the project; record it, and ask me only when it materially changes scientific scope, compute budget, split/holdout integrity or the command I must run. Never force me to repeatedly supply information already saved in the repository. If the context is getting large, update the status and session prompt and stop at the stage boundary; do not truncate the implementation or lose the plan.
 
-## 11. Immediate task — close the tested SSL question and design one CPU replay
+## 11. Immediate task — design one probe input comparison for IMG
+
+**V3.7 · December 18, 2026.** Read the [session index](README.md), [status](../V3_STAGE_STATUS.md) and [Stage 3D proposal instructions](V3_7_Probe_Conditioned_IMG_Design.md). Job 63454506, sealed by resume 63459764, is verified. Keep the 3B and 3C-1 decisions and the replay findings intact.
+
+1. Preserve the current worktree. Use source code, existing reports and permitted metadata to plan a comparison of IMG, IMG-Fixed, IMG-Angle and IMG-Matched. Specify how to check probe availability and distinguish true within-angle information from generic filtering and disk size.
+2. Define reuse and stopping rules before new outcomes. Include matched FP budgets, equal candidate counts, intensity-weighted and weak-peak performance, safeguards, cost and independent verification. Use the smallest design supported by the proposed input checks.
+3. Write `reports/v3/stage_03d/proposal_r1/` and update the status. Stop for Iman's review. No experiment code, freeze, command, job, new SSL, 3C-2 or Stage 4–5 access.
+
+### 11 (V3.6, historical). Close the tested SSL question and design one CPU replay
 
 **V3.6 · December 18, 2026.** Read the [current session index](README.md), [status](../V3_STAGE_STATUS.md), [decision record](V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) and [replay proposal](Stage_3C_Weak_Peak_Replay_Proposal.md). Check the live worktree first. The latest reviewed evidence is the verified snapshot of job 63426720, committed in `359a7d2`.
 
@@ -767,3 +777,7 @@ Merge record: Sections 7 and 11 were taken verbatim from `prompts/V3_3_Master_Pr
 ## Revision note (V3.6)
 
 [Decision and next experiments](V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) (SHA-256 `a43b8a9c2b8b0daa9d1c95c2b5bce00c444221c8cf6141a9e782243148451410`) updates the task after verified job 63426720. This revision adds current guidance to the header and Sections 0, 4, 7.4, 8, 9 and 11. It preserves prior results and versioned protocol files. The proposal is a design handoff. No r3 implementation, approval, scientific execution or independent validation is implied.
+
+## Revision note (V3.7)
+
+[Stage 3D proposal instructions](V3_7_Probe_Conditioned_IMG_Design.md) (SHA-256 `2944608ceafd6b697f091c1ab05117f0ec15f6e1ddb5fe9761cfe38634ea785c`) update the active task after the replay recorded in `914d166`. The angle-only control and conditional fit reuse apply prospectively. For replay provenance, [freeze r3 sources](../reports/v3/stage_03c/freeze_r3/sources.json) identify the governing files at `8579986`. No completed protocol, threshold or verdict is revised.
