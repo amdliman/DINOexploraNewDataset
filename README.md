@@ -5,13 +5,13 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 
 ## Where to start
 
-**[Current VS Code handoff](prompts/README.md) · V3.9 · December 19, 2026**
+**[Current VS Code handoff](prompts/README.md) · V3.10 · December 19, 2026**
 
-Keep the full-resolution image detector (IMG) as the benchmark. On seven reused development families, the [tested physical SSL adaptation](reports/v3/stage_03b/verified_job63389149/agent_checks/decision.json) improved composite IR-AP by +0.0021 (95% family interval −0.0016 to +0.0043), below the +0.010 target. The separate frozen-DINO hybrid remains inconclusive.
+**Research question** · Does self-supervised adaptation of DINO preserve useful spatial information and make Bragg-center localization easier to learn with fewer labels?
 
-[Stage 3D](reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) is complete. Adding the angle-based probe channel reduced weakest-quarter recall from 4.26% to 3.13% at 50 false positives per frame. These results apply to the simulated development task at one dose.
+The [full-label comparison](reports/v3/stage_03b/verified_job63389149/decision_inputs.json) gave a physical SSL gain of +0.0021 IR-AP with the same probe (95% family interval −0.0016 to +0.0043), below the +0.010 target. [Stage 3D](reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) retained IMG as a separate detector benchmark. Original DINO remains the reference for judging encoder improvement.
 
-**Next step** · [Prepare a costed independent validation plan](prompts/V3_9_Stage_5A_Readiness.md) for the archived detectors. This is a planning task. No training, job submission or reserved data access.
+**Next step** · [Run the bounded encoder study](prompts/V3_10_DINO_Encoder_Decision.md). Round A uses archived frozen encoders with 3, 7, 14 and 21 labeled training families. Only a demonstrated spatial limitation can justify the optional second round. Preserve the Stage 5A planning draft and keep reserved data closed.
 
 - [V3 status](V3_STAGE_STATUS.md) records verified runs, scope and the current decision.
 - [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains the evidence for retaining the image CNN as the practical benchmark.

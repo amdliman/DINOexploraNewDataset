@@ -1,16 +1,16 @@
-# Start here for Bragg-center detection
+# Start here · DINO as an encoder for Bragg localization
 
-**V3.9 · December 19, 2026 · After verified Stage 3D**
+**V3.10 · December 19, 2026 · One required experiment, one conditional follow-up**
 
-**Keep IMG unchanged.** The [verified 3D decision](../reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) closed the probe-channel comparison. Job 63479229 and resume 63488917 are complete. The angle-based channel reduced weak-peak recall at 50 false positives per frame in all seven development families.
-
-The [3B result](../reports/v3/stage_03b/verified_job63389149/decision_inputs.json) bounds the improvement from the tested physical DINO adaptation below the project's +0.010 target on those families. The separate frozen-token hybrid remains inconclusive. The priority is to assess whether the DINO finding generalizes to new materials.
+**Does a fine-tuned DINO representation let the same small probe learn from fewer labeled materials?** Compare the original encoder with the archived physical and Poisson-only adaptations. The primary comparison uses seven labeled training families. Seven separate development families provide the evaluation.
 
 ## Next VS Code session
 
-Follow [V3_9_Stage_5A_Readiness.md](V3_9_Stage_5A_Readiness.md) when Iman requests the next step. Use the [current status](../V3_STAGE_STATUS.md) for verified evidence. The [master prompt](DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) governs data separation and execution. The earlier development and launch instructions are historical.
+Read [V3_10_DINO_Encoder_Decision.md](V3_10_DINO_Encoder_Decision.md) and [V3 status](../V3_STAGE_STATUS.md). V3.10 controls the active task when Iman requests Round A. Preserve [V3.9](V3_9_Stage_5A_Readiness.md) planning as a draft. Stage 5A is paused and all holdouts stay closed. The [master prompt](DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) supplies execution and split rules.
 
-> Fetch `origin/main` and preserve my edits. Follow `prompts/V3_9_Stage_5A_Readiness.md` for planning only. Complete the development summary and prepare one costed Stage 5A validation proposal using archived models. Stop for my review before opening any reserved data, training or submitting jobs.
+> Fetch `origin/main`, preserve my local edits and follow `prompts/V3_10_DINO_Encoder_Decision.md`. Implement Round A only, including its checks and one resumable launcher. Return the cost estimate and one command for me to run. Do not submit a job, implement B or access reserved data.
+
+**After A** · Stop if the result answers the question favorably or the proposed spatial failure is unsupported. Only a verified A meeting the stated conditions and a direct request from Iman activate B. Stop after B regardless of outcome.
 
 ## Earlier work
 
@@ -24,6 +24,6 @@ Follow [V3_9_Stage_5A_Readiness.md](V3_9_Stage_5A_Readiness.md) when Iman reques
 | [V3.5](V3_5_Stage_3C1_Hybrid_IMG_DINO_Mechanism_Approved_Amendment.md), [3C implementation](v3_stage03c_session_prompt.md) and [verification](v3_stage03c_verify_session_prompt.md) | Frozen original DINO with IMG, trained controls and mechanism probes |
 | [V3.6 decision](V3_6_DINO_Decision_and_Bragg_Detection_Plan.md), [replay proposal](Stage_3C_Weak_Peak_Replay_Proposal.md) and [verification](v3_stage03c_replay_verify_session_prompt.md) | Completed CPU replay of saved predictions and decision on the tested DINO approaches |
 | [V3.7 design](V3_7_Probe_Conditioned_IMG_Design.md), [V3.8 implementation](V3_8_Stage_3D_Implementation.md) and [3D decision](../reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) | Completed comparison of fixed and angle-based probe inputs. IMG retained. |
-| [Independent confirmation brief](DINO_Independent_Confirmation_Proposal.md) | Methodological background for V3.9. Validation and final test access each require separate approval. |
+| [V3.9 readiness](V3_9_Stage_5A_Readiness.md) and [independent confirmation brief](DINO_Independent_Confirmation_Proposal.md) | Draft planning retained. Independent validation and testing remain paused. |
 
 The [V1 specification](https://github.com/amdliman/DINOexploraNewDataset/blob/28ccdd4698c1bbb797eb1cb3c8c2675276971f98/prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_Staged_Agent_Prompt.md), [V2 specification](https://github.com/amdliman/DINOexploraNewDataset/blob/28ccdd4698c1bbb797eb1cb3c8c2675276971f98/prompts/DINOv3_ExPLoRA_4DSTEM_Physical_Views_V2_SSL_Localization_Staged_Agent_Prompt.md) and [V2 session handoffs](https://github.com/amdliman/DINOexploraNewDataset/tree/28ccdd4698c1bbb797eb1cb3c8c2675276971f98/prompts) are available in Git history. Use them for context without restoring old instructions into the active branch.
