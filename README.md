@@ -5,15 +5,15 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 
 ## Where to start
 
-**[Current VS Code handoff](prompts/README.md) · V3.10 · December 19, 2026**
+**[Current VS Code handoff](prompts/README.md) · V3.11 · December 19, 2026**
 
 **Research question** · Does self-supervised adaptation of DINO preserve useful spatial information and make Bragg-center localization easier to learn with fewer labels?
 
-The [full-label comparison](reports/v3/stage_03b/verified_job63389149/decision_inputs.json) gave a physical SSL gain of +0.0021 IR-AP with the same probe (95% family interval −0.0016 to +0.0043), below the +0.010 target. [Stage 3D](reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) retained IMG as a separate detector benchmark. Original DINO remains the reference for judging encoder improvement.
+**[Round A review and recommendation](prompts/V3_11_Round_A_Review_and_Closeout.md) · Stop after Round A.** With seven labeled training families, physical SSL changed IR-AP by −0.00068 [−0.00228, +0.00062] versus original DINO. Both physical and Poisson-only SSL fell below the +0.010 useful-gain threshold at seven and [21 labeled families](reports/v3/stage_03b/verified_job63389149/REPORT.md). Original DINO remains the encoder reference.
 
-**Next step** · [Run the bounded encoder study](prompts/V3_10_DINO_Encoder_Decision.md). Round A uses archived frozen encoders with 3, 7, 14 and 21 labeled training families. Only a demonstrated spatial limitation can justify the optional second round. Preserve the Stage 5A planning draft and keep reserved data closed.
+The [Round A result](reports/v3/encoder_a/job_63501564/REPORT.md) did not qualify Round B. Stage 5A stays paused and reserved data remain closed.
 
-- [V3 status](V3_STAGE_STATUS.md) records verified runs, scope and the current decision.
+- [V3 status](V3_STAGE_STATUS.md) records verified runs, scope and PI sign-off status.
 - [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains the evidence for retaining the image CNN as the practical benchmark.
 - [V1 pilot](STAGE_STATUS.md) and [V2 studies](V2_STAGE_STATUS.md) document the earlier evidence.
 
