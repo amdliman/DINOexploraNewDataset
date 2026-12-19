@@ -1,20 +1,20 @@
 # Start here for Bragg-center detection
 
-**V3.7 · December 18, 2026 · Stage 3D proposal only**
+**V3.8 · December 18, 2026 · Stage 3D implementation handoff**
 
-Read [V3_7_Probe_Conditioned_IMG_Design.md](V3_7_Probe_Conditioned_IMG_Design.md) and [V3 status](../V3_STAGE_STATUS.md). Write one costed proposal for improving weak-peak detection with the existing full-resolution IMG model. The proposal should distinguish the value of generic filtering, the convergence angle and the actual probe. First establish which of those distinctions the data could support.
+The [Stage 3D proposal](../reports/v3/stage_03d/proposal_r1/PROPOSAL.md) is complete. Read [V3 status](../V3_STAGE_STATUS.md) and [V3_8_Stage_3D_Implementation.md](V3_8_Stage_3D_Implementation.md). The proposal is awaiting Iman's decision. The file's presence alone does not authorize implementation or execution.
 
-## Give the VS Code agent this instruction
+## Message for Iman to activate the next session
 
-> Work in `/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset`. Fetch `origin/main` and preserve my local edits. Follow `prompts/V3_7_Probe_Conditioned_IMG_Design.md`. Prepare Stage 3D proposal r1 with the input audit plan, comparison matrix, decision rules, source inventory and costs. Update `V3_STAGE_STATUS.md`. Stop for my review before implementation, numerical experiments, jobs or holdout access.
+> I approve the V3.8 amendments for freezing and implementation only. Fetch `origin/main`, preserve my edits and follow `prompts/V3_8_Stage_3D_Implementation.md`. Run only static and small synthetic CPU checks. Return the implementation and cost estimate for my review. Do not run or submit a scientific job.
 
 ## Why this is the next task
 
 - **The DINO investigation is closed for the tested protocols.** Stage 3B found no useful SSL gain against the +0.010 IR-AP target. At 25, 50 and 100 FP/frame, the upper bounds for the physical SSL gain in intensity-weighted recall were at most +0.0003 against the +0.03 planning value. Original DINO remains the scientific reference.
 - **IMG stays the benchmark.** The separate 3C-1 hybrid comparison remains inconclusive. At a common 650 FP/frame, the weak-recall difference shrank to −0.006 [−0.021, +0.014]. The wrong-frame control matched the strong-peak gain.
-- **The [verified replay](../reports/v3/stage_03c_replay/verified_job63454506/REPORT.md) identified missing candidates.** At 650 FP/frame, 78.2% of IMG's missed weak peaks lacked a nearby candidate anywhere in the list. This was the largest category in all seven families. The proposal should test whether a probe input helps at practical FP rates.
+- **The [verified replay](../reports/v3/stage_03c_replay/verified_job63454506/REPORT.md) identified missing candidates.** At 650 FP/frame, 78.2% of IMG's missed weak peaks lacked a nearby candidate anywhere in the list. This was the largest category in all seven families. The implementation should test whether a probe input helps at practical FP rates.
 
-[Master prompt](DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md), Section 11, points to V3.7. It replaces the immediate V3.6 task and refines [the earlier three-arm idea](Bragg_Detection_Alternatives.md) for this proposal. An angle-only effect ends the exposure-specific claim. It can still justify evaluating a simpler angle-based filter. Preserve all verified results. An existing local draft should be reconciled with the current status before writing. Job 63454506 and its resume 63459764 are complete.
+The [V3.7 design brief](V3_7_Probe_Conditioned_IMG_Design.md) produced proposal r1. After Iman activates V3.8, its amendments govern the freeze and implementation for review. Keep the [master prompt](DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md) for the execution, evidence and holdout rules. The replay and its verification are complete.
 
 ## Earlier work
 
