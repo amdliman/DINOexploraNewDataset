@@ -5,11 +5,13 @@ evaluated on Bragg-spot (Bragg-center) detection. The code runs on NERSC Perlmut
 
 ## Where to start
 
-**[Current VS Code handoff](prompts/README.md) · V3.7 · December 18, 2026**
+**[Current VS Code handoff](prompts/README.md) · V3.9 · December 19, 2026**
 
-The tested DINOv3 fine-tuning recipes gave no practically meaningful gain under the locked detectors on seven simulated development families. Physical SSL minus original DINO was +0.0021 IR-AP with H1/e020 (95% family interval −0.0016 to +0.0043). The target was +0.010. The separate frozen-DINO hybrid result remains inconclusive.
+Keep the full-resolution image detector (IMG) as the benchmark. On seven reused development families, the [tested physical SSL adaptation](reports/v3/stage_03b/verified_job63389149/agent_checks/decision.json) improved composite IR-AP by +0.0021 (95% family interval −0.0016 to +0.0043), below the +0.010 target. The separate frozen-DINO hybrid remains inconclusive.
 
-**Next step** · Prepare [one costed proposal for probe inputs to IMG](prompts/V3_7_Probe_Conditioned_IMG_Design.md). The [verified replay](reports/v3/stage_03c_replay/verified_job63454506/REPORT.md) found that 62.5% of weak references had no nearby candidate in IMG's complete list. Compare generic filtering, convergence-angle information and the actual vacuum probe while keeping the image detector fixed. Design only. No training or holdout access.
+[Stage 3D](reports/v3/stage_03d/verified_job63479229/agent_checks/decision.json) is complete. Adding the angle-based probe channel reduced weakest-quarter recall from 4.26% to 3.13% at 50 false positives per frame. These results apply to the simulated development task at one dose.
+
+**Next step** · [Prepare a costed independent validation plan](prompts/V3_9_Stage_5A_Readiness.md) for the archived detectors. This is a planning task. No training, job submission or reserved data access.
 
 - [V3 status](V3_STAGE_STATUS.md) records verified runs, scope and the current decision.
 - [DINO decision](prompts/V3_6_DINO_Decision_and_Bragg_Detection_Plan.md) explains the evidence for retaining the image CNN as the practical benchmark.
