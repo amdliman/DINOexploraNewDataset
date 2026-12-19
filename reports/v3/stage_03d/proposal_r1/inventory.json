@@ -1,0 +1,1737 @@
+{
+ "stage": "3D",
+ "revision": "r1",
+ "written": "2026-12-19T03:54:46Z",
+ "script": "build_proposal_3d_r1.py",
+ "scope": "metadata only: paths, sizes, manifests, small JSON/CSV, selected parquet columns; V1 manifest filtered to train/validation at read; no HDF5 array, checkpoint or prediction",
+ "summary": {
+  "PASS": 28,
+  "FAIL": 0,
+  "INFO": 3
+ },
+ "checks": [
+  {
+   "id": "G-01",
+   "check": "git HEAD is the reviewed V3.7 commit and equals origin/main",
+   "status": "PASS",
+   "expected": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+   "observed": {
+    "HEAD": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+    "origin/main": "500f6acf3fc1116d0c0e973b62d96696bad78932"
+   }
+  },
+  {
+   "id": "G-02",
+   "check": "working tree at inventory time",
+   "status": "INFO",
+   "expected": "only this proposal's new files",
+   "observed": [
+    " M V3_STAGE_STATUS.md",
+    "?? reports/v3/stage_03d/"
+   ]
+  },
+  {
+   "id": "F-v3_7_design_prompt",
+   "check": "prompts/V3_7_Probe_Conditioned_IMG_Design.md equals its recorded digest",
+   "status": "PASS",
+   "expected": "2944608ceafd6b697f091c1ab05117f0ec15f6e1ddb5fe9761cfe38634ea785c",
+   "observed": "2944608ceafd6b697f091c1ab05117f0ec15f6e1ddb5fe9761cfe38634ea785c"
+  },
+  {
+   "id": "F-config_v3",
+   "check": "configs/pilot_v3.yaml equals its recorded digest",
+   "status": "PASS",
+   "expected": "92dbe815ed383dc6c22484b7b2a07496a61c6a6f0ae0d70d7da04a7ebc949cca",
+   "observed": "92dbe815ed383dc6c22484b7b2a07496a61c6a6f0ae0d70d7da04a7ebc949cca"
+  },
+  {
+   "id": "F-config_v2",
+   "check": "configs/pilot_v2.yaml equals its recorded digest",
+   "status": "PASS",
+   "expected": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713",
+   "observed": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713"
+  },
+  {
+   "id": "S-01",
+   "check": "source facts the design relies on",
+   "status": "PASS",
+   "expected": "all True",
+   "observed": {
+    "hybrid_exponent_0.15": true,
+    "unit_sum_ifftshift_kernel": true,
+    "float64_correlation": true,
+    "log_window_constants": true,
+    "three_identical_channels": true,
+    "soft_probe_aperture": true,
+    "probe_is_entrance_plane": true,
+    "probe_max_normalized": true,
+    "decode_mask_uses_effective_alpha": true,
+    "direct_beam_radius_doc_6.0794": true
+   }
+  },
+  {
+   "id": "P-stage01a",
+   "check": "stage_01/verified_job63282574/SHA256SUMS equals the recorded digest",
+   "status": "PASS",
+   "expected": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "observed": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766"
+  },
+  {
+   "id": "P-stage03a",
+   "check": "stage_03a/verified_job63381268/SHA256SUMS equals the recorded digest",
+   "status": "PASS",
+   "expected": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "observed": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8"
+  },
+  {
+   "id": "P-stage03c",
+   "check": "stage_03c/verified_job63426720/SHA256SUMS equals the recorded digest",
+   "status": "PASS",
+   "expected": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "observed": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d"
+  },
+  {
+   "id": "P-replay_r3",
+   "check": "stage_03c_replay/verified_job63454506/SHA256SUMS equals the recorded digest",
+   "status": "PASS",
+   "expected": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "observed": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8"
+  },
+  {
+   "id": "P-freeze_r3",
+   "check": "stage_03c/freeze_r3/SHA256SUMS equals the recorded digest",
+   "status": "PASS",
+   "expected": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863",
+   "observed": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863"
+  },
+  {
+   "id": "R-IMG-h0",
+   "check": "IMG e050: states, candidates and 6x5 partition files listed and present; small JSON re-hashed",
+   "status": "PASS",
+   "expected": "39 files, 0 missing",
+   "observed": {
+    "missing": [],
+    "rehash_mismatch": [],
+    "listed": 39
+   }
+  },
+  {
+   "id": "R-IMG-h1",
+   "check": "IMG_h1 e050: states, candidates and 6x5 partition files listed and present; small JSON re-hashed",
+   "status": "PASS",
+   "expected": "39 files, 0 missing",
+   "observed": {
+    "missing": [],
+    "rehash_mismatch": [],
+    "listed": 39
+   }
+  },
+  {
+   "id": "R-IMG-identity",
+   "check": "3C IMG_h0 refit equals 3A IMG bitwise (state digests and .pt file); h1 = seeds 19/31; 1,250 updates",
+   "status": "PASS",
+   "expected": "equal",
+   "observed": {
+    "h0_3A": {
+     "probe_seed": 17,
+     "order_seed": 29,
+     "batch": 64,
+     "updates": 1250,
+     "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+     "e050_state": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+     "batch_order_e050": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+     "fit_seconds": 512.5293664290002,
+     "training_order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+     "optimizer": {
+      "lr": 0.001,
+      "betas": [
+       0.9,
+       0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+     }
+    },
+    "h0_3C_refit": {
+     "probe_seed": "17",
+     "order_seed": "29",
+     "updates": "1250",
+     "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+     "e050_state": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+     "seconds": "510.6744241760025"
+    },
+    "h1_3C": {
+     "probe_seed": "19",
+     "order_seed": "31",
+     "updates": "1250",
+     "initial_state": "0ce486949c566d59d1818abfad894d0f94005b65702af57b9d38a97c02625253",
+     "e050_state": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+     "seconds": "510.4338567840023"
+    },
+    "head_seeds_3C": {
+     "h0": {
+      "probe_seed": 17,
+      "order_seed": 29
+     },
+     "h1": {
+      "probe_seed": 19,
+      "order_seed": 31
+     }
+    }
+   }
+  },
+  {
+   "id": "D-01",
+   "check": "V1 clean manifest digest equals configs/pilot.yaml views.clean_manifest_sha256",
+   "status": "PASS",
+   "expected": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+   "observed": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7"
+  },
+  {
+   "id": "D-02",
+   "check": "only train and validation rows were loaded",
+   "status": "PASS",
+   "expected": [
+    "train",
+    "validation"
+   ],
+   "observed": [
+    "train",
+    "validation"
+   ]
+  },
+  {
+   "id": "D-03",
+   "check": "IMG training frames: 1,575 slot-0 baseline views of 21 families, 525 per nominal angle",
+   "status": "PASS",
+   "expected": "1575 / 21 / 525 each",
+   "observed": {
+    "rows": 1575,
+    "families": 21
+   }
+  },
+  {
+   "id": "D-04",
+   "check": "training probe: one probe sum per nominal angle, effective = nominal, no aberrations",
+   "status": "PASS",
+   "expected": "1 per angle; True; True",
+   "observed": {
+    "baseline": {
+     "1": {
+      "rows": 525,
+      "stacks": 21,
+      "families": 21,
+      "alpha_eff_mrad": [
+       1.0
+      ],
+      "probe_sum_distinct": 1,
+      "probe_sum": 18.35120315814903,
+      "probe_sum_rel_to_reference": 0.0,
+      "aberrations": {
+       "distinct_json": 1,
+       "names": {}
+      }
+     },
+     "2": {
+      "rows": 525,
+      "stacks": 21,
+      "families": 21,
+      "alpha_eff_mrad": [
+       2.0
+      ],
+      "probe_sum_distinct": 1,
+      "probe_sum": 75.17557481304036,
+      "probe_sum_rel_to_reference": 0.0,
+      "aberrations": {
+       "distinct_json": 1,
+       "names": {}
+      }
+     },
+     "4": {
+      "rows": 525,
+      "stacks": 21,
+      "families": 21,
+      "alpha_eff_mrad": [
+       4.0
+      ],
+      "probe_sum_distinct": 1,
+      "probe_sum": 311.8667182701263,
+      "probe_sum_rel_to_reference": 0.0,
+      "aberrations": {
+       "distinct_json": 1,
+       "names": {}
+      }
+     }
+    },
+    "effective_equals_nominal": true,
+    "aberration_free": true
+   }
+  },
+  {
+   "id": "D-05",
+   "check": "training-split library at 1.05/2.10/4.20 mrad: one aberration-free probe sum per angle",
+   "status": "PASS",
+   "expected": "1 per angle",
+   "observed": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.05
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 20.497020335853993,
+     "probe_sum_rel_to_reference": 0.11693059900282843,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.1
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 83.37860893016742,
+     "probe_sum_rel_to_reference": 0.10911834246067006,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.2
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 347.5648950366399,
+     "probe_sum_rel_to_reference": 0.11446613144398847,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    }
+   }
+  },
+  {
+   "id": "D-06",
+   "check": "training aberrated probes (not used for training): probe sum versus the baseline probe at the same angle (a necessary, not sufficient, sign of equal arrays)",
+   "status": "PASS",
+   "expected": "<= 1e-06 relative",
+   "observed": {
+    "max_rel": 3.072876426503479e-07,
+    "by_role": {
+     "defocus_p_B": {
+      "1": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 18.35120082111144,
+       "probe_sum_rel_to_reference": 1.273506466626765e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -8000.0
+         ]
+        }
+       }
+      },
+      "2": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 75.17557084933145,
+       "probe_sum_rel_to_reference": 5.272602059702003e-08,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -2000.0
+         ]
+        }
+       }
+      },
+      "4": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 311.86663546280164,
+       "probe_sum_rel_to_reference": 2.6552151863011184e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -500.0
+         ]
+        }
+       }
+      }
+     },
+     "defocus_m_C": {
+      "1": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 18.35120110842445,
+       "probe_sum_rel_to_reference": 1.1169428842610075e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          8000.0
+         ]
+        }
+       }
+      },
+      "2": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 75.17556944489712,
+       "probe_sum_rel_to_reference": 7.140807700066037e-08,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          2000.0
+         ]
+        }
+       }
+      },
+      "4": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 311.8666352790401,
+       "probe_sum_rel_to_reference": 2.66110749599289e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          500.0
+         ]
+        }
+       }
+      }
+     },
+     "astig_D": {
+      "1": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 21,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 2.900486297541011e-07,
+       "aberrations": {
+        "distinct_json": 21,
+        "names": {
+         "C12": [
+          6000.0
+         ],
+         "phi12": "21 distinct values"
+        }
+       }
+      },
+      "2": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 21,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 3.072876426503479e-07,
+       "aberrations": {
+        "distinct_json": 21,
+        "names": {
+         "C12": [
+          1500.0
+         ],
+         "phi12": "21 distinct values"
+        }
+       }
+      },
+      "4": {
+       "rows": 525,
+       "stacks": 21,
+       "families": 21,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 21,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 2.9313437997823235e-07,
+       "aberrations": {
+        "distinct_json": 21,
+        "names": {
+         "C12": [
+          400.0
+         ],
+         "phi12": "21 distinct values"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "D-07",
+   "check": "development nominal views: 525 of 7 families; probe sums equal the training baseline",
+   "status": "PASS",
+   "expected": "525 / 7 / <= 1e-6",
+   "observed": {
+    "1": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120315814903,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "2": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17557481304036,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "4": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.8667182701263,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    }
+   }
+  },
+  {
+   "id": "D-08",
+   "check": "development challenge manifest equals the archived identity (physical_inputs.json)",
+   "status": "PASS",
+   "expected": "d2f4a5498140337318e0b0f15dff03804666adb1588bfc28211feb9091d52c06",
+   "observed": "d2f4a5498140337318e0b0f15dff03804666adb1588bfc28211feb9091d52c06"
+  },
+  {
+   "id": "D-09",
+   "check": "development challenge: probe sums versus the training library at the same effective angle",
+   "status": "PASS",
+   "expected": "<= 1e-06 relative",
+   "observed": {
+    "max_rel_by_role": {
+     "alpha105_E": 0.0,
+     "astig_D": 3.7807978643640786e-07,
+     "defocus_m_C": 2.66110749599289e-07,
+     "defocus_p_B": 2.6552151863011184e-07
+    },
+    "by_role": {
+     "alpha105_E": {
+      "1": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        1.05
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 20.497020335853993,
+       "probe_sum_rel_to_reference": 0.0,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {}
+       }
+      },
+      "2": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        2.1
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 83.37860893016742,
+       "probe_sum_rel_to_reference": 0.0,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {}
+       }
+      },
+      "4": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        4.2
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 347.5648950366399,
+       "probe_sum_rel_to_reference": 0.0,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {}
+       }
+      }
+     },
+     "astig_D": {
+      "1": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 7,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 1.5266218063197826e-07,
+       "aberrations": {
+        "distinct_json": 7,
+        "names": {
+         "C12": [
+          6000.0
+         ],
+         "phi12": "7 distinct values"
+        }
+       }
+      },
+      "2": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 7,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 1.8107225364665368e-07,
+       "aberrations": {
+        "distinct_json": 7,
+        "names": {
+         "C12": [
+          1500.0
+         ],
+         "phi12": "7 distinct values"
+        }
+       }
+      },
+      "4": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 7,
+       "probe_sum": null,
+       "probe_sum_rel_to_reference": 3.7807978643640786e-07,
+       "aberrations": {
+        "distinct_json": 7,
+        "names": {
+         "C12": [
+          400.0
+         ],
+         "phi12": "7 distinct values"
+        }
+       }
+      }
+     },
+     "defocus_m_C": {
+      "1": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 18.35120110842445,
+       "probe_sum_rel_to_reference": 1.1169428842610075e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          8000.0
+         ]
+        }
+       }
+      },
+      "2": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 75.17556944489712,
+       "probe_sum_rel_to_reference": 7.140807700066037e-08,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          2000.0
+         ]
+        }
+       }
+      },
+      "4": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 311.8666352790401,
+       "probe_sum_rel_to_reference": 2.66110749599289e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          500.0
+         ]
+        }
+       }
+      }
+     },
+     "defocus_p_B": {
+      "1": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        1.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 18.35120082111144,
+       "probe_sum_rel_to_reference": 1.273506466626765e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -8000.0
+         ]
+        }
+       }
+      },
+      "2": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        2.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 75.17557084933145,
+       "probe_sum_rel_to_reference": 5.272602059702003e-08,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -2000.0
+         ]
+        }
+       }
+      },
+      "4": {
+       "rows": 175,
+       "stacks": 7,
+       "families": 7,
+       "alpha_eff_mrad": [
+        4.0
+       ],
+       "probe_sum_distinct": 1,
+       "probe_sum": 311.86663546280164,
+       "probe_sum_rel_to_reference": 2.6552151863011184e-07,
+       "aberrations": {
+        "distinct_json": 1,
+        "names": {
+         "C10": [
+          -500.0
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "D-10",
+   "check": "development effective angles: 1.05 x nominal for alpha105_E, nominal otherwise",
+   "status": "PASS",
+   "expected": true,
+   "observed": true
+  },
+  {
+   "id": "D-11",
+   "check": "1A evaluation frames (6 conditions): view, logical ID, probe sum and effective angle equal the source manifests",
+   "status": "PASS",
+   "expected": "6/6",
+   "observed": {
+    "clean": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "189854dc8c18da835027ddbad81da95277a893dc000aa18ccbba08c744447115"
+    },
+    "nominal_counted": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "189854dc8c18da835027ddbad81da95277a893dc000aa18ccbba08c744447115"
+    },
+    "defocus_p_B": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "f29df464cf1481060170fad34d3fd0258984c3551d066fe3490c9a4f063bbd80"
+    },
+    "defocus_m_C": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "1a36510b2c46b6a6c38a00bdd4731191deb9b119c5ebaa919878d1a40993f7a5"
+    },
+    "astig_D": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "686d803932b4b394d4eac7628400cae7a946369271f9e65df2e4ef70355bded7"
+    },
+    "alpha105_E": {
+     "frames": 525,
+     "matches_source_rows": true,
+     "order_sha256": "d25db6e29f2d1ad0f75cb799697c085da7384b8538226f18acc7833024e7cf06"
+    }
+   }
+  },
+  {
+   "id": "D-12",
+   "check": "every input/probe HDF5 stack present with its recorded size (content re-hash deferred)",
+   "status": "PASS",
+   "expected": "231 stacks",
+   "observed": {
+    "stacks": 231,
+    "missing_or_size_mismatch": [],
+    "by_set": {
+     "img_train": 63,
+     "library_alpha105_E_train": 63,
+     "dev_nominal": 21,
+     "dev_challenge": 84
+    }
+   }
+  },
+  {
+   "id": "D-13",
+   "check": "sampling, centre, energy, probe position and probe key identical for all used views",
+   "status": "PASS",
+   "expected": "0.02 1/A; (128,128); 300 keV; one position; dataProbe",
+   "observed": {
+    "q_step_inv_A": [
+     0.02
+    ],
+    "q0": [
+     [
+      128,
+      128
+     ]
+    ],
+    "energy_kev": [
+     300.0
+    ],
+    "probe_position_A": [
+     "[25.0, 25.0]"
+    ],
+    "probe_key": [
+     "dataProbe"
+    ],
+    "meas_key": [
+     "dataMeas"
+    ]
+   }
+  },
+  {
+   "id": "D-14",
+   "check": "generator provenance by set (template-generator consistency is a numerical check later)",
+   "status": "INFO",
+   "expected": "recorded",
+   "observed": {
+    "train/alpha105_E": {
+     "generator_version": [
+      "archive:rho_grid_v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-PCIE-40GB"
+     ]
+    },
+    "train/baseline": {
+     "generator_version": [
+      "archive:rho_grid_v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-PCIE-40GB"
+     ]
+    },
+    "validation/alpha105_E": {
+     "generator_version": [
+      "pilot-generator-v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-SXM4-40GB"
+     ]
+    },
+    "validation/astig_D": {
+     "generator_version": [
+      "pilot-generator-v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-SXM4-40GB"
+     ]
+    },
+    "validation/baseline": {
+     "generator_version": [
+      "pilot-generator-v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-SXM4-40GB"
+     ]
+    },
+    "validation/defocus_m_C": {
+     "generator_version": [
+      "pilot-generator-v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-SXM4-40GB"
+     ]
+    },
+    "validation/defocus_p_B": {
+     "generator_version": [
+      "pilot-generator-v1"
+     ],
+     "backend": [
+      "gpu"
+     ],
+     "device_name": [
+      "NVIDIA A100-SXM4-40GB"
+     ]
+    }
+   }
+  },
+  {
+   "id": "D-15",
+   "check": "astig_D azimuth phi12 is drawn per specimen (specimen-linked simulator setting)",
+   "status": "INFO",
+   "expected": "recorded",
+   "observed": {
+    "distinct_phi12_dev": 7,
+    "dev_specimens": 7
+   }
+  },
+  {
+   "id": "X-01",
+   "check": "disk radius from lambda(300 keV) and dq = 0.02 1/A reproduces A7's direct-beam radius at 2 mrad (1 + r = 6.0794 px)",
+   "status": "PASS",
+   "expected": 6.0794,
+   "observed": 6.07937
+  },
+  {
+   "id": "M-01",
+   "check": "matrix: B1 has 36 arm-seed-condition partitions plus 2 D-cal (24 new); B2 adds at most 12 swap partitions; composite weights sum to 1; 4 new fits",
+   "status": "PASS",
+   "expected": "38 / 24 / 12 / 4",
+   "observed": {
+    "b1": 38,
+    "b1_new": 24,
+    "b2_extra_max": 12
+   }
+  }
+ ],
+ "data": {
+  "train_by_role": {
+   "alpha105_E": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.05
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 20.497020335853993,
+     "probe_sum_rel_to_reference": 0.11693059900282843,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.1
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 83.37860893016742,
+     "probe_sum_rel_to_reference": 0.10911834246067006,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.2
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 347.5648950366399,
+     "probe_sum_rel_to_reference": 0.11446613144398847,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    }
+   },
+   "astig_D": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 21,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 2.900486297541011e-07,
+     "aberrations": {
+      "distinct_json": 21,
+      "names": {
+       "C12": [
+        6000.0
+       ],
+       "phi12": "21 distinct values"
+      }
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 21,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 3.072876426503479e-07,
+     "aberrations": {
+      "distinct_json": 21,
+      "names": {
+       "C12": [
+        1500.0
+       ],
+       "phi12": "21 distinct values"
+      }
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 21,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 2.9313437997823235e-07,
+     "aberrations": {
+      "distinct_json": 21,
+      "names": {
+       "C12": [
+        400.0
+       ],
+       "phi12": "21 distinct values"
+      }
+     }
+    }
+   },
+   "baseline": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120315814903,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17557481304036,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.8667182701263,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    }
+   },
+   "defocus_m_C": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120110842445,
+     "probe_sum_rel_to_reference": 1.1169428842610075e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        8000.0
+       ]
+      }
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17556944489712,
+     "probe_sum_rel_to_reference": 7.140807700066037e-08,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        2000.0
+       ]
+      }
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.8666352790401,
+     "probe_sum_rel_to_reference": 2.66110749599289e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        500.0
+       ]
+      }
+     }
+    }
+   },
+   "defocus_p_B": {
+    "1": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120082111144,
+     "probe_sum_rel_to_reference": 1.273506466626765e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -8000.0
+       ]
+      }
+     }
+    },
+    "2": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17557084933145,
+     "probe_sum_rel_to_reference": 5.272602059702003e-08,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -2000.0
+       ]
+      }
+     }
+    },
+    "4": {
+     "rows": 525,
+     "stacks": 21,
+     "families": 21,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.86663546280164,
+     "probe_sum_rel_to_reference": 2.6552151863011184e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -500.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "dev_nominal": {
+   "1": {
+    "rows": 175,
+    "stacks": 7,
+    "families": 7,
+    "alpha_eff_mrad": [
+     1.0
+    ],
+    "probe_sum_distinct": 1,
+    "probe_sum": 18.35120315814903,
+    "probe_sum_rel_to_reference": 0.0,
+    "aberrations": {
+     "distinct_json": 1,
+     "names": {}
+    }
+   },
+   "2": {
+    "rows": 175,
+    "stacks": 7,
+    "families": 7,
+    "alpha_eff_mrad": [
+     2.0
+    ],
+    "probe_sum_distinct": 1,
+    "probe_sum": 75.17557481304036,
+    "probe_sum_rel_to_reference": 0.0,
+    "aberrations": {
+     "distinct_json": 1,
+     "names": {}
+    }
+   },
+   "4": {
+    "rows": 175,
+    "stacks": 7,
+    "families": 7,
+    "alpha_eff_mrad": [
+     4.0
+    ],
+    "probe_sum_distinct": 1,
+    "probe_sum": 311.8667182701263,
+    "probe_sum_rel_to_reference": 0.0,
+    "aberrations": {
+     "distinct_json": 1,
+     "names": {}
+    }
+   }
+  },
+  "challenge_by_role": {
+   "alpha105_E": {
+    "1": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      1.05
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 20.497020335853993,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "2": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      2.1
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 83.37860893016742,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    },
+    "4": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      4.2
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 347.5648950366399,
+     "probe_sum_rel_to_reference": 0.0,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {}
+     }
+    }
+   },
+   "astig_D": {
+    "1": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 7,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 1.5266218063197826e-07,
+     "aberrations": {
+      "distinct_json": 7,
+      "names": {
+       "C12": [
+        6000.0
+       ],
+       "phi12": "7 distinct values"
+      }
+     }
+    },
+    "2": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 7,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 1.8107225364665368e-07,
+     "aberrations": {
+      "distinct_json": 7,
+      "names": {
+       "C12": [
+        1500.0
+       ],
+       "phi12": "7 distinct values"
+      }
+     }
+    },
+    "4": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 7,
+     "probe_sum": null,
+     "probe_sum_rel_to_reference": 3.7807978643640786e-07,
+     "aberrations": {
+      "distinct_json": 7,
+      "names": {
+       "C12": [
+        400.0
+       ],
+       "phi12": "7 distinct values"
+      }
+     }
+    }
+   },
+   "defocus_m_C": {
+    "1": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120110842445,
+     "probe_sum_rel_to_reference": 1.1169428842610075e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        8000.0
+       ]
+      }
+     }
+    },
+    "2": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17556944489712,
+     "probe_sum_rel_to_reference": 7.140807700066037e-08,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        2000.0
+       ]
+      }
+     }
+    },
+    "4": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.8666352790401,
+     "probe_sum_rel_to_reference": 2.66110749599289e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        500.0
+       ]
+      }
+     }
+    }
+   },
+   "defocus_p_B": {
+    "1": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      1.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 18.35120082111144,
+     "probe_sum_rel_to_reference": 1.273506466626765e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -8000.0
+       ]
+      }
+     }
+    },
+    "2": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      2.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 75.17557084933145,
+     "probe_sum_rel_to_reference": 5.272602059702003e-08,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -2000.0
+       ]
+      }
+     }
+    },
+    "4": {
+     "rows": 175,
+     "stacks": 7,
+     "families": 7,
+     "alpha_eff_mrad": [
+      4.0
+     ],
+     "probe_sum_distinct": 1,
+     "probe_sum": 311.86663546280164,
+     "probe_sum_rel_to_reference": 2.6552151863011184e-07,
+     "aberrations": {
+      "distinct_json": 1,
+      "names": {
+       "C10": [
+        -500.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "frame_identity_1A": {
+   "clean": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "189854dc8c18da835027ddbad81da95277a893dc000aa18ccbba08c744447115"
+   },
+   "nominal_counted": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "189854dc8c18da835027ddbad81da95277a893dc000aa18ccbba08c744447115"
+   },
+   "defocus_p_B": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "f29df464cf1481060170fad34d3fd0258984c3551d066fe3490c9a4f063bbd80"
+   },
+   "defocus_m_C": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "1a36510b2c46b6a6c38a00bdd4731191deb9b119c5ebaa919878d1a40993f7a5"
+   },
+   "astig_D": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "686d803932b4b394d4eac7628400cae7a946369271f9e65df2e4ef70355bded7"
+   },
+   "alpha105_E": {
+    "frames": 525,
+    "matches_source_rows": true,
+    "order_sha256": "d25db6e29f2d1ad0f75cb799697c085da7384b8538226f18acc7833024e7cf06"
+   }
+  },
+  "geometry": {
+   "q_step_inv_A": [
+    0.02
+   ],
+   "q0": [
+    [
+     128,
+     128
+    ]
+   ],
+   "energy_kev": [
+    300.0
+   ],
+   "probe_position_A": [
+    "[25.0, 25.0]"
+   ],
+   "probe_key": [
+    "dataProbe"
+   ],
+   "meas_key": [
+    "dataMeas"
+   ]
+  },
+  "generator": {
+   "train/alpha105_E": {
+    "generator_version": [
+     "archive:rho_grid_v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-PCIE-40GB"
+    ]
+   },
+   "train/baseline": {
+    "generator_version": [
+     "archive:rho_grid_v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-PCIE-40GB"
+    ]
+   },
+   "validation/alpha105_E": {
+    "generator_version": [
+     "pilot-generator-v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-SXM4-40GB"
+    ]
+   },
+   "validation/astig_D": {
+    "generator_version": [
+     "pilot-generator-v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-SXM4-40GB"
+    ]
+   },
+   "validation/baseline": {
+    "generator_version": [
+     "pilot-generator-v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-SXM4-40GB"
+    ]
+   },
+   "validation/defocus_m_C": {
+    "generator_version": [
+     "pilot-generator-v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-SXM4-40GB"
+    ]
+   },
+   "validation/defocus_p_B": {
+    "generator_version": [
+     "pilot-generator-v1"
+    ],
+    "backend": [
+     "gpu"
+    ],
+    "device_name": [
+     "NVIDIA A100-SXM4-40GB"
+    ]
+   }
+  },
+  "counts": {
+   "img_train_rows": 1575,
+   "library_rows": 1575,
+   "dev_rows": 525,
+   "challenge_rows": 2100,
+   "stacks": 231
+  }
+ },
+ "geometry": {
+  "lambda_A": 0.019687489006848795,
+  "dq_inv_A": 0.02,
+  "disk_radius_px": {
+   "1.00": 2.539683957797067,
+   "1.05": 2.666668155686921,
+   "2.00": 5.079367915594134,
+   "2.10": 5.333336311373842,
+   "4.00": 10.158735831188269,
+   "4.20": 10.666672622747685
+  },
+  "fixed_over_angle_radius": {
+   "1": 2.0,
+   "4": 0.5
+  },
+  "alpha105_radius_change_px": {
+   "1": 0.12698419788985404,
+   "2": 0.2539683957797081,
+   "4": 0.5079367915594162
+  }
+ }
+}

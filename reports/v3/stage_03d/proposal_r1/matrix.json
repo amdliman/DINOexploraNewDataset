@@ -1,0 +1,887 @@
+{
+ "stage": "3D",
+ "revision": "r1",
+ "status": "PROPOSAL_ONLY_NOT_APPROVED",
+ "written": "2026-12-19T03:54:46Z",
+ "git_head": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+ "authority": "prompts/V3_7_Probe_Conditioned_IMG_Design.md (design only; no implementation, job or holdout)",
+ "unit_of_sampling": "family: 7 open development families; point row + 2,000 pinned whole-family resamples (reports/v2/physical_transfer/job_62941819/family_weights.npz)",
+ "conditions": {
+  "physical_composite": {
+   "defocus_p_B": 0.16666666666666666,
+   "defocus_m_C": 0.16666666666666666,
+   "astig_D": 0.3333333333333333,
+   "alpha105_E": 0.3333333333333333
+  },
+  "reported_separately": [
+   "clean",
+   "nominal_counted"
+  ]
+ },
+ "frames_per_condition": 525,
+ "training": {
+  "frames": 1575,
+  "families": 21,
+  "set": "clean slot-0 baseline views (V1 split train)",
+  "network": "readout.ImageHead, 56,516 parameters, unchanged",
+  "updates": 1250,
+  "batch": 64,
+  "epoch_read": "e050",
+  "targets": "centre, offset and strength (stage03a, unchanged)",
+  "optimizer_losses_masks": "V1 FreshFit AdamW recipe and stage03a losses/masks, unchanged",
+  "head_seeds": {
+   "h0": {
+    "probe_seed": 17,
+    "order_seed": 29
+   },
+   "h1": {
+    "probe_seed": 19,
+    "order_seed": 31
+   }
+  }
+ },
+ "inputs": {
+  "M": "linear frame: clean plane, or the keyed count draw key_rng('physical-transfer-evaluation', 20261209, condition, logical_id) at dose 3,776,776 (identical to the existing X)",
+  "X": "views.preprocess(M): three identical log-window channels with ImageNet mean/std",
+  "C": "v2.controls.hybrid_response(M, P), exponent 0.15, float64",
+  "T": "T(r) = asinh(r / s) / a, one pair (s, a) shared by every arm, evaluation and swap: s = median |r| and a = RMS of asinh(r / s) over every pixel of the 3,150 clean training maps C(M_i, P_fixed) and C(M_i, P_angle), i = 1..1,575 (the 525 identical 2 mrad pairs count twice); float64, cast once to float32; odd and finite, so no clipping; computed before any evaluation frame is read; stop (B0) unless s and a are finite and > 0",
+  "kernels": {
+   "P_fixed": "training-split baseline dataProbe at 2.00 mrad (P0 = P_alpha=2.00), one array for every frame",
+   "P_angle": "training-split dataProbe at the frame's calibrated effective semiangle: baseline views for 1.00/2.00/4.00 mrad, alpha105_E views for 1.05/2.10/4.20 mrad; template = the first stack in sorted (family_id, view uuid) order; all 21 training stacks at that angle must agree within tau_round (audit A1) or the run stops (B0); key = semiangle_effective_mrad matched exactly (1e-9 mrad), a missing key stops the run; no rounding to a nominal angle",
+   "P_matched": "the evaluated view's own dataProbe from the same HDF5 file as its dataMeas",
+   "P_nominal": "training-split baseline dataProbe at the frame's nominal angle (diagnostic D-cal only)"
+  }
+ },
+ "arms": [
+  {
+   "id": "IMG",
+   "channel_3": "X3 (third copy of the log-windowed image)",
+   "training": "reused",
+   "fits": {
+    "h0": {
+     "source": "reports/v3/stage_03a/verified_job63381268",
+     "fit": "IMG",
+     "epoch": "e050"
+    },
+    "h1": {
+     "source": "reports/v3/stage_03c/verified_job63426720",
+     "fit": "IMG_h1",
+     "epoch": "e050"
+    }
+   },
+   "reuse_condition": "parity tests R1-R4 pass; otherwise refit h0/h1 in the job (fallback, +2 fits)"
+  },
+  {
+   "id": "IMG-Fixed",
+   "channel_3": "T(C(M, P_fixed))",
+   "training": "new",
+   "fits": [
+    "h0",
+    "h1"
+   ]
+  },
+  {
+   "id": "IMG-Angle",
+   "channel_3": "T(C(M, P_angle))",
+   "training": "new",
+   "fits": [
+    "h0",
+    "h1"
+   ]
+  },
+  {
+   "id": "IMG-Matched",
+   "channel_3": "T(C(M, P_matched))",
+   "training": "shared with IMG-Angle: on the 1,575 training frames P_matched = P_angle bitwise by construction (audit A1 must confirm exact tensor equality before the fit is shared)",
+   "fits": [],
+   "evaluation": "B2 only: IMG-Angle weights with matched inputs; scored separately only in conditions classified 'distinguishable'"
+  }
+ ],
+ "diagnostics": [
+  {
+   "id": "D-cal",
+   "what": "IMG-Angle weights on alpha105_E with P_nominal instead of P_angle",
+   "question": "cost of using the nominal angle when the effective angle is 5% larger",
+   "role": "secondary diagnostic; never a matched-probe claim",
+   "fits": 0,
+   "partitions": 2
+  }
+ ],
+ "input_audit": {
+  "when": "first step of the approved job, after pins and fixtures, before any fit; label-free (no reference, target or prediction is read); outcome written to a sealed receipt that selects the branch",
+  "populations": [
+   "clean training inputs (1,575)",
+   "each of the 6 development conditions (525 each)"
+  ],
+  "kernel_metrics": "unit-sum kernels K = P / sum(P): relative L2 ||Ka - Kb|| / ||Kb||, Pearson correlation, azimuthal radial profile about (128, 128) in 0.5 px bins with its half-height radius r50, centroid offset from (128, 128)",
+  "response_metrics": "on the same M: per-frame relative L2 of C(M, Pa) - C(M, Pb) over all pixels and inside the effective-angle geometric mask; Pearson correlation",
+  "input_metrics": "final float32 channel-3 tensors: exact equality (torch.equal), max |dZ|, relative L2",
+  "tolerances": {
+   "tau_round": 1e-05,
+   "tau_info": 0.01,
+   "basis": "float32 storage of max-normalized probes (2^-24 ~ 6e-8) and the float32 FFT path of the generator (~1e-6 relative); observed probe-sum spread at fixed angle <= 3.8e-7. The smallest angle effect in the data (alpha105_E, +5%) gives a kernel relative L2 near 0.3 for ideal disks: about five orders above roundoff",
+   "r50_vs_calibration_px": 0.5,
+   "centroid_px": 0.05
+  },
+  "classification": {
+   "identical": "channel-3 tensors bitwise equal for every frame",
+   "redundant": "max over frames of relative L2 <= tau_round",
+   "distinguishable": "95th percentile over frames of relative L2 >= tau_info",
+   "ambiguous": "otherwise; reported, treated as not distinguishable for any claim"
+  },
+  "positive_control": "every aberration-free development view (clean and nominal_counted at 1/2/4 mrad, alpha105_E at 1.05/2.10/4.20 mrad) has its own dataProbe within tau_round of the library kernel at its effective angle (metadata: equal probe sums); failure means a generator mismatch: the matched-probe claim is excluded (B1 or B4), Fixed and Angle remain valid",
+  "same_angle_swaps": [
+   "astig_D: each view's probe replaced by the probe of the next specimen (sorted uuid) at the same angle",
+   "defocus_p_B <-> defocus_m_C probes at the same angle and logical frame",
+   "nominal library probe in place of each aberrated view's own probe"
+  ],
+  "fixtures": [
+   "integer-translated disk: response maximum at the translated pixel",
+   "Fourier-shifted disk (0.5, 0.25 px): parabolic peak within 0.05 px",
+   "disk straddling the border: circular wraparound at the wrapped location",
+   "FFT origin: ifftshift places index 128 at 0; kernel centroid within 0.05 px of (128, 128)",
+   "finite responses; bitwise-repeatable float64 computation; float32 cast; clip-free asinh",
+   "count parity: preprocess(M) equals the existing X bitwise for every counted frame",
+   "channels 1-2 of every variant equal X1-X2 bitwise; IMG input equals X bitwise"
+  ],
+  "fixed_vs_angle": "C(M, P_fixed) vs C(M, P_angle) on 1 and 4 mrad frames: must be 'distinguishable', else B4",
+  "branch_rule": "B0 if any blocker; else B2 if the positive control passed and some condition is 'distinguishable' for matched vs angle; else B4 if fixed vs angle is not 'distinguishable' on the 1 and 4 mrad training inputs; else B1"
+ },
+ "branches": [
+  {
+   "id": "B0",
+   "evidence": "pin or digest mismatch, leakage, failed count parity or fixture, a library template not unique within tau_round, non-finite inputs or zero scale (an IMG reuse parity failure triggers the refit fallback instead)",
+   "design": "document the blocker, retain IMG and stop before any fit",
+   "new_fits": 0
+  },
+  {
+   "id": "B1",
+   "evidence": "Matched indistinguishable from Angle at evaluation (expected)",
+   "design": "IMG, IMG-Fixed, IMG-Angle; omit the matched-probe claim",
+   "new_fits": 4,
+   "primary": "IMG-Angle - IMG"
+  },
+  {
+   "id": "B2",
+   "evidence": "training tensors identical, matched evaluation inputs differ beyond tau_info in at least one condition",
+   "design": "one fit per seed shared by Angle and Matched; score the inference swap",
+   "new_fits": 4,
+   "primary": "IMG-Matched - IMG (inference swap)"
+  },
+  {
+   "id": "B3",
+   "evidence": "distinct Angle and Matched training tensors (impossible with the locked 1,575 baseline training frames; listed for completeness)",
+   "design": "all four arms trained, paired starts",
+   "new_fits": 6,
+   "primary": "IMG-Matched - IMG"
+  },
+  {
+   "id": "B4",
+   "evidence": "Angle indistinguishable from Fixed (only a common filter usable)",
+   "design": "IMG and IMG-Fixed only",
+   "new_fits": 2,
+   "primary": "IMG-Fixed - IMG"
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "C1",
+   "contrast": "IMG-Angle - IMG",
+   "role": "primary in B1 (expected); control otherwise"
+  },
+  {
+   "id": "C2",
+   "contrast": "IMG-Fixed - IMG",
+   "role": "control (generic filtering); primary in B4"
+  },
+  {
+   "id": "C3",
+   "contrast": "IMG-Angle - IMG-Fixed",
+   "role": "secondary: incremental angle claim"
+  },
+  {
+   "id": "C4",
+   "contrast": "IMG-Matched - IMG",
+   "role": "primary in B2/B3 only"
+  },
+  {
+   "id": "C5",
+   "contrast": "IMG-Matched - IMG-Fixed",
+   "role": "secondary, B2/B3 only"
+  },
+  {
+   "id": "C6",
+   "contrast": "IMG-Matched - IMG-Angle",
+   "role": "secondary, B2/B3 only (same weights in B2)"
+  },
+  {
+   "id": "D-cal",
+   "contrast": "IMG-Angle[P_nominal] - IMG-Angle on alpha105_E",
+   "role": "diagnostic"
+  }
+ ],
+ "endpoints": {
+  "primary": "irap_px2__frame_balanced__linear, e050, physical composite, mean of the paired h0/h1 differences inside each draw",
+  "advance": {
+   "irap_gain_min": 0.01,
+   "seed_points_positive": 2,
+   "irap_lower_bound_gt": 0.0,
+   "ap_lower_bound_gt": -0.01,
+   "weakest_quarter_recall_B50_lower_bound_gt": -0.03,
+   "strongest_tenth_recall_B50_lower_bound_gt": -0.03,
+   "matched_coverage_mae_B50_upper_bound_lt_px": 0.05,
+   "B50_point_row": "rate-matched and not exhausted"
+  },
+  "no_meaningful_gain": "IR-AP upper bound < +0.010",
+  "inconclusive": "otherwise, including a positive primary with a failed safeguard",
+  "practical_label": {
+   "budgets": [
+    25,
+    50,
+    100
+   ],
+   "main": 50,
+   "PRACTICAL_GAIN": "intensity-weighted recall gain >= +0.03, both seed points > 0, lower bound > 0, rate-matched, not exhausted",
+   "NO_PRACTICAL_GAIN": "upper bound < +0.03",
+   "UNRESOLVED": "otherwise",
+   "mandatory_for_advance": false
+  },
+  "filtering_sufficient": "C2 meets every advance criterion and C3 has no positive paired lower bound",
+  "angle_increment": "C3 IR-AP lower bound > 0 and both seed points > 0",
+  "matched_increment": "C5 and C6 IR-AP lower bounds > 0 and both seed points > 0, plus a same-angle comparison that passed the positive control",
+  "mechanism_credit": "weakest-quarter full-list (END) coverage and paired equal-count coverage lower bounds > 0, and weakest-quarter recall at B50 lower bound > 0 (B100 and B650 reported)",
+  "multiplicity": "one primary contrast fixed by the audit; secondary contrasts interpreted only after a primary ADVANCE (gatekeeping), otherwise descriptive; percentile intervals over 2,000 family draws conditional on two seeds"
+ },
+ "budgets": {
+  "main": 50,
+  "sensitivity": [
+   25,
+   100
+  ],
+  "diagnostic": [
+   650
+  ],
+  "end_of_list": true,
+  "rate_tolerance": "max(1, 0.002 B) FP/frame",
+  "tie_groups": "whole exact-score groups",
+  "status": "50 FP/frame is a new choice, subject to Iman's review"
+ },
+ "equal_count": {
+  "K": [
+   100,
+   800,
+   "paired_min_length"
+  ],
+  "short_list": "truncate both arms of a pair to the shorter list in that frame; report frames and candidates affected",
+  "order": "float32 score descending, ties by stored decoder rank (stable)"
+ },
+ "stopping_rules": [
+  "any pin, parity or leakage failure: stop before fits (B0)",
+  "the branch is chosen by the label-free audit and written to a receipt before any fit",
+  "primary contrast fixed by the branch; never switched after outcomes",
+  "IR-AP upper bound < +0.010: NO_MEANINGFUL_GAIN; retain IMG",
+  "failed safeguard or wide interval: no promotion; retain IMG",
+  "a secondary win cannot replace a failed primary"
+ ],
+ "fit_counts": {
+  "B1_expected": 4,
+  "B2": 4,
+  "B4": 2,
+  "B3_not_applicable": 6,
+  "fallback_img_refit": 2
+ },
+ "recommendation_map": [
+  "primary NO_MEANINGFUL_GAIN or INCONCLUSIVE: retain IMG; report the mechanism; Fixed or Angle results cannot replace the failed primary",
+  "B1 primary ADVANCE and C3 angle increment: recommend IMG-Angle (angle-conditioned detector)",
+  "B1 primary ADVANCE, no C3 increment, C2 meets every advance criterion: recommend the simpler IMG-Fixed",
+  "B1 primary ADVANCE, no C3 increment, C2 not advancing: recommend IMG-Angle; attribution to angle versus filtering unresolved",
+  "B2 primary ADVANCE and C5, C6 increments: matched-probe input helps beyond angle and filtering, as an inference-time swap (not learned); otherwise read as B1",
+  "B4 primary ADVANCE: recommend IMG-Fixed",
+  "every case: no exposure-specific claim unless B2/B3 with C5 and C6; simulation-only"
+ ],
+ "img_reuse_parity": {
+  "R1": "training inputs: preprocess of the 1,575 clean training planes equals the IMG input path; training order sha256, initial state and e050 batch-order digests equal heads/IMG*/fit.json",
+  "R2": "25-update prefix replay of IMG h0 and h1: every per-update state_sha256 equals history.csv",
+  "R3": "e050 inference replay of the saved IMG h0/h1 states on all 6 conditions: decoded candidates bitwise equal to candidates/IMG*/e050/<condition>.parquet",
+  "R4": "reused partition files re-hashed against the snapshot manifests; scorer version and metric specification equal",
+  "fallback": "any failure: refit IMG h0/h1 in the job (+2 fits, +12 partitions) and use the refits for every contrast; never mix reused and refitted IMG"
+ },
+ "partitions": [
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "reused",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Fixed",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Angle[P_nominal]",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new evaluation of IMG-Angle weights",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h0",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Angle[P_nominal]",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "new evaluation of IMG-Angle weights",
+   "branches": [
+    "B1",
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "clean",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "nominal_counted",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "defocus_p_B",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "defocus_m_C",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "astig_D",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  },
+  {
+   "arm": "IMG-Matched",
+   "seed": "h1",
+   "condition": "alpha105_E",
+   "epoch": "e050",
+   "source": "B2: IMG-Angle weights; shares the IMG-Angle partition wherever the matched input equals the angle input bitwise",
+   "branches": [
+    "B2"
+   ]
+  }
+ ]
+}

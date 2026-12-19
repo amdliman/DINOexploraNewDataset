@@ -2,7 +2,7 @@
 
 **V3.7 · December 18, 2026 · [Current handoff](prompts/README.md)**
 
-**Next authorized action** — Prepare [Stage 3D proposal r1](prompts/V3_7_Probe_Conditioned_IMG_Design.md) for review. The [verified replay](reports/v3/stage_03c_replay/verified_job63454506/agent_checks/decision.json) found no candidate within 2 px for 62.5% of all weak IMG references even at the end of the list. Compare unchanged IMG with fixed, angle-based and actual-probe correlation inputs. Plan the input checks, eliminate redundant fits and cost the smallest informative comparison. This is a design handoff only. No implementation, training, jobs, SSL, 3C-2, Stages 4–5 or holdout access. The one-time `m5483` CPU exception is used up.
+**Next authorized action** — Iman reviews [Stage 3D proposal r1](reports/v3/stage_03d/proposal_r1/PROPOSAL.md) and decides: approve (freeze r1 and implementation for review only, no job), amend, or retain IMG and stop. The expected branch is B1: the saved probe matches the angle template at every evaluated view (metadata), so the smallest informative experiment compares IMG with IMG-Fixed and IMG-Angle, using 4 new fits (1.25–1.7 A100-h expected, 2.25 worst plausible). No freeze, implementation, training, job, SSL, 3C-2, Stages 4–5 or holdout access is authorized. The one-time `m5483` CPU exception is used up; plans use `m5483_g`.
 
 **Scientific decision.** The tested adapted DINO encoders gave no practically meaningful gain under the locked readouts on seven development families. The upper bound for the physical SSL effect with H1/e020 is +0.0043, below +0.010. The verified replay answers the direct question at practical false-positive rates: **NO**. Physical − original intensity-weighted recall at 25, 50 and 100 FP/frame is −0.002, with upper bounds ≤ +0.0003 against the +0.03 planning value, and Poisson-only SSL behaves the same. The original-DINO hybrid is a separate inconclusive result. At a common 650 FP/frame its weak-peak loss shrinks to −0.006 [−0.021, +0.014], and its strong-peak gain is matched by the wrong-frame control. Retain original DINO as the scientific reference and IMG as the working detector benchmark.
 
@@ -43,7 +43,7 @@ V3.7 requests a proposal only. The DINO investigation is closed for the tested p
 | 3B | **PASS, verified** (job 63389149 → `verified_job63389149/`) | **NO_MEANINGFUL_GAIN** under all three locked detectors (H1/e020 primary: physical − original +0.0021 [−0.0016, +0.0043]); adaptation and physics-specific value below the planning delta | result below |
 | 3C-1 + 3C-M | **PASS, verified** (job 63426720 → `verified_job63426720/`); earlier jobs 63397116 (seed similarity: LoRA keys) and 63407028 (parity false negative) failed, both repaired | **INCONCLUSIVE** at e050 (primary): HYB-orig − IMG +0.0172 [−0.0050, +0.0447]; HYB-orig − HYB-wf −0.0016 [−0.0223, +0.0175]; weakest guard fails. e020 (diagnostic) NO_MEANINGFUL_GAIN. 4 mrad recovery not supported | result below |
 | 3C replay · r3 | **PASS, verified** (job 63454506, sealed by resume 63459764 → `verified_job63454506/`); the first run failed in one checker audit only (checker bug, fixed). Freeze r3 (A1–A8, Iman 2026-12-18) sealed before any code or outcome | Panel A **LOSS_BOUNDED_WITHIN_0.03** (HYB-orig − IMG weak recall at B650 −0.0064 [−0.0208, +0.0137]); Panel B **NO_PRACTICAL_GAIN** at B25/B50/B100, so the answer is **NO**; recommendation step (a): matched-probe input comparison (see 3D). Registered 3B and 3C-1 unchanged | 44 partitions (24 A + 20 B); ≈0.022 CPU node-h on `m5483` shared (one-time exception, used) |
-| 3D · proposal r1 | [Design requested](prompts/V3_7_Probe_Conditioned_IMG_Design.md) | Can IMG recover more weak centers at the same FP burden, and how much probe information is needed? | Written proposal and costs only. No freeze or job. |
+| 3D · proposal r1 | **Proposal written, PI approval pending** (`reports/v3/stage_03d/proposal_r1/`; metadata inventory 28 PASS, 0 FAIL, 3 INFO; no arrays read) | Expected branch **B1** (actual probe redundant with the angle template): IMG vs IMG-Fixed vs IMG-Angle, primary IMG-Angle − IMG; 4 new fits, IMG h0/h1 reused after parity R1–R4 | 1.25–1.7 A100-h expected (B2 + IMG refit worst case 1.7–2.25); no freeze, code or job |
 | 3C-2 | Deferred. Requires a separate PI amendment. | No adapted hybrid result exists. | No automatic advance |
 | 4–5 | not started (frozen until Iman decides after 3C) | — | |
 
@@ -2609,6 +2609,60 @@ authorized until Iman decides.
 Prepare the [probe input comparison](prompts/V3_7_Probe_Conditioned_IMG_Design.md) under `reports/v3/stage_03d/proposal_r1/`. This is a new design, separate from the sealed 3C replay. Its first question is whether the saved probe contributes anything beyond the effective convergence angle. A fixed 2 mrad template tests generic filtering. A template based on angle alone controls for disk size. If the actual probe is redundant at fixed angle, drop the exposure-specific claim and retain the angle comparison when feasible. If training tensors are identical, plan one fit per seed with paired evaluation inputs.
 
 The replay's recommendation, checks and registered conclusions above are unchanged. The new prompt governs future proposals only. Record the design, input provenance, outstanding checks, paired comparisons and cost before requesting a decision. No results exist for Stage 3D.
+
+## Stage 3D proposal r1 (design only, 2026-12-18)
+
+[PROPOSAL.md](reports/v3/stage_03d/proposal_r1/PROPOSAL.md) · [matrix.json](reports/v3/stage_03d/proposal_r1/matrix.json) · [sources.json](reports/v3/stage_03d/proposal_r1/sources.json) · [inventory.json](reports/v3/stage_03d/proposal_r1/inventory.json)
+
+**Question.** Can a probe-correlation third input channel help IMG find more true centers at the same false-positive
+burden, and how much probe information does it need? Only channel 3 changes: Z = asinh(C/s)/a, where C is
+`hybrid_response(M, P)` on the same linear frame M. The arms are IMG-Fixed (2 mrad template), IMG-Angle (training-split
+template at the calibrated effective angle) and IMG-Matched (the view's own `dataProbe`).
+
+**Metadata checked now** (inventory, no arrays):
+- The 1,575 IMG training frames have one aberration-free probe per angle, so Matched and Angle training tensors are
+  identical by construction.
+- Development probe sums equal the training templates at the same effective angle. The differences are 0.0 for
+  nominal and `alpha105_E` views and ≤ 3.8e-7 for defocus and astigmatism, which are phase-only and cannot change the
+  vacuum intensity.
+- The angle changes the disk radius by 2× (1 and 4 mrad versus the 2 mrad template) and by 5% for `alpha105_E`.
+- Expected branch **B1**: the matched-probe claim is omitted, and the primary contrast is IMG-Angle − IMG.
+- A label-free audit with locked tolerances (τ_round 1e-5, τ_info 1e-2) runs first in an approved job and seals the
+  branch before any fit.
+- Training (1,575 frames) and evaluation (6 conditions × 525 frames, 7 families) generators differ. A positive
+  control on aberration-free views guards against a generator mismatch.
+
+**Smallest informative experiment.** Four new fits (IMG-Fixed and IMG-Angle at h0/h1), with IMG h0/h1 reused after
+parity tests R1–R4. The fallback refits IMG for +0.35–0.4 A100-h. The other options are 2 fits (Angle-only screen,
+or B4, 0.9–1.35 A100-h) and 6 fits (B3, not applicable with the locked training set).
+
+**Rules.**
+- The ADVANCE criteria are the V3.7 rules plus a strongest-tenth guard and a MAE guard (+0.05 px) at B50.
+- The +0.03 intensity-weighted recall gain is proposed as a label, not a requirement.
+- B50 is a new budget, subject to review.
+
+### Identities
+
+- git `500f6ac` (HEAD = origin/main at proposal time). Uncommitted: `reports/v3/stage_03d/` (new) and this status
+  edit; the status file was `7df20597…` before the edit.
+- `PROPOSAL.md` `baf5a50e…`; `matrix.json` `30a45040…`; `sources.json` `642e4a2b…`; `inventory.json` `9af83305…`;
+  `build_proposal_3d_r1.py` `2110748d…`. Regenerating the JSON records changes their `written` timestamp, and with it
+  their digests.
+- Governing: V3.7 prompt `2944608c…`, `configs/pilot_v3.yaml` `92dbe815…`. Snapshot pins: 1A `bbaa7ee6…`,
+  3A `ad3e837a…`, 3C `54f8595a…`, replay `13e1e75e…`, freeze r3 `6d9713d3…`.
+
+### Handoff fields
+
+| Field | Revision | Scope | Outcome | Evidence |
+|---|---|---|---|---|
+| Implementation | `500f6ac` + uncommitted `reports/v3/stage_03d/proposal_r1/` | Proposal only: PROPOSAL.md, matrix.json, sources.json, metadata inventory and its builder. No experiment code, freeze, fixture or launcher | done (proposal); experiment **not implemented** | `reports/v3/stage_03d/proposal_r1/` |
+| Static validation | same | Metadata inventory on the login node (`CUDA_VISIBLE_DEVICES=`, about 8 s; V1 manifest filtered to train/validation; no HDF5 array, checkpoint or prediction read); ruff on the builder; matrix consistency M-01; proposal cross-read against matrix.json | PASS: 28 PASS, 0 FAIL, 3 INFO (G-02 working tree, D-14 generator provenance, D-15 per-specimen φ12); ruff clean | `inventory.json`; PROPOSAL.md §15 |
+| Runtime testing | — | Audit A1–A8, fixtures F1–F6, IMG parity R1–R4, fits, scoring, independent checker V1–V8, latency | **unrun** (requires approval of a later job) | — |
+| Scientific validation | — | Primary IMG-Angle − IMG (expected B1) and secondaries | **none**: no Stage 3D result exists | — |
+| PI approval | — | Proposal r1 design, and decisions 1–6 in PROPOSAL.md §1 | **pending** | — |
+
+**Next authorized action** — Iman reviews proposal r1 and decides. Approval would cover freezing r1 and implementing
+it for review only. Running the job needs a separate approval. Nothing further is authorized until Iman decides.
 
 ## Open issues and notes
 

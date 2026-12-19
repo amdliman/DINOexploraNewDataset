@@ -1,0 +1,260 @@
+{
+ "stage": "3D",
+ "revision": "r1",
+ "written": "2026-12-19T03:54:46Z",
+ "git": {
+  "head": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+  "origin_main": "500f6acf3fc1116d0c0e973b62d96696bad78932",
+  "status_porcelain": [
+   " M V3_STAGE_STATUS.md",
+   "?? reports/v3/stage_03d/"
+  ]
+ },
+ "v3_status_before_this_session": "7df20597484be0d920808182c15a27d48843f3a74b48c7bbc9ee7ca4e0992443",
+ "governing_files": {
+  "v3_7_design_prompt": {
+   "path": "prompts/V3_7_Probe_Conditioned_IMG_Design.md",
+   "sha256": "2944608ceafd6b697f091c1ab05117f0ec15f6e1ddb5fe9761cfe38634ea785c"
+  },
+  "session_index": {
+   "path": "prompts/README.md",
+   "sha256": "6f4052738631b18aa5590b2b8b09d1c0f9dac351ab9cce4aebf54748b24ab9d3"
+  },
+  "master_prompt": {
+   "path": "prompts/DINOv3_ExPLoRA_V3_Intensity_Aware_Physics_Guided_Staged_Agent_Prompt_Rev2.md",
+   "sha256": "c6326af97997c84e73b707574c6954188aa36cabb91ce891f4ecb01d4deee74d"
+  },
+  "alternatives": {
+   "path": "prompts/Bragg_Detection_Alternatives.md",
+   "sha256": "2deb5251bbb7c5dbcd436f8e00863b6e4b20884cd85dc155143ef8108f1ff1bf"
+  },
+  "v3_status": {
+   "path": "V3_STAGE_STATUS.md",
+   "sha256": "9a58f3ce89f9eb62dc5449da69649932494ef597b45a8cf32c20c20ced4a7506"
+  },
+  "config_v3": {
+   "path": "configs/pilot_v3.yaml",
+   "sha256": "92dbe815ed383dc6c22484b7b2a07496a61c6a6f0ae0d70d7da04a7ebc949cca"
+  },
+  "config_v2": {
+   "path": "configs/pilot_v2.yaml",
+   "sha256": "3c6ba1b65db8731bd92c060984cf26e8191011aa21b22c184ebfd7c40beb6713"
+  },
+  "conditions_baseline": {
+   "path": "configs/conditions/baseline.json",
+   "sha256": "9426d2d72640a36f634f1e4e6f45057008340721110f88d35c04d0ee710b494f"
+  },
+  "conditions_defocus_p_B": {
+   "path": "configs/conditions/defocus_p_B.json",
+   "sha256": "bd41fe1bf689036064b9b3ca44dfa8cc8e24f2fb79eb94bc19d52bd826c51b49"
+  },
+  "conditions_defocus_m_C": {
+   "path": "configs/conditions/defocus_m_C.json",
+   "sha256": "83324e8749fa5a1e77a456bd6a1c7b4ba98fb737b72b9bc4def2b521e38796b6"
+  },
+  "conditions_astig_D": {
+   "path": "configs/conditions/astig_D.json",
+   "sha256": "f739b98568eefdf5d9e8f9bc2103e86bb92537f5006a5b6adff4266a8ab220db"
+  },
+  "conditions_alpha105_E": {
+   "path": "configs/conditions/alpha105_E.json",
+   "sha256": "ed69e086b80afdfde6816507835dc616410fae4d10227fdbb5f97a4620ea934a"
+  }
+ },
+ "code_at_head": {
+  "views.py": "9ae5030f5f98d0b6f30a61631060604aefb5337e638c0fed4159541f9792eee7",
+  "v2/controls.py": "da5a674a8886c6d11a3836fa1622f60149575b7fd547907f63eca7f6c0bcf21d",
+  "physics.py": "4c6f777fdd7be7a552e3373941af94c2ceaae217df7cd5507210a086a9bad4a0",
+  "counting.py": "bcc67493b866eab9dfc0530169a83194ec66f506964e9bf28c25c38bd1964168",
+  "probe_targets.py": "27f812055d268ba1e0bce0f49c21bee1a60567aed37a386a67fc9a3b8dfa0e2d",
+  "a7.py": "2b64d815d2dea52841ff97d8ceef6098b67fb94c6e8734555cb48c7b175869f9",
+  "detection.py": "835b5d56c844f17aaaaa6a9661953cd2a680f77e2d5135f33a2ed59763ecfaa1",
+  "probe.py": "ef890aabe587640919650eed0ea497cdbf0f9adc6b31d731a509d0a40b7d8c82",
+  "v2/physical_transfer_data.py": "b203ee9c06f186a4927a73736733bbf7fc615b8c63c84fa3684f75e87fb75a91",
+  "v3/readout.py": "b375fcab1e5b323f12a01b2a81a11ed7b80aa52d6b913b0e032425aff8751d0e",
+  "v3/stage03a.py": "07191dffdaa0962304ebd9e55fb9a2981d78aeaa2da7d899141e80b86b248e18",
+  "v3/stage03c.py": "27e3b690df0b119c9587e16b8c5a70fe73153d08340cbd5c78487832c22bec6d",
+  "v3/replay03c.py": "658e5fc74bacd8f663e4bd6092300c6cdf01b3402f45f7c3efc432483fe1a624",
+  "v3/scoring.py": "685b65734754624d84eec88b2b7157b3af5727d23620d2a8af663030feff1ff4",
+  "v3/metrics.py": "c0a0ced57aa742294f88599a8ca03d5d7b78a59cc7fb6acd5b0dc3dfc811a9a9",
+  "v3/stage01.py": "cd8f94327c3f1177634d9d4a916b392aca5ddbc9ced93cc21b56dabffe97b5a0"
+ },
+ "static_code_facts": {
+  "hybrid_exponent_0.15": true,
+  "unit_sum_ifftshift_kernel": true,
+  "float64_correlation": true,
+  "log_window_constants": true,
+  "three_identical_channels": true,
+  "soft_probe_aperture": true,
+  "probe_is_entrance_plane": true,
+  "probe_max_normalized": true,
+  "decode_mask_uses_effective_alpha": true,
+  "direct_beam_radius_doc_6.0794": true
+ },
+ "snapshots": {
+  "stage01a": {
+   "folder": "reports/v3/stage_01/verified_job63282574",
+   "sha256sums_sha256": "bbaa7ee62814ec19bf683ed9597f03ab6bcdc0490ce8143bf13caef4f38c7766",
+   "files": 923
+  },
+  "stage03a": {
+   "folder": "reports/v3/stage_03a/verified_job63381268",
+   "sha256sums_sha256": "ad3e837aaae0ca834113c710fd580dd17f0b86ed97191cc27930b93a828432b8",
+   "files": 1458
+  },
+  "stage03c": {
+   "folder": "reports/v3/stage_03c/verified_job63426720",
+   "sha256sums_sha256": "54f8595ae74b4be4edf4f3362ba4674e4bd81c82e12fa218852d4109b2d0757d",
+   "files": 2289
+  },
+  "replay_r3": {
+   "folder": "reports/v3/stage_03c_replay/verified_job63454506",
+   "sha256sums_sha256": "13e1e75ed8fa2322f5cc8f8d2a4754eb23e79a6126e3f33d8aa8ec2494527ff8",
+   "files": 311
+  },
+  "freeze_r3": {
+   "folder": "reports/v3/stage_03c/freeze_r3",
+   "sha256sums_sha256": "6d9713d3bf43812c444aa5f9e1ae1d40d94fa7d46207e93b490b630283a90863",
+   "files": 4
+  }
+ },
+ "img_reuse": {
+  "h0": {
+   "snapshot": "reports/v3/stage_03a/verified_job63381268",
+   "fit": "IMG",
+   "epoch_050_pt_sha256": "4b499545d223849e63b44f0684434f9d1a377f1b2525b8dcb069a280f4e3c463",
+   "candidate_sha256": {
+    "clean": "6bf2a982e8abb0212dae1e1f9327dd41e0013c77172d7f724f3705a631ea8d18",
+    "nominal_counted": "551304f4a18bc67b1573683184fe4293cc66de3f4c6e0efb90378c2e9038473b",
+    "defocus_p_B": "568ad84d127b8610991a96ce00c683a89973701fba934b6827a02c7746cadc16",
+    "defocus_m_C": "2468d886a4a18323ef052397b09483105697cf6761e2368aad3d30efe662f93e",
+    "astig_D": "6f8ba040cac776b850bbce306208c6be622180d84397995b18bf10253acdf365",
+    "alpha105_E": "9f944e162b1bb26d299f84a485f5093a51615fb6733f0b58cc165ca5c09b7039"
+   }
+  },
+  "h1": {
+   "snapshot": "reports/v3/stage_03c/verified_job63426720",
+   "fit": "IMG_h1",
+   "epoch_050_pt_sha256": "e572738a27e15203d936e1b10989dcc32fb0a0dcb384690fcfd0ab448de786b1",
+   "candidate_sha256": {
+    "clean": "8e360890e5546816782ad401181a9c45f73e00d98e7dfe4ecfb3c33253e2aa85",
+    "nominal_counted": "4f391a7febfffe6e167fd44a179b8ef7e65f17d6ae7528d68d65f5c7aa75bc2e",
+    "defocus_p_B": "be4c4166f766b5b3d0e5fed2aa791c088e879ad570dfaca68bc07633add3054e",
+    "defocus_m_C": "a21ec27461ca1cd1632a00789f300feae2d8460646d5e5a81ebb7ae7737f7c94",
+    "astig_D": "79d7162e61f97ed733d70b10bd5e7fe3e54f61bc21b112584e3dfb1f9edd2657",
+    "alpha105_E": "36b6701da261271fb1a5cb451ad0901e5df13f75385d581cb139ca329fcda42e"
+   }
+  },
+  "identities": {
+   "h0_3A": {
+    "probe_seed": 17,
+    "order_seed": 29,
+    "batch": 64,
+    "updates": 1250,
+    "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+    "e050_state": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "batch_order_e050": "36e593214c646eecd794389ebc2329c86e595521a7e5545e3a0aa9b6483c4fa3",
+    "fit_seconds": 512.5293664290002,
+    "training_order_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a",
+    "optimizer": {
+     "lr": 0.001,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "eps": 1e-08,
+     "weight_decay": 0.0
+    }
+   },
+   "h0_3C_refit": {
+    "probe_seed": "17",
+    "order_seed": "29",
+    "updates": "1250",
+    "initial_state": "3e39bc07af11713ae8b237f96e185fbb7a9748a3aab8e20864c409d5c7c9876d",
+    "e050_state": "a16dd43a79566fdf1ad7f1197fccd772ffa2e86f386ab8dce87143f19866987c",
+    "seconds": "510.6744241760025"
+   },
+   "h1_3C": {
+    "probe_seed": "19",
+    "order_seed": "31",
+    "updates": "1250",
+    "initial_state": "0ce486949c566d59d1818abfad894d0f94005b65702af57b9d38a97c02625253",
+    "e050_state": "7d0e5e3f251e22141a0c9cb35e93ef8f9968a7c1703065bcffe31878a55cb943",
+    "seconds": "510.4338567840023"
+   },
+   "head_seeds_3C": {
+    "h0": {
+     "probe_seed": 17,
+     "order_seed": 29
+    },
+    "h1": {
+     "probe_seed": 19,
+     "order_seed": 31
+    }
+   }
+  }
+ },
+ "data_manifests": {
+  "v1_clean_manifest": {
+   "path": "/pscratch/sd/i/iman/1_datasets/simulated_Bragg/dinov3_explora_physical_views_pilot_v1/clean/manifest.parquet",
+   "sha256": "0a230f498416bfe0173e34940b8862277bf7d2f28b81b2f929fcfebcc16c1dc7",
+   "read": "filters split in (train, validation); test rows never loaded"
+  },
+  "development_challenge": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/development_challenge.parquet",
+   "sha256": "4c4b44140387ba7f4aba163a576509348cc968b56f3143a89ad840ad67699fd1",
+   "identity": "physical_inputs.json development_views"
+  },
+  "family_weights": {
+   "path": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v2/physical_transfer/job_62941819/family_weights.npz",
+   "sha256": "9d742967973e1eb5cac24ce0591920274660d10d171c710608d41ccd2666f4f7"
+  },
+  "frames_1A": {
+   "clean": "reports/v3/stage_01/verified_job63282574/evidence/original/clean/frames.parquet",
+   "nominal_counted": "reports/v3/stage_01/verified_job63282574/evidence/original/nominal_counted/frames.parquet",
+   "defocus_p_B": "reports/v3/stage_01/verified_job63282574/evidence/original/defocus_p_B/frames.parquet",
+   "defocus_m_C": "reports/v3/stage_01/verified_job63282574/evidence/original/defocus_m_C/frames.parquet",
+   "astig_D": "reports/v3/stage_01/verified_job63282574/evidence/original/astig_D/frames.parquet",
+   "alpha105_E": "reports/v3/stage_01/verified_job63282574/evidence/original/alpha105_E/frames.parquet"
+  },
+  "references_1A": {
+   "clean": "reports/v3/stage_01/verified_job63282574/evidence/references/clean.parquet",
+   "nominal_counted": "reports/v3/stage_01/verified_job63282574/evidence/references/nominal_counted.parquet",
+   "defocus_p_B": "reports/v3/stage_01/verified_job63282574/evidence/references/defocus_p_B.parquet",
+   "defocus_m_C": "reports/v3/stage_01/verified_job63282574/evidence/references/defocus_m_C.parquet",
+   "astig_D": "reports/v3/stage_01/verified_job63282574/evidence/references/astig_D.parquet",
+   "alpha105_E": "reports/v3/stage_01/verified_job63282574/evidence/references/alpha105_E.parquet"
+  }
+ },
+ "checked_now": [
+  "git identity; governing prompt, config and condition-file digests; code digests",
+  "snapshot SHA256SUMS digests (1A, 3A, 3C, replay r3, freeze r3)",
+  "IMG h0/h1 e050 states, candidates and 6-condition partitions listed and present; fit identities; 3C IMG_h0 refit equals 3A bitwise (recorded digests)",
+  "V1 manifest digest; training, library and development metadata: counts, effective angles, aberrations, probe sums, sampling, centre, energy, probe key, generator provenance",
+  "development challenge identity fingerprint; 1A frame identity for 6 conditions",
+  "HDF5 stacks present with recorded sizes",
+  "source-text facts: exponent, kernel normalization and centring, soft aperture, entrance-plane probe, max normalization, effective-angle decode mask",
+  "derived disk radii against the A7 direct-beam radius"
+ ],
+ "deferred_to_approved_run": [
+  "re-hash of every consumed HDF5 stack and partition file",
+  "probe arrays: bitwise uniqueness per training angle, library = training probes, positive control on aberration-free development views, relative L2 / correlation / radial profile of aberrated views",
+  "responses and final channel-3 tensors on the same M: Fixed vs Angle, Angle vs Matched, same-angle swaps",
+  "translated-disk, FFT-origin and wraparound fixtures; finiteness, determinism; asinh scale constants s and a",
+  "count realization parity: preprocess(M) equals the existing X bitwise for every counted frame",
+  "IMG reuse parity: 25-update prefix replay and e050 inference replay against the snapshots",
+  "fits, predictions, scoring, operating points, coverage, uncertainty, independent checker",
+  "end-to-end latency with correlation"
+ ],
+ "missing_inputs": [
+  "an experimental vacuum probe or experimental 4D-STEM data: none in the project (simulation-only test)",
+  "IMG training-image tensor digest: not recorded by 3A (parity is proved by the prefix replay instead)",
+  "an instrument calibration of the effective semiangle: the simulation records it per view; a deployable claim needs a measured calibration (e.g. vacuum-disk radius) obtained before the specimen scan"
+ ],
+ "not_used": [
+  "fresh validation and fresh test families",
+  "retired V1 test rows",
+  "dataPots, A7 references or any label as a model input",
+  "DINO encoders or tokens"
+ ]
+}
