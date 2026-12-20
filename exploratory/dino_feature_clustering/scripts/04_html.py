@@ -109,7 +109,13 @@ def nav() -> str:
         out = out.replace("</nav>", '<a href="../index.html">Block-2 pages</a></nav>')
     if compare_ready():
         out = out.replace("</nav>", f'<a href="{ASSET}compare.html">Compare representations</a></nav>')
+    if blocks_ready():
+        out = out.replace("</nav>", f'<a href="{ASSET}blocks.html">Which blocks</a></nav>')
     return out
+
+
+def blocks_ready() -> bool:
+    return (ROOT / "outputs" / "analysis" / "metrics_blocks.json").exists()
 
 
 def titled(title: str) -> str:
@@ -621,6 +627,8 @@ def index_page() -> None:
         other_sets = ("<p>The same three pages for other feature sets: " + ", ".join(
             f'<a href="{v}/index.html">{VARIANTS[v]["name"]}</a>' for v in built) + ".</p>")
 
+    blocks_link = ('<p><a href="blocks.html">Which blocks</a>: all twelve transformer blocks scored alone and in '
+                   'combination, for Bragg position, Bragg content, scattering and frame similarity.</p>') if blocks_ready() else ""
     compare_link = ('<p><a href="compare.html">Compare representations</a>: how much of each physical quantity (radius, '
                     'Bragg centres, disks, overlap, kinematic and dynamical scattering, thickness) each representation '
                     'explains, with the same frame shown under three of them.</p>') if compare_ready() else ""
@@ -638,6 +646,7 @@ PCA and k-means were fitted on {f['train frames']} frames of 24 crystals and app
 </ul>
 {other_sets}
 {compare_link}
+{blocks_link}
 <h2>How to read the scores</h2>
 <ul>
 <li><b>R2</b> and <b>eta2</b>: share of the variance of a quantity that is recovered, 0 to 1. R2 comes from the 15
@@ -883,6 +892,141 @@ mean. eta2 is the share explained by cluster membership alone.</p>
     (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Block search page
+# ---------------------------------------------------------------------------------------------------------------------
+
+BLOCKS_BODY = """
+<main style="max-width:1500px">
+<h2>Each block alone: what one patch token predicts</h2>
+<p>Linear read-out from the patch tokens of a single block, R2 on held-out crystals (mean of three crystal splits).
+Dotted lines are the same read-out from the patch position alone.</p>
+<div class="controls" style="padding:6px 0;border:0;background:none"><label>Show <select id="singleView"></select></label></div>
+<div id="single" style="height:420px;background:#fff;border:1px solid #d8dee4"></div>
+
+<h2>Each block alone: do similar frames sit together</h2>
+<p>A frame described by the mean patch token of one block, or by the CLS token after that block. Scored on all
+2,500 frames in the full standardized feature space.</p>
+<div class="controls" style="padding:6px 0;border:0;background:none"><label>Score <select id="frameMetric"></select></label></div>
+<div id="frame" style="height:380px;background:#fff;border:1px solid #d8dee4"></div>
+
+<h2>Every combination that was tried</h2>
+<p>One point per combination. Hover a point to see which blocks it uses. The line joins the best combination of
+each size. Patch level: every combination of one, two or three blocks, then blocks added one at a time, and all
+twelve. Frame level: every combination of one, two or three of the 24 parts (mean token and CLS token of each
+block), then parts added one at a time.</p>
+<div class="controls" style="padding:6px 0;border:0;background:none">
+ <label>Level <select id="level"><option value="patch">patch level</option><option value="frame">frame level</option></select></label>
+ <label>Score <select id="goal"></select></label></div>
+<div id="all" style="height:460px;background:#fff;border:1px solid #d8dee4"></div>
+
+<h2>Best block or combination for each goal</h2>
+__TABLES__
+</main>
+"""
+
+BLOCKS_JS = """
+const B=window.BLOCKS;
+function fill(id,items){const s=byId(id);s.innerHTML='';items.forEach(([v,t])=>{const o=document.createElement('option');
+ o.value=v;o.textContent=t;s.appendChild(o);});}
+const COLORS=['#e6194b','#4363d8','#3cb44b','#f58231','#911eb4'];
+const VIEWS={goals:['Goals',B.goals],'Bragg position':['Bragg position: its two quantities',B.groups['Bragg position']],
+ 'Bragg content':['Bragg content: its five quantities',B.groups['Bragg content']],
+ scattering:['Scattering: its five quantities',B.groups['scattering']],other:['Radius, intensity, angle',['radius','intensity','angle']]};
+fill('singleView',Object.keys(VIEWS).map(k=>[k,VIEWS[k][0]]));
+function value(entry,key){return B.goals.includes(key)?entry.groups[key]:entry.r2[key];}
+function single(){
+ const keys=VIEWS[byId('singleView').value][1];const traces=[];
+ keys.forEach((k,i)=>{const c=COLORS[i%COLORS.length];
+  traces.push({type:'scatter',mode:'lines+markers',name:B.labels[k]||k,x:B.blocks,y:B.blocks.map(b=>value(B.patch[String(b)],k)),
+   line:{color:c,width:2},marker:{size:7},hovertemplate:'block %{x}: %{y:.3f}<extra>'+(B.labels[k]||k)+'</extra>'});
+  traces.push({type:'scatter',mode:'lines',name:(B.labels[k]||k)+', position only',x:B.blocks,y:B.blocks.map(()=>value(B.position,k)),
+   line:{color:c,width:1.5,dash:'dot'},hoverinfo:'skip',showlegend:false});});
+ Plotly.react('single',traces,{margin:{l:55,r:10,t:10,b:45},xaxis:{title:{text:'transformer block'},dtick:1},
+  yaxis:{title:{text:'R2 on held-out crystals'}},legend:{font:{size:11}}},{responsive:true,displaylogo:false});
+}
+fill('frameMetric',B.frameMetrics.map(m=>[m,B.labels[m]||m]));
+function frame(){
+ const m=byId('frameMetric').value;
+ const traces=[['mean','mean patch token of the block','#4363d8'],['cls','CLS token after the block','#e6194b']].map(([p,n,c])=>(
+  {type:'scatter',mode:'lines+markers',name:n,x:B.blocks,y:B.blocks.map(b=>B.frame[p+b][m]),line:{color:c,width:2},marker:{size:7},
+   hovertemplate:'block %{x}: %{y:.3f}<extra>'+n+'</extra>'}));
+ Plotly.react('frame',traces,{margin:{l:55,r:10,t:10,b:45},xaxis:{title:{text:'transformer block'},dtick:1},
+  yaxis:{title:{text:B.labels[m]||m}},legend:{font:{size:11}}},{responsive:true,displaylogo:false});
+}
+function goals(){const patch=byId('level').value==='patch';
+ fill('goal',(patch?B.goals.concat(B.targets):B.frameMetrics).map(g=>[g,B.labels[g]||g]));}
+function all(){
+ const patch=byId('level').value==='patch',g=byId('goal').value;const table=patch?B.patch:B.frame;
+ const keys=Object.keys(table);const size=keys.map(k=>k.split('+').length);
+ const y=keys.map(k=>patch?value(table[k],g):table[k][g]);
+ const jitter=keys.map((k,i)=>size[i]+((i*0.6180339887)%1-0.5)*0.5);
+ const best={};keys.forEach((k,i)=>{if(!(size[i] in best)||y[i]>y[best[size[i]]])best[size[i]]=i;});
+ const sizes=Object.keys(best).map(Number).sort((a,b)=>a-b);
+ const traces=[{type:'scattergl',mode:'markers',name:'combinations',x:jitter,y:y,text:keys.map(k=>k.replace(/\+/g,' + ')),
+   marker:{size:5,color:'#9aa5b1',opacity:0.6},hovertemplate:'%{text}<br>%{y:.3f}<extra></extra>'},
+  {type:'scatter',mode:'lines+markers',name:'best of each size',x:sizes,y:sizes.map(s=>y[best[s]]),text:sizes.map(s=>keys[best[s]].replace(/\+/g,' + ')),
+   line:{color:'#e6194b',width:2},marker:{size:9,color:'#e6194b'},hovertemplate:'%{text}<br>%{y:.3f}<extra>best of size %{x}</extra>'}];
+ if(patch){const v=value(B.position,g);traces.push({type:'scatter',mode:'lines',name:'patch position only',x:[0.5,12.5],y:[v,v],
+   line:{color:'#3cb44b',dash:'dot'},hoverinfo:'skip'});}
+ Plotly.react('all',traces,{margin:{l:55,r:10,t:10,b:45},xaxis:{title:{text:patch?'number of blocks combined':'number of parts combined'},dtick:1},
+  yaxis:{title:{text:B.labels[g]||g}},legend:{font:{size:11}},hovermode:'closest'},{responsive:true,displaylogo:false});
+}
+byId('singleView').addEventListener('change',single);byId('frameMetric').addEventListener('change',frame);
+byId('level').addEventListener('change',()=>{goals();all();});byId('goal').addEventListener('change',all);
+single();frame();goals();all();
+"""
+
+
+def blocks_page() -> None:
+    """Which transformer blocks, alone or combined, serve each goal (14_blocks.py)."""
+    m = json.loads((ROOT / "outputs" / "analysis" / "metrics_blocks.json").read_text())
+    p, f = m["patch"], m["frame"]
+    goals = list(p["groups"]) + ["overall"]
+    frame_metrics = ["pixel neighbours kept", "same crystal", "same crystal, other angle", "thickness", "scattered fraction"]
+    labels = {"overall": "Overall (mean of the three goals)", "Bragg position": "Bragg position",
+              "Bragg content": "Bragg content", "scattering": "Scattering", "offset row": "Row offset in patch",
+              "offset col": "Column offset in patch", "n centres": "Bragg centre count", "n strong": "Strong centre count",
+              "disk coverage": "Bragg disk coverage", "disk overlap": "Disk overlap", "disk multiplicity": "Overlapping disks",
+              "kinematic intensity": "Kinematic intensity", "excess over kinematic": "Excess over kinematic",
+              "scattered fraction": "Scattered fraction", "kinematic agreement": "Kinematic agreement",
+              "thickness": "Thickness", "radius": "Radius", "intensity": "Intensity", "angle": "Convergence angle",
+              "pixel neighbours kept": "Similar frames kept as neighbours", "same crystal": "Nearest frame is same crystal",
+              "same crystal, other angle": "Same crystal at another angle"}
+    slim = {k: {"groups": {g: round(v["groups"][g], 4) for g in goals}, "r2": {t: round(x, 4) for t, x in v["r2"].items()}}
+            for k, v in p["combinations"].items()}
+    position = {"groups": {g: round(p["position only"]["groups"][g], 4) for g in goals},
+                "r2": {t: round(p["position only"][t], 4) for t in p["targets"]}}
+    data = {"blocks": m["settings"]["blocks"], "goals": goals, "groups": p["groups"], "targets": p["targets"], "labels": labels,
+            "patch": slim, "position": position, "frameMetrics": frame_metrics,
+            "frame": {k: {x: round(v[x], 4) for x in frame_metrics} for k, v in f["combinations"].items()}}
+    (HTML / "data" / "blocks.js").write_text("window.BLOCKS=" + dumps(data) + ";")
+
+    def pretty(key: str) -> str:
+        return key.replace("mean", "mean of block ").replace("cls", "CLS of block ").replace("+", " + ")
+
+    def best(table, score, size):
+        key = max((k for k in table if k.count("+") == size - 1), key=lambda k: score(table[k]))
+        return f"{pretty(key)}: {score(table[key]):.3f}"
+
+    all12 = "+".join(str(b) for b in m["settings"]["blocks"])
+    patch_rows = [[labels[g].split(" (")[0]] + [best(p["combinations"], lambda e, g=g: e["groups"][g], k) for k in (1, 2, 3)]
+                  + [f"{p['combinations'][all12]['groups'][g]:.3f}", f"{p['position only']['groups'][g]:.3f}"] for g in goals]
+    everything = "+".join(f["parts"])
+    frame_rows = [[labels[x]] + [best(f["combinations"], lambda e, x=x: e[x], k) for k in (1, 2, 3)]
+                  + [f"{f['combinations'][everything][x]:.3f}"] for x in frame_metrics]
+    tables = ("<p>Patch level (blocks). R2 on held-out crystals, mean of three crystal splits.</p>"
+              + table(["Goal", "Best single block", "Best pair", "Best three", "All twelve blocks", "Patch position only"], patch_rows)
+              + "<p>Frame level (parts). The first three scores are shares; thickness and scattered fraction are R2 on "
+                "held-out crystals.</p>"
+              + table(["Score", "Best single part", "Best pair", "Best three", "All 24 parts"], frame_rows))
+    intro = ("<p>All twelve transformer blocks of DINOv3 ViT-S/16, scored alone and in combination: which blocks to read "
+             "for locating Bragg centres, for their content, for the scattering physics, and for keeping similar frames "
+             "together. Pretrained encoder, nothing fine-tuned.</p>")
+    (HTML / "blocks.html").write_text(page("Which transformer blocks to use", intro, BLOCKS_BODY.replace("__TABLES__", tables),
+                                           ["plotly.min.js", "data/blocks.js"], BLOCKS_JS))
+
+
 def variant_index() -> None:
     """Short summary page of a variant: what it is, links, and what its clusters follow next to block 2."""
     m = json.loads((ANALYSIS / "metrics.json").read_text())
@@ -950,6 +1094,8 @@ def main() -> None:
         index_page()
         if compare_ready():
             compare_page(labels, split)
+        if blocks_ready():
+            blocks_page()
     else:
         variant_index()
     size = sum(p.stat().st_size for p in HTML.rglob("*") if p.is_file())

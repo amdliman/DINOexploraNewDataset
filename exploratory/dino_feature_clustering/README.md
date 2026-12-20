@@ -10,6 +10,8 @@ interactive pages in `outputs/html/`.
 This folder is independent of the `DINOexploraNewDataset` clone. It reads that repository's `a7.py` for the
 Bragg-center labels and copies its preprocessing constants, and writes nothing into it.
 
+A running log of what each task found is in `notes/FINDINGS.md`.
+
 ## Inputs
 
 | Input | Location |
@@ -36,6 +38,9 @@ HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/02_extract.py   # patch toke
 .venv/bin/python scripts/04_html.py --variant physics          # its pages, in outputs/html/physics/
 .venv/bin/python scripts/04_html.py                            # again: adds compare.html and the new colourings
 .venv/bin/python scripts/12_map_neighbours.py                  # do neighbours in the 2-D maps show similar images?
+HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/13_extract_all.py   # tokens of all twelve blocks
+.venv/bin/python scripts/14_blocks.py                          # which blocks, alone or combined, are best (about 40 min)
+.venv/bin/python scripts/04_html.py                            # again: adds blocks.html
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report
 .venv/bin/python scripts/06_report.py                          # review bundle: REPORT.md, figures, results, scripts
@@ -56,6 +61,8 @@ The two `node` scripts need Playwright with its headless Chromium (`npm install 
 | 10 | `outputs/analysis/physics_targets.npz`, `metrics_physics.json` |
 | 11 | `outputs/analysis/physics/` |
 | 12 | `outputs/analysis/metrics_maps.json` |
+| 13 | `outputs/features/tokens_b00.npy` to `tokens_b11.npy`, `cls_blocks.npy` |
+| 14 | `outputs/analysis/metrics_blocks.json` |
 | 4 | `outputs/html/` |
 | figures | `outputs/figures/` |
 | 6 | `review/` |

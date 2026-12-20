@@ -55,6 +55,13 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    77%. Standardizing and combining four blocks, with no supervision, already takes
    thickness to 49%. Radius, center counts and kinematic intensity are still explained
    better by patch position alone.
+8. **For Bragg position the best blocks are 2 + 3 + 4; the last block is best for the physics.** Over all twelve
+   blocks, position inside the patch is read best from block 3 alone (0.25) and
+   slightly better from 2 + 3 + 4 together (0.27); it is nearly gone by block 6 and
+   is 0.04 at block 11. Bragg content and scattering are best from all twelve blocks
+   (0.61 and 0.76). The earlier sections
+   use blocks 2, 5, 8 and 11, chosen before this search; blocks 2 + 5 + 8 score
+   0.24 on Bragg position.
 
 ## Points for review
 
@@ -78,8 +85,8 @@ Bragg disks, the crystal, the convergence angle, the thickness?
   15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
   0.51 on the count, and block 2 scores 0.26 and
   0.22 on the offsets.
-- **Finding 5 is reworded and findings 6 and 7 are new**, from a study of frame neighbors with standardized
-  features and a study of thirteen physical quantities.
+- **Finding 5 is reworded and findings 6, 7 and 8 are new**, from a study of frame neighbors with standardized
+  features, a study of thirteen physical quantities, and a search over all twelve transformer blocks.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 
 ## Data
@@ -410,6 +417,68 @@ position alone it is higher for Bragg disk coverage, disk overlap, overlapping d
 group varies mostly with distance from the pattern center, so no features are needed for it. The excess over the
 kinematic intensity is in that group, which makes it a weak indicator of double scattering in particular; it also
 cannot separate double scattering from thermal diffuse scattering.
+
+### Which transformer blocks to read, alone or combined
+
+All twelve blocks were extracted. At patch level a linear read-out (ridge on standardized tokens, with the penalty
+chosen inside the fit crystals for every combination) is scored on held-out crystals over 3
+crystal splits, for three goals:
+
+- **Bragg position:** where a single strong center sits inside its patch (mean of the row and column R²).
+- **Bragg content:** center counts, disk coverage, disk overlap, overlapping disks.
+- **Scattering:** kinematic intensity, excess over kinematic, scattered fraction, agreement with the kinematic
+  pattern, thickness.
+
+Every combination of one, two or three blocks was evaluated (298
+combinations), then blocks were added one at a time up to 8, and all twelve together.
+
+Each block alone:
+
+| Block | Bragg position | Bragg content | Scattering | Overall |
+| :--- | ---: | ---: | ---: | ---: |
+| 0 | 0.161 | 0.441 | 0.457 | 0.353 |
+| 1 | 0.189 | 0.473 | 0.587 | 0.416 |
+| 2 | 0.229 | 0.496 | 0.616 | 0.447 |
+| 3 | 0.247 | 0.499 | 0.630 | 0.459 |
+| 4 | 0.227 | 0.502 | 0.642 | 0.457 |
+| 5 | 0.161 | 0.505 | 0.644 | 0.437 |
+| 6 | 0.084 | 0.510 | 0.653 | 0.416 |
+| 7 | 0.064 | 0.508 | 0.653 | 0.408 |
+| 8 | 0.054 | 0.505 | 0.653 | 0.404 |
+| 9 | 0.042 | 0.512 | 0.649 | 0.401 |
+| 10 | 0.044 | 0.520 | 0.652 | 0.405 |
+| 11 | 0.037 | 0.537 | 0.707 | 0.427 |
+| Patch position only | -0.078 | 0.321 | 0.241 | 0.161 |
+
+Best combinations, with the range over splits in brackets:
+
+| Goal | Best single block | Best pair | Best three | All twelve |
+| :--- | ---: | ---: | ---: | ---: |
+| Bragg position | 3: 0.247 [0.211, 0.297] | 2 + 3: 0.260 [0.228, 0.310] | 2 + 3 + 4: 0.266 [0.235, 0.315] | 0.253 [0.211, 0.320] |
+| Bragg content | 11: 0.537 [0.515, 0.559] | 6 + 11: 0.562 [0.543, 0.582] | 3 + 6 + 11: 0.575 [0.558, 0.593] | 0.606 [0.596, 0.620] |
+| Scattering | 11: 0.707 [0.686, 0.734] | 2 + 11: 0.732 [0.713, 0.757] | 1 + 10 + 11: 0.741 [0.725, 0.763] | 0.757 [0.738, 0.778] |
+| Overall | 3: 0.459 [0.449, 0.465] | 3 + 11: 0.512 [0.500, 0.522] | 2 + 3 + 11: 0.522 [0.509, 0.532] | 0.539 [0.528, 0.551] |
+
+Position information peaks at block 3 and falls to 0.04 at block 11. Combining helps it only
+slightly: 2 + 3 + 4 gives 0.266 against 0.247 for
+block 3 alone, and that difference is smaller than the spread between splits. Adding further blocks lowers it
+again (0.259 with 8 blocks). Bragg content and scattering improve
+with depth and with more blocks. No combination is best for every goal.
+
+At frame level a frame is described by 24 parts: the mean patch token and the CLS token after each block. Every
+combination of one, two or three parts was evaluated (2,324), then parts were
+added one at a time:
+
+| Score | Best single part | Best pair | Best three | All 24 parts |
+| :--- | ---: | ---: | ---: | ---: |
+| Similar frames kept as neighbors | mean of block 0: 0.727 | mean of block 0 + CLS of block 11: 0.795 | mean of block 0 + CLS of block 5 + CLS of block 11: 0.796 | 0.751 |
+| Nearest frame is same crystal | mean of block 5: 0.992 | mean of block 5 + CLS of block 4: 0.996 | mean of block 0 + CLS of block 5 + CLS of block 11: 0.997 | 0.991 |
+| Same crystal at another angle | mean of block 7: 0.350 | mean of block 6 + CLS of block 9: 0.376 | mean of block 5 + mean of block 7 + CLS of block 9: 0.393 | 0.326 |
+| Thickness (R²) | mean of block 5: 0.949 | mean of block 2 + mean of block 5: 0.954 | mean of block 5 + CLS of block 2 + CLS of block 9: 0.954 | 0.949 |
+| Scattered fraction (R²) | CLS of block 3: 0.498 | mean of block 0 + CLS of block 3: 0.558 | CLS of block 1 + CLS of block 2 + CLS of block 11: 0.556 | 0.450 |
+
+The best pair for keeping similar frames together is mean of block 0 + CLS of block 11
+(79% of pixel neighbors kept).
 
 ## Relation to the registered results
 

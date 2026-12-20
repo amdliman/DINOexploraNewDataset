@@ -259,6 +259,41 @@ async function plotState(page) {
     await page.close();
   }
 
+  // ---- blocks (main page set only)
+  if (fs.existsSync(path.join(HTML, 'blocks.html'))) {
+    const { page, errors } = await open(browser, 'blocks.html');
+    await page.waitForFunction(() => ['single', 'frame', 'all'].every(id => document.getElementById(id).data && document.getElementById(id).data.length > 0));
+    const info = async id => page.evaluate(id => { const gd = document.getElementById(id);
+      return { traces: gd.data.length, points: gd.data.map(t => t.x.length), finite: gd.data.every(t => t.y.every(Number.isFinite)),
+               names: gd.data.map(t => t.name) }; }, id);
+    let a = await info('single');
+    check('blocks: four goals over twelve blocks, each with its position-only line', a.traces === 8 && a.points.every(n => n === 12) && a.finite, JSON.stringify(a.points));
+    for (const [view, lines] of [['Bragg position', 2], ['Bragg content', 5], ['scattering', 5], ['other', 3]]) {
+      await page.selectOption('#singleView', view); a = await info('single');
+      check(`blocks: view "${view}" draws ${lines} quantities`, a.traces === 2 * lines && a.finite, `${a.traces} traces`);
+    }
+    const metrics = await page.evaluate(() => [...document.getElementById('frameMetric').options].map(o => o.value));
+    for (const m of metrics) { await page.selectOption('#frameMetric', m); a = await info('frame');
+      check(`blocks: frame score "${m}" has mean and CLS lines`, a.traces === 2 && a.points.every(n => n === 12) && a.finite, JSON.stringify(a.points)); }
+    a = await info('all');
+    const patchCount = await page.evaluate(() => Object.keys(window.BLOCKS.patch).length);
+    check('blocks: scatter shows every patch-level combination', a.points[0] === patchCount && patchCount > 300 && a.finite, `${a.points[0]} of ${patchCount}`);
+    const goalOptions = await page.evaluate(() => [...document.getElementById('goal').options].map(o => o.value));
+    for (const g of goalOptions.slice(0, 6)) { await page.selectOption('#goal', g); a = await info('all');
+      check(`blocks: patch goal "${g}" draws`, a.finite && a.traces === 3, `${a.traces} traces`); }
+    await page.selectOption('#goal', 'Bragg position');
+    await page.screenshot({ path: path.join(SHOTS, 'blocks_patch.png'), fullPage: true });
+    await page.selectOption('#level', 'frame'); a = await info('all');
+    const frameCount = await page.evaluate(() => Object.keys(window.BLOCKS.frame).length);
+    check('blocks: scatter shows every frame-level combination', a.points[0] === frameCount && frameCount > 2000 && a.finite, `${a.points[0]} of ${frameCount}`);
+    const tables = await page.locator('table').count();
+    const rows = await page.locator('table tr').count();
+    check('blocks: two summary tables', tables === 2 && rows === 11, `${tables} tables, ${rows} rows`);
+    await page.locator('#all').screenshot({ path: path.join(SHOTS, 'blocks_frame_scatter.png') });
+    check('blocks: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await page.close();
+  }
+
   await browser.close();
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nall checks passed');
   process.exit(failures ? 1 : 0);

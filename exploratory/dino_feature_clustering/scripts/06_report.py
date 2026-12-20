@@ -259,6 +259,101 @@ cannot separate double scattering from thermal diffuse scattering.
     return section, finding
 
 
+def blocks_section() -> tuple[str, str]:
+    """The search over all twelve blocks (14_blocks.py): a report section and finding 8, or empty strings."""
+    path = ANALYSIS / "metrics_blocks.json"
+    if not path.exists():
+        return "", ""
+    m = json.loads(path.read_text())
+    p, f, cfg = m["patch"], m["frame"], m["settings"]
+    combos, fc = p["combinations"], f["combinations"]
+    goals = list(p["groups"]) + ["overall"]
+    blocks = cfg["blocks"]
+    all12 = "+".join(str(b) for b in blocks)
+
+    def span(entry, g):
+        v = [x[g] for x in entry["groups by split"]]
+        return f"{entry['groups'][g]:.3f} [{min(v):.3f}, {max(v):.3f}]"
+
+    def pretty(key):
+        return key.replace("mean", "mean of block ").replace("cls", "CLS of block ").replace("+", " + ")
+
+    def best(g, size):
+        return max((k for k in combos if k.count("+") == size - 1), key=lambda k: combos[k]["groups"][g])
+
+    def best_frame(x, size):
+        return max((k for k in fc if k.count("+") == size - 1), key=lambda k: fc[k][x])
+
+    singles = md_table(["Block", "Bragg position", "Bragg content", "Scattering", "Overall"],
+                       [[b] + [combos[str(b)]["groups"][g] for g in goals] for b in blocks]
+                       + [["Patch position only"] + [p["position only"]["groups"][g] for g in goals]])
+    rows = []
+    for g in goals:
+        keys = [best(g, k) for k in (1, 2, 3)]
+        rows.append([g[0].upper() + g[1:]] + [f"{pretty(k)}: {span(combos[k], g)}" for k in keys] + [span(combos[all12], g)])
+    best_patch = md_table(["Goal", "Best single block", "Best pair", "Best three", "All twelve"], rows)
+    names = {"pixel neighbours kept": "Similar frames kept as neighbors", "same crystal": "Nearest frame is same crystal",
+             "same crystal, other angle": "Same crystal at another angle", "thickness": "Thickness (R²)",
+             "scattered fraction": "Scattered fraction (R²)"}
+    everything = "+".join(f["parts"])
+    best_frames = md_table(["Score", "Best single part", "Best pair", "Best three", "All 24 parts"],
+                           [[label] + [f"{pretty(best_frame(x, k))}: {fc[best_frame(x, k)][x]:.3f}" for k in (1, 2, 3)]
+                            + [f"{fc[everything][x]:.3f}"] for x, label in names.items()])
+    pos1, pos2, pos3 = (best("Bragg position", k) for k in (1, 2, 3))
+    e1, e3 = combos[pos1], combos[pos3]
+    peak = max(blocks, key=lambda b: combos[str(b)]["groups"]["Bragg position"])
+    last = combos[str(blocks[-1])]["groups"]["Bragg position"]
+    forward = p["forward"]["Bragg position"]
+    knn_best = best_frame("pixel neighbours kept", 2)
+    section = f"""
+### Which transformer blocks to read, alone or combined
+
+All twelve blocks were extracted. At patch level a linear read-out (ridge on standardized tokens, with the penalty
+chosen inside the fit crystals for every combination) is scored on held-out crystals over {len(cfg['splits'])}
+crystal splits, for three goals:
+
+- **Bragg position:** where a single strong center sits inside its patch (mean of the row and column R²).
+- **Bragg content:** center counts, disk coverage, disk overlap, overlapping disks.
+- **Scattering:** kinematic intensity, excess over kinematic, scattered fraction, agreement with the kinematic
+  pattern, thickness.
+
+Every combination of one, two or three blocks was evaluated ({sum(1 for k in combos if k.count('+') < 3)}
+combinations), then blocks were added one at a time up to {cfg['max forward']}, and all twelve together.
+
+Each block alone:
+
+{singles}
+
+Best combinations, with the range over splits in brackets:
+
+{best_patch}
+
+Position information peaks at block {peak} and falls to {last:.2f} at block {blocks[-1]}. Combining helps it only
+slightly: {pretty(pos3)} gives {e3['groups']['Bragg position']:.3f} against {e1['groups']['Bragg position']:.3f} for
+block {pos1} alone, and that difference is smaller than the spread between splits. Adding further blocks lowers it
+again ({forward[-1]['score']:.3f} with {len(forward[-1]['blocks'])} blocks). Bragg content and scattering improve
+with depth and with more blocks. No combination is best for every goal.
+
+At frame level a frame is described by 24 parts: the mean patch token and the CLS token after each block. Every
+combination of one, two or three parts was evaluated ({sum(1 for k in fc if k.count('+') < 3):,}), then parts were
+added one at a time:
+
+{best_frames}
+
+The best pair for keeping similar frames together is {pretty(knn_best)}
+({100 * fc[knn_best]['pixel neighbours kept']:.0f}% of pixel neighbors kept).
+"""
+    finding = f"""8. **For Bragg position the best blocks are {pretty(pos3)}; the last block is best for the physics.** Over all twelve
+   blocks, position inside the patch is read best from block {peak} alone ({e1['groups']['Bragg position']:.2f}) and
+   slightly better from {pretty(pos3)} together ({e3['groups']['Bragg position']:.2f}); it is nearly gone by block 6 and
+   is {last:.2f} at block {blocks[-1]}. Bragg content and scattering are best from all twelve blocks
+   ({combos[all12]['groups']['Bragg content']:.2f} and {combos[all12]['groups']['scattering']:.2f}). The earlier sections
+   use blocks 2, 5, 8 and 11, chosen before this search; blocks 2 + 5 + 8 score
+   {combos['2+5+8']['groups']['Bragg position']:.2f} on Bragg position.
+"""
+    return section, finding
+
+
 def readout_section(st: dict, r_strong: float, r_all: float) -> dict:
     """The linear read-outs (08_readouts.py): corrected findings 2 and 3, their section and the notes that go with them."""
     R = json.loads((ANALYSIS / "metrics_readouts.json").read_text())
@@ -349,8 +444,8 @@ block 11.
   15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
   {m('position only', 'n strong'):.2f} on the count, and block 2 scores {m('DINO block 2', 'offset row'):.2f} and
   {m('DINO block 2', 'offset col'):.2f} on the offsets.
-- **Finding 5 is reworded and findings 6 and 7 are new**, from a study of frame neighbors with standardized
-  features and a study of thirteen physical quantities.
+- **Finding 5 is reworded and findings 6, 7 and 8 are new**, from a study of frame neighbors with standardized
+  features, a study of thirteen physical quantities, and a search over all twelve transformer blocks.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 """
     return {"finding2": finding2, "finding3": finding3, "section": section, "knn_note": knn_note, "relation1": relation1,
@@ -418,6 +513,7 @@ def main() -> None:
     neighbours, finding6, finding5_extra = neighbour_section()
     ro = readout_section(st, r_strong, r_all)
     physics, finding7 = physics_section()
+    blocks_text, finding8 = blocks_section()
 
     report = f"""# DINO patch-token features against diffraction content
 
@@ -445,7 +541,7 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    frame is the same crystal {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another
    angle only {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
    {100 * cls['retrieval (all frames)'][cross]:.0f}%.{finding5_extra}
-{finding6}{finding7}
+{finding6}{finding7}{finding8}
 ## Points for review
 
 - **Reserved data.** The split registry is on Perlmutter and was not consulted. This analysis read frames and
@@ -563,7 +659,7 @@ crystals; the two retrieval columns use all frames.
 | ![](figures/frames_block2_1mrad_crystal.png) | ![](figures/frames_cls_1mrad_crystal.png) |
 
 Within one angle each crystal traces a strand ordered by thickness.
-{neighbours}{physics}
+{neighbours}{physics}{blocks_text}
 ## Relation to the registered results
 
 {ro['relation1']}
@@ -599,12 +695,14 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     shutil.copytree(FIGURES, REVIEW / "figures")
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json",
-                 "metrics_physics.json", "metrics_maps.json"):
+                 "metrics_physics.json", "metrics_maps.json", "metrics_blocks.json"):
         if (ANALYSIS / name).exists():
             shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"
             "> below are that machine's. Start with [REPORT.md](REPORT.md).\n\n")
     (REVIEW / "README.md").write_text(note + (ROOT / "README.md").read_text())
+    if (ROOT / "notes").exists():
+        shutil.copytree(ROOT / "notes", REVIEW / "notes")
     (REVIEW / "REPORT.md").write_text(report)
     size = sum(q.stat().st_size for q in REVIEW.rglob("*") if q.is_file())
     print(f"wrote {REVIEW} ({size / 1e6:.1f} MB, {sum(1 for q in REVIEW.rglob('*') if q.is_file())} files)")
