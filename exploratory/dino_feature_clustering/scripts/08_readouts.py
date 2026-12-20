@@ -12,6 +12,7 @@ Why this exists. The nearest-neighbour read-outs of ``03_analyze.py`` and ``05_s
 This step uses a linear read-out (ridge regression on standardized features), which does not depend on feature
 scale, and a position control that is one indicator per patch position, i.e. the mean of each position.
 
+Feature sets are the tokens of one block, the concatenated tokens of several blocks, and the patch's raw pixels.
 For each feature set, alone and together with the position indicators:
     n centres        number of labelled centres in the patch
     n strong         number of the frame's strongest 10% of centres in the patch
@@ -44,6 +45,7 @@ TRAIN, TEST = 200_000, 100_000
 ALPHA = 10.0
 TOP = 0.10
 BLOCKS = (2, 5, 8, 11)
+COMBINATIONS = ((2, 5), (2, 11), (2, 5, 8, 11))          # token vectors of several blocks, concatenated
 KNN_TRAIN, KNN_TEST, KNN_K = 60_000, 20_000, 15
 TARGETS = ("n centres", "n strong", "offset row", "offset col")
 
@@ -131,8 +133,10 @@ def main() -> None:
         pos_tr, pos_te = onehot(tr % 256), onehot(te % 256)
         runs.setdefault("position only", []).append(linear(pos_tr, pos_te, y, tr, te, single_tr, single_te))
         feature_sets = [(f"DINO block {b}", tokens[b]) for b in BLOCKS] + [("raw pixels", pixels)]
+        kept = {}
         for name, source in feature_sets:
             a, b = standardize(source[tr].astype(np.float32), source[te].astype(np.float32))
+            kept[name] = (a, b)
             runs.setdefault(name, []).append(linear(a, b, y, tr, te, single_tr, single_te))
             runs.setdefault(name + " + position", []).append(
                 linear(np.hstack([a, pos_tr]), np.hstack([b, pos_te]), y, tr, te, single_tr, single_te))
@@ -140,6 +144,14 @@ def main() -> None:
                 raw = source[tr].astype(np.float32)
                 v = np.sort(raw.var(0))[::-1]
                 out["variance spread"][name] = {"share of variance in top 5 features": float(v[:5].sum() / v.sum())}
+        for blocks in COMBINATIONS:
+            name = "DINO blocks " + " + ".join(str(b) for b in blocks)
+            a = np.hstack([kept[f"DINO block {b}"][0] for b in blocks])
+            b = np.hstack([kept[f"DINO block {b}"][1] for b in blocks])
+            runs.setdefault(name, []).append(linear(a, b, y, tr, te, single_tr, single_te))
+            runs.setdefault(name + " + position", []).append(
+                linear(np.hstack([a, pos_tr]), np.hstack([b, pos_te]), y, tr, te, single_tr, single_te))
+        del kept
         print(f"[{time.time() - start:5.0f} s] split {seed} done", flush=True)
 
     # Nearest-neighbour sensitivity to standardization, on the token sample of 03_analyze.py (split 0).

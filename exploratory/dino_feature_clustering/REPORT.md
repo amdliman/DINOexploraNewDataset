@@ -155,6 +155,9 @@ rule's strength `I_G`. The offset columns use patches that hold exactly one stro
 | DINO block 5 | 0.297 [0.253, 0.343] | 0.504 [0.472, 0.538] | 0.242 [0.222, 0.271] | 0.119 [0.009, 0.208] |
 | DINO block 8 | 0.309 [0.259, 0.346] | 0.510 [0.472, 0.540] | 0.074 [0.028, 0.116] | 0.074 [-0.046, 0.205] |
 | DINO block 11 | 0.330 [0.276, 0.377] | 0.512 [0.479, 0.537] | -0.027 [-0.076, 0.021] | 0.024 [-0.129, 0.174] |
+| DINO blocks 2 + 5 | 0.300 [0.237, 0.350] | 0.527 [0.480, 0.562] | 0.257 [0.233, 0.281] | 0.190 [0.110, 0.259] |
+| DINO blocks 2 + 11 | 0.336 [0.281, 0.380] | 0.534 [0.494, 0.564] | 0.194 [0.180, 0.215] | 0.168 [0.066, 0.254] |
+| DINO blocks 2 + 5 + 8 + 11 | 0.348 [0.300, 0.381] | 0.553 [0.513, 0.579] | 0.153 [0.126, 0.197] | 0.118 [-0.015, 0.233] |
 | raw pixels | 0.073 [0.050, 0.096] | 0.267 [0.213, 0.299] | 0.095 [0.066, 0.114] | 0.024 [-0.038, 0.095] |
 
 What each feature set adds when it is given together with the position indicators (paired by split):
@@ -165,12 +168,17 @@ What each feature set adds when it is given together with the position indicator
 | DINO block 5 | 0.051 [0.030, 0.081] | 0.045 [0.011, 0.069] |
 | DINO block 8 | 0.059 [0.039, 0.089] | 0.035 [0.001, 0.055] |
 | DINO block 11 | 0.081 [0.003, 0.138] | 0.039 [-0.021, 0.078] |
+| DINO blocks 2 + 5 | 0.052 [0.024, 0.083] | 0.053 [0.007, 0.083] |
+| DINO blocks 2 + 11 | 0.083 [0.003, 0.140] | 0.053 [-0.013, 0.094] |
+| DINO blocks 2 + 5 + 8 + 11 | 0.097 [0.010, 0.152] | 0.067 [-0.009, 0.117] |
 | raw pixels | -0.005 [-0.010, -0.003] | -0.001 [-0.017, 0.008] |
 
 Position explains the counts, because strong centers sit near the pattern center (median radius 34 px,
 against 85 px for all centers). Tokens add a few hundredths, and raw pixels add nothing. The offset is
 where tokens differ from position: it is readable from block 2 and fades through blocks 5 and 8 to nothing at
 block 11.
+
+Concatenating the tokens of several blocks raises the counts a little and lowers the offsets: all four blocks together score 0.55 on the strong-center count and 0.15 and 0.12 on the offsets, against 0.50, 0.26 and 0.22 for block 2 alone. Block 2 is contained in every combination, so the lower offsets show the read-out fitting worse with more inputs on the same tokens, not information being lost.
 
 > **Read the two nearest-neighbor tables below with care; the linear read-out above is the one to rely on.**
 > They use distances between unstandardized features, and five of the 384 block-2 features carry

@@ -188,11 +188,21 @@ def readout_section(st: dict, r_strong: float, r_all: float) -> dict:
     def m(name, target):
         return lin[name][target]["mean"]
 
-    order = ["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)] + ["raw pixels"]
+    order = (["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)]
+             + [n for n in lin if n.startswith("DINO blocks") and not n.endswith("position")] + ["raw pixels"])
     table_alone = md_table(["Features", "All centers, count", "Strong centers, count", "Row offset in patch", "Column offset in patch"],
                            [[n] + [rng(lin[n][t]) for t in targets] for n in order])
     table_gain = md_table(["Added to position", "All centers, count", "Strong centers, count"],
                           [[n] + [rng(gain[n][t]) for t in targets[:2]] for n in order[1:]])
+    combo_note = ""
+    allb = "DINO blocks 2 + 5 + 8 + 11"
+    if allb in lin:
+        combo_note = (f"\nConcatenating the tokens of several blocks raises the counts a little and lowers the offsets: all four blocks "
+                      f"together score {m(allb, 'n strong'):.2f} on the strong-center count and {m(allb, 'offset row'):.2f} and "
+                      f"{m(allb, 'offset col'):.2f} on the offsets, against {m('DINO block 2', 'n strong'):.2f}, "
+                      f"{m('DINO block 2', 'offset row'):.2f} and {m('DINO block 2', 'offset col'):.2f} for block 2 alone. Block 2 is "
+                      f"contained in every combination, so the lower offsets show the read-out fitting worse with more inputs "
+                      f"on the same tokens, not information being lost.\n")
     kr, ks = knn["DINO block 2, raw"], knn["DINO block 2, standardized"]
     top5 = R["variance spread"]["DINO block 2"]["share of variance in top 5 features"]
     singles = cfg["single strong test tokens"]
@@ -234,7 +244,7 @@ Position explains the counts, because strong centers sit near the pattern center
 against {r_all:.0f} px for all centers). Tokens add a few hundredths, and raw pixels add nothing. The offset is
 where tokens differ from position: it is readable from block 2 and fades through blocks 5 and 8 to nothing at
 block 11.
-"""
+{combo_note}"""
     knn_note = f"""> **Read the two nearest-neighbor tables below with care; the linear read-out above is the one to rely on.**
 > They use distances between unstandardized features, and five of the 384 block-2 features carry
 > {100 * top5:.0f}% of the variance. Standardizing changes the block-2 strong-center count from R² {kr['n strong']:.2f}

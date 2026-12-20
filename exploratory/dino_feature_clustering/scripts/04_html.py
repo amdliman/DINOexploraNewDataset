@@ -474,7 +474,8 @@ def index_page() -> None:
     if readouts_path.exists():
         ro = json.loads(readouts_path.read_text())
         targets = ["n centres", "n strong", "offset row", "offset col"]
-        order = ["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)] + ["raw pixels"]
+        order = (["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)]
+                 + [n for n in ro["linear"] if n.startswith("DINO blocks") and not n.endswith("position")] + ["raw pixels"])
         top5 = ro["variance spread"]["DINO block 2"]["share of variance in top 5 features"]
         linear = (
             "<h2>Patch level: linear read-out (the one to rely on)</h2>"
