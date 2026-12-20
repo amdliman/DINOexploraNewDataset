@@ -4,8 +4,9 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
-const HTML = '/mnt/data/dino_feature_clustering/outputs/html';
-const SHOTS = '/mnt/data/.tmp/pw_test/shots';
+const HTML = process.env.HTML_DIR || '/mnt/data/dino_feature_clustering/outputs/html';
+const SHOTS = process.env.SHOTS_DIR || '/mnt/data/.tmp/pw_test/shots';
+const INDEX_TABLES = Number(process.env.INDEX_TABLES || 9);
 fs.mkdirSync(SHOTS, { recursive: true });
 let failures = 0;
 function check(name, ok, detail = '') {
@@ -46,7 +47,7 @@ async function plotState(page) {
     const { page, errors } = await open(browser, 'index.html');
     const tables = await page.locator('table').count();
     const nan = await page.evaluate(() => document.body.innerText.includes('NaN') || document.body.innerText.includes('nan'));
-    check('index: nine score tables', tables === 9, `tables ${tables}`);
+    check(`index: ${INDEX_TABLES} score table(s)`, tables === INDEX_TABLES, `tables ${tables}`);
     check('index: no NaN in tables', !nan);
     check('index: no errors', errors.length === 0, errors.join(' | '));
     await page.screenshot({ path: path.join(SHOTS, 'index.png'), fullPage: true });
@@ -86,10 +87,13 @@ async function plotState(page) {
     console.log('      isolated point', JSON.stringify(isolated));
     const p = await pointPixel(page, 1, isolated.index);
     await page.mouse.move(p.x - 30, p.y - 30); await page.mouse.move(p.x, p.y, { steps: 5 });
-    await page.waitForFunction(() => document.getElementById('thumb').naturalWidth === 256, null, { timeout: 8000 }).catch(() => {});
+    // The pointer crosses other points on its way, so wait for the panel to settle on the target frame.
+    const wanted = await page.evaluate(f => imgPath(f), p.custom);
+    await page.waitForFunction(src => { const im = document.getElementById('thumb');
+      return im.getAttribute('src') === src && im.naturalWidth === 256; }, wanted, { timeout: 8000 }).catch(() => {});
     const hover = await page.evaluate(() => ({ src: document.getElementById('thumb').getAttribute('src'),
       w: document.getElementById('thumb').naturalWidth, info: document.getElementById('info').innerText }));
-    check('frames: hovering a point loads that frame image', hover.w === 256 && hover.src === 'img/' + String(p.custom).padStart(5, '0') + '.jpg',
+    check('frames: hovering a point loads that frame image', hover.w === 256 && hover.src === wanted,
       `${hover.src} for frame ${p.custom}`);
     check('frames: hover panel names the angle of the hovered group', hover.info.includes('2 mrad'), hover.info.replace(/\n/g, ' '));
     check('frames: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));

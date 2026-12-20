@@ -1,12 +1,16 @@
 """Step 4. Interactive pages from the saved analysis.
 
-    .venv/bin/python scripts/04_html.py
+    .venv/bin/python scripts/04_html.py                      # block-2 tokens (the main pages)
+    .venv/bin/python scripts/04_html.py --variant b2_5_8_11  # tokens of blocks 2, 5, 8 and 11 together (after step 9)
+
+A variant is written to ``outputs/html/<variant>/`` and shares the frame images and plotly.js of the main pages.
 
 Writes ``outputs/html/``: ``index.html`` (summary and score tables), ``frames.html`` (one point per frame),
 ``patches.html`` (one point per patch token) and ``overlay.html`` (cluster map on top of each diffraction frame).
 The folder is self-contained and opens from disk; keep its ``img/`` and ``data/`` folders next to the pages.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -18,6 +22,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "outputs" / "analysis"
 FEATURES = ROOT / "outputs" / "features"
 HTML = ROOT / "outputs" / "html"
+ASSET = ""                      # path from a page to the shared img/ folder and plotly.min.js
+VARIANT = None                  # None for the block-2 pages
+VARIANTS = {
+    "b2_5_8_11": {
+        "name": "blocks 2 + 5 + 8 + 11",
+        "patch": ("patch, represented by its tokens from blocks 2, 5, 8 and 11 of DINOv3 ViT-S/16, concatenated and "
+                  "standardized (1,536 values)"),
+        "overlay": "its combined token (blocks 2, 5, 8 and 11, standardized)",
+    },
+}
 CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 
@@ -64,6 +78,16 @@ main p,main li{font-size:14px;line-height:1.45}
 NAV = ('<nav><a href="index.html">Summary</a><a href="frames.html">Frames</a><a href="patches.html">Patches</a>'
        '<a href="overlay.html">Cluster overlay</a></nav>')
 
+
+def nav() -> str:
+    if VARIANT is None:
+        return NAV
+    return NAV.replace("</nav>", '<a href="../index.html">Block-2 pages</a></nav>')
+
+
+def titled(title: str) -> str:
+    return title if VARIANT is None else f"{title}: {VARIANTS[VARIANT]['name']}"
+
 COMMON_JS = """
 const CLUSTER_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45','#fabed4',
  '#469990','#dcbeff','#9a6324','#ffe119','#800000','#aaffc3','#808000','#ffd8b1','#000075','#a9a9a9','#000000',
@@ -77,10 +101,12 @@ function byId(id){return document.getElementById(id);}
 
 
 def page(title: str, intro: str, body: str, scripts: list[str], script: str) -> str:
-    tags = "".join(f'<script src="{s}"></script>' for s in scripts)
+    tags = "".join(f'<script src="{ASSET + s if s == "plotly.min.js" else s}"></script>' for s in scripts)
+    common = COMMON_JS.replace("return 'img/'", f"return '{ASSET}img/'")
+    title = titled(title)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
-            f"<style>{STYLE}</style></head><body><header><h1>{title}</h1>{intro}{NAV}</header>{body}{tags}"
-            f"<script>{COMMON_JS}{script}</script></body></html>")
+            f"<style>{STYLE}</style></head><body><header><h1>{title}</h1>{intro}{nav()}</header>{body}{tags}"
+            f"<script>{common}{script}</script></body></html>")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -271,8 +297,9 @@ def patches_page(labels, split, patch) -> None:
         xy = patch[f"umap_n{nb}"]
         data[f"umap_n{nb}"] = [rounded(xy[:, 0], 3), rounded(xy[:, 1], 3)]
     (HTML / "data" / "patches.js").write_text("window.PATCHES=" + dumps(data) + ";")
-    intro = ("<p>One point per patch token from block 2 of DINOv3 ViT-S/16: the 384-value vector that the detection "
-             "head reads for one 16 x 16 pixel patch. Clusters come from k-means in PCA space, fitted on the training "
+    what = ("patch token from block 2 of DINOv3 ViT-S/16: the 384-value vector that the detection head reads for one "
+            "16 x 16 pixel patch" if VARIANT is None else VARIANTS[VARIANT]["patch"])
+    intro = (f"<p>One point per {what}. Clusters come from k-means in PCA space, fitted on the training "
              "crystals; cluster 0 is the brightest group of patches and higher numbers are darker.</p>")
     (HTML / "patches.html").write_text(page("Patch-token features", intro, PATCHES_BODY,
                                             ["plotly.min.js", "data/patches.js"], PATCHES_JS))
@@ -405,7 +432,8 @@ def overlay_page(labels, split, patch) -> None:
     meta = {"files": files, "specimenNames": [s[:8] for s in labels["specimens"].tolist()], "thickness": thickness,
             "ks": ks, "heldOutSpecimens": split["held_out"].tolist(), "clusterStats": stats}
     (HTML / "data" / "overlay_meta.js").write_text("window.OVERLAY=" + dumps(meta) + ";")
-    intro = ("<p>Each of the 256 patches of a frame is painted with the cluster of its block-2 token. If the features "
+    token = "its block-2 token" if VARIANT is None else VARIANTS[VARIANT]["overlay"]
+    intro = (f"<p>Each of the 256 patches of a frame is painted with the cluster of {token}. If the features "
              "follow what is in the image, the colours should trace the direct beam, the Bragg disks and the background. "
              "Cluster 0 is the brightest group of patches; higher numbers are darker.</p>")
     (HTML / "overlay.html").write_text(page("Cluster map on the diffraction frame", intro, OVERLAY_BODY,
@@ -517,6 +545,12 @@ def index_page() -> None:
             + "<p>In the full standardized feature space:</p>" + table(head, rows_for("full"))
             + "<p>After PCA to 20 dimensions:</p>" + table(head, rows_for("PCA 20")))
 
+    built = [v for v in VARIANTS if (ANALYSIS / v / "metrics.json").exists()]
+    other_sets = ""
+    if built:
+        other_sets = ("<p>The same three pages for other feature sets: " + ", ".join(
+            f'<a href="{v}/index.html">{VARIANTS[v]["name"]}</a>' for v in built) + ".</p>")
+
     body = f"""<main>
 <h2>What this is</h2>
 <p>Patch tokens of the pretrained DINOv3 ViT-S/16 (<code>{s['model']}</code>) for {f['frames']} simulated 4D-STEM
@@ -528,6 +562,7 @@ PCA and k-means were fitted on {f['train frames']} frames of 24 crystals and app
 <li><a href="patches.html">Patches</a>: UMAP of {s['umap_tokens']:,} patch tokens; hover shows the patch in its frame.</li>
 <li><a href="frames.html">Frames</a>: UMAP of all frames; hover shows the frame.</li>
 </ul>
+{other_sets}
 <h2>How to read the scores</h2>
 <ul>
 <li><b>R2</b> and <b>eta2</b>: share of the variance of a quantity that is recovered, 0 to 1. R2 comes from the 15
@@ -561,6 +596,41 @@ dimensions for patches and {s['frame_pca']} for frames; UMAP neighbours {s['umap
     (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
 
 
+def variant_index() -> None:
+    """Short summary page of a variant: what it is, links, and what its clusters follow next to block 2."""
+    m = json.loads((ANALYSIS / "metrics.json").read_text())
+    v, s = VARIANTS[VARIANT], m["settings"]
+    cols = [("eta2 intensity", "Intensity (eta2)"), ("eta2 radius", "Radius (eta2)"), ("eta2 n centres", "Number of centres (eta2)")]
+    rows = []
+    for k in s["patch_k"]:
+        for label, source in ((v["name"], m["clusters"]), ("block 2 (main pages)", m["reference clusters (block 2)"])):
+            e = source[f"k={k}"]
+            rows.append([label, k] + [e["held-out"][c] for c, _ in cols] + [e["position predictability (held-out)"]])
+    body = f"""<main>
+<h2>What this is</h2>
+<p>The same reduction, clustering and maps as the <a href="../index.html">block-2 pages</a>, for a different feature
+set: each patch is represented by {s['features']} ({s['feature dims']:,} values). Frames are represented by the mean
+token of each of the four blocks, standardized and concatenated, with and without the CLS token. The crystal split,
+the cluster sizes, the UMAP settings and the sampled patch tokens are the same as in the block-2 pages, so the two
+can be compared point for point.</p>
+<ul>
+<li><a href="overlay.html">Cluster overlay</a>: each patch of a frame coloured by its cluster.</li>
+<li><a href="patches.html">Patches</a>: UMAP of {s['umap_tokens']:,} patches; hover shows the patch in its frame.</li>
+<li><a href="frames.html">Frames</a>: UMAP of all frames; hover shows the frame.</li>
+</ul>
+<p>One difference from the block-2 pages: here every feature is standardized before PCA, because the four blocks
+differ in scale. The block-2 pages use the tokens unscaled.</p>
+<h2>What the patch clusters follow (held-out crystals)</h2>
+<p>eta2 is the share of the variance of a quantity explained by cluster membership. The last column is the share of
+held-out patches whose cluster equals the most common cluster at the same patch position; a value near 1 means the
+clusters are mostly a map of position. PCA to {s['patch_pca']} dimensions keeps
+{100 * m['clusters']['pca_explained']:.1f}% of the variance of the standardized features.</p>
+{table(["Features", "k"] + [h for _, h in cols] + ["Same cluster as most common at that position"], rows)}
+</main>"""
+    intro = f"<p>DINOv3 features of 4D-STEM diffraction frames, {v['name']}: reduction, clustering and physical meaning.</p>"
+    (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
+
+
 def images() -> None:
     window = np.load(FEATURES / "window.npy", mmap_mode="r")
     for i in range(len(window)):
@@ -569,17 +639,27 @@ def images() -> None:
 
 
 def main() -> None:
+    global ANALYSIS, HTML, ASSET, VARIANT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--variant", choices=sorted(VARIANTS), default=None)
+    VARIANT = parser.parse_args().variant
+    if VARIANT is not None:
+        ANALYSIS, HTML, ASSET = ANALYSIS / VARIANT, HTML / VARIANT, "../"
     (HTML / "data").mkdir(parents=True, exist_ok=True)
-    (HTML / "img").mkdir(parents=True, exist_ok=True)
     labels = np.load(ROOT / "outputs" / "labels.npz")
     split = np.load(ANALYSIS / "split.npz")
     patch = np.load(ANALYSIS / "patch.npz")
-    (HTML / "plotly.min.js").write_text(get_plotlyjs())
-    images()
+    if VARIANT is None:
+        (HTML / "img").mkdir(parents=True, exist_ok=True)
+        (HTML / "plotly.min.js").write_text(get_plotlyjs())
+        images()
     frames_page(labels, split)
     patches_page(labels, split, patch)
     overlay_page(labels, split, patch)
-    index_page()
+    if VARIANT is None:
+        index_page()
+    else:
+        variant_index()
     size = sum(p.stat().st_size for p in HTML.rglob("*") if p.is_file())
     print(f"wrote {HTML} ({size / 1e6:.0f} MB, {sum(1 for _ in HTML.rglob('*'))} files)")
 

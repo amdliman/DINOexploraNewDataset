@@ -29,6 +29,8 @@ HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/02_extract.py   # patch toke
 .venv/bin/python scripts/07_neighbours.py                      # frame neighbours, standardization, block combinations
 .venv/bin/python scripts/08_readouts.py                        # linear read-outs with a full position control
 .venv/bin/python scripts/04_html.py                            # interactive pages (adds the step-5 table if present)
+.venv/bin/python scripts/09_variant.py                         # optional: same analysis for blocks 2 + 5 + 8 + 11 together
+.venv/bin/python scripts/04_html.py --variant b2_5_8_11        # its pages, in outputs/html/b2_5_8_11/
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report
 .venv/bin/python scripts/06_report.py                          # review bundle: REPORT.md, figures, results, scripts
@@ -45,6 +47,7 @@ The two `node` scripts need Playwright with its headless Chromium (`npm install 
 | 5 | `outputs/analysis/metrics_strong.json` |
 | 7 | `outputs/analysis/metrics_neighbours.json` |
 | 8 | `outputs/analysis/metrics_readouts.json` |
+| 9 | `outputs/analysis/b2_5_8_11/` |
 | 4 | `outputs/html/` |
 | figures | `outputs/figures/` |
 | 6 | `review/` |
