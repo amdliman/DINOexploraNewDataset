@@ -1,0 +1,3 @@
+[NbConvertApp] Converting notebook /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/notebooks/v4/V4_results.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 8250879 bytes to /pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v4/v4-r1/V4_results.executed.ipynb

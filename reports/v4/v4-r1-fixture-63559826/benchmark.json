@@ -1,0 +1,13 @@
+{
+  "checkpoint_gb_estimate": 0.75,
+  "device": "cuda",
+  "encoders": 5,
+  "loader_workers": 1,
+  "measured_utc": "2026-12-20T21:41:42Z",
+  "peak_gpu_memory_gb": 1.620589568,
+  "projected_seconds_per_update": 1.0661483605702717,
+  "projected_ssl_hours": 0.00592304644761262,
+  "seconds_per_batch_loading_one_worker": 1.0661483605702717,
+  "seconds_per_update_compute": 0.09893083572387695,
+  "ssl_updates_total": 20
+}

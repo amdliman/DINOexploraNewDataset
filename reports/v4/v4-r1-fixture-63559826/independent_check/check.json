@@ -1,0 +1,58 @@
+{
+  "run_dir": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v4/v4-r1-fixture-63559826",
+  "families": [
+    "D00",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "bootstrap": {
+    "draws": 50,
+    "seed": 20261221
+  },
+  "S": {
+    "recomputed": {
+      "delta": 2.44408164779679e-05,
+      "lo": 1.2521282396947732e-05,
+      "hi": 3.918745945906914e-05
+    },
+    "decision_json": {
+      "delta": 2.4440816477968148e-05,
+      "lo": 1.2521282396948061e-05,
+      "hi": 3.918745945906999e-05
+    },
+    "abs_difference": {
+      "delta": 2.473336205982557e-19,
+      "lo": 3.2864878353466853e-19,
+      "hi": 8.470329472543003e-19
+    },
+    "agrees": true
+  },
+  "weak_recall": {
+    "recomputed": {
+      "delta": -0.0007889881208813351,
+      "lo": -0.0013911756060449132,
+      "hi": -0.00033070365622708266
+    },
+    "decision_json": {
+      "delta": -0.0007889881208813192,
+      "lo": -0.0013911756060448778,
+      "hi": -0.0003307036562270791
+    },
+    "abs_difference": {
+      "delta": 1.5937771935536915e-17,
+      "lo": 3.5344990823027445e-17,
+      "hi": 3.577867169202165e-18
+    },
+    "agrees": true
+  },
+  "verdict": {
+    "recomputed": "useful gain excluded",
+    "decision_json": "useful gain excluded",
+    "agrees": true
+  },
+  "agrees": true
+}

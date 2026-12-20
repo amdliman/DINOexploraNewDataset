@@ -15,6 +15,8 @@ reports/**
 !reports/**/*.md
 !reports/**/*.txt
 !reports/v3/encoder_a/freeze_r1/SHA256SUMS
+# V4 run v4-r1: the complete sealed evidence (tables, per-frame scores, executed notebook, logs; ~65 MB)
+!reports/v4/v4-r1/sealed/**
 
 # Python / tooling caches and build metadata
 __pycache__/

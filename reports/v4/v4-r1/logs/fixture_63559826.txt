@@ -1,0 +1,150 @@
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:40:54Z] population: 63 training / 21 development frames, 315 SSL views, 0 nonpositive references excluded
+[2026-12-20T21:41:08Z] inputs: physics of 84 frames in 14 s
+[2026-12-20T21:41:31Z] inputs: windows ready (37 s)
+[2026-12-20T21:41:32Z] inputs: complete in 38 s (1158 / 1512 training probe rows)
+[2026-12-20T21:41:34Z] manifest: 120 matrix cells written before scoring
+[2026-12-20T21:41:42Z] benchmark: 1.07 s/update -> SSL ~0.01 h for 20 updates, peak 1.6 GB
+[2026-12-20T21:41:42Z] SSL ssl/s0/trunk13: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 4
+[2026-12-20T21:41:46Z] SSL ssl/s0/trunk13: Gram anchor frozen at update 2 (b59252f26576)
+[2026-12-20T21:41:51Z] SSL ssl/s0/trunk13: update 4/4 total 19.6068 dino 11.1416 ibot 8.4313 gram 0.00005 1.52 s/update
+[2026-12-20T21:41:56Z] SSL ssl/s0/trunk13: complete (4 updates, 0 skipped)
+[2026-12-20T21:41:56Z] SSL ssl/s0/M1: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 6
+[2026-12-20T21:41:59Z] SSL ssl/s0/M1: forked from the trunk at update 4 (digest 8c3ef69a3a22)
+[2026-12-20T21:42:02Z] SSL ssl/s0/M1: update 6/6 total 19.8572 dino 11.2491 ibot 8.4455 gram 0.00007 1.36 s/update
+[2026-12-20T21:42:06Z] SSL ssl/s0/M1: complete (6 updates, 0 skipped)
+[2026-12-20T21:42:06Z] SSL ssl/s0/M3: arm M3 {'views': 'physical', 'patch_embed': 'train', 'gram': False}, updates -> 6
+[2026-12-20T21:42:09Z] SSL ssl/s0/M3: forked from the trunk at update 4 (digest 8c3ef69a3a22)
+[2026-12-20T21:42:09Z] SSL ssl/s0/M3: update 6/6 total 19.8570 dino 11.2491 ibot 8.4455 gram 0.00008 0.16 s/update
+[2026-12-20T21:42:13Z] SSL ssl/s0/M3: complete (6 updates, 0 skipped)
+[2026-12-20T21:42:13Z] SSL ssl/s0/M2: arm M2 {'views': 'physical', 'patch_embed': 'freeze', 'gram': True}, updates -> 6
+[2026-12-20T21:42:15Z] SSL ssl/s0/M2: Gram anchor frozen at update 2 (0d2f9ca5abf5)
+[2026-12-20T21:42:19Z] SSL ssl/s0/M2: update 6/6 total 19.8530 dino 11.2474 ibot 8.4451 gram 0.00004 0.83 s/update
+[2026-12-20T21:42:23Z] SSL ssl/s0/M2: complete (6 updates, 0 skipped)
+[2026-12-20T21:42:23Z] SSL ssl/s0/M4: arm M4 {'views': 'poisson', 'patch_embed': 'train', 'gram': True}, updates -> 6
+[2026-12-20T21:42:25Z] SSL ssl/s0/M4: Gram anchor frozen at update 2 (8493173537e2)
+[2026-12-20T21:42:30Z] SSL ssl/s0/M4: update 6/6 total 19.8655 dino 11.2484 ibot 8.4494 gram 0.00001 0.89 s/update
+[2026-12-20T21:42:34Z] SSL ssl/s0/M4: complete (6 updates, 0 skipped)
+[2026-12-20T21:42:34Z] eval M0: training features in 0 s
+[2026-12-20T21:42:34Z] eval M0: small-batch head overfit drop 0.62 (required 0.10)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:43:01Z] eval M0: head 21 fitted in 27 s, final loss 2.4173, scale 1.729
+[2026-12-20T21:43:02Z] eval M0: head 7_P0 fitted in 0 s, final loss 2.5273, scale 1.675
+[2026-12-20T21:43:02Z] eval M0: head 7_P1 fitted in 0 s, final loss 2.4845, scale 1.752
+[2026-12-20T21:43:03Z] eval M0: head 7_P2 fitted in 0 s, final loss 2.3566, scale 1.754
+[2026-12-20T21:43:06Z] eval M0: condition clean scored (32 s)
+[2026-12-20T21:43:09Z] eval M0: condition nominal_counted scored (35 s)
+[2026-12-20T21:43:12Z] eval M0: condition defocus_p_B scored (38 s)
+[2026-12-20T21:43:15Z] eval M0: condition defocus_m_C scored (41 s)
+[2026-12-20T21:43:19Z] eval M0: condition astig_D scored (44 s)
+[2026-12-20T21:43:22Z] eval M0: condition alpha105_E scored (48 s)
+[2026-12-20T21:43:30Z] eval M0: complete in 56 s
+[2026-12-20T21:43:31Z] eval M1_s0: training features in 0 s
+[2026-12-20T21:43:31Z] eval M1_s0: head 21 fitted in 1 s, final loss 2.4173, scale 1.729
+[2026-12-20T21:43:32Z] eval M1_s0: head 7_P0 fitted in 0 s, final loss 2.5273, scale 1.676
+[2026-12-20T21:43:32Z] eval M1_s0: head 7_P1 fitted in 0 s, final loss 2.4845, scale 1.751
+[2026-12-20T21:43:33Z] eval M1_s0: head 7_P2 fitted in 0 s, final loss 2.3567, scale 1.754
+[2026-12-20T21:43:36Z] eval M1_s0: condition clean scored (5 s)
+[2026-12-20T21:43:39Z] eval M1_s0: condition nominal_counted scored (9 s)
+[2026-12-20T21:43:42Z] eval M1_s0: condition defocus_p_B scored (12 s)
+[2026-12-20T21:43:46Z] eval M1_s0: condition defocus_m_C scored (15 s)
+[2026-12-20T21:43:49Z] eval M1_s0: condition astig_D scored (18 s)
+[2026-12-20T21:43:52Z] eval M1_s0: condition alpha105_E scored (21 s)
+[2026-12-20T21:44:00Z] eval M1_s0: complete in 29 s
+[2026-12-20T21:44:00Z] eval M2_s0: training features in 0 s
+[2026-12-20T21:44:01Z] eval M2_s0: head 21 fitted in 1 s, final loss 2.4173, scale 1.729
+[2026-12-20T21:44:01Z] eval M2_s0: head 7_P0 fitted in 0 s, final loss 2.5273, scale 1.676
+[2026-12-20T21:44:02Z] eval M2_s0: head 7_P1 fitted in 0 s, final loss 2.4845, scale 1.751
+[2026-12-20T21:44:02Z] eval M2_s0: head 7_P2 fitted in 0 s, final loss 2.3566, scale 1.754
+[2026-12-20T21:44:05Z] eval M2_s0: condition clean scored (5 s)
+[2026-12-20T21:44:09Z] eval M2_s0: condition nominal_counted scored (8 s)
+[2026-12-20T21:44:12Z] eval M2_s0: condition defocus_p_B scored (12 s)
+[2026-12-20T21:44:15Z] eval M2_s0: condition defocus_m_C scored (15 s)
+[2026-12-20T21:44:18Z] eval M2_s0: condition astig_D scored (18 s)
+[2026-12-20T21:44:21Z] eval M2_s0: condition alpha105_E scored (21 s)
+[2026-12-20T21:44:29Z] eval M2_s0: complete in 29 s
+[2026-12-20T21:44:30Z] eval M3_s0: training features in 0 s
+[2026-12-20T21:44:30Z] eval M3_s0: head 21 fitted in 1 s, final loss 2.4173, scale 1.729
+[2026-12-20T21:44:31Z] eval M3_s0: head 7_P0 fitted in 0 s, final loss 2.5273, scale 1.676
+[2026-12-20T21:44:31Z] eval M3_s0: head 7_P1 fitted in 0 s, final loss 2.4845, scale 1.751
+[2026-12-20T21:44:32Z] eval M3_s0: head 7_P2 fitted in 0 s, final loss 2.3567, scale 1.754
+[2026-12-20T21:44:35Z] eval M3_s0: condition clean scored (5 s)
+[2026-12-20T21:44:38Z] eval M3_s0: condition nominal_counted scored (8 s)
+[2026-12-20T21:44:41Z] eval M3_s0: condition defocus_p_B scored (12 s)
+[2026-12-20T21:44:44Z] eval M3_s0: condition defocus_m_C scored (15 s)
+[2026-12-20T21:44:47Z] eval M3_s0: condition astig_D scored (18 s)
+[2026-12-20T21:44:51Z] eval M3_s0: condition alpha105_E scored (21 s)
+[2026-12-20T21:44:59Z] eval M3_s0: complete in 29 s
+[2026-12-20T21:44:59Z] eval M4_s0: training features in 0 s
+[2026-12-20T21:45:00Z] eval M4_s0: head 21 fitted in 1 s, final loss 2.4173, scale 1.729
+[2026-12-20T21:45:00Z] eval M4_s0: head 7_P0 fitted in 0 s, final loss 2.5273, scale 1.675
+[2026-12-20T21:45:01Z] eval M4_s0: head 7_P1 fitted in 0 s, final loss 2.4845, scale 1.752
+[2026-12-20T21:45:01Z] eval M4_s0: head 7_P2 fitted in 0 s, final loss 2.3567, scale 1.753
+[2026-12-20T21:45:04Z] eval M4_s0: condition clean scored (5 s)
+[2026-12-20T21:45:07Z] eval M4_s0: condition nominal_counted scored (8 s)
+[2026-12-20T21:45:11Z] eval M4_s0: condition defocus_p_B scored (12 s)
+[2026-12-20T21:45:14Z] eval M4_s0: condition defocus_m_C scored (15 s)
+[2026-12-20T21:45:17Z] eval M4_s0: condition astig_D scored (18 s)
+[2026-12-20T21:45:20Z] eval M4_s0: condition alpha105_E scored (21 s)
+[2026-12-20T21:45:28Z] eval M4_s0: complete in 29 s
+[2026-12-20T21:45:56Z] report: REPORT.md and decision.json written; notebook executed
+{
+  "run_dir": "/pscratch/sd/i/iman/5_4DSTEM/19_DINOexploraNewDataset/reports/v4/v4-r1-fixture-63559826",
+  "families": [
+    "D00",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "bootstrap": {
+    "draws": 50,
+    "seed": 20261221
+  },
+  "S": {
+    "recomputed": {
+      "delta": 2.44408164779679e-05,
+      "lo": 1.2521282396947732e-05,
+      "hi": 3.918745945906914e-05
+    },
+    "decision_json": {
+      "delta": 2.4440816477968148e-05,
+      "lo": 1.2521282396948061e-05,
+      "hi": 3.918745945906999e-05
+    },
+    "abs_difference": {
+      "delta": 2.473336205982557e-19,
+      "lo": 3.2864878353466853e-19,
+      "hi": 8.470329472543003e-19
+    },
+    "agrees": true
+  },
+  "weak_recall": {
+    "recomputed": {
+      "delta": -0.0007889881208813351,
+      "lo": -0.0013911756060449132,
+      "hi": -0.00033070365622708266
+    },
+    "decision_json": {
+      "delta": -0.0007889881208813192,
+      "lo": -0.0013911756060448778,
+      "hi": -0.0003307036562270791
+    },
+    "abs_difference": {
+      "delta": 1.5937771935536915e-17,
+      "lo": 3.5344990823027445e-17,
+      "hi": 3.577867169202165e-18
+    },
+    "agrees": true
+  },
+  "verdict": {
+    "recomputed": "useful gain excluded",
+    "decision_json": "useful gain excluded",
+    "agrees": true
+  },
+  "agrees": true
+}
+INDEPENDENT CHECK AGREES

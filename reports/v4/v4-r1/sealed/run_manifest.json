@@ -1,0 +1,1296 @@
+{
+  "backbone": {
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "weights": "/pscratch/sd/i/iman/5_4DSTEM/12_DINO/weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth"
+  },
+  "check": false,
+  "config_sha256": "474a30a00b3017e048de04ef4e14dfbffcf88c754c6d1ec28ec2065d12322694",
+  "encoders": [
+    "M0",
+    "M1_s0",
+    "M1_s1",
+    "M2_s0",
+    "M2_s1",
+    "M3_s0",
+    "M3_s1",
+    "M4_s0",
+    "M4_s1"
+  ],
+  "environment": {
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "host": "nid002029",
+    "numpy": "2.5.4",
+    "python": "3.12.12",
+    "scipy": "1.18.1",
+    "sklearn": "1.4.2",
+    "slurm_job": "63559826",
+    "torch": "2.14.1+cu130"
+  },
+  "eval_identity": "cafc52e64a9d3ac93082d8e631c179a61b9867c591fa867847a8c0a29ca8bfa1",
+  "evaluation": {
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 20261221
+    },
+    "conditions": [
+      "clean",
+      "nominal_counted",
+      "defocus_p_B",
+      "defocus_m_C",
+      "astig_D",
+      "alpha105_E"
+    ],
+    "count_seed": 20261220,
+    "delta_px": 2.0,
+    "dose_quantile": 0.1,
+    "match_px": 2.0,
+    "nms_radius_px": 3.0,
+    "overlay": {
+      "conditions": [
+        "clean",
+        "nominal_counted",
+        "astig_D"
+      ],
+      "depth_A": 260,
+      "encoders": [
+        "M0",
+        "M1_s0"
+      ]
+    },
+    "physical_weights": {
+      "alpha105_E": 0.3333333333333333,
+      "astig_D": 0.3333333333333333,
+      "defocus_m_C": 0.16666666666666666,
+      "defocus_p_B": 0.16666666666666666
+    },
+    "secondary_delta_px": [
+      1.0,
+      4.0
+    ],
+    "shift": {
+      "depth_A": 260,
+      "pixels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "threshold": 0.5,
+    "weak_fraction": 0.3333333333333333,
+    "workers": 16
+  },
+  "exclusions": {
+    "frames": "both-empty frames are excluded from S and counted; zero-mass nonempty lists are flagged",
+    "references": "accepted A7 centers with nonpositive or nonfinite I_G (tables/excluded_references.csv)"
+  },
+  "git": {
+    "branch": "main",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty": true,
+    "revision": "4761a1984db8bbeb340b4a1285a57ed45a3dba5a",
+    "status": [
+      "?? V4_STAGE_STATUS.md",
+      "?? configs/pilot_v4.yaml",
+      "?? notebooks/v4/",
+      "?? reports/v4/",
+      "?? slurm/run_v4.sh",
+      "?? slurm/v4.sbatch",
+      "?? src/dinoexplora_pilot/v4/",
+      "?? tests/test_v4_metrics.py",
+      "?? tests/test_v4_pipeline.py",
+      "?? verification/v4_check_decision.py"
+    ]
+  },
+  "head_seed": 17,
+  "matrix": [
+    {
+      "condition": "clean",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M0",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M1_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M2_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M3_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s0",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s0",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s0",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s0",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s1",
+      "panel": "21"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s1",
+      "panel": "7_P0"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s1",
+      "panel": "7_P1"
+    },
+    {
+      "condition": "clean",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "nominal_counted",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_p_B",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "defocus_m_C",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "astig_D",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    },
+    {
+      "condition": "alpha105_E",
+      "encoder": "M4_s1",
+      "panel": "7_P2"
+    }
+  ],
+  "matrix_cells": 216,
+  "panels": {
+    "7_P0": [
+      "fam-061251a0a63d",
+      "fam-11f1088b70f4",
+      "fam-050915727340",
+      "fam-06ca11bbfe20",
+      "fam-0368a24983fe",
+      "fam-d650759fa9d4",
+      "fam-04023fe4a79b"
+    ],
+    "7_P1": [
+      "fam-04c1bdc7b5d6",
+      "fam-04effe4d4e43",
+      "fam-09d619abc628",
+      "fam-019cd1185757",
+      "fam-07c776571bf8",
+      "fam-02dc05801116",
+      "fam-04bed6b3493d"
+    ],
+    "7_P2": [
+      "fam-00963a6f651d",
+      "fam-1567db1ef573",
+      "fam-0777c26c4234",
+      "fam-04966dbc5db0",
+      "fam-09f9c81c6345",
+      "fam-052ff5de4cb3",
+      "fam-04a70c795c4f"
+    ]
+  },
+  "population": {
+    "dev_families": [
+      "fam-43f09fd63cf1",
+      "fam-479e20b0bec6",
+      "fam-8a45b5b507ab",
+      "fam-8eb34b00cc10",
+      "fam-a7319c781628",
+      "fam-bc28f2a50bf9",
+      "fam-f62099b03c96"
+    ],
+    "dev_frames_sha256": "5cfa877bbb9a36e4e8ee8b52f19efdd859793ac433a632d2bc486cd684965ff7",
+    "identity": {},
+    "ssl_views_sha256": "74fb45228c723bd0a2b31ecca73f9e3799584575ae45fc31ed99af0d01197deb",
+    "train_families": [
+      "fam-00963a6f651d",
+      "fam-019cd1185757",
+      "fam-02dc05801116",
+      "fam-0368a24983fe",
+      "fam-04023fe4a79b",
+      "fam-04966dbc5db0",
+      "fam-04a70c795c4f",
+      "fam-04bed6b3493d",
+      "fam-04c1bdc7b5d6",
+      "fam-04effe4d4e43",
+      "fam-050915727340",
+      "fam-052ff5de4cb3",
+      "fam-061251a0a63d",
+      "fam-06ca11bbfe20",
+      "fam-0777c26c4234",
+      "fam-07c776571bf8",
+      "fam-09d619abc628",
+      "fam-09f9c81c6345",
+      "fam-11f1088b70f4",
+      "fam-1567db1ef573",
+      "fam-d650759fa9d4"
+    ],
+    "train_frames_sha256": "2fec6f2068c9baffbad528299fd3b41ec8dfc3bac798557c01ca35b96d1b9c4a"
+  },
+  "profile": "production",
+  "run_id": "v4-r1",
+  "seeds": [
+    0,
+    1
+  ],
+  "thresholds": {
+    "irap_support": 0.01,
+    "primary_delta": 0.03,
+    "r2_support": 0.05,
+    "rmse_support": 0.1,
+    "weak_guard": -0.01
+  },
+  "trajectories": [
+    "ssl/s0/trunk13",
+    "ssl/s0/M1",
+    "ssl/s0/M3",
+    "ssl/s0/M2",
+    "ssl/s0/M4",
+    "ssl/s1/trunk13",
+    "ssl/s1/M1",
+    "ssl/s1/M3",
+    "ssl/s1/M2",
+    "ssl/s1/M4"
+  ],
+  "v1_config_sha256": "7c81342e0b6e78f454db46fde079b632cd1af2aa3e07639ef4a94eaecb2da9f5",
+  "written_utc": "2026-12-20T21:49:56Z"
+}

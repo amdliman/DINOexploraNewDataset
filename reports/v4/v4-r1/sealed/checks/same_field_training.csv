@@ -1,0 +1,5 @@
+role,frames,same_field,same_potential,same_geometry,intended_optics,distinct_files
+defocus_p_B,1575,True,digest,True,True,True
+defocus_m_C,1575,True,digest,True,True,True
+astig_D,1575,True,digest,True,True,True
+alpha105_E,1575,True,digest,True,True,True

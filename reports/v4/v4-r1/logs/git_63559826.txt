@@ -1,0 +1,11 @@
+4761a1984db8bbeb340b4a1285a57ed45a3dba5a
+?? V4_STAGE_STATUS.md
+?? configs/pilot_v4.yaml
+?? notebooks/v4/
+?? reports/v4/
+?? slurm/run_v4.sh
+?? slurm/v4.sbatch
+?? src/dinoexplora_pilot/v4/
+?? tests/test_v4_metrics.py
+?? tests/test_v4_pipeline.py
+?? verification/v4_check_decision.py

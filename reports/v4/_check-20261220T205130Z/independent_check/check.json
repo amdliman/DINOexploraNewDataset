@@ -1,0 +1,58 @@
+{
+  "run_dir": "reports/v4/_check-20261220T205130Z",
+  "families": [
+    "D00",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "bootstrap": {
+    "draws": 50,
+    "seed": 20261221
+  },
+  "S": {
+    "recomputed": {
+      "delta": 1.2742089624757627e-05,
+      "lo": -1.2584097534584333e-06,
+      "hi": 2.999874847823461e-05
+    },
+    "decision_json": {
+      "delta": 1.2742089624756387e-05,
+      "lo": -1.258409753460769e-06,
+      "hi": 2.9998748478233866e-05
+    },
+    "abs_difference": {
+      "delta": 1.2400562347802957e-18,
+      "lo": 2.335693352053733e-18,
+      "hi": 7.453889935837843e-19
+    },
+    "agrees": true
+  },
+  "weak_recall": {
+    "recomputed": {
+      "delta": -0.000522022996266929,
+      "lo": -0.0021309912854030524,
+      "hi": 0.0005818358416813094
+    },
+    "decision_json": {
+      "delta": -0.000522022996266929,
+      "lo": -0.0021309912854030524,
+      "hi": 0.0005818358416813094
+    },
+    "abs_difference": {
+      "delta": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "agrees": true
+  },
+  "verdict": {
+    "recomputed": "useful gain excluded",
+    "decision_json": "useful gain excluded",
+    "agrees": true
+  },
+  "agrees": true
+}

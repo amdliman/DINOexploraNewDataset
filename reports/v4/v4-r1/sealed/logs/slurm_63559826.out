@@ -1,0 +1,577 @@
+V4 run v4-r1 link 1/3: job 63559826 on nid002029, 2026-12-20T21:37:54Z, continuation 63559856
+NVIDIA A100-SXM4-40GB, 40960 MiB
+..............................                                           [100%]
+30 passed in 128.97s (0:02:08)
+synthetic fixture passed: reports/v4/v4-r1-fixture-63559826/REPORT.md
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+Grid size 78 will likely result in GPU under-utilization due to low occupancy.
+Grid size 110 will likely result in GPU under-utilization due to low occupancy.
+Grid size 82 will likely result in GPU under-utilization due to low occupancy.
+Grid size 100 will likely result in GPU under-utilization due to low occupancy.
+Grid size 120 will likely result in GPU under-utilization due to low occupancy.
+Grid size 70 will likely result in GPU under-utilization due to low occupancy.
+Grid size 68 will likely result in GPU under-utilization due to low occupancy.
+Grid size 102 will likely result in GPU under-utilization due to low occupancy.
+Grid size 90 will likely result in GPU under-utilization due to low occupancy.
+Grid size 108 will likely result in GPU under-utilization due to low occupancy.
+Grid size 72 will likely result in GPU under-utilization due to low occupancy.
+Grid size 98 will likely result in GPU under-utilization due to low occupancy.
+Grid size 66 will likely result in GPU under-utilization due to low occupancy.
+Grid size 104 will likely result in GPU under-utilization due to low occupancy.
+Grid size 88 will likely result in GPU under-utilization due to low occupancy.
+Grid size 76 will likely result in GPU under-utilization due to low occupancy.
+Grid size 2 will likely result in GPU under-utilization due to low occupancy.
+Grid size 48 will likely result in GPU under-utilization due to low occupancy.
+Grid size 3 will likely result in GPU under-utilization due to low occupancy.
+Grid size 106 will likely result in GPU under-utilization due to low occupancy.
+[2026-12-20T21:46:55Z] 0637dad1 draw0 rho0.95 field0: 12 written, 0 reused (13.5 s)
+Grid size 21 will likely result in GPU under-utilization due to low occupancy.
+Grid size 66 will likely result in GPU under-utilization due to low occupancy.
+[2026-12-20T21:47:04Z] 22716465 draw0 rho0.95 field0: 12 written, 0 reused (8.2 s)
+Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+Grid size 16 will likely result in GPU under-utilization due to low occupancy.
+Grid size 4 will likely result in GPU under-utilization due to low occupancy.
+Grid size 5 will likely result in GPU under-utilization due to low occupancy.
+Grid size 17 will likely result in GPU under-utilization due to low occupancy.
+Grid size 48 will likely result in GPU under-utilization due to low occupancy.
+Grid size 11 will likely result in GPU under-utilization due to low occupancy.
+Grid size 2 will likely result in GPU under-utilization due to low occupancy.
+Grid size 61 will likely result in GPU under-utilization due to low occupancy.
+Grid size 23 will likely result in GPU under-utilization due to low occupancy.
+Grid size 10 will likely result in GPU under-utilization due to low occupancy.
+Grid size 40 will likely result in GPU under-utilization due to low occupancy.
+Grid size 18 will likely result in GPU under-utilization due to low occupancy.
+Grid size 31 will likely result in GPU under-utilization due to low occupancy.
+[2026-12-20T21:47:14Z] 530417ec draw0 rho0.95 field0: 12 written, 0 reused (9.8 s)
+Grid size 112 will likely result in GPU under-utilization due to low occupancy.
+Grid size 22 will likely result in GPU under-utilization due to low occupancy.
+[2026-12-20T21:47:24Z] 55767653 draw0 rho0.95 field0: 12 written, 0 reused (9.8 s)
+Grid size 15 will likely result in GPU under-utilization due to low occupancy.
+[2026-12-20T21:47:33Z] c305bb21 draw0 rho0.95 field0: 12 written, 0 reused (8.8 s)
+[2026-12-20T21:47:43Z] c80d2c89 draw0 rho0.95 field0: 12 written, 0 reused (9.1 s)
+[2026-12-20T21:47:52Z] f4c4b800 draw0 rho0.95 field0: 12 written, 0 reused (8.7 s)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:48:29Z] population: 1575 training / 525 development frames, 7875 SSL views, 0 nonpositive references excluded
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:48:57Z] inputs: physics of 2100 frames in 28 s
+[2026-12-20T21:49:12Z] inputs: windows ready (44 s)
+[2026-12-20T21:49:56Z] inputs: complete in 87 s (34045 / 37800 training probe rows)
+[2026-12-20T21:49:57Z] manifest: 216 matrix cells written before scoring
+[2026-12-20T21:50:05Z] benchmark: 0.22 s/update -> SSL ~0.40 h for 6600 updates, peak 8.6 GB
+[2026-12-20T21:50:05Z] SSL ssl/s0/trunk13: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 700
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:51:51Z] SSL ssl/s0/trunk13: update 25/700 total 19.3267 dino 10.9059 ibot 8.2929 gram nan 0.60 s/update
+[2026-12-20T21:51:57Z] SSL ssl/s0/trunk13: update 50/700 total 18.9673 dino 10.7742 ibot 8.1583 gram nan 0.42 s/update
+[2026-12-20T21:52:03Z] SSL ssl/s0/trunk13: update 75/700 total 18.8955 dino 10.7423 ibot 8.1215 gram nan 0.36 s/update
+[2026-12-20T21:52:09Z] SSL ssl/s0/trunk13: update 100/700 total 18.8473 dino 10.7234 ibot 8.1192 gram nan 0.33 s/update
+[2026-12-20T21:52:17Z] SSL ssl/s0/trunk13: update 125/700 total 18.9346 dino 10.7529 ibot 8.1540 gram nan 0.32 s/update
+[2026-12-20T21:52:22Z] SSL ssl/s0/trunk13: update 150/700 total 18.8771 dino 10.7517 ibot 8.1429 gram nan 0.31 s/update
+[2026-12-20T21:52:28Z] SSL ssl/s0/trunk13: update 175/700 total 18.7933 dino 10.6990 ibot 8.1157 gram nan 0.30 s/update
+[2026-12-20T21:52:34Z] SSL ssl/s0/trunk13: update 200/700 total 18.7891 dino 10.6848 ibot 8.1141 gram nan 0.29 s/update
+[2026-12-20T21:52:41Z] SSL ssl/s0/trunk13: update 225/700 total 18.7926 dino 10.6969 ibot 8.1154 gram nan 0.29 s/update
+[2026-12-20T21:52:47Z] SSL ssl/s0/trunk13: update 250/700 total 18.7382 dino 10.6651 ibot 8.1035 gram nan 0.28 s/update
+[2026-12-20T21:52:53Z] SSL ssl/s0/trunk13: update 275/700 total 18.7580 dino 10.6819 ibot 8.1054 gram nan 0.28 s/update
+[2026-12-20T21:52:59Z] SSL ssl/s0/trunk13: Gram anchor frozen at update 300 (dfb642bba10b)
+[2026-12-20T21:52:59Z] SSL ssl/s0/trunk13: update 300/700 total 18.6632 dino 10.6182 ibot 8.0748 gram nan 0.28 s/update
+[2026-12-20T21:53:08Z] SSL ssl/s0/trunk13: update 325/700 total 18.6435 dino 10.5797 ibot 8.0784 gram 0.00051 0.28 s/update
+[2026-12-20T21:53:14Z] SSL ssl/s0/trunk13: update 350/700 total 18.5679 dino 10.5446 ibot 8.0551 gram 0.00092 0.28 s/update
+[2026-12-20T21:53:20Z] SSL ssl/s0/trunk13: update 375/700 total 18.6168 dino 10.5715 ibot 8.0610 gram 0.00084 0.28 s/update
+[2026-12-20T21:53:27Z] SSL ssl/s0/trunk13: update 400/700 total 18.5523 dino 10.5284 ibot 8.0490 gram 0.00082 0.28 s/update
+[2026-12-20T21:53:36Z] SSL ssl/s0/trunk13: update 425/700 total 18.5350 dino 10.5113 ibot 8.0561 gram 0.00112 0.28 s/update
+[2026-12-20T21:53:42Z] SSL ssl/s0/trunk13: update 450/700 total 18.4389 dino 10.4452 ibot 8.0233 gram 0.00138 0.28 s/update
+[2026-12-20T21:53:49Z] SSL ssl/s0/trunk13: update 475/700 total 18.5562 dino 10.5428 ibot 8.0408 gram 0.00149 0.28 s/update
+[2026-12-20T21:53:55Z] SSL ssl/s0/trunk13: update 500/700 total 18.4502 dino 10.4617 ibot 8.0154 gram 0.00129 0.28 s/update
+[2026-12-20T21:54:03Z] SSL ssl/s0/trunk13: update 525/700 total 18.4284 dino 10.4597 ibot 8.0007 gram 0.00157 0.28 s/update
+[2026-12-20T21:54:10Z] SSL ssl/s0/trunk13: update 550/700 total 18.4722 dino 10.4725 ibot 8.0241 gram 0.00175 0.28 s/update
+[2026-12-20T21:54:16Z] SSL ssl/s0/trunk13: update 575/700 total 18.4278 dino 10.4648 ibot 7.9973 gram 0.00153 0.28 s/update
+[2026-12-20T21:54:23Z] SSL ssl/s0/trunk13: update 600/700 total 18.3443 dino 10.3729 ibot 8.0026 gram 0.00157 0.28 s/update
+[2026-12-20T21:54:31Z] SSL ssl/s0/trunk13: update 625/700 total 18.3881 dino 10.4324 ibot 7.9896 gram 0.00191 0.28 s/update
+[2026-12-20T21:54:38Z] SSL ssl/s0/trunk13: update 650/700 total 18.3680 dino 10.4329 ibot 7.9684 gram 0.00157 0.28 s/update
+[2026-12-20T21:54:44Z] SSL ssl/s0/trunk13: update 675/700 total 18.3880 dino 10.4031 ibot 8.0001 gram 0.00170 0.28 s/update
+[2026-12-20T21:54:50Z] SSL ssl/s0/trunk13: update 700/700 total 18.2718 dino 10.3402 ibot 7.9680 gram 0.00201 0.28 s/update
+[2026-12-20T21:54:56Z] SSL ssl/s0/trunk13: complete (700 updates, 0 skipped)
+[2026-12-20T21:54:58Z] SSL ssl/s0/M1: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 1000
+[2026-12-20T21:55:01Z] SSL ssl/s0/M1: forked from the trunk at update 700 (digest 2d0630979085)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T21:56:52Z] SSL ssl/s0/M1: update 725/1000 total 18.3254 dino 10.3661 ibot 7.9828 gram 0.00027 0.68 s/update
+[2026-12-20T21:56:58Z] SSL ssl/s0/M1: update 750/1000 total 18.2771 dino 10.3313 ibot 7.9716 gram 0.00029 0.48 s/update
+[2026-12-20T21:57:05Z] SSL ssl/s0/M1: update 775/1000 total 18.3087 dino 10.3674 ibot 7.9738 gram 0.00025 0.41 s/update
+[2026-12-20T21:57:12Z] SSL ssl/s0/M1: update 800/1000 total 18.2301 dino 10.3082 ibot 7.9525 gram 0.00028 0.37 s/update
+[2026-12-20T21:57:21Z] SSL ssl/s0/M1: update 825/1000 total 18.2038 dino 10.2964 ibot 7.9470 gram 0.00025 0.37 s/update
+[2026-12-20T21:57:28Z] SSL ssl/s0/M1: update 850/1000 total 18.3080 dino 10.3631 ibot 7.9797 gram 0.00022 0.36 s/update
+[2026-12-20T21:57:35Z] SSL ssl/s0/M1: update 875/1000 total 18.2591 dino 10.3342 ibot 7.9637 gram 0.00026 0.35 s/update
+[2026-12-20T21:57:42Z] SSL ssl/s0/M1: update 900/1000 total 18.2761 dino 10.3505 ibot 7.9591 gram 0.00024 0.34 s/update
+[2026-12-20T21:57:51Z] SSL ssl/s0/M1: update 925/1000 total 18.2874 dino 10.3511 ibot 7.9675 gram 0.00022 0.34 s/update
+[2026-12-20T21:57:58Z] SSL ssl/s0/M1: update 950/1000 total 18.2475 dino 10.3130 ibot 7.9639 gram 0.00026 0.33 s/update
+[2026-12-20T21:58:05Z] SSL ssl/s0/M1: update 975/1000 total 18.2594 dino 10.3277 ibot 7.9634 gram 0.00024 0.33 s/update
+[2026-12-20T21:58:11Z] SSL ssl/s0/M1: update 1000/1000 total 18.2130 dino 10.2918 ibot 7.9571 gram 0.00024 0.32 s/update
+[2026-12-20T21:58:16Z] SSL ssl/s0/M1: complete (1000 updates, 0 skipped)
+[2026-12-20T21:58:18Z] SSL ssl/s0/M3: arm M3 {'views': 'physical', 'patch_embed': 'train', 'gram': False}, updates -> 1000
+[2026-12-20T21:58:21Z] SSL ssl/s0/M3: forked from the trunk at update 700 (digest 2d0630979085)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:00:58Z] SSL ssl/s0/M3: update 725/1000 total 18.3247 dino 10.3667 ibot 7.9828 gram 0.00200 0.72 s/update
+[2026-12-20T22:01:05Z] SSL ssl/s0/M3: update 750/1000 total 18.2767 dino 10.3317 ibot 7.9713 gram 0.00202 0.49 s/update
+[2026-12-20T22:01:11Z] SSL ssl/s0/M3: update 775/1000 total 18.3086 dino 10.3679 ibot 7.9736 gram 0.00193 0.41 s/update
+[2026-12-20T22:01:18Z] SSL ssl/s0/M3: update 800/1000 total 18.2296 dino 10.3086 ibot 7.9520 gram 0.00223 0.38 s/update
+[2026-12-20T22:01:27Z] SSL ssl/s0/M3: update 825/1000 total 18.2018 dino 10.2962 ibot 7.9454 gram 0.00215 0.37 s/update
+[2026-12-20T22:01:33Z] SSL ssl/s0/M3: update 850/1000 total 18.3057 dino 10.3627 ibot 7.9780 gram 0.00223 0.35 s/update
+[2026-12-20T22:01:39Z] SSL ssl/s0/M3: update 875/1000 total 18.2564 dino 10.3339 ibot 7.9623 gram 0.00210 0.34 s/update
+[2026-12-20T22:01:46Z] SSL ssl/s0/M3: update 900/1000 total 18.2728 dino 10.3501 ibot 7.9572 gram 0.00240 0.33 s/update
+[2026-12-20T22:01:54Z] SSL ssl/s0/M3: update 925/1000 total 18.2860 dino 10.3516 ibot 7.9664 gram 0.00214 0.33 s/update
+[2026-12-20T22:02:01Z] SSL ssl/s0/M3: update 950/1000 total 18.2452 dino 10.3129 ibot 7.9625 gram 0.00244 0.32 s/update
+[2026-12-20T22:02:07Z] SSL ssl/s0/M3: update 975/1000 total 18.2592 dino 10.3288 ibot 7.9624 gram 0.00218 0.32 s/update
+[2026-12-20T22:02:14Z] SSL ssl/s0/M3: update 1000/1000 total 18.2106 dino 10.2917 ibot 7.9554 gram 0.00217 0.31 s/update
+[2026-12-20T22:02:18Z] SSL ssl/s0/M3: complete (1000 updates, 0 skipped)
+[2026-12-20T22:02:19Z] SSL ssl/s0/M2: arm M2 {'views': 'physical', 'patch_embed': 'freeze', 'gram': True}, updates -> 1000
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:04:46Z] SSL ssl/s0/M2: update 25/1000 total 19.3269 dino 10.9037 ibot 8.2927 gram nan 0.66 s/update
+[2026-12-20T22:04:52Z] SSL ssl/s0/M2: update 50/1000 total 18.9818 dino 10.7751 ibot 8.1661 gram nan 0.44 s/update
+[2026-12-20T22:04:57Z] SSL ssl/s0/M2: update 75/1000 total 18.8951 dino 10.7409 ibot 8.1209 gram nan 0.37 s/update
+[2026-12-20T22:05:03Z] SSL ssl/s0/M2: update 100/1000 total 18.8411 dino 10.7210 ibot 8.1148 gram nan 0.34 s/update
+[2026-12-20T22:05:11Z] SSL ssl/s0/M2: update 125/1000 total 18.9357 dino 10.7571 ibot 8.1471 gram nan 0.33 s/update
+[2026-12-20T22:05:16Z] SSL ssl/s0/M2: update 150/1000 total 18.8622 dino 10.7485 ibot 8.1344 gram nan 0.31 s/update
+[2026-12-20T22:05:22Z] SSL ssl/s0/M2: update 175/1000 total 18.7850 dino 10.6969 ibot 8.1070 gram nan 0.30 s/update
+[2026-12-20T22:05:28Z] SSL ssl/s0/M2: update 200/1000 total 18.7777 dino 10.6836 ibot 8.1011 gram nan 0.29 s/update
+[2026-12-20T22:05:36Z] SSL ssl/s0/M2: update 225/1000 total 18.7819 dino 10.6998 ibot 8.0999 gram nan 0.29 s/update
+[2026-12-20T22:05:41Z] SSL ssl/s0/M2: update 250/1000 total 18.7250 dino 10.6653 ibot 8.0887 gram nan 0.29 s/update
+[2026-12-20T22:05:47Z] SSL ssl/s0/M2: update 275/1000 total 18.7341 dino 10.6783 ibot 8.0858 gram nan 0.28 s/update
+[2026-12-20T22:05:53Z] SSL ssl/s0/M2: Gram anchor frozen at update 300 (15d8df8c0adb)
+[2026-12-20T22:05:53Z] SSL ssl/s0/M2: update 300/1000 total 18.6379 dino 10.6181 ibot 8.0496 gram nan 0.28 s/update
+[2026-12-20T22:06:01Z] SSL ssl/s0/M2: update 325/1000 total 18.6127 dino 10.5791 ibot 8.0494 gram 0.00088 0.28 s/update
+[2026-12-20T22:06:08Z] SSL ssl/s0/M2: update 350/1000 total 18.5422 dino 10.5435 ibot 8.0304 gram 0.00068 0.28 s/update
+[2026-12-20T22:06:14Z] SSL ssl/s0/M2: update 375/1000 total 18.5918 dino 10.5693 ibot 8.0359 gram 0.00099 0.28 s/update
+[2026-12-20T22:06:20Z] SSL ssl/s0/M2: update 400/1000 total 18.5163 dino 10.5199 ibot 8.0200 gram 0.00130 0.28 s/update
+[2026-12-20T22:06:29Z] SSL ssl/s0/M2: update 425/1000 total 18.5064 dino 10.5141 ibot 8.0230 gram 0.00145 0.28 s/update
+[2026-12-20T22:06:35Z] SSL ssl/s0/M2: update 450/1000 total 18.4068 dino 10.4432 ibot 7.9929 gram 0.00136 0.28 s/update
+[2026-12-20T22:06:42Z] SSL ssl/s0/M2: update 475/1000 total 18.5228 dino 10.5418 ibot 8.0078 gram 0.00134 0.28 s/update
+[2026-12-20T22:06:48Z] SSL ssl/s0/M2: update 500/1000 total 18.4128 dino 10.4600 ibot 7.9808 gram 0.00149 0.28 s/update
+[2026-12-20T22:06:57Z] SSL ssl/s0/M2: update 525/1000 total 18.3828 dino 10.4526 ibot 7.9640 gram 0.00206 0.28 s/update
+[2026-12-20T22:07:03Z] SSL ssl/s0/M2: update 550/1000 total 18.4224 dino 10.4653 ibot 7.9841 gram 0.00173 0.28 s/update
+[2026-12-20T22:07:09Z] SSL ssl/s0/M2: update 575/1000 total 18.3842 dino 10.4570 ibot 7.9639 gram 0.00201 0.28 s/update
+[2026-12-20T22:07:16Z] SSL ssl/s0/M2: update 600/1000 total 18.3022 dino 10.3674 ibot 7.9662 gram 0.00204 0.28 s/update
+[2026-12-20T22:07:24Z] SSL ssl/s0/M2: update 625/1000 total 18.3480 dino 10.4301 ibot 7.9515 gram 0.00259 0.28 s/update
+[2026-12-20T22:07:30Z] SSL ssl/s0/M2: update 650/1000 total 18.3203 dino 10.4265 ibot 7.9283 gram 0.00215 0.28 s/update
+[2026-12-20T22:07:37Z] SSL ssl/s0/M2: update 675/1000 total 18.3357 dino 10.3997 ibot 7.9515 gram 0.00201 0.28 s/update
+[2026-12-20T22:07:43Z] SSL ssl/s0/M2: update 700/1000 total 18.2271 dino 10.3397 ibot 7.9229 gram 0.00214 0.28 s/update
+[2026-12-20T22:07:52Z] SSL ssl/s0/M2: update 725/1000 total 18.2776 dino 10.3635 ibot 7.9380 gram 0.00025 0.28 s/update
+[2026-12-20T22:07:58Z] SSL ssl/s0/M2: update 750/1000 total 18.2321 dino 10.3302 ibot 7.9284 gram 0.00026 0.28 s/update
+[2026-12-20T22:08:05Z] SSL ssl/s0/M2: update 775/1000 total 18.2600 dino 10.3652 ibot 7.9277 gram 0.00021 0.28 s/update
+[2026-12-20T22:08:11Z] SSL ssl/s0/M2: update 800/1000 total 18.1845 dino 10.3074 ibot 7.9081 gram 0.00023 0.28 s/update
+[2026-12-20T22:08:20Z] SSL ssl/s0/M2: update 825/1000 total 18.1499 dino 10.2886 ibot 7.9022 gram 0.00019 0.28 s/update
+[2026-12-20T22:08:27Z] SSL ssl/s0/M2: update 850/1000 total 18.2621 dino 10.3603 ibot 7.9353 gram 0.00017 0.28 s/update
+[2026-12-20T22:08:33Z] SSL ssl/s0/M2: update 875/1000 total 18.2063 dino 10.3316 ibot 7.9127 gram 0.00022 0.28 s/update
+[2026-12-20T22:08:40Z] SSL ssl/s0/M2: update 900/1000 total 18.2328 dino 10.3537 ibot 7.9131 gram 0.00019 0.28 s/update
+[2026-12-20T22:08:49Z] SSL ssl/s0/M2: update 925/1000 total 18.2458 dino 10.3495 ibot 7.9284 gram 0.00017 0.28 s/update
+[2026-12-20T22:08:55Z] SSL ssl/s0/M2: update 950/1000 total 18.1914 dino 10.3095 ibot 7.9130 gram 0.00019 0.28 s/update
+[2026-12-20T22:09:02Z] SSL ssl/s0/M2: update 975/1000 total 18.2153 dino 10.3247 ibot 7.9203 gram 0.00019 0.28 s/update
+[2026-12-20T22:09:09Z] SSL ssl/s0/M2: update 1000/1000 total 18.1648 dino 10.2910 ibot 7.9099 gram 0.00018 0.28 s/update
+[2026-12-20T22:09:13Z] SSL ssl/s0/M2: complete (1000 updates, 0 skipped)
+[2026-12-20T22:09:14Z] SSL ssl/s0/M4: arm M4 {'views': 'poisson', 'patch_embed': 'train', 'gram': True}, updates -> 1000
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:11:57Z] SSL ssl/s0/M4: update 25/1000 total 19.3169 dino 10.8896 ibot 8.2983 gram nan 0.67 s/update
+[2026-12-20T22:12:03Z] SSL ssl/s0/M4: update 50/1000 total 18.9673 dino 10.7641 ibot 8.1659 gram nan 0.45 s/update
+[2026-12-20T22:12:09Z] SSL ssl/s0/M4: update 75/1000 total 18.8843 dino 10.7266 ibot 8.1287 gram nan 0.38 s/update
+[2026-12-20T22:12:15Z] SSL ssl/s0/M4: update 100/1000 total 18.8260 dino 10.6979 ibot 8.1259 gram nan 0.34 s/update
+[2026-12-20T22:12:22Z] SSL ssl/s0/M4: update 125/1000 total 18.9268 dino 10.7385 ibot 8.1569 gram nan 0.34 s/update
+[2026-12-20T22:12:28Z] SSL ssl/s0/M4: update 150/1000 total 18.8450 dino 10.7250 ibot 8.1416 gram nan 0.32 s/update
+[2026-12-20T22:12:34Z] SSL ssl/s0/M4: update 175/1000 total 18.7749 dino 10.6744 ibot 8.1197 gram nan 0.31 s/update
+[2026-12-20T22:12:40Z] SSL ssl/s0/M4: update 200/1000 total 18.7688 dino 10.6602 ibot 8.1173 gram nan 0.30 s/update
+[2026-12-20T22:12:47Z] SSL ssl/s0/M4: update 225/1000 total 18.7688 dino 10.6663 ibot 8.1209 gram nan 0.30 s/update
+[2026-12-20T22:12:53Z] SSL ssl/s0/M4: update 250/1000 total 18.7032 dino 10.6313 ibot 8.1046 gram nan 0.29 s/update
+[2026-12-20T22:12:59Z] SSL ssl/s0/M4: update 275/1000 total 18.7273 dino 10.6489 ibot 8.1074 gram nan 0.29 s/update
+[2026-12-20T22:13:05Z] SSL ssl/s0/M4: Gram anchor frozen at update 300 (a5af211bcf19)
+[2026-12-20T22:13:05Z] SSL ssl/s0/M4: update 300/1000 total 18.6396 dino 10.5864 ibot 8.0793 gram nan 0.28 s/update
+[2026-12-20T22:13:14Z] SSL ssl/s0/M4: update 325/1000 total 18.6066 dino 10.5420 ibot 8.0763 gram 0.00054 0.29 s/update
+[2026-12-20T22:13:20Z] SSL ssl/s0/M4: update 350/1000 total 18.5360 dino 10.5119 ibot 8.0604 gram 0.00062 0.28 s/update
+[2026-12-20T22:13:27Z] SSL ssl/s0/M4: update 375/1000 total 18.5865 dino 10.5313 ibot 8.0730 gram 0.00046 0.28 s/update
+[2026-12-20T22:13:33Z] SSL ssl/s0/M4: update 400/1000 total 18.5178 dino 10.4836 ibot 8.0575 gram 0.00068 0.28 s/update
+[2026-12-20T22:13:42Z] SSL ssl/s0/M4: update 425/1000 total 18.4930 dino 10.4663 ibot 8.0548 gram 0.00072 0.29 s/update
+[2026-12-20T22:13:48Z] SSL ssl/s0/M4: update 450/1000 total 18.3982 dino 10.4017 ibot 8.0297 gram 0.00078 0.28 s/update
+[2026-12-20T22:13:55Z] SSL ssl/s0/M4: update 475/1000 total 18.5137 dino 10.4879 ibot 8.0507 gram 0.00110 0.28 s/update
+[2026-12-20T22:14:01Z] SSL ssl/s0/M4: update 500/1000 total 18.4091 dino 10.4121 ibot 8.0203 gram 0.00101 0.28 s/update
+[2026-12-20T22:14:10Z] SSL ssl/s0/M4: update 525/1000 total 18.3855 dino 10.4061 ibot 8.0105 gram 0.00116 0.28 s/update
+[2026-12-20T22:14:16Z] SSL ssl/s0/M4: update 550/1000 total 18.4190 dino 10.4230 ibot 8.0192 gram 0.00139 0.28 s/update
+[2026-12-20T22:14:23Z] SSL ssl/s0/M4: update 575/1000 total 18.3668 dino 10.3999 ibot 8.0018 gram 0.00133 0.28 s/update
+[2026-12-20T22:14:29Z] SSL ssl/s0/M4: update 600/1000 total 18.3048 dino 10.3229 ibot 8.0126 gram 0.00127 0.28 s/update
+[2026-12-20T22:14:38Z] SSL ssl/s0/M4: update 625/1000 total 18.3363 dino 10.3814 ibot 7.9877 gram 0.00144 0.28 s/update
+[2026-12-20T22:14:44Z] SSL ssl/s0/M4: update 650/1000 total 18.3037 dino 10.3666 ibot 7.9739 gram 0.00136 0.28 s/update
+[2026-12-20T22:14:51Z] SSL ssl/s0/M4: update 675/1000 total 18.3350 dino 10.3451 ibot 8.0010 gram 0.00120 0.28 s/update
+[2026-12-20T22:14:57Z] SSL ssl/s0/M4: update 700/1000 total 18.2076 dino 10.2760 ibot 7.9644 gram 0.00159 0.28 s/update
+[2026-12-20T22:15:06Z] SSL ssl/s0/M4: update 725/1000 total 18.2560 dino 10.3020 ibot 7.9812 gram 0.00024 0.28 s/update
+[2026-12-20T22:15:13Z] SSL ssl/s0/M4: update 750/1000 total 18.2176 dino 10.2666 ibot 7.9799 gram 0.00023 0.28 s/update
+[2026-12-20T22:15:19Z] SSL ssl/s0/M4: update 775/1000 total 18.2597 dino 10.3090 ibot 7.9873 gram 0.00019 0.28 s/update
+[2026-12-20T22:15:26Z] SSL ssl/s0/M4: update 800/1000 total 18.1777 dino 10.2501 ibot 7.9534 gram 0.00022 0.28 s/update
+[2026-12-20T22:15:35Z] SSL ssl/s0/M4: update 825/1000 total 18.1550 dino 10.2446 ibot 7.9438 gram 0.00019 0.28 s/update
+[2026-12-20T22:15:42Z] SSL ssl/s0/M4: update 850/1000 total 18.2544 dino 10.3064 ibot 7.9794 gram 0.00019 0.28 s/update
+[2026-12-20T22:15:48Z] SSL ssl/s0/M4: update 875/1000 total 18.2026 dino 10.2742 ibot 7.9659 gram 0.00018 0.28 s/update
+[2026-12-20T22:15:55Z] SSL ssl/s0/M4: update 900/1000 total 18.2232 dino 10.2977 ibot 7.9594 gram 0.00019 0.28 s/update
+[2026-12-20T22:16:04Z] SSL ssl/s0/M4: update 925/1000 total 18.2387 dino 10.2947 ibot 7.9754 gram 0.00016 0.28 s/update
+[2026-12-20T22:16:11Z] SSL ssl/s0/M4: update 950/1000 total 18.1993 dino 10.2580 ibot 7.9697 gram 0.00018 0.28 s/update
+[2026-12-20T22:16:17Z] SSL ssl/s0/M4: update 975/1000 total 18.2181 dino 10.2792 ibot 7.9682 gram 0.00017 0.28 s/update
+[2026-12-20T22:16:24Z] SSL ssl/s0/M4: update 1000/1000 total 18.1682 dino 10.2422 ibot 7.9601 gram 0.00020 0.28 s/update
+[2026-12-20T22:16:28Z] SSL ssl/s0/M4: complete (1000 updates, 0 skipped)
+[2026-12-20T22:16:30Z] SSL ssl/s1/trunk13: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 700
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:18:46Z] SSL ssl/s1/trunk13: update 25/700 total 19.2111 dino 10.8369 ibot 8.2663 gram nan 0.68 s/update
+[2026-12-20T22:18:52Z] SSL ssl/s1/trunk13: update 50/700 total 19.0729 dino 10.8146 ibot 8.2108 gram nan 0.45 s/update
+[2026-12-20T22:18:58Z] SSL ssl/s1/trunk13: update 75/700 total 18.9515 dino 10.7570 ibot 8.1850 gram nan 0.38 s/update
+[2026-12-20T22:19:04Z] SSL ssl/s1/trunk13: update 100/700 total 18.9356 dino 10.7372 ibot 8.1755 gram nan 0.35 s/update
+[2026-12-20T22:19:12Z] SSL ssl/s1/trunk13: update 125/700 total 18.8776 dino 10.7250 ibot 8.1587 gram nan 0.34 s/update
+[2026-12-20T22:19:17Z] SSL ssl/s1/trunk13: update 150/700 total 18.8958 dino 10.7332 ibot 8.1654 gram nan 0.32 s/update
+[2026-12-20T22:19:23Z] SSL ssl/s1/trunk13: update 175/700 total 18.8458 dino 10.7229 ibot 8.1446 gram nan 0.31 s/update
+[2026-12-20T22:19:29Z] SSL ssl/s1/trunk13: update 200/700 total 18.8168 dino 10.6921 ibot 8.1397 gram nan 0.30 s/update
+[2026-12-20T22:19:37Z] SSL ssl/s1/trunk13: update 225/700 total 18.8680 dino 10.7258 ibot 8.1527 gram nan 0.30 s/update
+[2026-12-20T22:19:42Z] SSL ssl/s1/trunk13: update 250/700 total 18.7090 dino 10.6277 ibot 8.1152 gram nan 0.29 s/update
+[2026-12-20T22:19:48Z] SSL ssl/s1/trunk13: update 275/700 total 18.7035 dino 10.6088 ibot 8.1074 gram nan 0.29 s/update
+[2026-12-20T22:19:54Z] SSL ssl/s1/trunk13: Gram anchor frozen at update 300 (7ecfdbd4bc9c)
+[2026-12-20T22:19:54Z] SSL ssl/s1/trunk13: update 300/700 total 18.7035 dino 10.6134 ibot 8.1018 gram nan 0.28 s/update
+[2026-12-20T22:20:03Z] SSL ssl/s1/trunk13: update 325/700 total 18.6246 dino 10.5703 ibot 8.0890 gram 0.00105 0.29 s/update
+[2026-12-20T22:20:09Z] SSL ssl/s1/trunk13: update 350/700 total 18.6875 dino 10.5990 ibot 8.1016 gram 0.00152 0.28 s/update
+[2026-12-20T22:20:15Z] SSL ssl/s1/trunk13: update 375/700 total 18.6014 dino 10.5481 ibot 8.0844 gram 0.00131 0.28 s/update
+[2026-12-20T22:20:22Z] SSL ssl/s1/trunk13: update 400/700 total 18.6236 dino 10.5829 ibot 8.0660 gram 0.00121 0.28 s/update
+[2026-12-20T22:20:30Z] SSL ssl/s1/trunk13: update 425/700 total 18.5545 dino 10.5314 ibot 8.0490 gram 0.00138 0.28 s/update
+[2026-12-20T22:20:37Z] SSL ssl/s1/trunk13: update 450/700 total 18.5104 dino 10.4853 ibot 8.0542 gram 0.00214 0.28 s/update
+[2026-12-20T22:20:43Z] SSL ssl/s1/trunk13: update 475/700 total 18.4843 dino 10.4579 ibot 8.0401 gram 0.00178 0.28 s/update
+[2026-12-20T22:20:50Z] SSL ssl/s1/trunk13: update 500/700 total 18.4489 dino 10.4461 ibot 8.0370 gram 0.00193 0.28 s/update
+[2026-12-20T22:20:58Z] SSL ssl/s1/trunk13: update 525/700 total 18.3892 dino 10.4149 ibot 8.0066 gram 0.00214 0.28 s/update
+[2026-12-20T22:21:05Z] SSL ssl/s1/trunk13: update 550/700 total 18.3521 dino 10.3833 ibot 7.9989 gram 0.00185 0.28 s/update
+[2026-12-20T22:21:11Z] SSL ssl/s1/trunk13: update 575/700 total 18.4238 dino 10.4346 ibot 8.0169 gram 0.00235 0.28 s/update
+[2026-12-20T22:21:17Z] SSL ssl/s1/trunk13: update 600/700 total 18.3421 dino 10.3826 ibot 7.9948 gram 0.00265 0.28 s/update
+[2026-12-20T22:21:26Z] SSL ssl/s1/trunk13: update 625/700 total 18.3617 dino 10.3948 ibot 8.0017 gram 0.00228 0.28 s/update
+[2026-12-20T22:21:32Z] SSL ssl/s1/trunk13: update 650/700 total 18.3427 dino 10.3795 ibot 7.9941 gram 0.00209 0.28 s/update
+[2026-12-20T22:21:39Z] SSL ssl/s1/trunk13: update 675/700 total 18.2695 dino 10.3343 ibot 7.9703 gram 0.00249 0.28 s/update
+[2026-12-20T22:21:45Z] SSL ssl/s1/trunk13: update 700/700 total 18.3607 dino 10.3933 ibot 7.9947 gram 0.00264 0.28 s/update
+[2026-12-20T22:21:51Z] SSL ssl/s1/trunk13: complete (700 updates, 0 skipped)
+[2026-12-20T22:21:53Z] SSL ssl/s1/M1: arm M1 {'views': 'physical', 'patch_embed': 'train', 'gram': True}, updates -> 1000
+[2026-12-20T22:21:55Z] SSL ssl/s1/M1: forked from the trunk at update 700 (digest f79dbb799ddf)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:23:52Z] SSL ssl/s1/M1: update 725/1000 total 18.3886 dino 10.4307 ibot 7.9897 gram 0.00040 0.64 s/update
+[2026-12-20T22:23:59Z] SSL ssl/s1/M1: update 750/1000 total 18.2672 dino 10.3274 ibot 7.9820 gram 0.00031 0.46 s/update
+[2026-12-20T22:24:05Z] SSL ssl/s1/M1: update 775/1000 total 18.3142 dino 10.3627 ibot 7.9797 gram 0.00029 0.40 s/update
+[2026-12-20T22:24:12Z] SSL ssl/s1/M1: update 800/1000 total 18.2786 dino 10.3488 ibot 7.9646 gram 0.00026 0.37 s/update
+[2026-12-20T22:24:21Z] SSL ssl/s1/M1: update 825/1000 total 18.2230 dino 10.3073 ibot 7.9518 gram 0.00023 0.36 s/update
+[2026-12-20T22:24:28Z] SSL ssl/s1/M1: update 850/1000 total 18.2863 dino 10.3374 ibot 7.9747 gram 0.00023 0.35 s/update
+[2026-12-20T22:24:35Z] SSL ssl/s1/M1: update 875/1000 total 18.5494 dino 10.5881 ibot 7.9905 gram 0.00024 0.34 s/update
+[2026-12-20T22:24:41Z] SSL ssl/s1/M1: update 900/1000 total 18.2831 dino 10.3290 ibot 7.9816 gram 0.00024 0.33 s/update
+[2026-12-20T22:24:50Z] SSL ssl/s1/M1: update 925/1000 total 18.2150 dino 10.2970 ibot 7.9581 gram 0.00024 0.33 s/update
+[2026-12-20T22:24:57Z] SSL ssl/s1/M1: update 950/1000 total 18.2119 dino 10.2878 ibot 7.9594 gram 0.00025 0.33 s/update
+[2026-12-20T22:25:04Z] SSL ssl/s1/M1: update 975/1000 total 18.3263 dino 10.3847 ibot 7.9820 gram 0.00022 0.32 s/update
+[2026-12-20T22:25:10Z] SSL ssl/s1/M1: update 1000/1000 total 18.3634 dino 10.4089 ibot 7.9850 gram 0.00027 0.32 s/update
+[2026-12-20T22:25:14Z] SSL ssl/s1/M1: complete (1000 updates, 0 skipped)
+[2026-12-20T22:25:16Z] SSL ssl/s1/M3: arm M3 {'views': 'physical', 'patch_embed': 'train', 'gram': False}, updates -> 1000
+[2026-12-20T22:25:19Z] SSL ssl/s1/M3: forked from the trunk at update 700 (digest f79dbb799ddf)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:27:18Z] SSL ssl/s1/M3: update 725/1000 total 18.3885 dino 10.4311 ibot 7.9902 gram 0.00291 0.64 s/update
+[2026-12-20T22:27:24Z] SSL ssl/s1/M3: update 750/1000 total 18.2657 dino 10.3269 ibot 7.9816 gram 0.00271 0.45 s/update
+[2026-12-20T22:27:31Z] SSL ssl/s1/M3: update 775/1000 total 18.3128 dino 10.3630 ibot 7.9790 gram 0.00257 0.39 s/update
+[2026-12-20T22:27:37Z] SSL ssl/s1/M3: update 800/1000 total 18.2767 dino 10.3484 ibot 7.9640 gram 0.00257 0.36 s/update
+[2026-12-20T22:27:49Z] SSL ssl/s1/M3: update 825/1000 total 18.2210 dino 10.3072 ibot 7.9504 gram 0.00247 0.38 s/update
+[2026-12-20T22:27:56Z] SSL ssl/s1/M3: update 850/1000 total 18.2839 dino 10.3370 ibot 7.9730 gram 0.00278 0.36 s/update
+[2026-12-20T22:28:02Z] SSL ssl/s1/M3: update 875/1000 total 18.5479 dino 10.5898 ibot 7.9880 gram 0.00289 0.35 s/update
+[2026-12-20T22:28:09Z] SSL ssl/s1/M3: update 900/1000 total 18.2811 dino 10.3293 ibot 7.9802 gram 0.00276 0.34 s/update
+[2026-12-20T22:28:17Z] SSL ssl/s1/M3: update 925/1000 total 18.2134 dino 10.2970 ibot 7.9571 gram 0.00285 0.34 s/update
+[2026-12-20T22:28:24Z] SSL ssl/s1/M3: update 950/1000 total 18.2085 dino 10.2878 ibot 7.9572 gram 0.00287 0.33 s/update
+[2026-12-20T22:28:30Z] SSL ssl/s1/M3: update 975/1000 total 18.3231 dino 10.3846 ibot 7.9802 gram 0.00269 0.32 s/update
+[2026-12-20T22:28:37Z] SSL ssl/s1/M3: update 1000/1000 total 18.3600 dino 10.4075 ibot 7.9831 gram 0.00345 0.32 s/update
+[2026-12-20T22:28:42Z] SSL ssl/s1/M3: complete (1000 updates, 0 skipped)
+[2026-12-20T22:28:45Z] SSL ssl/s1/M2: arm M2 {'views': 'physical', 'patch_embed': 'freeze', 'gram': True}, updates -> 1000
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.cupyx.jit.rawkernel is experimental. The interface can change in the future.
+
+[2026-12-20T22:30:47Z] SSL ssl/s1/M2: update 25/1000 total 19.2141 dino 10.8351 ibot 8.2676 gram nan 0.83 s/update
+[2026-12-20T22:30:53Z] SSL ssl/s1/M2: update 50/1000 total 19.0717 dino 10.8121 ibot 8.2114 gram nan 0.53 s/update
+[2026-12-20T22:30:59Z] SSL ssl/s1/M2: update 75/1000 total 18.9502 dino 10.7573 ibot 8.1838 gram nan 0.43 s/update
+[2026-12-20T22:31:04Z] SSL ssl/s1/M2: update 100/1000 total 18.9370 dino 10.7379 ibot 8.1772 gram nan 0.38 s/update
+[2026-12-20T22:31:12Z] SSL ssl/s1/M2: update 125/1000 total 18.8767 dino 10.7214 ibot 8.1616 gram nan 0.37 s/update
+[2026-12-20T22:31:18Z] SSL ssl/s1/M2: update 150/1000 total 18.8946 dino 10.7333 ibot 8.1634 gram nan 0.35 s/update
+[2026-12-20T22:31:24Z] SSL ssl/s1/M2: update 175/1000 total 18.8502 dino 10.7215 ibot 8.1493 gram nan 0.33 s/update
+[2026-12-20T22:31:29Z] SSL ssl/s1/M2: update 200/1000 total 18.8191 dino 10.6902 ibot 8.1424 gram nan 0.32 s/update
+[2026-12-20T22:31:37Z] SSL ssl/s1/M2: update 225/1000 total 18.8582 dino 10.7152 ibot 8.1532 gram nan 0.31 s/update
+[2026-12-20T22:31:43Z] SSL ssl/s1/M2: update 250/1000 total 18.7008 dino 10.6206 ibot 8.1134 gram nan 0.31 s/update
+[2026-12-20T22:31:49Z] SSL ssl/s1/M2: update 275/1000 total 18.7019 dino 10.6062 ibot 8.1086 gram nan 0.30 s/update
+[2026-12-20T22:31:55Z] SSL ssl/s1/M2: Gram anchor frozen at update 300 (0d445f40f022)
+[2026-12-20T22:31:55Z] SSL ssl/s1/M2: update 300/1000 total 18.7106 dino 10.6181 ibot 8.1039 gram nan 0.29 s/update
+[2026-12-20T22:32:03Z] SSL ssl/s1/M2: update 325/1000 total 18.6272 dino 10.5660 ibot 8.0946 gram 0.00109 0.30 s/update
+[2026-12-20T22:32:09Z] SSL ssl/s1/M2: update 350/1000 total 18.6957 dino 10.6050 ibot 8.0998 gram 0.00182 0.29 s/update
+[2026-12-20T22:32:16Z] SSL ssl/s1/M2: update 375/1000 total 18.6037 dino 10.5488 ibot 8.0876 gram 0.00169 0.29 s/update
+[2026-12-20T22:32:22Z] SSL ssl/s1/M2: update 400/1000 total 18.6150 dino 10.5760 ibot 8.0665 gram 0.00135 0.29 s/update
+[2026-12-20T22:32:31Z] SSL ssl/s1/M2: update 425/1000 total 18.5500 dino 10.5250 ibot 8.0511 gram 0.00210 0.29 s/update
+[2026-12-20T22:32:37Z] SSL ssl/s1/M2: update 450/1000 total 18.5063 dino 10.4797 ibot 8.0545 gram 0.00239 0.29 s/update
+[2026-12-20T22:32:43Z] SSL ssl/s1/M2: update 475/1000 total 18.4718 dino 10.4475 ibot 8.0429 gram 0.00196 0.29 s/update
+[2026-12-20T22:32:50Z] SSL ssl/s1/M2: update 500/1000 total 18.4433 dino 10.4419 ibot 8.0358 gram 0.00196 0.29 s/update
+[2026-12-20T22:32:58Z] SSL ssl/s1/M2: update 525/1000 total 18.3985 dino 10.4144 ibot 8.0159 gram 0.00198 0.29 s/update
+[2026-12-20T22:33:05Z] SSL ssl/s1/M2: update 550/1000 total 18.3556 dino 10.3834 ibot 8.0019 gram 0.00262 0.29 s/update
+[2026-12-20T22:33:11Z] SSL ssl/s1/M2: update 575/1000 total 18.4268 dino 10.4372 ibot 8.0149 gram 0.00226 0.29 s/update
+[2026-12-20T22:33:18Z] SSL ssl/s1/M2: update 600/1000 total 18.3472 dino 10.3853 ibot 7.9979 gram 0.00283 0.29 s/update
+[2026-12-20T22:33:26Z] SSL ssl/s1/M2: update 625/1000 total 18.3537 dino 10.3901 ibot 7.9985 gram 0.00263 0.29 s/update
+[2026-12-20T22:33:33Z] SSL ssl/s1/M2: update 650/1000 total 18.3334 dino 10.3675 ibot 7.9947 gram 0.00204 0.29 s/update
+[2026-12-20T22:33:39Z] SSL ssl/s1/M2: update 675/1000 total 18.2712 dino 10.3332 ibot 7.9735 gram 0.00242 0.29 s/update
+[2026-12-20T22:33:45Z] SSL ssl/s1/M2: update 700/1000 total 18.3643 dino 10.3960 ibot 7.9966 gram 0.00256 0.28 s/update
+[2026-12-20T22:33:54Z] SSL ssl/s1/M2: update 725/1000 total 18.3871 dino 10.4278 ibot 7.9920 gram 0.00029 0.29 s/update
+[2026-12-20T22:34:01Z] SSL ssl/s1/M2: update 750/1000 total 18.2519 dino 10.3157 ibot 7.9799 gram 0.00025 0.29 s/update
+[2026-12-20T22:34:07Z] SSL ssl/s1/M2: update 775/1000 total 18.2997 dino 10.3525 ibot 7.9756 gram 0.00022 0.29 s/update
+[2026-12-20T22:34:14Z] SSL ssl/s1/M2: update 800/1000 total 18.2749 dino 10.3399 ibot 7.9699 gram 0.00021 0.28 s/update
+[2026-12-20T22:34:23Z] SSL ssl/s1/M2: update 825/1000 total 18.2188 dino 10.2995 ibot 7.9558 gram 0.00018 0.29 s/update
+[2026-12-20T22:34:29Z] SSL ssl/s1/M2: update 850/1000 total 18.2856 dino 10.3369 ibot 7.9779 gram 0.00018 0.29 s/update
+[2026-12-20T22:34:36Z] SSL ssl/s1/M2: update 875/1000 total 18.5396 dino 10.5828 ibot 7.9876 gram 0.00018 0.29 s/update
+[2026-12-20T22:34:43Z] SSL ssl/s1/M2: update 900/1000 total 18.2868 dino 10.3290 ibot 7.9863 gram 0.00020 0.28 s/update
+[2026-12-20T22:34:51Z] SSL ssl/s1/M2: update 925/1000 total 18.2170 dino 10.2951 ibot 7.9625 gram 0.00018 0.29 s/update
+[2026-12-20T22:34:58Z] SSL ssl/s1/M2: update 950/1000 total 18.2118 dino 10.2850 ibot 7.9626 gram 0.00020 0.29 s/update
+[2026-12-20T22:35:05Z] SSL ssl/s1/M2: update 975/1000 total 18.3178 dino 10.3821 ibot 7.9772 gram 0.00016 0.29 s/update
+[2026-12-20T22:35:11Z] SSL ssl/s1/M2: update 1000/1000 total 18.3715 dino 10.4130 ibot 7.9866 gram 0.00019 0.28 s/update
+[2026-12-20T22:35:15Z] SSL ssl/s1/M2: complete (1000 updates, 0 skipped)
+[2026-12-20T22:35:17Z] SSL ssl/s1/M4: arm M4 {'views': 'poisson', 'patch_embed': 'train', 'gram': True}, updates -> 1000
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:37:32Z] SSL ssl/s1/M4: update 25/1000 total 19.2001 dino 10.8185 ibot 8.2677 gram nan 0.63 s/update
+[2026-12-20T22:37:38Z] SSL ssl/s1/M4: update 50/1000 total 19.0593 dino 10.7986 ibot 8.2077 gram nan 0.43 s/update
+[2026-12-20T22:37:44Z] SSL ssl/s1/M4: update 75/1000 total 18.9295 dino 10.7347 ibot 8.1874 gram nan 0.37 s/update
+[2026-12-20T22:37:49Z] SSL ssl/s1/M4: update 100/1000 total 18.9233 dino 10.7187 ibot 8.1812 gram nan 0.33 s/update
+[2026-12-20T22:37:57Z] SSL ssl/s1/M4: update 125/1000 total 18.8697 dino 10.7060 ibot 8.1661 gram nan 0.33 s/update
+[2026-12-20T22:38:03Z] SSL ssl/s1/M4: update 150/1000 total 18.8851 dino 10.7138 ibot 8.1678 gram nan 0.31 s/update
+[2026-12-20T22:38:09Z] SSL ssl/s1/M4: update 175/1000 total 18.8359 dino 10.6971 ibot 8.1554 gram nan 0.30 s/update
+[2026-12-20T22:38:14Z] SSL ssl/s1/M4: update 200/1000 total 18.7891 dino 10.6614 ibot 8.1444 gram nan 0.29 s/update
+[2026-12-20T22:38:22Z] SSL ssl/s1/M4: update 225/1000 total 18.8275 dino 10.6816 ibot 8.1549 gram nan 0.29 s/update
+[2026-12-20T22:38:28Z] SSL ssl/s1/M4: update 250/1000 total 18.6708 dino 10.5868 ibot 8.1172 gram nan 0.29 s/update
+[2026-12-20T22:38:34Z] SSL ssl/s1/M4: update 275/1000 total 18.6769 dino 10.5728 ibot 8.1167 gram nan 0.28 s/update
+[2026-12-20T22:38:40Z] SSL ssl/s1/M4: Gram anchor frozen at update 300 (06213137812f)
+[2026-12-20T22:38:40Z] SSL ssl/s1/M4: update 300/1000 total 18.6943 dino 10.5813 ibot 8.1186 gram nan 0.28 s/update
+[2026-12-20T22:38:48Z] SSL ssl/s1/M4: update 325/1000 total 18.5930 dino 10.5253 ibot 8.0979 gram 0.00073 0.28 s/update
+[2026-12-20T22:38:55Z] SSL ssl/s1/M4: update 350/1000 total 18.6828 dino 10.5705 ibot 8.1192 gram 0.00093 0.28 s/update
+[2026-12-20T22:39:01Z] SSL ssl/s1/M4: update 375/1000 total 18.5769 dino 10.5085 ibot 8.0985 gram 0.00084 0.28 s/update
+[2026-12-20T22:39:08Z] SSL ssl/s1/M4: update 400/1000 total 18.5783 dino 10.5238 ibot 8.0770 gram 0.00071 0.28 s/update
+[2026-12-20T22:39:16Z] SSL ssl/s1/M4: update 425/1000 total 18.5212 dino 10.4826 ibot 8.0653 gram 0.00115 0.28 s/update
+[2026-12-20T22:39:23Z] SSL ssl/s1/M4: update 450/1000 total 18.4972 dino 10.4432 ibot 8.0765 gram 0.00123 0.28 s/update
+[2026-12-20T22:39:29Z] SSL ssl/s1/M4: update 475/1000 total 18.4327 dino 10.3906 ibot 8.0571 gram 0.00127 0.28 s/update
+[2026-12-20T22:39:36Z] SSL ssl/s1/M4: update 500/1000 total 18.4075 dino 10.3949 ibot 8.0494 gram 0.00133 0.28 s/update
+[2026-12-20T22:39:44Z] SSL ssl/s1/M4: update 525/1000 total 18.3653 dino 10.3623 ibot 8.0345 gram 0.00151 0.28 s/update
+[2026-12-20T22:39:51Z] SSL ssl/s1/M4: update 550/1000 total 18.3275 dino 10.3313 ibot 8.0273 gram 0.00139 0.28 s/update
+[2026-12-20T22:39:57Z] SSL ssl/s1/M4: update 575/1000 total 18.4159 dino 10.3897 ibot 8.0492 gram 0.00133 0.28 s/update
+[2026-12-20T22:40:04Z] SSL ssl/s1/M4: update 600/1000 total 18.3236 dino 10.3390 ibot 8.0195 gram 0.00180 0.28 s/update
+[2026-12-20T22:40:12Z] SSL ssl/s1/M4: update 625/1000 total 18.3339 dino 10.3455 ibot 8.0223 gram 0.00168 0.28 s/update
+[2026-12-20T22:40:19Z] SSL ssl/s1/M4: update 650/1000 total 18.3060 dino 10.3212 ibot 8.0142 gram 0.00140 0.28 s/update
+[2026-12-20T22:40:25Z] SSL ssl/s1/M4: update 675/1000 total 18.2438 dino 10.2826 ibot 7.9939 gram 0.00152 0.28 s/update
+[2026-12-20T22:40:32Z] SSL ssl/s1/M4: update 700/1000 total 18.3570 dino 10.3536 ibot 8.0282 gram 0.00180 0.28 s/update
+[2026-12-20T22:40:40Z] SSL ssl/s1/M4: update 725/1000 total 18.3651 dino 10.3784 ibot 8.0191 gram 0.00031 0.28 s/update
+[2026-12-20T22:40:48Z] SSL ssl/s1/M4: update 750/1000 total 18.2137 dino 10.2610 ibot 7.9961 gram 0.00026 0.28 s/update
+[2026-12-20T22:40:54Z] SSL ssl/s1/M4: update 775/1000 total 18.2738 dino 10.2964 ibot 8.0030 gram 0.00022 0.28 s/update
+[2026-12-20T22:41:01Z] SSL ssl/s1/M4: update 800/1000 total 18.2408 dino 10.2789 ibot 7.9970 gram 0.00024 0.28 s/update
+[2026-12-20T22:41:10Z] SSL ssl/s1/M4: update 825/1000 total 18.1957 dino 10.2439 ibot 7.9873 gram 0.00019 0.28 s/update
+[2026-12-20T22:41:17Z] SSL ssl/s1/M4: update 850/1000 total 18.2601 dino 10.2794 ibot 8.0074 gram 0.00019 0.28 s/update
+[2026-12-20T22:41:23Z] SSL ssl/s1/M4: update 875/1000 total 18.5332 dino 10.5387 ibot 8.0283 gram 0.00018 0.28 s/update
+[2026-12-20T22:41:30Z] SSL ssl/s1/M4: update 900/1000 total 18.2788 dino 10.2805 ibot 8.0195 gram 0.00017 0.28 s/update
+[2026-12-20T22:41:39Z] SSL ssl/s1/M4: update 925/1000 total 18.1805 dino 10.2335 ibot 7.9896 gram 0.00019 0.28 s/update
+[2026-12-20T22:41:46Z] SSL ssl/s1/M4: update 950/1000 total 18.1795 dino 10.2265 ibot 7.9874 gram 0.00019 0.28 s/update
+[2026-12-20T22:41:52Z] SSL ssl/s1/M4: update 975/1000 total 18.3188 dino 10.3422 ibot 8.0177 gram 0.00017 0.28 s/update
+[2026-12-20T22:41:59Z] SSL ssl/s1/M4: update 1000/1000 total 18.3406 dino 10.3526 ibot 8.0164 gram 0.00021 0.28 s/update
+[2026-12-20T22:42:03Z] SSL ssl/s1/M4: complete (1000 updates, 0 skipped)
+[2026-12-20T22:42:07Z] eval M0: training features in 2 s
+[2026-12-20T22:42:08Z] eval M0: small-batch head overfit drop 0.77 (required 0.50)
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+cupyx.jit.rawkernel is experimental. The interface can change in the future.
+[2026-12-20T22:42:48Z] eval M0: head 21 fitted in 40 s, final loss 1.3364, scale 0.628
+[2026-12-20T22:43:02Z] eval M0: head 7_P0 fitted in 14 s, final loss 0.7793, scale 0.629
+[2026-12-20T22:43:17Z] eval M0: head 7_P1 fitted in 14 s, final loss 0.7600, scale 0.678
+[2026-12-20T22:43:31Z] eval M0: head 7_P2 fitted in 15 s, final loss 0.8214, scale 0.798
+[2026-12-20T22:43:40Z] eval M0: condition clean scored (95 s)
+[2026-12-20T22:43:49Z] eval M0: condition nominal_counted scored (104 s)
+[2026-12-20T22:43:57Z] eval M0: condition defocus_p_B scored (112 s)
+[2026-12-20T22:44:05Z] eval M0: condition defocus_m_C scored (120 s)
+[2026-12-20T22:44:14Z] eval M0: condition astig_D scored (129 s)
+[2026-12-20T22:44:22Z] eval M0: condition alpha105_E scored (137 s)
+[2026-12-20T22:44:58Z] eval M0: complete in 172 s
+[2026-12-20T22:45:00Z] eval M1_s0: training features in 1 s
+[2026-12-20T22:45:17Z] eval M1_s0: head 21 fitted in 17 s, final loss 1.3052, scale 0.633
+[2026-12-20T22:45:32Z] eval M1_s0: head 7_P0 fitted in 15 s, final loss 0.7508, scale 0.632
+[2026-12-20T22:45:47Z] eval M1_s0: head 7_P1 fitted in 14 s, final loss 0.7217, scale 0.678
+[2026-12-20T22:46:01Z] eval M1_s0: head 7_P2 fitted in 15 s, final loss 0.7647, scale 0.903
+[2026-12-20T22:46:10Z] eval M1_s0: condition clean scored (72 s)
+[2026-12-20T22:46:18Z] eval M1_s0: condition nominal_counted scored (80 s)
+[2026-12-20T22:46:27Z] eval M1_s0: condition defocus_p_B scored (89 s)
+[2026-12-20T22:46:35Z] eval M1_s0: condition defocus_m_C scored (97 s)
+[2026-12-20T22:46:43Z] eval M1_s0: condition astig_D scored (105 s)
+[2026-12-20T22:46:51Z] eval M1_s0: condition alpha105_E scored (113 s)
+[2026-12-20T22:47:25Z] eval M1_s0: complete in 147 s
+[2026-12-20T22:47:27Z] eval M1_s1: training features in 1 s
+[2026-12-20T22:47:44Z] eval M1_s1: head 21 fitted in 17 s, final loss 1.2900, scale 0.640
+[2026-12-20T22:47:59Z] eval M1_s1: head 7_P0 fitted in 14 s, final loss 0.7459, scale 0.645
+[2026-12-20T22:48:13Z] eval M1_s1: head 7_P1 fitted in 14 s, final loss 0.7202, scale 0.708
+[2026-12-20T22:48:28Z] eval M1_s1: head 7_P2 fitted in 15 s, final loss 0.7710, scale 0.901
+[2026-12-20T22:48:36Z] eval M1_s1: condition clean scored (70 s)
+[2026-12-20T22:48:44Z] eval M1_s1: condition nominal_counted scored (79 s)
+[2026-12-20T22:48:53Z] eval M1_s1: condition defocus_p_B scored (87 s)
+[2026-12-20T22:49:01Z] eval M1_s1: condition defocus_m_C scored (95 s)
+[2026-12-20T22:49:09Z] eval M1_s1: condition astig_D scored (103 s)
+[2026-12-20T22:49:17Z] eval M1_s1: condition alpha105_E scored (112 s)
+[2026-12-20T22:49:52Z] eval M1_s1: complete in 146 s
+[2026-12-20T22:49:53Z] eval M2_s0: training features in 2 s
+[2026-12-20T22:50:11Z] eval M2_s0: head 21 fitted in 17 s, final loss 1.2872, scale 0.667
+[2026-12-20T22:50:25Z] eval M2_s0: head 7_P0 fitted in 14 s, final loss 0.7451, scale 0.636
+[2026-12-20T22:50:40Z] eval M2_s0: head 7_P1 fitted in 14 s, final loss 0.7180, scale 0.737
+[2026-12-20T22:50:54Z] eval M2_s0: head 7_P2 fitted in 15 s, final loss 0.7704, scale 0.850
+[2026-12-20T22:51:03Z] eval M2_s0: condition clean scored (71 s)
+[2026-12-20T22:51:11Z] eval M2_s0: condition nominal_counted scored (79 s)
+[2026-12-20T22:51:19Z] eval M2_s0: condition defocus_p_B scored (87 s)
+[2026-12-20T22:51:28Z] eval M2_s0: condition defocus_m_C scored (96 s)
+[2026-12-20T22:51:36Z] eval M2_s0: condition astig_D scored (104 s)
+[2026-12-20T22:51:44Z] eval M2_s0: condition alpha105_E scored (112 s)
+[2026-12-20T22:52:18Z] eval M2_s0: complete in 146 s
+[2026-12-20T22:52:20Z] eval M2_s1: training features in 2 s
+[2026-12-20T22:52:37Z] eval M2_s1: head 21 fitted in 17 s, final loss 1.2827, scale 0.627
+[2026-12-20T22:52:51Z] eval M2_s1: head 7_P0 fitted in 14 s, final loss 0.7431, scale 0.633
+[2026-12-20T22:53:06Z] eval M2_s1: head 7_P1 fitted in 14 s, final loss 0.7148, scale 0.720
+[2026-12-20T22:53:20Z] eval M2_s1: head 7_P2 fitted in 15 s, final loss 0.7759, scale 0.852
+[2026-12-20T22:53:28Z] eval M2_s1: condition clean scored (70 s)
+[2026-12-20T22:53:37Z] eval M2_s1: condition nominal_counted scored (79 s)
+[2026-12-20T22:53:45Z] eval M2_s1: condition defocus_p_B scored (87 s)
+[2026-12-20T22:53:53Z] eval M2_s1: condition defocus_m_C scored (95 s)
+[2026-12-20T22:54:01Z] eval M2_s1: condition astig_D scored (103 s)
+[2026-12-20T22:54:09Z] eval M2_s1: condition alpha105_E scored (111 s)
+[2026-12-20T22:54:43Z] eval M2_s1: complete in 145 s
+[2026-12-20T22:54:45Z] eval M3_s0: training features in 1 s
+[2026-12-20T22:55:02Z] eval M3_s0: head 21 fitted in 17 s, final loss 1.3043, scale 0.637
+[2026-12-20T22:55:17Z] eval M3_s0: head 7_P0 fitted in 14 s, final loss 0.7490, scale 0.634
+[2026-12-20T22:55:31Z] eval M3_s0: head 7_P1 fitted in 14 s, final loss 0.7206, scale 0.681
+[2026-12-20T22:55:46Z] eval M3_s0: head 7_P2 fitted in 15 s, final loss 0.7636, scale 0.902
+[2026-12-20T22:55:54Z] eval M3_s0: condition clean scored (71 s)
+[2026-12-20T22:56:03Z] eval M3_s0: condition nominal_counted scored (79 s)
+[2026-12-20T22:56:11Z] eval M3_s0: condition defocus_p_B scored (87 s)
+[2026-12-20T22:56:19Z] eval M3_s0: condition defocus_m_C scored (95 s)
+[2026-12-20T22:56:28Z] eval M3_s0: condition astig_D scored (104 s)
+[2026-12-20T22:56:36Z] eval M3_s0: condition alpha105_E scored (112 s)
+[2026-12-20T22:57:10Z] eval M3_s0: complete in 146 s
+[2026-12-20T22:57:11Z] eval M3_s1: training features in 2 s
+[2026-12-20T22:57:29Z] eval M3_s1: head 21 fitted in 17 s, final loss 1.2890, scale 0.641
+[2026-12-20T22:57:43Z] eval M3_s1: head 7_P0 fitted in 14 s, final loss 0.7444, scale 0.645
+[2026-12-20T22:57:57Z] eval M3_s1: head 7_P1 fitted in 14 s, final loss 0.7176, scale 0.721
+[2026-12-20T22:58:12Z] eval M3_s1: head 7_P2 fitted in 15 s, final loss 0.7686, scale 0.900
+[2026-12-20T22:58:20Z] eval M3_s1: condition clean scored (70 s)
+[2026-12-20T22:58:29Z] eval M3_s1: condition nominal_counted scored (79 s)
+[2026-12-20T22:58:37Z] eval M3_s1: condition defocus_p_B scored (87 s)
+[2026-12-20T22:58:45Z] eval M3_s1: condition defocus_m_C scored (95 s)
+[2026-12-20T22:58:53Z] eval M3_s1: condition astig_D scored (103 s)
+[2026-12-20T22:59:01Z] eval M3_s1: condition alpha105_E scored (111 s)
+[2026-12-20T22:59:35Z] eval M3_s1: complete in 145 s
+[2026-12-20T22:59:37Z] eval M4_s0: training features in 2 s
+[2026-12-20T22:59:54Z] eval M4_s0: head 21 fitted in 17 s, final loss 1.3010, scale 0.678
+[2026-12-20T23:00:09Z] eval M4_s0: head 7_P0 fitted in 14 s, final loss 0.7508, scale 0.620
+[2026-12-20T23:00:23Z] eval M4_s0: head 7_P1 fitted in 14 s, final loss 0.7300, scale 0.703
+[2026-12-20T23:00:38Z] eval M4_s0: head 7_P2 fitted in 15 s, final loss 0.7774, scale 0.859
+[2026-12-20T23:00:46Z] eval M4_s0: condition clean scored (70 s)
+[2026-12-20T23:00:54Z] eval M4_s0: condition nominal_counted scored (79 s)
+[2026-12-20T23:01:03Z] eval M4_s0: condition defocus_p_B scored (87 s)
+[2026-12-20T23:01:11Z] eval M4_s0: condition defocus_m_C scored (95 s)
+[2026-12-20T23:01:20Z] eval M4_s0: condition astig_D scored (104 s)
+[2026-12-20T23:01:28Z] eval M4_s0: condition alpha105_E scored (112 s)
+[2026-12-20T23:02:02Z] eval M4_s0: complete in 146 s
+[2026-12-20T23:02:04Z] eval M4_s1: training features in 2 s
+[2026-12-20T23:02:21Z] eval M4_s1: head 21 fitted in 17 s, final loss 1.3008, scale 0.612
+[2026-12-20T23:02:35Z] eval M4_s1: head 7_P0 fitted in 14 s, final loss 0.7518, scale 0.625
+[2026-12-20T23:02:50Z] eval M4_s1: head 7_P1 fitted in 14 s, final loss 0.7201, scale 0.669
+[2026-12-20T23:03:04Z] eval M4_s1: head 7_P2 fitted in 15 s, final loss 0.7755, scale 0.850
+[2026-12-20T23:03:12Z] eval M4_s1: condition clean scored (70 s)
+[2026-12-20T23:03:20Z] eval M4_s1: condition nominal_counted scored (78 s)
+[2026-12-20T23:03:29Z] eval M4_s1: condition defocus_p_B scored (86 s)
+[2026-12-20T23:03:37Z] eval M4_s1: condition defocus_m_C scored (95 s)
+[2026-12-20T23:03:45Z] eval M4_s1: condition astig_D scored (103 s)
+[2026-12-20T23:03:54Z] eval M4_s1: condition alpha105_E scored (112 s)
+[2026-12-20T23:04:30Z] eval M4_s1: complete in 148 s
+[2026-12-20T23:13:48Z] report: REPORT.md and decision.json written; notebook executed
+workflow exit status 0 (2026-12-20T23:13:52Z)
+INDEPENDENT CHECK AGREES
