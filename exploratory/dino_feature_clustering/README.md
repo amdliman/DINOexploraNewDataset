@@ -40,6 +40,8 @@ HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/02_extract.py   # patch toke
 .venv/bin/python scripts/12_map_neighbours.py                  # do neighbours in the 2-D maps show similar images?
 HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/13_extract_all.py   # tokens of all twelve blocks
 .venv/bin/python scripts/14_blocks.py                          # which blocks, alone or combined, are best (about 40 min)
+.venv/bin/python scripts/15_conditions.py                      # centre and intensity read-outs by condition (about 3 min)
+.venv/bin/python scripts/16_umap_blocks.py                     # UMAP maps for the best centre block sets (about 40 min)
 .venv/bin/python scripts/04_html.py                            # again: adds blocks.html
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report

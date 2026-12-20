@@ -62,6 +62,20 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    (0.61 and 0.76). The earlier sections
    use blocks 2, 5, 8 and 11, chosen before this search; blocks 2 + 5 + 8 score
    0.24 on Bragg position.
+9. **The best blocks for the center do not change with the condition; the condition decides how well it is read.**
+   Scored separately by convergence angle, thickness, scattering regime and disk overlap, blocks 2 + 3 + 4 are best
+   or within 0.023 of the best set in all 22 bins. Their read-out falls from 0.44 on near-kinematic
+   frames to 0.08 on dynamical frames, and from 0.34 without disk overlap to 0.09 with it. The
+   lowest error is 4.6 px against 6.2
+   px for a constant guess.
+10. **No 2-D map shows where a Bragg center sits; frame maps can be trusted, patch maps only coarsely.** For
+   patches with one strong center, the 15 nearest patches predict the center offset with R²
+   0.20 in the full features of blocks 2 + 3 + 4 and 0.12 in those of
+   blocks 2 + 5 + 8 + 11. After UMAP to two dimensions the best map gives 0.05 and the maps
+   of blocks 2 + 5 + 8 + 11 give -0.08, the level of no information (-0.07). Patch maps
+   keep 4% to 8% of a point's feature-space neighbors and two seeds share
+   9% to 26% of them; frame maps keep 62% to 73% and seeds share
+   77% to 83%.
 
 ## Points for review
 
@@ -87,6 +101,9 @@ Bragg disks, the crystal, the convergence angle, the thickness?
   0.22 on the offsets.
 - **Finding 5 is reworded and findings 6, 7 and 8 are new**, from a study of frame neighbors with standardized
   features, a study of thirteen physical quantities, and a search over all twelve transformer blocks.
+- **Findings 9 and 10 are new**, added after the second version: the center and intensity read-outs scored
+  separately by convergence angle, thickness, scattering regime and disk overlap, and UMAP maps for the block sets
+  that read the center best, with three seeds and two distances.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 
 ## Data
@@ -479,6 +496,171 @@ added one at a time:
 
 The best pair for keeping similar frames together is mean of block 0 + CLS of block 11
 (79% of pixel neighbors kept).
+
+### Center position and intensity, scored by condition
+
+Step 14 scores each block set once, over all held-out patches. Here the same read-out (same splits, penalty chosen
+inside the fit crystals) is scored separately in bins of the held-out patches, for the patches that hold exactly
+one strong center. The fit is never split, only the scoring. 21 block sets were scored: the twelve single
+blocks and nine combinations, among them the best sets of step 14 for Bragg position. On all held-out patches the
+numbers equal those of step 14.
+
+The frame-level bins are the convergence angle, the thickness, the agreement of the measured pattern with the
+kinematic pattern (high is close to kinematic, low is dynamical) and the scattered fraction, the last two in thirds
+of the frames. The patch-level bins are the excess of the measured over the kinematic intensity, in thirds, and the
+share of the patch covered by two or more disks.
+
+Center position, as R² (mean of row and column) and as the error in pixels for row and column together:
+
+| Condition | Held-out patches | Block 3 | Blocks 2 + 3 + 4 | All twelve | Best set | Error of 2 + 3 + 4 (px) | Error of a constant (px) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 12403 | 0.247 | 0.266 | 0.253 | 2 + 3 + 4: 0.266 | 5.28 | 6.18 |
+| Angle: 1 mrad | 4025 | 0.288 | 0.303 | 0.294 | 2 + 3 + 4: 0.303 | 5.14 | 6.17 |
+| Angle: 2 mrad | 4043 | 0.267 | 0.292 | 0.273 | 2 + 3 + 4 + 11: 0.293 | 5.16 | 6.14 |
+| Angle: 4 mrad | 4335 | 0.189 | 0.205 | 0.195 | 2 + 3 + 8: 0.206 | 5.53 | 6.23 |
+| Thickness: 20-160 Å | 3927 | 0.332 | 0.350 | 0.337 | 2 + 3 + 8: 0.354 | 4.99 | 6.22 |
+| Thickness: 180-340 Å | 4523 | 0.219 | 0.234 | 0.224 | 2 + 3 + 4 + 11: 0.237 | 5.39 | 6.18 |
+| Thickness: 360-500 Å | 3953 | 0.195 | 0.216 | 0.201 | 2 + 3 + 4: 0.216 | 5.44 | 6.15 |
+| Kinematic agreement: high (≥ 0.71, near kinematic) | 4491 | 0.410 | 0.438 | 0.406 | 2 + 3 + 4: 0.438 | 4.63 | 6.20 |
+| Kinematic agreement: middle (0.54 to 0.71) | 4605 | 0.214 | 0.225 | 0.212 | 2 + 3 + 4: 0.225 | 5.47 | 6.23 |
+| Kinematic agreement: low (< 0.54, dynamical) | 3306 | 0.071 | 0.085 | 0.101 | 1 + 2 + 3 + 4 + 7 + 10 + 11: 0.107 | 5.82 | 6.09 |
+| Scattered fraction: low (< 0.54) | 6060 | 0.296 | 0.316 | 0.305 | 2 + 3 + 8: 0.319 | 5.10 | 6.22 |
+| Scattered fraction: middle (0.54 to 0.76) | 4298 | 0.191 | 0.214 | 0.199 | 2 + 3 + 4: 0.214 | 5.37 | 6.07 |
+| Scattered fraction: high (≥ 0.76) | 2044 | 0.171 | 0.169 | 0.160 | 1 + 2 + 3 + 4 + 7 + 10 + 11: 0.173 | 5.70 | 6.22 |
+| Excess over kinematic: low (< -0.94, below kinematic) | 4607 | 0.196 | 0.203 | 0.220 | 1 + 2 + 3 + 4 + 7 + 10 + 11: 0.226 | 5.72 | 6.41 |
+| Excess over kinematic: middle (-0.94 to -0.20) | 3692 | 0.240 | 0.260 | 0.247 | 2 + 3 + 4: 0.260 | 5.34 | 6.27 |
+| Excess over kinematic: high (≥ -0.20, above kinematic) | 4103 | 0.324 | 0.354 | 0.306 | 2 + 3: 0.358 | 4.67 | 5.82 |
+| Disk overlap: none | 8442 | 0.313 | 0.337 | 0.326 | 2 + 3 + 8: 0.337 | 5.08 | 6.25 |
+| Disk overlap: up to 0.25 | 1982 | 0.113 | 0.106 | 0.097 | 3: 0.113 | 5.82 | 6.20 |
+| Disk overlap: above 0.25 | 1979 | 0.075 | 0.092 | 0.062 | 2 + 3: 0.101 | 5.54 | 5.84 |
+| 4 mrad, disk overlap: none | 1195 | 0.331 | 0.354 | 0.374 | all twelve: 0.374 | 5.43 | 6.75 |
+| 4 mrad, disk overlap: up to 0.25 | 1169 | 0.166 | 0.166 | 0.154 | 2 + 3: 0.174 | 5.71 | 6.35 |
+| 4 mrad, disk overlap: above 0.25 | 1971 | 0.076 | 0.092 | 0.063 | 2 + 3: 0.102 | 5.54 | 5.84 |
+
+- **The best blocks do not change with the condition.** Blocks 2 + 3 + 4 are best or within 0.023 of the best
+  set in every bin, and block 3 is the best single block in 20 of the 22 bins.
+- **The condition matters far more than the block set.** The read-out goes from 0.44 on near-kinematic
+  frames to 0.08 on dynamical frames, from 0.35 on the thinnest third to 0.22 on the
+  thickest, and from 0.34 without disk overlap to 0.09 with more than a quarter of the patch
+  overlapped. The three splits agree on the direction of each.
+- **The lower score at 4 mrad is the overlap.** 4 mrad patches without overlap score 0.35, and those
+  with more than a quarter overlapped score 0.09.
+- **The ranking of the top sets is not established.** Differences between block sets inside a bin are smaller than
+  the spread between splits (blocks 2 + 3 + 4 on all patches: 0.24 to 0.32).
+- **The center is not located well in any condition.** The lowest error is 4.6 px
+  against 6.2 px for a constant guess, inside a 16 px patch.
+
+Patch intensity (mean of the model input in the patch), as R²:
+
+| Condition | Block 0 | Block 11 | Blocks 0 + 1 + 2 | Blocks 2 + 3 + 4 | All twelve |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| All | 0.995 | 0.964 | 0.999 | 0.992 | 0.999 |
+| Angle: 1 mrad | 0.957 | 0.748 | 0.988 | 0.944 | 0.989 |
+| Angle: 2 mrad | 0.992 | 0.905 | 0.998 | 0.982 | 0.997 |
+| Angle: 4 mrad | 0.992 | 0.947 | 0.998 | 0.988 | 0.998 |
+| Kinematic agreement: high (≥ 0.71, near kinematic) | 0.995 | 0.960 | 0.998 | 0.992 | 0.998 |
+| Kinematic agreement: middle (0.54 to 0.71) | 0.996 | 0.966 | 0.999 | 0.993 | 0.999 |
+| Kinematic agreement: low (< 0.54, dynamical) | 0.995 | 0.960 | 0.999 | 0.991 | 0.998 |
+| Disk overlap: none | 0.993 | 0.945 | 0.998 | 0.988 | 0.998 |
+| Disk overlap: up to 0.25 | 0.992 | 0.935 | 0.998 | 0.987 | 0.998 |
+| Disk overlap: above 0.25 | 0.993 | 0.937 | 0.997 | 0.988 | 0.998 |
+
+Blocks 0 + 1 + 2 and all twelve read the intensity at R² 0.99 or more in every bin shown. Later blocks alone lose
+it for the smallest disks. This quantity is the brightness of the patch, not the integrated intensity of a disk, and no
+position control was run for it.
+
+The bins are not independent: thickness, scattered fraction and kinematic agreement are correlated, and overlap is
+tied to the convergence angle. The excess over kinematic cannot separate double scattering from thermal diffuse
+scattering.
+
+### UMAP maps for the block sets that read the center best
+
+The maps on the pages use blocks 2, 5, 8 and 11, which were chosen before the block search, with one seed and
+Euclidean distance. Here the maps are redrawn for the sets that read the position of a Bragg center best
+(block 3, blocks 2 + 3, 2 + 3 + 4, 2 + 3 + 8 and 2 + 3 + 4 + 8), for the best set on dynamical frames
+(1 + 2 + 3 + 4 + 7 + 10 + 11), for all twelve blocks, and for blocks 2, 5, 8 and 11 under the same settings. Tokens
+are standardized, reduced with PCA to 50 dimensions and mapped with UMAP (15 neighbors,
+min_dist 0.1), with Euclidean and with cosine distance and 3 seeds each. Three
+populations are mapped: the 40,000 patches the pages draw, 20,000 patches
+that hold exactly one strong center, and the 2,500 frames.
+
+**Does a map place patches by where the center sits?** For the patches with one strong center, the offset of the
+center inside its patch is predicted as the mean over the 15 nearest patches of the fit
+crystals and scored on held-out crystals (R², mean of row and column, 3 splits). Neighbors are
+taken in the full standardized features, in the 50 dimensions given to UMAP, and in the 2-D map. A map with no
+information about the offset scores about -0.07, because averaging 15 unrelated neighbors
+adds noise.
+
+| Block set | Linear read-out (step 14) | 15 neighbors, full features | 15 neighbors, 50 dimensions | 15 neighbors, 2-D map (Euclidean) | 15 neighbors, 2-D map (cosine) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Block 3 | 0.247 | 0.189 | 0.179 | -0.016 | -0.011 |
+| Blocks 2 + 3 | 0.260 | 0.199 | 0.192 | 0.015 | 0.028 |
+| Blocks 2 + 3 + 4 | 0.266 | 0.201 | 0.187 | 0.029 | 0.034 |
+| Blocks 2 + 3 + 8 | 0.264 | 0.192 | 0.201 | -0.004 | 0.043 |
+| Blocks 2 + 3 + 4 + 8 | 0.265 | 0.189 | 0.189 | 0.035 | 0.051 |
+| Blocks 1 + 2 + 3 + 4 + 7 + 10 + 11 | 0.258 | 0.181 | 0.176 | 0.003 | 0.040 |
+| All twelve | 0.253 | 0.145 | 0.135 | -0.049 | -0.023 |
+| Blocks 2 + 5 + 8 + 11 (current pages) | not scored | 0.118 | 0.115 | -0.079 | -0.096 |
+
+- **The block choice matters for neighborhoods.** In the full features, neighbors predict the offset with
+  0.20 for blocks 2 + 3 + 4 and 0.12 for blocks 2 + 5 + 8 + 11.
+- **PCA to 50 dimensions keeps it; UMAP to two dimensions loses it.** The best map
+  (blocks 2 + 3 + 4 + 8, cosine) scores 0.05. The maps of
+  blocks 2 + 5 + 8 + 11 score -0.08 and -0.10, the level of no
+  information.
+- No 2-D map therefore shows where a Bragg center sits. The read-out, not the map, is the way to see it.
+
+![](figures/umap_blocks_single_row.png)
+
+*Patches with one strong center, colored by the row offset of the center in its patch (Euclidean, seed 0).
+Colors are mixed throughout every panel.*
+
+**How far can the maps be trusted?** Share of a point's 10 nearest neighbors that are also among its 10 nearest in
+the map, over all block sets and both distances:
+
+| Maps of | Points | Feature-space neighbors kept | Pixel neighbors kept | Neighbors shared by two seeds |
+| :--- | ---: | ---: | ---: | ---: |
+| Sampled patches | 40,000 | 4% to 8% | 1% to 2% | 9% to 26% |
+| Patches with one strong center | 20,000 | 17% to 26% | not scored | 20% to 39% |
+| Frames | 2,500 | 62% to 73% | 51% to 67% | 77% to 83% |
+
+- **Patch maps are reliable only at coarse scale.** They keep few of a patch's nearest neighbors, and two seeds
+  agree on few of them, so fine structure in a patch map should not be read. Coarse structure holds: the nearest
+  point in the map shares the convergence angle in 58% to 74% of cases, against about a
+  third by chance.
+- **Frame maps hold up much better.** With cosine distance they keep more pixel neighbors than with Euclidean distance in
+  10 of 10 frame descriptions. The best frame map (mean of block 0 + final CLS,
+  cosine) keeps 67% of pixel neighbors, and its nearest frame is the same
+  crystal 85% of the time. The best frame map on the pages kept 56%.
+
+| Frame described by | Pixel neighbors kept (Euclidean) | Pixel neighbors kept (cosine) | Nearest is same crystal (Euclidean) | Nearest is same crystal (cosine) |
+| :--- | ---: | ---: | ---: | ---: |
+| Mean token, block 3 | 0.516 | 0.560 | 0.683 | 0.715 |
+| Mean token, blocks 2 + 3 | 0.507 | 0.551 | 0.651 | 0.700 |
+| Mean token, blocks 2 + 3 + 4 | 0.515 | 0.570 | 0.674 | 0.724 |
+| Mean token, blocks 2 + 3 + 8 | 0.514 | 0.554 | 0.670 | 0.699 |
+| Mean token, blocks 2 + 3 + 4 + 8 | 0.530 | 0.574 | 0.679 | 0.725 |
+| Mean token, blocks 1 + 2 + 3 + 4 + 7 + 10 + 11 | 0.535 | 0.565 | 0.697 | 0.717 |
+| Mean token, all twelve | 0.537 | 0.569 | 0.683 | 0.720 |
+| Mean token, blocks 2 + 5 + 8 + 11 (current pages) | 0.540 | 0.576 | 0.701 | 0.741 |
+| Mean of block 0 + final CLS | 0.641 | 0.672 | 0.816 | 0.851 |
+| Final CLS | 0.608 | 0.619 | 0.817 | 0.833 |
+
+![](figures/umap_blocks_frames_thickness.png)
+
+*Frames, colored by thickness (cosine, seed 0). Strands run from thin to thick in every panel.*
+
+Other UMAP settings, for blocks 2 + 3 + 4:
+
+| Setting (Euclidean, seed 0) | Sampled patches: feature neighbors kept | One strong center: feature neighbors kept | One strong center: offset R² from the map |
+| :--- | ---: | ---: | ---: |
+| neighbors 15, min_dist 0.0 | 0.054 | 0.238 | 0.049 |
+| neighbors 15, min_dist 0.1 (default, seed 0) | 0.045 | 0.212 | 0.035 |
+| neighbors 15, min_dist 0.5 | 0.026 | 0.115 | -0.042 |
+| neighbors 50, min_dist 0.1 | 0.033 | 0.125 | -0.023 |
+
+A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min_dist keep fewer. The maps and the
+page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder.
 
 ## Relation to the registered results
 

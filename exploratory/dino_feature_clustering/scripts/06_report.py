@@ -354,6 +354,232 @@ The best pair for keeping similar frames together is {pretty(knn_best)}
     return section, finding
 
 
+def conditions_section() -> tuple[str, str]:
+    """Center and intensity read-outs by condition (15_conditions.py): a report section and finding 9, or empty strings."""
+    path = ANALYSIS / "metrics_conditions.json"
+    if not path.exists():
+        return "", ""
+    m = json.loads(path.read_text())
+    R, bins, names = m["results"], m["bins"], m["settings"]["candidates"]
+    all12, top = names[-1], "2+3+4"
+    singles = [c for c in names if c.isdigit()]
+
+    def label(b):
+        return (b[0].upper() + b[1:]).replace(" A", " Å").replace(">=", "≥")
+
+    def pretty(c):
+        return "all twelve" if c == all12 else c.replace("+", " + ")
+
+    def find(prefix):
+        return next(b for b in bins if b.startswith(prefix))
+
+    def best(b):
+        return max(names, key=lambda c: R[c][b]["r2 centre"])
+
+    rows = [[label(b), int(np.mean(bins[b]["held-out patches by split"])), R["3"][b]["r2 centre"], R[top][b]["r2 centre"],
+             R[all12][b]["r2 centre"], f"{pretty(best(b))}: {R[best(b)][b]['r2 centre']:.3f}",
+             f"{R[top][b]['centre rmse px']:.2f}", f"{bins[b]['constant-prediction centre rmse px']:.2f}"] for b in bins]
+    t_centre = md_table(["Condition", "Held-out patches", "Block 3", "Blocks 2 + 3 + 4", "All twelve", "Best set",
+                         "Error of 2 + 3 + 4 (px)", "Error of a constant (px)"], rows)
+    shown = [b for b in bins if b == "all" or b.startswith(("angle", "kinematic agreement", "disk overlap"))]
+    t_intensity = md_table(["Condition", "Block 0", "Block 11", "Blocks 0 + 1 + 2", "Blocks 2 + 3 + 4", "All twelve"],
+                           [[label(b)] + [f"{R[c][b]['r2 intensity']:.3f}" for c in ("0", "11", "0+1+2", top, all12)] for b in shown])
+    gap = max(R[best(b)][b]["r2 centre"] - R[top][b]["r2 centre"] for b in bins)
+    block3 = sum(max(singles, key=lambda c: R[c][b]["r2 centre"]) == "3" for b in bins)
+    by_split = R[top]["all"]["r2 centre by split"]
+    kin, dyn = find("kinematic agreement: high"), find("kinematic agreement: low")
+    thin, thick = find("thickness: 20"), find("thickness: 360")
+    free, over = find("disk overlap: none"), find("disk overlap: above")
+    wide_free, wide_over = find("4 mrad, disk overlap: none"), find("4 mrad, disk overlap: above")
+    v = lambda b, c=top: R[c][b]["r2 centre"]
+    low_error = min(bins, key=lambda b: R[top][b]["centre rmse px"])
+    section = f"""
+### Center position and intensity, scored by condition
+
+Step 14 scores each block set once, over all held-out patches. Here the same read-out (same splits, penalty chosen
+inside the fit crystals) is scored separately in bins of the held-out patches, for the patches that hold exactly
+one strong center. The fit is never split, only the scoring. {len(names)} block sets were scored: the twelve single
+blocks and nine combinations, among them the best sets of step 14 for Bragg position. On all held-out patches the
+numbers equal those of step 14.
+
+The frame-level bins are the convergence angle, the thickness, the agreement of the measured pattern with the
+kinematic pattern (high is close to kinematic, low is dynamical) and the scattered fraction, the last two in thirds
+of the frames. The patch-level bins are the excess of the measured over the kinematic intensity, in thirds, and the
+share of the patch covered by two or more disks.
+
+Center position, as R² (mean of row and column) and as the error in pixels for row and column together:
+
+{t_centre}
+
+- **The best blocks do not change with the condition.** Blocks 2 + 3 + 4 are best or within {gap:.3f} of the best
+  set in every bin, and block 3 is the best single block in {block3} of the {len(bins)} bins.
+- **The condition matters far more than the block set.** The read-out goes from {v(kin):.2f} on near-kinematic
+  frames to {v(dyn):.2f} on dynamical frames, from {v(thin):.2f} on the thinnest third to {v(thick):.2f} on the
+  thickest, and from {v(free):.2f} without disk overlap to {v(over):.2f} with more than a quarter of the patch
+  overlapped. The three splits agree on the direction of each.
+- **The lower score at 4 mrad is the overlap.** 4 mrad patches without overlap score {v(wide_free):.2f}, and those
+  with more than a quarter overlapped score {v(wide_over):.2f}.
+- **The ranking of the top sets is not established.** Differences between block sets inside a bin are smaller than
+  the spread between splits (blocks 2 + 3 + 4 on all patches: {min(by_split):.2f} to {max(by_split):.2f}).
+- **The center is not located well in any condition.** The lowest error is {R[top][low_error]['centre rmse px']:.1f} px
+  against {bins[low_error]['constant-prediction centre rmse px']:.1f} px for a constant guess, inside a 16 px patch.
+
+Patch intensity (mean of the model input in the patch), as R²:
+
+{t_intensity}
+
+Blocks 0 + 1 + 2 and all twelve read the intensity at R² 0.99 or more in every bin shown. Later blocks alone lose
+it for the smallest disks. This quantity is the brightness of the patch, not the integrated intensity of a disk, and no
+position control was run for it.
+
+The bins are not independent: thickness, scattered fraction and kinematic agreement are correlated, and overlap is
+tied to the convergence angle. The excess over kinematic cannot separate double scattering from thermal diffuse
+scattering.
+"""
+    finding = f"""9. **The best blocks for the center do not change with the condition; the condition decides how well it is read.**
+   Scored separately by convergence angle, thickness, scattering regime and disk overlap, blocks 2 + 3 + 4 are best
+   or within {gap:.3f} of the best set in all {len(bins)} bins. Their read-out falls from {v(kin):.2f} on near-kinematic
+   frames to {v(dyn):.2f} on dynamical frames, and from {v(free):.2f} without disk overlap to {v(over):.2f} with it. The
+   lowest error is {R[top][low_error]['centre rmse px']:.1f} px against {bins[low_error]['constant-prediction centre rmse px']:.1f}
+   px for a constant guess.
+"""
+    return section, finding
+
+
+def umap_section() -> tuple[str, str]:
+    """UMAP maps for the block sets that read the center best (16_umap_blocks.py): a section and finding 10, or empty."""
+    path = ANALYSIS / "metrics_umap_blocks.json"
+    if not path.exists():
+        return "", ""
+    m = json.loads(path.read_text())
+    cfg, S, P, F = m["settings"], m["single centre"], m["sampled patches"], m["frames"]
+    k_map, k_in = "centre offset R2, 15 map neighbours", "centre offset R2, 15 neighbours in the 50-dim input"
+    k_full, k_lin = "centre offset R2, 15 neighbours in the full features", "centre offset R2, linear read-out (step 14)"
+    pages = next(s for s in S if "current pages" in s)
+    none = -1 / cfg["knn k for offsets"]
+
+    def name(s):
+        if s.isdigit():
+            return f"Block {s}"
+        return ("Blocks " + s.replace("+", " + ")) if s[0].isdigit() else s[0].upper() + s[1:]
+
+    def spread(table, key, scale=100):
+        v = [e[key] for by in table.values() for e in by.values()]
+        return f"{scale * min(v):.0f}% to {scale * max(v):.0f}%"
+
+    t_single = md_table(
+        ["Block set", "Linear read-out (step 14)", "15 neighbors, full features", "15 neighbors, 50 dimensions",
+         "15 neighbors, 2-D map (Euclidean)", "15 neighbors, 2-D map (cosine)"],
+        [[name(s), "not scored" if e["euclidean"][k_lin] is None else e["euclidean"][k_lin], e["euclidean"][k_full],
+          e["euclidean"][k_in], e["euclidean"][k_map], e["cosine"][k_map]] for s, e in S.items()])
+    t_trust = md_table(
+        ["Maps of", "Points", "Feature-space neighbors kept", "Pixel neighbors kept", "Neighbors shared by two seeds"],
+        [["Sampled patches", f"{cfg['sampled patches']:,}", spread(P, "feature neighbours kept"), spread(P, "pixel neighbours kept"),
+          spread(P, "seed agreement")],
+         ["Patches with one strong center", f"{cfg['single-centre patches']:,}", spread(S, "feature neighbours kept"), "not scored",
+          spread(S, "seed agreement")],
+         ["Frames", f"{cfg['frames']:,}", spread(F, "feature neighbours kept"), spread(F, "pixel neighbours kept"),
+          spread(F, "seed agreement")]])
+    t_frames = md_table(
+        ["Frame described by", "Pixel neighbors kept (Euclidean)", "Pixel neighbors kept (cosine)",
+         "Nearest is same crystal (Euclidean)", "Nearest is same crystal (cosine)"],
+        [[("Mean token, " + name(s)[0].lower() + name(s)[1:]) if s[0].isdigit() or s.startswith("all") else name(s),
+          e["euclidean"]["pixel neighbours kept"], e["cosine"]["pixel neighbours kept"],
+          e["euclidean"]["nearest: same crystal"], e["cosine"]["nearest: same crystal"]] for s, e in F.items()])
+    other = m["other settings"]
+    settings = sorted({k.split(" | ", 2)[2] for k in other})
+    extra = cfg["sets"][2]
+    t_other = md_table(
+        ["Setting (Euclidean, seed 0)", "Sampled patches: feature neighbors kept", "One strong center: feature neighbors kept",
+         "One strong center: offset R² from the map"],
+        [[st.replace("n=", "neighbors ").replace(" | min_dist=", ", min_dist "),
+          other[f"sampled patches | {extra} | {st}"]["feature neighbours kept"],
+          other[f"single centre | {extra} | {st}"]["feature neighbours kept"],
+          other[f"single centre | {extra} | {st}"][k_map]] for st in settings])
+    in_map = {(s, d): e[d][k_map] for s, e in S.items() for d in e}
+    best_set, best_d = max(in_map, key=in_map.get)
+    full = {s: e["euclidean"][k_full] for s, e in S.items()}
+    best_full = max(full, key=full.get)
+    cosine_wins = sum(e["cosine"]["pixel neighbours kept"] > e["euclidean"]["pixel neighbours kept"] for e in F.values())
+    frame_best = max(((s, d) for s, e in F.items() for d in e), key=lambda sd: F[sd[0]][sd[1]]["pixel neighbours kept"])
+    fb = F[frame_best[0]][frame_best[1]]
+    before = ""
+    if (ANALYSIS / "metrics_maps.json").exists():
+        old = json.loads((ANALYSIS / "metrics_maps.json").read_text())["frames"]
+        before = f" The best frame map on the pages kept {100 * max(e['pixel neighbours kept'] for e in old.values()):.0f}%."
+    section = f"""
+### UMAP maps for the block sets that read the center best
+
+The maps on the pages use blocks 2, 5, 8 and 11, which were chosen before the block search, with one seed and
+Euclidean distance. Here the maps are redrawn for the sets that read the position of a Bragg center best
+(block 3, blocks 2 + 3, 2 + 3 + 4, 2 + 3 + 8 and 2 + 3 + 4 + 8), for the best set on dynamical frames
+(1 + 2 + 3 + 4 + 7 + 10 + 11), for all twelve blocks, and for blocks 2, 5, 8 and 11 under the same settings. Tokens
+are standardized, reduced with PCA to {cfg['pca dims']} dimensions and mapped with UMAP ({cfg['neighbours']} neighbors,
+min_dist {cfg['min_dist']}), with Euclidean and with cosine distance and {len(cfg['seeds'])} seeds each. Three
+populations are mapped: the {cfg['sampled patches']:,} patches the pages draw, {cfg['single-centre patches']:,} patches
+that hold exactly one strong center, and the {cfg['frames']:,} frames.
+
+**Does a map place patches by where the center sits?** For the patches with one strong center, the offset of the
+center inside its patch is predicted as the mean over the {cfg['knn k for offsets']} nearest patches of the fit
+crystals and scored on held-out crystals (R², mean of row and column, {len(cfg['splits'])} splits). Neighbors are
+taken in the full standardized features, in the 50 dimensions given to UMAP, and in the 2-D map. A map with no
+information about the offset scores about {none:.2f}, because averaging {cfg['knn k for offsets']} unrelated neighbors
+adds noise.
+
+{t_single}
+
+- **The block choice matters for neighborhoods.** In the full features, neighbors predict the offset with
+  {full[best_full]:.2f} for {name(best_full)[0].lower() + name(best_full)[1:]} and {full[pages]:.2f} for blocks 2 + 5 + 8 + 11.
+- **PCA to 50 dimensions keeps it; UMAP to two dimensions loses it.** The best map
+  ({name(best_set)[0].lower() + name(best_set)[1:]}, {best_d}) scores {in_map[(best_set, best_d)]:.2f}. The maps of
+  blocks 2 + 5 + 8 + 11 score {in_map[(pages, 'euclidean')]:.2f} and {in_map[(pages, 'cosine')]:.2f}, the level of no
+  information.
+- No 2-D map therefore shows where a Bragg center sits. The read-out, not the map, is the way to see it.
+
+![](figures/umap_blocks_single_row.png)
+
+*Patches with one strong center, colored by the row offset of the center in its patch (Euclidean, seed 0).
+Colors are mixed throughout every panel.*
+
+**How far can the maps be trusted?** Share of a point's 10 nearest neighbors that are also among its 10 nearest in
+the map, over all block sets and both distances:
+
+{t_trust}
+
+- **Patch maps are reliable only at coarse scale.** They keep few of a patch's nearest neighbors, and two seeds
+  agree on few of them, so fine structure in a patch map should not be read. Coarse structure holds: the nearest
+  point in the map shares the convergence angle in {spread(P, 'nearest: same angle')} of cases, against about a
+  third by chance.
+- **Frame maps hold up much better.** With cosine distance they keep more pixel neighbors than with Euclidean distance in
+  {cosine_wins} of {len(F)} frame descriptions. The best frame map ({name(frame_best[0])[0].lower() + name(frame_best[0])[1:]},
+  {frame_best[1]}) keeps {100 * fb['pixel neighbours kept']:.0f}% of pixel neighbors, and its nearest frame is the same
+  crystal {100 * fb['nearest: same crystal']:.0f}% of the time.{before}
+
+{t_frames}
+
+![](figures/umap_blocks_frames_thickness.png)
+
+*Frames, colored by thickness (cosine, seed 0). Strands run from thin to thick in every panel.*
+
+Other UMAP settings, for blocks {extra.replace('+', ' + ')}:
+
+{t_other}
+
+A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min_dist keep fewer. The maps and the
+page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder.
+"""
+    finding = f"""10. **No 2-D map shows where a Bragg center sits; frame maps can be trusted, patch maps only coarsely.** For
+   patches with one strong center, the {cfg['knn k for offsets']} nearest patches predict the center offset with R²
+   {full[best_full]:.2f} in the full features of {name(best_full)[0].lower() + name(best_full)[1:]} and {full[pages]:.2f} in those of
+   blocks 2 + 5 + 8 + 11. After UMAP to two dimensions the best map gives {in_map[(best_set, best_d)]:.2f} and the maps
+   of blocks 2 + 5 + 8 + 11 give {in_map[(pages, 'euclidean')]:.2f}, the level of no information ({none:.2f}). Patch maps
+   keep {spread(P, 'feature neighbours kept')} of a point's feature-space neighbors and two seeds share
+   {spread(P, 'seed agreement')} of them; frame maps keep {spread(F, 'feature neighbours kept')} and seeds share
+   {spread(F, 'seed agreement')}.
+"""
+    return section, finding
+
+
 def readout_section(st: dict, r_strong: float, r_all: float) -> dict:
     """The linear read-outs (08_readouts.py): corrected findings 2 and 3, their section and the notes that go with them."""
     R = json.loads((ANALYSIS / "metrics_readouts.json").read_text())
@@ -446,6 +672,9 @@ block 11.
   {m('DINO block 2', 'offset col'):.2f} on the offsets.
 - **Finding 5 is reworded and findings 6, 7 and 8 are new**, from a study of frame neighbors with standardized
   features, a study of thirteen physical quantities, and a search over all twelve transformer blocks.
+- **Findings 9 and 10 are new**, added after the second version: the center and intensity read-outs scored
+  separately by convergence angle, thickness, scattering regime and disk overlap, and UMAP maps for the block sets
+  that read the center best, with three seeds and two distances.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 """
     return {"finding2": finding2, "finding3": finding3, "section": section, "knn_note": knn_note, "relation1": relation1,
@@ -514,6 +743,8 @@ def main() -> None:
     ro = readout_section(st, r_strong, r_all)
     physics, finding7 = physics_section()
     blocks_text, finding8 = blocks_section()
+    conditions_text, finding9 = conditions_section()
+    umap_text, finding10 = umap_section()
 
     report = f"""# DINO patch-token features against diffraction content
 
@@ -541,7 +772,7 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    frame is the same crystal {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another
    angle only {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
    {100 * cls['retrieval (all frames)'][cross]:.0f}%.{finding5_extra}
-{finding6}{finding7}{finding8}
+{finding6}{finding7}{finding8}{finding9}{finding10}
 ## Points for review
 
 - **Reserved data.** The split registry is on Perlmutter and was not consulted. This analysis read frames and
@@ -659,7 +890,7 @@ crystals; the two retrieval columns use all frames.
 | ![](figures/frames_block2_1mrad_crystal.png) | ![](figures/frames_cls_1mrad_crystal.png) |
 
 Within one angle each crystal traces a strand ordered by thickness.
-{neighbours}{physics}{blocks_text}
+{neighbours}{physics}{blocks_text}{conditions_text}{umap_text}
 ## Relation to the registered results
 
 {ro['relation1']}
@@ -695,7 +926,8 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     shutil.copytree(FIGURES, REVIEW / "figures")
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json",
-                 "metrics_physics.json", "metrics_maps.json", "metrics_blocks.json"):
+                 "metrics_physics.json", "metrics_maps.json", "metrics_blocks.json", "metrics_conditions.json",
+                 "metrics_umap_blocks.json"):
         if (ANALYSIS / name).exists():
             shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"

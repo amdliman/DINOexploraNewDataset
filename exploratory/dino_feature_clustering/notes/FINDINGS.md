@@ -133,6 +133,120 @@ selection to eight.
 **Files.** `scripts/13_extract_all.py`, `14_blocks.py`; `outputs/analysis/metrics_blocks.json`; page
 `outputs/html/blocks.html`.
 
+## 8. Centre position and intensity read-outs, scored by condition
+
+**Done.** The step-14 read-out (ridge, penalty chosen inside the fit crystals, same three splits) was scored
+separately in bins of the held-out patches, for the patches that hold exactly one strong centre (51,556 patches;
+about 12,400 held out per split). Twenty-one block sets: the twelve single blocks, 0+1+2, 2+3, 2+3+4, 2+3+8, 3+11,
+2+3+11, 2+3+4+11, 1+2+3+4+7+10+11 and all twelve. Bins: convergence angle, thickness, kinematic agreement and
+scattered fraction of the frame, excess over kinematic and disk overlap of the patch. The fit is never split, only
+the scoring. On all held-out patches the script reproduces step 14 (largest R² difference 1e-7).
+
+**Found, centre position (R², mean of row and column; error in px for row and column together).**
+
+| Condition | Block 3 | 2+3+4 | All twelve | Error of 2+3+4 | Error of a constant |
+|---|---:|---:|---:|---:|---:|
+| All held-out patches | 0.25 | 0.27 | 0.25 | 5.28 | 6.18 |
+| 1 mrad | 0.29 | 0.30 | 0.29 | 5.14 | 6.17 |
+| 2 mrad | 0.27 | 0.29 | 0.27 | 5.16 | 6.14 |
+| 4 mrad | 0.19 | 0.21 | 0.20 | 5.53 | 6.23 |
+| Thickness 20–160 Å | 0.33 | 0.35 | 0.34 | 4.99 | 6.22 |
+| Thickness 180–340 Å | 0.22 | 0.23 | 0.22 | 5.39 | 6.18 |
+| Thickness 360–500 Å | 0.20 | 0.22 | 0.20 | 5.44 | 6.15 |
+| Near kinematic (agreement ≥ 0.71) | 0.41 | 0.44 | 0.41 | 4.63 | 6.20 |
+| Middle (0.54 to 0.71) | 0.21 | 0.23 | 0.21 | 5.47 | 6.23 |
+| Dynamical (agreement < 0.54) | 0.07 | 0.08 | 0.10 | 5.82 | 6.09 |
+| No disk overlap | 0.31 | 0.34 | 0.33 | 5.08 | 6.25 |
+| Overlap up to a quarter of the patch | 0.11 | 0.11 | 0.10 | 5.82 | 6.20 |
+| Overlap above a quarter | 0.08 | 0.09 | 0.06 | 5.54 | 5.84 |
+| 4 mrad, no overlap | 0.33 | 0.35 | 0.37 | 5.43 | 6.75 |
+| 4 mrad, overlap above a quarter | 0.08 | 0.09 | 0.06 | 5.54 | 5.84 |
+
+- **The best blocks do not change with the condition.** Blocks 2 + 3 + 4 are best or within 0.023 of the best
+  set in every bin, and block 3 is the best single block in 20 of the 22 bins (block 4 in the other two). Block 11 alone is below 0.11 everywhere.
+- **The condition matters far more than the block set.** The read-out goes from 0.44 on near-kinematic frames to
+  0.08 on dynamical frames, from 0.35 on thin to 0.22 on thick, and from 0.34 without disk overlap to 0.09 with it.
+  All three splits agree on the direction of each.
+- **The drop at 4 mrad is the overlap.** 4 mrad patches without overlap score 0.35 to 0.37, as high as 1 mrad.
+- On dynamical frames and on patches below the kinematic intensity, wider sets score a little higher
+  (1+2+3+4+7+10+11: 0.11 against 0.08), but every set is near zero there.
+- Differences between block sets inside a bin (0.01 to 0.03) are smaller than the spread between splits (for
+  2+3+4 on all patches: 0.24 to 0.32; in the overlap bins 0.02 to 0.25), so the ranking of the top sets is not
+  established. The condition effects are.
+- **The centre is not located well in any condition.** The best case is 4.6 px against 6.2 px for a constant
+  guess, inside a 16 px patch.
+
+**Found, intensity (mean of the model input in the patch).**
+- Blocks 0 + 1 + 2 and all twelve give R² 0.997 or more in every bin except 1 mrad (0.988 and 0.989); block 0
+  alone gives 0.99 except at 1 mrad (0.96).
+- Single later blocks lose it for small disks: at 1 mrad block 3 gives 0.85 and block 11 gives 0.75.
+- This target is the brightness of the patch, not the integrated intensity of a disk, and no position control was
+  run for it here.
+
+**Limits.** Thickness, scattered fraction and kinematic agreement are correlated (agreement against thickness:
+−0.62), and overlap is tied to the convergence angle, so the bins are not independent effects. The excess over
+kinematic cannot separate double scattering from thermal diffuse scattering (entry 5).
+
+**Files.** `scripts/15_conditions.py`; `outputs/analysis/metrics_conditions.json`, `conditions_run.log`. Not in the
+report, the pages or the pushed branch.
+
+## 9. UMAP maps for the block sets that read the Bragg centre best
+
+**Done.** Maps redrawn for block 3, 2+3, 2+3+4, 2+3+8, 2+3+4+8 (best for the centre in entry 7), 1+2+3+4+7+10+11
+(best on dynamical frames in entry 8), all twelve, and 2+5+8+11 (the set the pages draw) under the same settings.
+Tokens standardized, PCA to 50 dimensions, UMAP with 15 neighbours and min_dist 0.1, Euclidean and cosine distance,
+three seeds each. Three populations: the 40,000 patches the pages draw, 20,000 patches with exactly one strong
+centre, and the 2,500 frames (mean token of the set; also the mean of block 0 with the final CLS token, and the
+final CLS token). 162 maps. For 2+3+4 also 50 neighbours, min_dist 0.0 and 0.5. 2+3+4+7 and 2+3+7 were left out:
+they score within 0.002 of 2+3+4+8 and 2+3+8 in entry 7.
+
+**Found, centre position.** Offset of the centre in its patch predicted from the 15 nearest patches of the fit
+crystals, scored on held-out crystals (R², mean of row and column, three splits). A map with no information scores
+about −0.07.
+
+| Block set | Linear read-out | Neighbours, full features | Neighbours, 50 dims | 2-D map, Euclidean | 2-D map, cosine |
+|---|---:|---:|---:|---:|---:|
+| 3 | 0.25 | 0.19 | 0.18 | −0.02 | −0.01 |
+| 2+3 | 0.26 | 0.20 | 0.19 | 0.02 | 0.03 |
+| 2+3+4 | 0.27 | 0.20 | 0.19 | 0.03 | 0.03 |
+| 2+3+8 | 0.26 | 0.19 | 0.20 | −0.00 | 0.04 |
+| 2+3+4+8 | 0.26 | 0.19 | 0.19 | 0.03 | 0.05 |
+| 1+2+3+4+7+10+11 | 0.26 | 0.18 | 0.18 | 0.00 | 0.04 |
+| All twelve | 0.25 | 0.15 | 0.14 | −0.05 | −0.02 |
+| 2+5+8+11 (pages) | not scored | 0.12 | 0.12 | −0.08 | −0.10 |
+
+- **The block choice matters for neighbourhoods.** Nearest neighbours in the features of the early-block sets
+  predict the offset with 0.18 to 0.20, against 0.12 for the pages' set and 0.15 for all twelve.
+- **PCA to 50 dimensions keeps it; UMAP to 2-D loses it.** The best map (2+3+4+8, cosine) scores 0.05, and the maps
+  of the pages' set are at the no-information level. No 2-D map shows where a Bragg centre sits.
+- Cosine distance gives the higher map score in seven of the eight sets, clearly so for 2+3+8 (0.04 to 0.05 over
+  seeds against −0.01 to 0.01) and 1+2+3+4+7+10+11.
+
+**Found, how far the maps can be trusted** (share of a point's 10 nearest that stay among its 10 nearest in the map).
+
+| Maps of | Feature-space neighbours kept | Pixel neighbours kept | Shared by two seeds |
+|---|---:|---:|---:|
+| Sampled patches (40,000) | 4% to 8% | 1% to 2% | 9% to 26% |
+| One strong centre (20,000) | 17% to 26% | not scored | 20% to 39% |
+| Frames (2,500) | 62% to 73% | 51% to 67% | 77% to 83% |
+
+- **Patch maps are reliable only at coarse scale.** Two seeds agree on few of a patch's neighbours. Coarse structure
+  holds: the nearest point shares the convergence angle 58% to 74% of the time, and its radius differs by 14 to
+  19 px against 41 px for a random patch.
+- **Frame maps hold up much better, and cosine beats Euclidean on all ten frame descriptions** (1 to 6 points more
+  pixel neighbours kept).
+- **Best frame map:** mean of block 0 with the final CLS token, cosine: 67% of pixel neighbours kept, nearest frame
+  is the same crystal 85% of the time. The best frame map on the pages kept 56%.
+- **Settings (2+3+4):** min_dist 0.0 keeps slightly more feature neighbours (5.4% against 4.5% on sampled patches);
+  50 neighbours (3.3%) and min_dist 0.5 (2.6%) keep fewer.
+
+**Limits.** One sample of patches. PCA is fitted on the mapped points. Every map is fitted on all crystals. The
+page draws seed 0 only.
+
+**Files.** `scripts/16_umap_blocks.py`; `outputs/analysis/metrics_umap_blocks.json`, `umap_blocks.npz` (the maps),
+`umap_blocks_run.log`; page `outputs/html/umap_blocks.html` (static images; the first interactive version lost its
+WebGL plots with nine figures on one page); figures `outputs/figures/umap_blocks_*.png`.
+
 ---
 
 ## Standing limits
@@ -146,7 +260,9 @@ selection to eight.
 
 ## What is pushed
 
-- Pull request `amdliman/DINOexploraNewDataset#1` and the public pages show the **first version** (entry 1 only),
-  including the patch-level statement that entry 2 corrects.
-- Entries 2 to 7 are committed locally on branch `exploratory/dino-feature-clustering` and in `pages_site/`, waiting
-  for a go-ahead to push.
+- Entries 1 to 9 are pushed for Iman's review, on the user's go-ahead (20 December 2026): branch
+  `exploratory/dino-feature-clustering`, which is pull request `amdliman/DINOexploraNewDataset#1` (open, `amdliman`
+  requested as reviewer), and the public pages (https://peymanaudioml.github.io/dino-feature-clustering/, with
+  `blocks.html`, `compare.html` and `umap_blocks.html`).
+- The pages' index does not link to `umap_blocks.html`; the address has to be typed or taken from the report.
+- The pull request description still describes the first version only; it was not edited.
