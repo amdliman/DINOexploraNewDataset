@@ -1,0 +1,1645 @@
+{
+ "settings": {
+  "seed": 0,
+  "held_out_specimens": [
+   2,
+   4,
+   10,
+   11,
+   19,
+   23,
+   25,
+   26,
+   32,
+   33
+  ],
+  "patch_k": [
+   5,
+   8,
+   12,
+   16,
+   20
+  ],
+  "frame_k": [
+   3,
+   6,
+   12,
+   24
+  ],
+  "patch_pca": 50,
+  "frame_pca": 20,
+  "umap_neighbors": [
+   15,
+   50
+  ],
+  "umap_tokens": 40000,
+  "model": "timm vit_small_patch16_dinov3.lvd1689m (pretrained, not fine-tuned)"
+ },
+ "frame": {
+  "frames": 2500,
+  "train frames": 1800,
+  "held-out frames": 700,
+  "sets": {
+   "mean block-2 token": {
+    "retrieval (all frames)": {
+     "same specimen, nearest frame (acc.)": 0.7724,
+     "same specimen, nearest frame at another angle (acc.)": 0.0336,
+     "chance": 0.029411764705882353
+    },
+    "subsets": {
+     "all angles": {
+      "frames": 2500,
+      "pca_explained": 0.9992060661315918,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.02371062578067181,
+        "ARI specimen": 0.0053586077441300055,
+        "AMI angle": 0.402316289156653,
+        "ARI angle": 0.425539308664893,
+        "AMI thickness (5 bins)": 0.043562800942691104,
+        "ARI thickness (5 bins)": 0.0353810837116755,
+        "eta2 thickness": 0.0932342461052732
+       },
+       "held-out": {
+        "AMI specimen": 0.019561058986684816,
+        "ARI specimen": 0.007050677274956481,
+        "AMI angle": 0.5629090832016018,
+        "ARI angle": 0.5725906402644566,
+        "AMI thickness (5 bins)": 0.04794577945481241,
+        "ARI thickness (5 bins)": 0.03742135907573596,
+        "eta2 thickness": 0.0920421386868886
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.058294629649080394,
+        "ARI specimen": 0.011353135555903207,
+        "AMI angle": 0.5058234518306394,
+        "ARI angle": 0.42227546590352605,
+        "AMI thickness (5 bins)": 0.16238035831691455,
+        "ARI thickness (5 bins)": 0.09897672534837136,
+        "eta2 thickness": 0.43008907574709754
+       },
+       "held-out": {
+        "AMI specimen": 0.060490133996241445,
+        "ARI specimen": 0.0218370755954205,
+        "AMI angle": 0.508675411709707,
+        "ARI angle": 0.4065485076693857,
+        "AMI thickness (5 bins)": 0.20381865933530452,
+        "ARI thickness (5 bins)": 0.12557592793961547,
+        "eta2 thickness": 0.5161113385127419
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.09710217734464108,
+        "ARI specimen": 0.01978742655872172,
+        "AMI angle": 0.44879913202952476,
+        "ARI angle": 0.23473401154480628,
+        "AMI thickness (5 bins)": 0.19462972657238353,
+        "ARI thickness (5 bins)": 0.0879007541067878,
+        "eta2 thickness": 0.5607488983993387
+       },
+       "held-out": {
+        "AMI specimen": 0.08383758968089439,
+        "ARI specimen": 0.02530013547879888,
+        "AMI angle": 0.47971731329495326,
+        "ARI angle": 0.28111244816453285,
+        "AMI thickness (5 bins)": 0.24238736513545367,
+        "ARI thickness (5 bins)": 0.11271917875572077,
+        "eta2 thickness": 0.6374505824375362
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.15374820140815057,
+        "ARI specimen": 0.0333555703802535,
+        "AMI angle": 0.44741973298230403,
+        "ARI angle": 0.15971085816739744,
+        "AMI thickness (5 bins)": 0.22650826963276333,
+        "ARI thickness (5 bins)": 0.06647241081807577,
+        "eta2 thickness": 0.6919067424364125
+       },
+       "held-out": {
+        "AMI specimen": 0.11373153685864787,
+        "ARI specimen": 0.030464259819599996,
+        "AMI angle": 0.4745286505649617,
+        "ARI angle": 0.20899648382430516,
+        "AMI thickness (5 bins)": 0.2855430147623989,
+        "ARI thickness (5 bins)": 0.09934130255991763,
+        "eta2 thickness": 0.7839486675858105
+       }
+      }
+     },
+     "1 mrad": {
+      "frames": 825,
+      "pca_explained": 0.9987332820892334,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.10218426874251506,
+        "ARI specimen": 0.020642775232092857,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.20035938579984988,
+        "ARI thickness (5 bins)": 0.11117379565837204,
+        "eta2 thickness": 0.4060034109422672
+       },
+       "held-out": {
+        "AMI specimen": 0.0746542745451772,
+        "ARI specimen": 0.030826923458488482,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.33151046216305025,
+        "ARI thickness (5 bins)": 0.19431071233985336,
+        "eta2 thickness": 0.5743205394155522
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.18270334572008365,
+        "ARI specimen": 0.041725554017800696,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.20913607059021,
+        "ARI thickness (5 bins)": 0.09450605658659143,
+        "eta2 thickness": 0.49388726113053394
+       },
+       "held-out": {
+        "AMI specimen": 0.09054778820266104,
+        "ARI specimen": 0.04864634126319591,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.29275363448647124,
+        "ARI thickness (5 bins)": 0.17370346363886965,
+        "eta2 thickness": 0.6144931176704433
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.22063621582368387,
+        "ARI specimen": 0.061974292182607235,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.23409833320797296,
+        "ARI thickness (5 bins)": 0.10011141765365045,
+        "eta2 thickness": 0.6287035050290475
+       },
+       "held-out": {
+        "AMI specimen": 0.12022707032967699,
+        "ARI specimen": 0.05687608069164265,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.28606295531587594,
+        "ARI thickness (5 bins)": 0.15496849474912486,
+        "eta2 thickness": 0.6957014824751875
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.3108471009438085,
+        "ARI specimen": 0.1143876284342611,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2617012328693934,
+        "ARI thickness (5 bins)": 0.08828546401733438,
+        "eta2 thickness": 0.7594056088859469
+       },
+       "held-out": {
+        "AMI specimen": 0.2468083626172431,
+        "ARI specimen": 0.12607944732297063,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2973804110231802,
+        "ARI thickness (5 bins)": 0.13501793011425237,
+        "eta2 thickness": 0.8017355057844762
+       }
+      }
+     },
+     "2 mrad": {
+      "frames": 825,
+      "pca_explained": 0.9987752437591553,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.10085324591947793,
+        "ARI specimen": 0.02073714771968291,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.19856725251494062,
+        "ARI thickness (5 bins)": 0.10794935940898245,
+        "eta2 thickness": 0.39568837034114657
+       },
+       "held-out": {
+        "AMI specimen": 0.10446737158115363,
+        "ARI specimen": 0.05205745902824324,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.27511202327985046,
+        "ARI thickness (5 bins)": 0.15440472340074707,
+        "eta2 thickness": 0.4996801207798405
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.175105396321817,
+        "ARI specimen": 0.03618406652834328,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.31339532302777673,
+        "ARI thickness (5 bins)": 0.1785907986075805,
+        "eta2 thickness": 0.6721693490747429
+       },
+       "held-out": {
+        "AMI specimen": 0.15035129598846247,
+        "ARI specimen": 0.057557323350491345,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3779404149103648,
+        "ARI thickness (5 bins)": 0.2353570705463801,
+        "eta2 thickness": 0.7311328488084679
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.20301026483775678,
+        "ARI specimen": 0.051769654727995454,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3607519402099182,
+        "ARI thickness (5 bins)": 0.18316673129195282,
+        "eta2 thickness": 0.8041334818843293
+       },
+       "held-out": {
+        "AMI specimen": 0.1892265205294302,
+        "ARI specimen": 0.08252697436441239,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.40237349453199883,
+        "ARI thickness (5 bins)": 0.24042810533912,
+        "eta2 thickness": 0.8407975178658675
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.24009058855292317,
+        "ARI specimen": 0.07066361161055251,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.35400397756320123,
+        "ARI thickness (5 bins)": 0.1295824844715549,
+        "eta2 thickness": 0.8654088527501764
+       },
+       "held-out": {
+        "AMI specimen": 0.21073980806934314,
+        "ARI specimen": 0.08552428366371713,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3658823663053869,
+        "ARI thickness (5 bins)": 0.15731758241093205,
+        "eta2 thickness": 0.8793124790688893
+       }
+      }
+     },
+     "4 mrad": {
+      "frames": 850,
+      "pca_explained": 0.999022364616394,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.07894704116209718,
+        "ARI specimen": 0.01628410877575276,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.23971253044665464,
+        "ARI thickness (5 bins)": 0.14131784696327615,
+        "eta2 thickness": 0.4636820732180078
+       },
+       "held-out": {
+        "AMI specimen": 0.0725273850917556,
+        "ARI specimen": 0.030007442819110868,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.31635637571002573,
+        "ARI thickness (5 bins)": 0.182579530346715,
+        "eta2 thickness": 0.5425090151385292
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.1500241382339764,
+        "ARI specimen": 0.030024010082713846,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.31372554030865707,
+        "ARI thickness (5 bins)": 0.18413046804968522,
+        "eta2 thickness": 0.6726958190177763
+       },
+       "held-out": {
+        "AMI specimen": 0.08625590010257564,
+        "ARI specimen": 0.026283845492812468,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3987944168382288,
+        "ARI thickness (5 bins)": 0.2615581218608354,
+        "eta2 thickness": 0.7374231820655635
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.1884096673743564,
+        "ARI specimen": 0.048201815298659675,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3358973128205189,
+        "ARI thickness (5 bins)": 0.16334754510439528,
+        "eta2 thickness": 0.7888876466183219
+       },
+       "held-out": {
+        "AMI specimen": 0.13901681578309497,
+        "ARI specimen": 0.06146546327506246,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.41843876299849275,
+        "ARI thickness (5 bins)": 0.23278271942178605,
+        "eta2 thickness": 0.8515426633767282
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.24018771605349418,
+        "ARI specimen": 0.0767384314175895,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.32393701834698296,
+        "ARI thickness (5 bins)": 0.10833408571060778,
+        "eta2 thickness": 0.836277560937993
+       },
+       "held-out": {
+        "AMI specimen": 0.221489926105537,
+        "ARI specimen": 0.09895689490344374,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.38336581601924014,
+        "ARI thickness (5 bins)": 0.1602600421818254,
+        "eta2 thickness": 0.8933659656536329
+       }
+      }
+     }
+    },
+    "angle, held-out (acc.)": 0.9728571428571429,
+    "thickness, held-out (R2)": 0.9094252586364746
+   },
+   "CLS token": {
+    "retrieval (all frames)": {
+     "same specimen, nearest frame (acc.)": 0.9912,
+     "same specimen, nearest frame at another angle (acc.)": 0.2208,
+     "chance": 0.029411764705882353
+    },
+    "subsets": {
+     "all angles": {
+      "frames": 2500,
+      "pca_explained": 0.8451440334320068,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.018439158510504317,
+        "ARI specimen": 0.004282806376963153,
+        "AMI angle": 0.6054725134186136,
+        "ARI angle": 0.5545447082171441,
+        "AMI thickness (5 bins)": 0.10040378437296041,
+        "ARI thickness (5 bins)": 0.07701972133820187,
+        "eta2 thickness": 0.20767952408363288
+       },
+       "held-out": {
+        "AMI specimen": 0.03062707123426907,
+        "ARI specimen": 0.01425511059377827,
+        "AMI angle": 0.5899976276468645,
+        "ARI angle": 0.5449765019405229,
+        "AMI thickness (5 bins)": 0.08968552645533384,
+        "ARI thickness (5 bins)": 0.06833867785670766,
+        "eta2 thickness": 0.18188065881855753
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.08743882077423668,
+        "ARI specimen": 0.018377231545136066,
+        "AMI angle": 0.5362090135712145,
+        "ARI angle": 0.4241469592249194,
+        "AMI thickness (5 bins)": 0.19566782392529047,
+        "ARI thickness (5 bins)": 0.12530982834227902,
+        "eta2 thickness": 0.4420160922197526
+       },
+       "held-out": {
+        "AMI specimen": 0.10757272890345602,
+        "ARI specimen": 0.0497580588024601,
+        "AMI angle": 0.4183149924670505,
+        "ARI angle": 0.3179020923036896,
+        "AMI thickness (5 bins)": 0.22206811827381598,
+        "ARI thickness (5 bins)": 0.14641157035135052,
+        "eta2 thickness": 0.49893631254482107
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.17188812199115147,
+        "ARI specimen": 0.039520048689064016,
+        "AMI angle": 0.4626521413411084,
+        "ARI angle": 0.24620657114302535,
+        "AMI thickness (5 bins)": 0.23331280803270973,
+        "ARI thickness (5 bins)": 0.11331471467437056,
+        "eta2 thickness": 0.6372788853173467
+       },
+       "held-out": {
+        "AMI specimen": 0.22694865747304033,
+        "ARI specimen": 0.10196865887132953,
+        "AMI angle": 0.3966648577037949,
+        "ARI angle": 0.2088494215709427,
+        "AMI thickness (5 bins)": 0.22689071197902172,
+        "ARI thickness (5 bins)": 0.11170221865684493,
+        "eta2 thickness": 0.6265263485814453
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.30145000329466815,
+        "ARI specimen": 0.07969614437246353,
+        "AMI angle": 0.43520625091733456,
+        "ARI angle": 0.1557574147898212,
+        "AMI thickness (5 bins)": 0.2096493361695972,
+        "ARI thickness (5 bins)": 0.07711327711987553,
+        "eta2 thickness": 0.6267680135923208
+       },
+       "held-out": {
+        "AMI specimen": 0.28914486538505474,
+        "ARI specimen": 0.11506940412244077,
+        "AMI angle": 0.3747386648695234,
+        "ARI angle": 0.15107938728508757,
+        "AMI thickness (5 bins)": 0.21352506024242948,
+        "ARI thickness (5 bins)": 0.07679501184358635,
+        "eta2 thickness": 0.6262120523174839
+       }
+      }
+     },
+     "1 mrad": {
+      "frames": 825,
+      "pca_explained": 0.8841935992240906,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.20623623384550188,
+        "ARI specimen": 0.042950664388773076,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2609968266374186,
+        "ARI thickness (5 bins)": 0.1814774046947903,
+        "eta2 thickness": 0.516794998377557
+       },
+       "held-out": {
+        "AMI specimen": 0.24806708797799543,
+        "ARI specimen": 0.12554446057660967,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2640859439893326,
+        "ARI thickness (5 bins)": 0.19125244103430605,
+        "eta2 thickness": 0.5330839918126428
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.3783336746887261,
+        "ARI specimen": 0.10141071020225291,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.23868065137029248,
+        "ARI thickness (5 bins)": 0.15265816571870244,
+        "eta2 thickness": 0.5886247227100097
+       },
+       "held-out": {
+        "AMI specimen": 0.31974306550497145,
+        "ARI specimen": 0.16712787434142498,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.27859513865236263,
+        "ARI thickness (5 bins)": 0.16076165573666787,
+        "eta2 thickness": 0.6316774479775347
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.5405085758400341,
+        "ARI specimen": 0.21143266775300876,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.19255577600676801,
+        "ARI thickness (5 bins)": 0.09836305408651282,
+        "eta2 thickness": 0.5636924205034621
+       },
+       "held-out": {
+        "AMI specimen": 0.5119361832693583,
+        "ARI specimen": 0.31572427011991305,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.18944788009073976,
+        "ARI thickness (5 bins)": 0.08650088977186061,
+        "eta2 thickness": 0.5432414576788296
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.6321640231738208,
+        "ARI specimen": 0.3486337989241207,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.17964893054418768,
+        "ARI thickness (5 bins)": 0.05312070837464734,
+        "eta2 thickness": 0.6081077736016443
+       },
+       "held-out": {
+        "AMI specimen": 0.5817861272279989,
+        "ARI specimen": 0.401342639636188,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.21420607852742685,
+        "ARI thickness (5 bins)": 0.07674161785877415,
+        "eta2 thickness": 0.6818684486136408
+       }
+      }
+     },
+     "2 mrad": {
+      "frames": 825,
+      "pca_explained": 0.8639605641365051,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.1525624864804636,
+        "ARI specimen": 0.0294685892750584,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2792633435388421,
+        "ARI thickness (5 bins)": 0.19176221083345332,
+        "eta2 thickness": 0.5091564294052444
+       },
+       "held-out": {
+        "AMI specimen": 0.23462720123892733,
+        "ARI specimen": 0.12179119871647949,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.24802722852583506,
+        "ARI thickness (5 bins)": 0.15570092447423906,
+        "eta2 thickness": 0.4671223957387479
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.29238244387436213,
+        "ARI specimen": 0.08029730516924619,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.26119834788201934,
+        "ARI thickness (5 bins)": 0.18230931509097648,
+        "eta2 thickness": 0.5650604159255783
+       },
+       "held-out": {
+        "AMI specimen": 0.30526253604702974,
+        "ARI specimen": 0.17789999790878103,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.24247632367617356,
+        "ARI thickness (5 bins)": 0.147666962006439,
+        "eta2 thickness": 0.5282875494164984
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.42656318317740877,
+        "ARI specimen": 0.15270632248279437,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.24247828628888551,
+        "ARI thickness (5 bins)": 0.1157061780752965,
+        "eta2 thickness": 0.6036236381451776
+       },
+       "held-out": {
+        "AMI specimen": 0.41806567979820225,
+        "ARI specimen": 0.26009828913826183,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.24416387460237776,
+        "ARI thickness (5 bins)": 0.1169398465069719,
+        "eta2 thickness": 0.60937432276718
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.5351219618159135,
+        "ARI specimen": 0.2682148635425286,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.21769079412041858,
+        "ARI thickness (5 bins)": 0.07879415491013267,
+        "eta2 thickness": 0.655072887791794
+       },
+       "held-out": {
+        "AMI specimen": 0.4878727454517732,
+        "ARI specimen": 0.2998906458835986,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.24283476770335863,
+        "ARI thickness (5 bins)": 0.11094039014992584,
+        "eta2 thickness": 0.6900622281151176
+       }
+      }
+     },
+     "4 mrad": {
+      "frames": 850,
+      "pca_explained": 0.8535068035125732,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.020893965635364442,
+        "ARI specimen": 0.005019190622107213,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.42759486396404034,
+        "ARI thickness (5 bins)": 0.32751142687320545,
+        "eta2 thickness": 0.7004261649000231
+       },
+       "held-out": {
+        "AMI specimen": 0.01647143440581633,
+        "ARI specimen": 0.012040040225396172,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.44295384834437257,
+        "ARI thickness (5 bins)": 0.33204145490684206,
+        "eta2 thickness": 0.7006539655996178
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.15572139139786106,
+        "ARI specimen": 0.03416176301938815,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.4156092205140319,
+        "ARI thickness (5 bins)": 0.2729834543577216,
+        "eta2 thickness": 0.7856262849191631
+       },
+       "held-out": {
+        "AMI specimen": 0.1885153352948513,
+        "ARI specimen": 0.0914809249957681,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.4235168985019523,
+        "ARI thickness (5 bins)": 0.2720920490904716,
+        "eta2 thickness": 0.7916667764811727
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.30527983199224157,
+        "ARI specimen": 0.092938696142606,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3675169306221641,
+        "ARI thickness (5 bins)": 0.20542654893491086,
+        "eta2 thickness": 0.8136403278327629
+       },
+       "held-out": {
+        "AMI specimen": 0.2606708115209251,
+        "ARI specimen": 0.1398364860855754,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.41784332495225746,
+        "ARI thickness (5 bins)": 0.25419219149363614,
+        "eta2 thickness": 0.845655625224318
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.3966503095171655,
+        "ARI specimen": 0.1429389377252366,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.3355485589376505,
+        "ARI thickness (5 bins)": 0.13006669884246255,
+        "eta2 thickness": 0.8447532190016576
+       },
+       "held-out": {
+        "AMI specimen": 0.39577229579461476,
+        "ARI specimen": 0.20533043855404773,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.36218815045324015,
+        "ARI thickness (5 bins)": 0.16541629448948741,
+        "eta2 thickness": 0.85254024590054
+       }
+      }
+     }
+    },
+    "angle, held-out (acc.)": 0.9571428571428572,
+    "thickness, held-out (R2)": 0.8501965999603271
+   },
+   "raw pixels (16x16 pooled)": {
+    "retrieval (all frames)": {
+     "same specimen, nearest frame (acc.)": 0.9216,
+     "same specimen, nearest frame at another angle (acc.)": 0.088,
+     "chance": 0.029411764705882353
+    },
+    "subsets": {
+     "all angles": {
+      "frames": 2500,
+      "pca_explained": 0.9668143391609192,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.010453898568951412,
+        "ARI specimen": 0.0013678519892897816,
+        "AMI angle": 0.6114704635678773,
+        "ARI angle": 0.5683052129697889,
+        "AMI thickness (5 bins)": 0.021956773238248746,
+        "ARI thickness (5 bins)": 0.016243571491620715,
+        "eta2 thickness": 0.05083568510816361
+       },
+       "held-out": {
+        "AMI specimen": 0.0333863003394906,
+        "ARI specimen": 0.00994521221318102,
+        "AMI angle": 0.5444784300396925,
+        "ARI angle": 0.47096594914801515,
+        "AMI thickness (5 bins)": 0.03326673970332763,
+        "ARI thickness (5 bins)": 0.022538933468227152,
+        "eta2 thickness": 0.08395292979958124
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.07679896143841078,
+        "ARI specimen": 0.009646936245469178,
+        "AMI angle": 0.6253565984611245,
+        "ARI angle": 0.5494021340446309,
+        "AMI thickness (5 bins)": 0.04877643947064899,
+        "ARI thickness (5 bins)": 0.023446296149657358,
+        "eta2 thickness": 0.13407910812121016
+       },
+       "held-out": {
+        "AMI specimen": 0.06639947334565122,
+        "ARI specimen": 0.017255415560901998,
+        "AMI angle": 0.6200786758677838,
+        "ARI angle": 0.5592921437312907,
+        "AMI thickness (5 bins)": 0.07356329606797826,
+        "ARI thickness (5 bins)": 0.03324088456710146,
+        "eta2 thickness": 0.18797507110101186
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.14744948178029843,
+        "ARI specimen": 0.029849643816938637,
+        "AMI angle": 0.5187378680971277,
+        "ARI angle": 0.32191252637130086,
+        "AMI thickness (5 bins)": 0.06862921626857095,
+        "ARI thickness (5 bins)": 0.03710181415896405,
+        "eta2 thickness": 0.2289402463809056
+       },
+       "held-out": {
+        "AMI specimen": 0.12650420611740376,
+        "ARI specimen": 0.05021475464608682,
+        "AMI angle": 0.5251972852253309,
+        "ARI angle": 0.3490873417234568,
+        "AMI thickness (5 bins)": 0.10002642135868803,
+        "ARI thickness (5 bins)": 0.05228459723553341,
+        "eta2 thickness": 0.30428005374105893
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.2347977862685432,
+        "ARI specimen": 0.05716384828314271,
+        "AMI angle": 0.4362169302647663,
+        "ARI angle": 0.17500015669941896,
+        "AMI thickness (5 bins)": 0.08857344126242825,
+        "ARI thickness (5 bins)": 0.0317001283441435,
+        "eta2 thickness": 0.32285780003134523
+       },
+       "held-out": {
+        "AMI specimen": 0.20579796219499658,
+        "ARI specimen": 0.07715828410461983,
+        "AMI angle": 0.44057296421928477,
+        "ARI angle": 0.19523744667345652,
+        "AMI thickness (5 bins)": 0.1484760329530021,
+        "ARI thickness (5 bins)": 0.05543744761357058,
+        "eta2 thickness": 0.4632565481583436
+       }
+      }
+     },
+     "1 mrad": {
+      "frames": 825,
+      "pca_explained": 0.9657614231109619,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.14768452876633786,
+        "ARI specimen": 0.0298084181175177,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.15190018973799688,
+        "ARI thickness (5 bins)": 0.10976989229283782,
+        "eta2 thickness": 0.3397884004924798
+       },
+       "held-out": {
+        "AMI specimen": 0.04961036189232987,
+        "ARI specimen": 0.022576511809862906,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2795425884865771,
+        "ARI thickness (5 bins)": 0.1843658402453751,
+        "eta2 thickness": 0.5251171225878879
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.28079483450078674,
+        "ARI specimen": 0.07483074051347631,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.16795831519148013,
+        "ARI thickness (5 bins)": 0.10082939597160664,
+        "eta2 thickness": 0.4104258209338467
+       },
+       "held-out": {
+        "AMI specimen": 0.29420977927594766,
+        "ARI specimen": 0.17497919200973175,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.26010520432245077,
+        "ARI thickness (5 bins)": 0.18624448627539122,
+        "eta2 thickness": 0.5474417985360158
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.3630535761540485,
+        "ARI specimen": 0.12081415532581843,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.17949460926615118,
+        "ARI thickness (5 bins)": 0.08857747351807167,
+        "eta2 thickness": 0.5013274197961171
+       },
+       "held-out": {
+        "AMI specimen": 0.29062125780622156,
+        "ARI specimen": 0.1794585130731018,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2802019468248981,
+        "ARI thickness (5 bins)": 0.15411250446603825,
+        "eta2 thickness": 0.6149694860455079
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.4966799813750836,
+        "ARI specimen": 0.2432989840876816,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.15412757186399148,
+        "ARI thickness (5 bins)": 0.05824779627209148,
+        "eta2 thickness": 0.4961454331499079
+       },
+       "held-out": {
+        "AMI specimen": 0.4494070516453623,
+        "ARI specimen": 0.294014649662941,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.23546626124134407,
+        "ARI thickness (5 bins)": 0.10055992004212834,
+        "eta2 thickness": 0.6318318273653241
+       }
+      }
+     },
+     "2 mrad": {
+      "frames": 825,
+      "pca_explained": 0.9332202672958374,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.14451541270371326,
+        "ARI specimen": 0.028373464272734118,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.1688061050723193,
+        "ARI thickness (5 bins)": 0.09491690542270964,
+        "eta2 thickness": 0.37859665636166473
+       },
+       "held-out": {
+        "AMI specimen": 0.06747826004053041,
+        "ARI specimen": 0.016679326835635343,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.27934938981343604,
+        "ARI thickness (5 bins)": 0.14183686186959138,
+        "eta2 thickness": 0.5188476495256156
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.2981893347917813,
+        "ARI specimen": 0.07950854061291941,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.16191117067688696,
+        "ARI thickness (5 bins)": 0.09668597479971917,
+        "eta2 thickness": 0.3833195301326453
+       },
+       "held-out": {
+        "AMI specimen": 0.27439728236352096,
+        "ARI specimen": 0.14841730563364347,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.26548965711517053,
+        "ARI thickness (5 bins)": 0.17929180261723432,
+        "eta2 thickness": 0.5254911943077649
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.4010189950673564,
+        "ARI specimen": 0.14494784281503692,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.15407400325167714,
+        "ARI thickness (5 bins)": 0.08714744037811012,
+        "eta2 thickness": 0.4353158777993359
+       },
+       "held-out": {
+        "AMI specimen": 0.377115074082625,
+        "ARI specimen": 0.19869316906501733,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.25729358805826863,
+        "ARI thickness (5 bins)": 0.14073232150030865,
+        "eta2 thickness": 0.6281724801701336
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.5125069489983721,
+        "ARI specimen": 0.25351969493049564,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.18158475607246904,
+        "ARI thickness (5 bins)": 0.07089758834399489,
+        "eta2 thickness": 0.5857110447151531
+       },
+       "held-out": {
+        "AMI specimen": 0.45953845079678285,
+        "ARI specimen": 0.27482480497157213,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.28480797811629993,
+        "ARI thickness (5 bins)": 0.12463728064114965,
+        "eta2 thickness": 0.7653314569417511
+       }
+      }
+     },
+     "4 mrad": {
+      "frames": 850,
+      "pca_explained": 0.8955582976341248,
+      "k=3": {
+       "all": {
+        "AMI specimen": 0.13076021817324035,
+        "ARI specimen": 0.026081549779156513,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.17892117437847035,
+        "ARI thickness (5 bins)": 0.09837585659102616,
+        "eta2 thickness": 0.38265215474713443
+       },
+       "held-out": {
+        "AMI specimen": 0.11263523763614376,
+        "ARI specimen": 0.033100748204097,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2634307151468676,
+        "ARI thickness (5 bins)": 0.13902101808612694,
+        "eta2 thickness": 0.5093079074854905
+       }
+      },
+      "k=6": {
+       "all": {
+        "AMI specimen": 0.1741521764783982,
+        "ARI specimen": 0.04419457803862608,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.1685447068171102,
+        "ARI thickness (5 bins)": 0.08093081270231726,
+        "eta2 thickness": 0.427676852730943
+       },
+       "held-out": {
+        "AMI specimen": 0.12701173681909753,
+        "ARI specimen": 0.060362332030924795,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.2753128884792732,
+        "ARI thickness (5 bins)": 0.15008105778060984,
+        "eta2 thickness": 0.5900401172630653
+       }
+      },
+      "k=12": {
+       "all": {
+        "AMI specimen": 0.3319020800275893,
+        "ARI specimen": 0.12131691733741283,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.16580124445168853,
+        "ARI thickness (5 bins)": 0.07908894705235961,
+        "eta2 thickness": 0.48275537999506357
+       },
+       "held-out": {
+        "AMI specimen": 0.22525471145013753,
+        "ARI specimen": 0.10890461623447997,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.26474479347139535,
+        "ARI thickness (5 bins)": 0.14552571212222445,
+        "eta2 thickness": 0.6567251929992204
+       }
+      },
+      "k=24": {
+       "all": {
+        "AMI specimen": 0.4661280751314813,
+        "ARI specimen": 0.23379477874071303,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.15860923730087081,
+        "ARI thickness (5 bins)": 0.05177025436051065,
+        "eta2 thickness": 0.5240405477303527
+       },
+       "held-out": {
+        "AMI specimen": 0.32609858352710663,
+        "ARI specimen": 0.1792316517614981,
+        "AMI angle": 0.0,
+        "ARI angle": 0.0,
+        "AMI thickness (5 bins)": 0.23954432289445968,
+        "ARI thickness (5 bins)": 0.09437986848681006,
+        "eta2 thickness": 0.682807260216117
+       }
+      }
+     }
+    },
+    "angle, held-out (acc.)": 0.9014285714285715,
+    "thickness, held-out (R2)": 0.3689289689064026
+   }
+  }
+ },
+ "patch": {
+  "tokens": 640000,
+  "train tokens": 460800,
+  "held-out tokens": 179200,
+  "knn": {
+   "train": 60000,
+   "test": 20000,
+   "k": 15,
+   "single-centre test tokens": 5237
+  },
+  "share of held-out tokens with a centre": 0.7752455357142857,
+  "clusters": {
+   "DINO block 2": {
+    "pca_explained": 0.9915088415145874,
+    "k=5": {
+     "held-out": {
+      "AMI has centre": 0.020077823050021922,
+      "ARI has centre": -0.00023182448289355345,
+      "AMI centres 0/1/2/3+": 0.029684084057708837,
+      "ARI centres 0/1/2/3+": 0.020818647981385264,
+      "AMI angle": 0.07832881538999106,
+      "ARI angle": 0.06799457310788005,
+      "eta2 n centres": 0.10271415421060892,
+      "eta2 intensity": 0.6850799109921037,
+      "eta2 radius": 0.46657308086778704,
+      "eta2 thickness": 0.04291752433707541
+     },
+     "train": {
+      "AMI has centre": 0.014085220139211074,
+      "ARI has centre": -0.00016321733626119714,
+      "AMI centres 0/1/2/3+": 0.03621338158031905,
+      "ARI centres 0/1/2/3+": 0.024027237614320924,
+      "AMI angle": 0.07471538486869013,
+      "ARI angle": 0.06249633024669512,
+      "eta2 n centres": 0.11972226139627751,
+      "eta2 intensity": 0.6870736377913114,
+      "eta2 radius": 0.47995499183489254,
+      "eta2 thickness": 0.03474074776616565
+     },
+     "position predictability (held-out)": 0.6702120535714285
+    },
+    "k=8": {
+     "held-out": {
+      "AMI has centre": 0.017410834473464917,
+      "ARI has centre": 0.003016387493794392,
+      "AMI centres 0/1/2/3+": 0.027430403716188396,
+      "ARI centres 0/1/2/3+": 0.01655922056242646,
+      "AMI angle": 0.059638795273955984,
+      "ARI angle": 0.039666742919794565,
+      "eta2 n centres": 0.11101950010956696,
+      "eta2 intensity": 0.7434114461358786,
+      "eta2 radius": 0.4999872307475435,
+      "eta2 thickness": 0.036627533810578705
+     },
+     "train": {
+      "AMI has centre": 0.012329812144481258,
+      "ARI has centre": 0.0025259174351940175,
+      "AMI centres 0/1/2/3+": 0.03337010539655379,
+      "ARI centres 0/1/2/3+": 0.018537096437248587,
+      "AMI angle": 0.058829181636667206,
+      "ARI angle": 0.037704735218655916,
+      "eta2 n centres": 0.12740187066666764,
+      "eta2 intensity": 0.7362383303282698,
+      "eta2 radius": 0.5150685701604121,
+      "eta2 thickness": 0.02988006902819529
+     },
+     "position predictability (held-out)": 0.678125
+    },
+    "k=12": {
+     "held-out": {
+      "AMI has centre": 0.016433543321081222,
+      "ARI has centre": 0.001740793076297516,
+      "AMI centres 0/1/2/3+": 0.026845662215046782,
+      "ARI centres 0/1/2/3+": 0.013380164179072009,
+      "AMI angle": 0.06544825313643354,
+      "ARI angle": 0.03529528301002655,
+      "eta2 n centres": 0.11672388341520767,
+      "eta2 intensity": 0.791296736756783,
+      "eta2 radius": 0.5317854398390223,
+      "eta2 thickness": 0.054175517047740374
+     },
+     "train": {
+      "AMI has centre": 0.012124320515663038,
+      "ARI has centre": 0.0014378686443689817,
+      "AMI centres 0/1/2/3+": 0.032219626004961685,
+      "ARI centres 0/1/2/3+": 0.014819806711474337,
+      "AMI angle": 0.06240570618138932,
+      "ARI angle": 0.03216107559392121,
+      "eta2 n centres": 0.134444972095618,
+      "eta2 intensity": 0.7833326700570653,
+      "eta2 radius": 0.5490410471800355,
+      "eta2 thickness": 0.042956582295058054
+     },
+     "position predictability (held-out)": 0.6008482142857143
+    },
+    "k=16": {
+     "held-out": {
+      "AMI has centre": 0.017196314925387184,
+      "ARI has centre": 0.001818162355105496,
+      "AMI centres 0/1/2/3+": 0.027544950636738327,
+      "ARI centres 0/1/2/3+": 0.011304922528361992,
+      "AMI angle": 0.07171304995407672,
+      "ARI angle": 0.031009397888460893,
+      "eta2 n centres": 0.1250463340066188,
+      "eta2 intensity": 0.8326807644886021,
+      "eta2 radius": 0.5476671297597425,
+      "eta2 thickness": 0.0689363063660614
+     },
+     "train": {
+      "AMI has centre": 0.011472316349735582,
+      "ARI has centre": 0.0012284837280168131,
+      "AMI centres 0/1/2/3+": 0.0310499056840863,
+      "ARI centres 0/1/2/3+": 0.012137950320577668,
+      "AMI angle": 0.06707896677424548,
+      "ARI angle": 0.02715073270191332,
+      "eta2 n centres": 0.13775765628356906,
+      "eta2 intensity": 0.8213960141261758,
+      "eta2 radius": 0.5636445134183987,
+      "eta2 thickness": 0.05331654064388758
+     },
+     "position predictability (held-out)": 0.5206808035714285
+    },
+    "k=20": {
+     "held-out": {
+      "AMI has centre": 0.016668189459423437,
+      "ARI has centre": 0.001710887928155931,
+      "AMI centres 0/1/2/3+": 0.027087028574750056,
+      "ARI centres 0/1/2/3+": 0.009560647101423396,
+      "AMI angle": 0.07095282170420056,
+      "ARI angle": 0.025100820010956256,
+      "eta2 n centres": 0.1267895920622838,
+      "eta2 intensity": 0.8381421524785159,
+      "eta2 radius": 0.5553957868079883,
+      "eta2 thickness": 0.0808717822453342
+     },
+     "train": {
+      "AMI has centre": 0.010722336978020153,
+      "ARI has centre": 0.0010912385598095618,
+      "AMI centres 0/1/2/3+": 0.029700815704195728,
+      "ARI centres 0/1/2/3+": 0.009783011502130136,
+      "AMI angle": 0.06710792145068385,
+      "ARI angle": 0.022726581025339403,
+      "eta2 n centres": 0.138944379566606,
+      "eta2 intensity": 0.8302170271141001,
+      "eta2 radius": 0.5669190230527188,
+      "eta2 thickness": 0.0637345748951883
+     },
+     "position predictability (held-out)": 0.48313058035714285
+    }
+   },
+   "raw pixels": {
+    "pca_explained": 0.9627818465232849,
+    "k=5": {
+     "held-out": {
+      "AMI has centre": 0.016040874771090886,
+      "ARI has centre": -0.03738327177969889,
+      "AMI centres 0/1/2/3+": 0.021902349287083452,
+      "ARI centres 0/1/2/3+": 0.00979006007619842,
+      "AMI angle": 0.18404621439186797,
+      "ARI angle": 0.16097377994141293,
+      "eta2 n centres": 0.07079762383413202,
+      "eta2 intensity": 0.9340266308894616,
+      "eta2 radius": 0.33321095038877824,
+      "eta2 thickness": 0.070787602817731
+     },
+     "train": {
+      "AMI has centre": 0.010449669961840598,
+      "ARI has centre": -0.02663103314910164,
+      "AMI centres 0/1/2/3+": 0.02889569081263349,
+      "ARI centres 0/1/2/3+": 0.02293474777120508,
+      "AMI angle": 0.18118552003736219,
+      "ARI angle": 0.16641612523538354,
+      "eta2 n centres": 0.08576770438573778,
+      "eta2 intensity": 0.9357762937713906,
+      "eta2 radius": 0.32212518885403196,
+      "eta2 thickness": 0.06251593004271738
+     },
+     "position predictability (held-out)": 0.5452622767857143
+    },
+    "k=8": {
+     "held-out": {
+      "AMI has centre": 0.014153667203582888,
+      "ARI has centre": -0.025214386174369007,
+      "AMI centres 0/1/2/3+": 0.020478358705572467,
+      "ARI centres 0/1/2/3+": 0.009950014436407303,
+      "AMI angle": 0.17664695615542889,
+      "ARI angle": 0.15834307052039492,
+      "eta2 n centres": 0.07575820576933101,
+      "eta2 intensity": 0.972353492318328,
+      "eta2 radius": 0.35355419800672583,
+      "eta2 thickness": 0.09420393855921039
+     },
+     "train": {
+      "AMI has centre": 0.009624187904666206,
+      "ARI has centre": -0.01709348621679879,
+      "AMI centres 0/1/2/3+": 0.02751691251459762,
+      "ARI centres 0/1/2/3+": 0.019209638654837737,
+      "AMI angle": 0.16753648151032224,
+      "ARI angle": 0.14122413387350516,
+      "eta2 n centres": 0.09312896289030781,
+      "eta2 intensity": 0.9734367684622307,
+      "eta2 radius": 0.34638900018299046,
+      "eta2 thickness": 0.08302785572960081
+     },
+     "position predictability (held-out)": 0.40689732142857143
+    },
+    "k=12": {
+     "held-out": {
+      "AMI has centre": 0.012939514902146388,
+      "ARI has centre": -0.023797350114712845,
+      "AMI centres 0/1/2/3+": 0.019920751779424227,
+      "ARI centres 0/1/2/3+": 0.008861527631678112,
+      "AMI angle": 0.16311299147797806,
+      "ARI angle": 0.13923736623384192,
+      "eta2 n centres": 0.07941654864506542,
+      "eta2 intensity": 0.9756898200111461,
+      "eta2 radius": 0.3615255687898611,
+      "eta2 thickness": 0.10353433377136456
+     },
+     "train": {
+      "AMI has centre": 0.008677829329771588,
+      "ARI has centre": -0.015800859349041463,
+      "AMI centres 0/1/2/3+": 0.02563878213949578,
+      "ARI centres 0/1/2/3+": 0.016766645907489337,
+      "AMI angle": 0.1531708638428779,
+      "ARI angle": 0.11884058403530484,
+      "eta2 n centres": 0.09515594241419856,
+      "eta2 intensity": 0.9769341156511323,
+      "eta2 radius": 0.352235314524484,
+      "eta2 thickness": 0.09129460829341407
+     },
+     "position predictability (held-out)": 0.36021205357142855
+    },
+    "k=16": {
+     "held-out": {
+      "AMI has centre": 0.012251954007273982,
+      "ARI has centre": -0.022625758270991347,
+      "AMI centres 0/1/2/3+": 0.01935949984440243,
+      "ARI centres 0/1/2/3+": 0.008747707756258171,
+      "AMI angle": 0.15443945864510636,
+      "ARI angle": 0.1264356544999797,
+      "eta2 n centres": 0.08101905851654356,
+      "eta2 intensity": 0.9765800979247101,
+      "eta2 radius": 0.36338126446604446,
+      "eta2 thickness": 0.10849475566286049
+     },
+     "train": {
+      "AMI has centre": 0.008062824858539359,
+      "ARI has centre": -0.015013814563286352,
+      "AMI centres 0/1/2/3+": 0.024544844636747994,
+      "ARI centres 0/1/2/3+": 0.015730494539038097,
+      "AMI angle": 0.14397701999925147,
+      "ARI angle": 0.10700259135707454,
+      "eta2 n centres": 0.09623526167324481,
+      "eta2 intensity": 0.9777092556598487,
+      "eta2 radius": 0.3545648656959227,
+      "eta2 thickness": 0.09499733970962765
+     },
+     "position predictability (held-out)": 0.33829799107142855
+    },
+    "k=20": {
+     "held-out": {
+      "AMI has centre": 0.01169518728318928,
+      "ARI has centre": -0.020443624175369803,
+      "AMI centres 0/1/2/3+": 0.01874369070815235,
+      "ARI centres 0/1/2/3+": 0.008561692634127562,
+      "AMI angle": 0.1474386909663586,
+      "ARI angle": 0.1155397277398477,
+      "eta2 n centres": 0.08128783629626646,
+      "eta2 intensity": 0.9789091081951138,
+      "eta2 radius": 0.3663421498859253,
+      "eta2 thickness": 0.1144297296900515
+     },
+     "train": {
+      "AMI has centre": 0.007693706149483791,
+      "ARI has centre": -0.013616764083698673,
+      "AMI centres 0/1/2/3+": 0.023681993718783073,
+      "ARI centres 0/1/2/3+": 0.014652534484780256,
+      "AMI angle": 0.13688902433523448,
+      "ARI angle": 0.09666960677184355,
+      "eta2 n centres": 0.09713801697594837,
+      "eta2 intensity": 0.9794193700301732,
+      "eta2 radius": 0.35728954892644216,
+      "eta2 thickness": 0.0996249682619752
+     },
+     "position predictability (held-out)": 0.31099888392857145
+    }
+   },
+   "position only": {
+    "pca_explained": 1.0,
+    "k=5": {
+     "held-out": {
+      "AMI has centre": 0.009959063360166037,
+      "ARI has centre": -0.0003675612577831452,
+      "AMI centres 0/1/2/3+": 0.02524791199740333,
+      "ARI centres 0/1/2/3+": 0.018729741140551596,
+      "AMI angle": -1.6541241460891405e-05,
+      "ARI angle": -1.4750945759753188e-05,
+      "eta2 n centres": 0.10194623545321202,
+      "eta2 intensity": 0.27843023698992386,
+      "eta2 radius": 0.471871354258409,
+      "eta2 thickness": 0.0
+     },
+     "train": {
+      "AMI has centre": 0.0087381549227175,
+      "ARI has centre": -0.0014467296430600498,
+      "AMI centres 0/1/2/3+": 0.02447951712557884,
+      "ARI centres 0/1/2/3+": 0.01740239948901188,
+      "AMI angle": -6.429546025712972e-06,
+      "ARI angle": -5.750968661057051e-06,
+      "eta2 n centres": 0.09143572503685171,
+      "eta2 intensity": 0.26703462477328466,
+      "eta2 radius": 0.4718713542584091,
+      "eta2 thickness": 0.0
+     },
+     "position predictability (held-out)": 1.0
+    },
+    "k=8": {
+     "held-out": {
+      "AMI has centre": 0.020535287575890012,
+      "ARI has centre": 0.009763998105335101,
+      "AMI centres 0/1/2/3+": 0.03164141797915492,
+      "ARI centres 0/1/2/3+": 0.0226660785107011,
+      "AMI angle": -2.4628424230941668e-05,
+      "ARI angle": -1.7270370310658154e-05,
+      "eta2 n centres": 0.12133701292769716,
+      "eta2 intensity": 0.16071806446425407,
+      "eta2 radius": 0.4636527793247581,
+      "eta2 thickness": 0.0
+     },
+     "train": {
+      "AMI has centre": 0.013178455014591488,
+      "ARI has centre": 0.00379336276940117,
+      "AMI centres 0/1/2/3+": 0.02671833081525837,
+      "ARI centres 0/1/2/3+": 0.01571462225959094,
+      "AMI angle": -9.573572031377781e-06,
+      "ARI angle": -6.736129702417581e-06,
+      "eta2 n centres": 0.09223332421458319,
+      "eta2 intensity": 0.15394858722825744,
+      "eta2 radius": 0.4636527793247581,
+      "eta2 thickness": 0.0
+     },
+     "position predictability (held-out)": 1.0
+    },
+    "k=12": {
+     "held-out": {
+      "AMI has centre": 0.024706527341109098,
+      "ARI has centre": 0.010124141965373938,
+      "AMI centres 0/1/2/3+": 0.042142790040884316,
+      "ARI centres 0/1/2/3+": 0.024699413859784018,
+      "AMI angle": -3.43931636853592e-05,
+      "ARI angle": -1.8749270560764622e-05,
+      "eta2 n centres": 0.16213037343420755,
+      "eta2 intensity": 0.3451859374280476,
+      "eta2 radius": 0.6589492740539338,
+      "eta2 thickness": 0.0
+     },
+     "train": {
+      "AMI has centre": 0.01510402891656538,
+      "ARI has centre": 0.004213660572410121,
+      "AMI centres 0/1/2/3+": 0.03319478931635884,
+      "ARI centres 0/1/2/3+": 0.016909234609663034,
+      "AMI angle": -1.336970738060352e-05,
+      "ARI angle": -7.3148152048429235e-06,
+      "eta2 n centres": 0.1302110161581186,
+      "eta2 intensity": 0.3188612712167651,
+      "eta2 radius": 0.6589492740539338,
+      "eta2 thickness": 0.0
+     },
+     "position predictability (held-out)": 1.0
+    },
+    "k=16": {
+     "held-out": {
+      "AMI has centre": 0.02822967314882364,
+      "ARI has centre": 0.007012554622307192,
+      "AMI centres 0/1/2/3+": 0.05044861797678568,
+      "ARI centres 0/1/2/3+": 0.021452077101994847,
+      "AMI angle": -4.3355317300905806e-05,
+      "ARI angle": -1.9589992025935948e-05,
+      "eta2 n centres": 0.19673899326740074,
+      "eta2 intensity": 0.30074146245532773,
+      "eta2 radius": 0.7659719391327927,
+      "eta2 thickness": 0.0
+     },
+     "train": {
+      "AMI has centre": 0.017086646232011633,
+      "ARI has centre": 0.002061833223828111,
+      "AMI centres 0/1/2/3+": 0.037678811149355125,
+      "ARI centres 0/1/2/3+": 0.013483823488228021,
+      "AMI angle": -1.6853784583014655e-05,
+      "ARI angle": -7.643915825674945e-06,
+      "eta2 n centres": 0.15851557063901256,
+      "eta2 intensity": 0.2951080711677816,
+      "eta2 radius": 0.7659719391327927,
+      "eta2 thickness": 0.0
+     },
+     "position predictability (held-out)": 1.0
+    },
+    "k=20": {
+     "held-out": {
+      "AMI has centre": 0.031077541626213307,
+      "ARI has centre": 0.007194338251694794,
+      "AMI centres 0/1/2/3+": 0.053794199877272006,
+      "ARI centres 0/1/2/3+": 0.02046256047404154,
+      "AMI angle": -5.205334111829414e-05,
+      "ARI angle": -2.0049640926137877e-05,
+      "eta2 n centres": 0.2122617487756293,
+      "eta2 intensity": 0.384141002573409,
+      "eta2 radius": 0.8148357248937942,
+      "eta2 thickness": 0.0
+     },
+     "train": {
+      "AMI has centre": 0.017419360427552176,
+      "ARI has centre": 0.0027462761538210286,
+      "AMI centres 0/1/2/3+": 0.03927108442503441,
+      "ARI centres 0/1/2/3+": 0.013029105958927525,
+      "AMI angle": -2.0235050763438397e-05,
+      "ARI angle": -7.823885654560148e-06,
+      "eta2 n centres": 0.16929125736583606,
+      "eta2 intensity": 0.3561489870045699,
+      "eta2 radius": 0.8148357248937942,
+      "eta2 thickness": 0.0
+     },
+     "position predictability (held-out)": 1.0
+    }
+   }
+  },
+  "knn_scores": {
+   "DINO block 2": {
+    "has centre (balanced acc.)": 0.5152056167567373,
+    "angle (acc.)": 0.82745,
+    "n centres (R2)": 0.22261357307434082,
+    "intensity (R2)": 0.9721106290817261,
+    "radius (R2)": 0.9264473915100098,
+    "offset row (R2)": -0.08086895942687988,
+    "offset col (R2)": -0.04165172576904297
+   },
+   "raw pixels": {
+    "has centre (balanced acc.)": 0.5050182132936167,
+    "angle (acc.)": 0.46415,
+    "n centres (R2)": 0.04740685224533081,
+    "intensity (R2)": 0.996032178401947,
+    "radius (R2)": 0.3358238935470581,
+    "offset row (R2)": -0.05879926681518555,
+    "offset col (R2)": -0.05648696422576904
+   },
+   "position only": {
+    "has centre (balanced acc.)": 0.538374538272483,
+    "angle (acc.)": 0.3306,
+    "n centres (R2)": 0.23445725440979004,
+    "intensity (R2)": 0.3931865096092224,
+    "radius (R2)": 1.0,
+    "offset row (R2)": -0.11486077308654785,
+    "offset col (R2)": -0.109108567237854
+   }
+  },
+  "blocks": {
+   "block 2": {
+    "pca_explained": 0.9915088415145874,
+    "clusters held-out": {
+     "AMI has centre": 0.016433543321081222,
+     "ARI has centre": 0.001740793076297516,
+     "AMI centres 0/1/2/3+": 0.026845662215046782,
+     "ARI centres 0/1/2/3+": 0.013380164179072009,
+     "AMI angle": 0.06544825313643354,
+     "ARI angle": 0.03529528301002655,
+     "eta2 n centres": 0.11672388341520767,
+     "eta2 intensity": 0.791296736756783,
+     "eta2 radius": 0.5317854398390223,
+     "eta2 thickness": 0.054175517047740374
+    },
+    "position predictability (held-out)": 0.6008482142857143,
+    "knn": {
+     "has centre (balanced acc.)": 0.5152056167567373,
+     "angle (acc.)": 0.82745,
+     "n centres (R2)": 0.22261357307434082,
+     "intensity (R2)": 0.9721106290817261,
+     "radius (R2)": 0.9264473915100098,
+     "offset row (R2)": -0.08086895942687988,
+     "offset col (R2)": -0.04165172576904297
+    }
+   },
+   "block 5": {
+    "pca_explained": 0.9760074019432068,
+    "clusters held-out": {
+     "AMI has centre": 0.01884330851645093,
+     "ARI has centre": 0.001431789152035162,
+     "AMI centres 0/1/2/3+": 0.02992103067250747,
+     "ARI centres 0/1/2/3+": 0.015111862250095719,
+     "AMI angle": 0.05533038339885556,
+     "ARI angle": 0.027404017307512817,
+     "eta2 n centres": 0.12511562552769084,
+     "eta2 intensity": 0.6891053960668313,
+     "eta2 radius": 0.5773206135554909,
+     "eta2 thickness": 0.03217148690745819
+    },
+    "position predictability (held-out)": 0.6892857142857143,
+    "knn": {
+     "has centre (balanced acc.)": 0.5394155856705449,
+     "angle (acc.)": 0.84045,
+     "n centres (R2)": 0.2675265073776245,
+     "intensity (R2)": 0.9587655067443848,
+     "radius (R2)": 0.9387277364730835,
+     "offset row (R2)": -0.07901859283447266,
+     "offset col (R2)": -0.04877817630767822
+    }
+   },
+   "block 8": {
+    "pca_explained": 0.933821439743042,
+    "clusters held-out": {
+     "AMI has centre": 0.022909125672389143,
+     "ARI has centre": 0.004464025740143413,
+     "AMI centres 0/1/2/3+": 0.03857577235351377,
+     "ARI centres 0/1/2/3+": 0.020057949070509652,
+     "AMI angle": 0.011692361088475581,
+     "ARI angle": 0.006718747109097307,
+     "eta2 n centres": 0.15866774747444623,
+     "eta2 intensity": 0.49390350574980435,
+     "eta2 radius": 0.6242594670553441,
+     "eta2 thickness": 0.02652571077112853
+    },
+    "position predictability (held-out)": 0.8111104910714285,
+    "knn": {
+     "has centre (balanced acc.)": 0.5388630086144436,
+     "angle (acc.)": 0.8093,
+     "n centres (R2)": 0.2858009338378906,
+     "intensity (R2)": 0.9101004600524902,
+     "radius (R2)": 0.959257960319519,
+     "offset row (R2)": -0.08974170684814453,
+     "offset col (R2)": -0.05679631233215332
+    }
+   },
+   "block 11": {
+    "pca_explained": 0.8876824975013733,
+    "clusters held-out": {
+     "AMI has centre": 0.011080761158475182,
+     "ARI has centre": -0.0001108256011542547,
+     "AMI centres 0/1/2/3+": 0.021812084581615078,
+     "ARI centres 0/1/2/3+": 0.01263910838210559,
+     "AMI angle": 0.2696246984147458,
+     "ARI angle": 0.12791689086117403,
+     "eta2 n centres": 0.09923530522452106,
+     "eta2 intensity": 0.5624340896954216,
+     "eta2 radius": 0.45662996392659494,
+     "eta2 thickness": 0.5554860654783791
+    },
+    "position predictability (held-out)": 0.3572767857142857,
+    "knn": {
+     "has centre (balanced acc.)": 0.5474242905481376,
+     "angle (acc.)": 0.9349,
+     "n centres (R2)": 0.3655732274055481,
+     "intensity (R2)": 0.8786929249763489,
+     "radius (R2)": 0.9386730194091797,
+     "offset row (R2)": -0.0989522933959961,
+     "offset col (R2)": -0.09172701835632324
+    }
+   }
+  }
+ }
+}

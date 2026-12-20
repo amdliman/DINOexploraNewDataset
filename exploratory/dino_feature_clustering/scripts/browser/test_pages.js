@@ -1,0 +1,192 @@
+// Smoke test of the generated pages in headless Chromium: loads each page from disk, drives every control,
+// hovers real points and writes screenshots. Exits non-zero on any failed check, console error or page error.
+const { chromium } = require('playwright');
+const path = require('path');
+const fs = require('fs');
+
+const HTML = '/mnt/data/dino_feature_clustering/outputs/html';
+const SHOTS = '/mnt/data/.tmp/pw_test/shots';
+fs.mkdirSync(SHOTS, { recursive: true });
+let failures = 0;
+function check(name, ok, detail = '') {
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  [' + detail + ']' : ''}`);
+  if (!ok) failures++;
+}
+
+async function open(browser, file) {
+  const page = await browser.newPage({ viewport: { width: 1700, height: 1000 } });
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('requestfailed', r => errors.push('requestfailed: ' + r.url()));
+  await page.goto('file://' + path.join(HTML, file));
+  return { page, errors };
+}
+
+// Pixel position of point `i` of trace `t` in a Plotly graph.
+async function pointPixel(page, t, i) {
+  return page.evaluate(([t, i]) => {
+    const gd = document.getElementById('plot'); const fl = gd._fullLayout; const tr = gd.data[t];
+    const box = gd.getBoundingClientRect();
+    return { x: box.left + fl.xaxis._offset + fl.xaxis.l2p(tr.x[i]), y: box.top + fl.yaxis._offset + fl.yaxis.l2p(tr.y[i]),
+             custom: tr.customdata[i] };
+  }, [t, i]);
+}
+async function plotState(page) {
+  return page.evaluate(() => { const gd = document.getElementById('plot');
+    return { traces: gd.data.length, points: gd.data.reduce((s, t) => s + t.x.length, 0),
+             finite: gd.data.every(t => t.x.every(Number.isFinite) && t.y.every(Number.isFinite)) }; });
+}
+
+(async () => {
+  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
+
+  // ---- index
+  {
+    const { page, errors } = await open(browser, 'index.html');
+    const tables = await page.locator('table').count();
+    const nan = await page.evaluate(() => document.body.innerText.includes('NaN') || document.body.innerText.includes('nan'));
+    check('index: five score tables', tables === 5, `tables ${tables}`);
+    check('index: no NaN in tables', !nan);
+    check('index: no errors', errors.length === 0, errors.join(' | '));
+    await page.screenshot({ path: path.join(SHOTS, 'index.png'), fullPage: true });
+    await page.close();
+  }
+
+  // ---- frames
+  {
+    const { page, errors } = await open(browser, 'frames.html');
+    await page.waitForFunction(() => document.getElementById('plot').data && document.getElementById('plot').data.length > 0);
+    let s = await plotState(page);
+    check('frames: default view shows 2,500 frames in 34 specimen groups', s.points === 2500 && s.traces === 34 && s.finite, JSON.stringify(s));
+    const options = await page.evaluate(() => Object.fromEntries(['set', 'subset', 'nb', 'color'].map(id =>
+      [id, [...document.getElementById(id).options].map(o => o.value)])));
+    console.log('      frames controls:', JSON.stringify(options));
+    const expected = { alpha: 3, heldout: 2, thickness: 1, centres: 1, k3: 3, k6: 6, k12: 12, k24: 24 };
+    for (const [c, n] of Object.entries(expected)) {
+      await page.selectOption('#color', c); s = await plotState(page);
+      check(`frames: colour by ${c} gives ${n} group(s)`, s.traces === n && s.points === 2500, JSON.stringify(s));
+    }
+    for (const sub of options.subset) for (const set of options.set) for (const nb of options.nb) {
+      await page.selectOption('#subset', sub); await page.selectOption('#set', set); await page.selectOption('#nb', nb);
+      s = await plotState(page);
+      const want = sub === 'all angles' ? 2500 : (sub === '4 mrad' ? 850 : 825);
+      check(`frames: ${set} / ${sub} / n=${nb}`, s.points === want && s.finite, `points ${s.points}`);
+    }
+    await page.selectOption('#subset', 'all angles'); await page.selectOption('#color', 'alpha');
+    await page.waitForTimeout(800);
+    // Hover the most isolated point of the 2 mrad group, so that no neighbour can win the hover.
+    const isolated = await page.evaluate(() => { const gd = document.getElementById('plot'); const fl = gd._fullLayout;
+      const all = []; gd.data.forEach((t, ti) => t.x.forEach((x, i) => all.push([fl.xaxis.l2p(x), fl.yaxis.l2p(t.y[i]), ti, i])));
+      let best = -1, bestD = -1;
+      all.forEach((a, n) => { if (a[2] !== 1) return; let d = Infinity;
+        all.forEach((b, m) => { if (m !== n) d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1])); });
+        if (d > bestD) { bestD = d; best = a[3]; } });
+      return { index: best, gap: bestD }; });
+    console.log('      isolated point', JSON.stringify(isolated));
+    const p = await pointPixel(page, 1, isolated.index);
+    await page.mouse.move(p.x - 30, p.y - 30); await page.mouse.move(p.x, p.y, { steps: 5 });
+    await page.waitForFunction(() => document.getElementById('thumb').naturalWidth === 256, null, { timeout: 8000 }).catch(() => {});
+    const hover = await page.evaluate(() => ({ src: document.getElementById('thumb').getAttribute('src'),
+      w: document.getElementById('thumb').naturalWidth, info: document.getElementById('info').innerText }));
+    check('frames: hovering a point loads that frame image', hover.w === 256 && hover.src === 'img/' + String(p.custom).padStart(5, '0') + '.jpg',
+      `${hover.src} for frame ${p.custom}`);
+    check('frames: hover panel names the angle of the hovered group', hover.info.includes('2 mrad'), hover.info.replace(/\n/g, ' '));
+    check('frames: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await page.screenshot({ path: path.join(SHOTS, 'frames_angle.png') });
+    await page.selectOption('#color', 'specimen'); await page.selectOption('#subset', '1 mrad'); await page.waitForTimeout(800);
+    await page.screenshot({ path: path.join(SHOTS, 'frames_specimen_1mrad.png') });
+    await page.selectOption('#color', 'thickness'); await page.waitForTimeout(800);
+    await page.screenshot({ path: path.join(SHOTS, 'frames_thickness_1mrad.png') });
+    await page.close();
+  }
+
+  // ---- patches
+  {
+    const { page, errors } = await open(browser, 'patches.html');
+    await page.waitForFunction(() => document.getElementById('plot').data && document.getElementById('plot').data.length > 0);
+    let s = await plotState(page);
+    check('patches: default view is 12 clusters over 40,000 tokens', s.traces === 12 && s.points === 40000 && s.finite, JSON.stringify(s));
+    const colors = await page.evaluate(() => [...document.getElementById('color').options].map(o => o.value));
+    const groups = { k5: 5, k8: 8, k12: 12, k16: 16, k20: 20, centres: 4, intensity: 1, strength: 1, radius: 1, beam: 1, alpha: 3, thickness: 1, heldout: 2 };
+    check('patches: all colour options present', Object.keys(groups).every(c => colors.includes(c)), colors.join(','));
+    for (const [c, n] of Object.entries(groups)) {
+      await page.selectOption('#color', c); s = await plotState(page);
+      check(`patches: colour by ${c} gives ${n} group(s)`, s.traces === n && s.points === 40000, JSON.stringify(s));
+    }
+    await page.selectOption('#nb', '50'); s = await plotState(page);
+    check('patches: second UMAP setting draws', s.points === 40000 && s.finite);
+    await page.selectOption('#nb', '15'); await page.selectOption('#color', 'k12'); await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(SHOTS, 'patches_k12.png') });
+    const p = await pointPixel(page, 0, 5);
+    await page.mouse.move(p.x - 25, p.y - 25); await page.mouse.move(p.x, p.y, { steps: 5 });
+    await page.waitForFunction(() => document.getElementById('info').innerText.includes('patch'), null, { timeout: 8000 }).catch(() => {});
+    const info = await page.evaluate(() => document.getElementById('info').innerText.replace(/\n/g, ' '));
+    check('patches: hovering a point fills the side panel', info.includes('row') && info.includes('cluster (k = 12)'), info);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(SHOTS, 'patches_hover.png') });
+    await page.selectOption('#color', 'centres'); await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(SHOTS, 'patches_centres.png') });
+    await page.selectOption('#color', 'radius'); await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(SHOTS, 'patches_radius.png') });
+    await page.selectOption('#color', 'intensity'); await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(SHOTS, 'patches_intensity.png') });
+    check('patches: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await page.close();
+  }
+
+  // ---- overlay
+  {
+    const { page, errors } = await open(browser, 'overlay.html');
+    await page.waitForFunction(() => document.querySelectorAll('#legend tr[data-c]').length > 0 &&
+      document.querySelector('#legend tr[data-c] td:nth-child(2)').innerText !== '', null, { timeout: 10000 });
+    const state = async () => page.evaluate(() => ({ rows: document.querySelectorAll('#legend tr[data-c]').length,
+      here: [...document.querySelectorAll('#legend tr[data-c] td:nth-child(2)')].reduce((s, td) => s + Number(td.innerText), 0),
+      depth: document.getElementById('depthText').innerText, angles: [...document.getElementById('angle').options].map(o => o.textContent),
+      specimens: document.getElementById('specimen').options.length }));
+    let s = await state();
+    check('overlay: 34 crystals, 12 clusters, 256 patches counted', s.specimens === 34 && s.rows === 12 && s.here === 256, JSON.stringify(s));
+    for (const k of ['5', '8', '16', '20']) {
+      await page.selectOption('#k', k); await page.waitForTimeout(150); s = await state();
+      check(`overlay: k=${k} legend`, s.rows === Number(k) && s.here === 256, JSON.stringify(s));
+    }
+    await page.selectOption('#k', '12');
+    await page.fill('#depth', '12'); await page.dispatchEvent('#depth', 'input'); await page.waitForTimeout(300); s = await state();
+    check('overlay: thickness slider moves to 260 \u00c5', s.depth.startsWith('260'), s.depth);
+    await page.check('#centres'); await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(SHOTS, 'overlay_1.png') });
+    const box = await page.locator('#right').boundingBox();
+    await page.mouse.move(box.x + box.width * (5.5 / 16), box.y + box.height * (9.5 / 16));
+    const info = await page.evaluate(() => document.getElementById('info').innerText.replace(/\n/g, ' '));
+    check('overlay: hovering patch (row 9, column 5) reports it', info.includes('row 9, column 5') && info.includes('Bragg centres'), info);
+    // Every crystal and angle must load its data file.
+    const combos = await page.evaluate(() => window.OVERLAY.files.length);
+    let loaded = 0;
+    for (let sp = 0; sp < 34; sp++) {
+      await page.selectOption('#specimen', String(sp));
+      const angles = await page.evaluate(() => [...document.getElementById('angle').options].map(o => o.value));
+      for (const a of angles) {
+        await page.selectOption('#angle', a);
+        await page.waitForFunction(() => document.querySelector('#legend tr[data-c] td:nth-child(2)').innerText !== '', null, { timeout: 8000 }).catch(() => {});
+        s = await state(); if (s.here === 256) loaded++;
+      }
+    }
+    check('overlay: all 100 files load and paint 256 patches', loaded === combos && combos === 100, `${loaded}/${combos}`);
+    await page.selectOption('#specimen', '3'); await page.waitForTimeout(400);
+    const anglesFor3 = await page.evaluate(() => [...document.getElementById('angle').options].map(o => o.textContent));
+    await page.selectOption('#angle', { label: '4 mrad' }).catch(() => {});
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(SHOTS, 'overlay_4mrad.png') });
+    await page.locator('#legend tr[data-c="0"]').click(); await page.waitForTimeout(400);
+    const solo = await page.evaluate(() => document.querySelector('#legend tr[data-c="0"]').getAttribute('style'));
+    check('overlay: clicking a legend row isolates the cluster', solo.includes('background'), solo);
+    await page.screenshot({ path: path.join(SHOTS, 'overlay_solo.png') });
+    check('overlay: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    console.log('      angles for crystal 3:', anglesFor3.join(', '));
+    await page.close();
+  }
+
+  await browser.close();
+  console.log(failures ? `\n${failures} check(s) FAILED` : '\nall checks passed');
+  process.exit(failures ? 1 : 0);
+})();

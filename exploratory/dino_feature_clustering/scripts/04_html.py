@@ -1,0 +1,535 @@
+"""Step 4. Interactive pages from the saved analysis.
+
+    .venv/bin/python scripts/04_html.py
+
+Writes ``outputs/html/``: ``index.html`` (summary and score tables), ``frames.html`` (one point per frame),
+``patches.html`` (one point per patch token) and ``overlay.html`` (cluster map on top of each diffraction frame).
+The folder is self-contained and opens from disk; keep its ``img/`` and ``data/`` folders next to the pages.
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from plotly.offline import get_plotlyjs
+
+ROOT = Path(__file__).resolve().parents[1]
+ANALYSIS = ROOT / "outputs" / "analysis"
+FEATURES = ROOT / "outputs" / "features"
+HTML = ROOT / "outputs" / "html"
+CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+
+def dumps(obj) -> str:
+    return json.dumps(obj, separators=(",", ":"))
+
+
+def rounded(a: np.ndarray, digits: int) -> list:
+    return np.round(a.astype(np.float64), digits).tolist()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Shared page parts
+# ---------------------------------------------------------------------------------------------------------------------
+
+STYLE = """
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#1b1f24;background:#fafbfc}
+header{padding:10px 18px;background:#fff;border-bottom:1px solid #d8dee4}
+header h1{font-size:18px;margin:0 0 4px}
+header p{margin:2px 0;font-size:13px;color:#57606a;max-width:1100px}
+nav a{margin-right:14px;font-size:13px}
+.controls{padding:8px 18px;background:#fff;border-bottom:1px solid #d8dee4;display:flex;flex-wrap:wrap;gap:14px;
+ align-items:center;font-size:13px}
+.controls label{display:flex;gap:6px;align-items:center}
+select,input[type=range]{font-size:13px}
+.wrap{display:flex;gap:12px;padding:12px 18px;align-items:flex-start}
+#plot{flex:1;min-width:0;height:720px;background:#fff;border:1px solid #d8dee4}
+.side{width:300px;flex:none;background:#fff;border:1px solid #d8dee4;padding:10px;font-size:13px}
+.side canvas,.side img{display:block;image-rendering:pixelated;border:1px solid #d8dee4;background:#000}
+.side h3{font-size:13px;margin:10px 0 4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:8px}
+.kv b{font-weight:600;color:#57606a}
+table{border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border:1px solid #d8dee4;padding:4px 9px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f3f5f7}
+.swatch{display:inline-block;width:12px;height:12px;border:1px solid #0003;vertical-align:-1px;margin-right:5px}
+.note{font-size:12px;color:#57606a}
+main{padding:14px 18px;max-width:1150px}
+main h2{font-size:16px;margin:22px 0 6px}
+main p,main li{font-size:14px;line-height:1.45}
+"""
+
+NAV = ('<nav><a href="index.html">Summary</a><a href="frames.html">Frames</a><a href="patches.html">Patches</a>'
+       '<a href="overlay.html">Cluster overlay</a></nav>')
+
+COMMON_JS = """
+const CLUSTER_COLORS=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45','#fabed4',
+ '#469990','#dcbeff','#9a6324','#ffe119','#800000','#aaffc3','#808000','#ffd8b1','#000075','#a9a9a9','#000000',
+ '#7f7fff','#ff7f7f','#7fff7f','#bf5fff'];
+function manyColors(n){const out=[];for(let i=0;i<n;i++){const h=Math.round(360*i/n);const l=i%2?42:62;const s=i%3?78:55;
+ out.push(`hsl(${h},${s}%,${l}%)`);}return out;}
+function pad(n,w){return String(n).padStart(w,'0');}
+function imgPath(frame){return 'img/'+pad(frame,5)+'.jpg';}
+function byId(id){return document.getElementById(id);}
+"""
+
+
+def page(title: str, intro: str, body: str, scripts: list[str], script: str) -> str:
+    tags = "".join(f'<script src="{s}"></script>' for s in scripts)
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
+            f"<style>{STYLE}</style></head><body><header><h1>{title}</h1>{intro}{NAV}</header>{body}{tags}"
+            f"<script>{COMMON_JS}{script}</script></body></html>")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Frames page
+# ---------------------------------------------------------------------------------------------------------------------
+
+FRAMES_BODY = """
+<div class="controls">
+ <label>Features <select id="set"></select></label>
+ <label>Frames <select id="subset"></select></label>
+ <label>UMAP neighbours <select id="nb"></select></label>
+ <label>Colour by <select id="color"></select></label>
+ <span class="note">Hover a point to see its diffraction frame. Click legend entries to hide or isolate groups.</span>
+</div>
+<div class="wrap"><div id="plot"></div>
+ <div class="side"><img id="thumb" width="280" height="280" alt="">
+  <div class="kv" id="info"><b>Hover a point</b><span></span></div></div></div>
+"""
+
+FRAMES_JS = """
+const D=window.FRAMES;
+const sets=[...new Set(Object.keys(D.views).map(k=>k.split('|')[0]))];
+const subsets=[...new Set(Object.keys(D.views).map(k=>k.split('|')[1]))];
+function fill(id,items){const s=byId(id);items.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;
+ o.textContent=t;s.appendChild(o);});}
+fill('set',sets.map(s=>[s,s]));fill('subset',subsets.map(s=>[s,s]));fill('nb',D.neighbors.map(n=>[n,n]));
+fill('color',[['specimen','specimen (crystal)'],['alpha','convergence angle'],['thickness','thickness'],
+ ['centres','Bragg centres in frame'],['heldout','held-out specimen']].concat(D.ks.map(k=>['k'+k,'cluster, k = '+k])));
+const specimenColors=manyColors(D.specimenNames.length);
+const angleColors={1:'#1f77b4',2:'#2ca02c',4:'#d62728'};
+function describe(f){return {specimen:D.specimenNames[D.specimen[f]]+(D.heldOut[f]?' (held out)':''),
+ angle:D.alpha[f]+' mrad',thickness:D.thickness[f]+' \\u00c5',centres:D.centres[f]};}
+function draw(){
+ const view=D.views[byId('set').value+'|'+byId('subset').value];
+ const xy=view['umap_n'+byId('nb').value];const rows=view.rows;const c=byId('color').value;
+ const text=rows.map(f=>{const d=describe(f);return d.specimen+' \\u00b7 '+d.angle+' \\u00b7 '+d.thickness;});
+ let traces=[];
+ const base={type:'scattergl',mode:'markers',hovertemplate:'%{text}<extra></extra>'};
+ if(c==='thickness'||c==='centres'){
+  const v=rows.map(f=>c==='thickness'?D.thickness[f]:D.centres[f]);
+  traces=[Object.assign({},base,{x:xy[0],y:xy[1],text:text,customdata:rows,showlegend:false,
+   marker:{size:6,color:v,colorscale:'Viridis',showscale:true,colorbar:{title:{text:c==='thickness'?'thickness (\\u00c5)':'centres'}}}})];
+ }else{
+  let key,name,color;
+  if(c==='specimen'){key=i=>D.specimen[rows[i]];name=g=>D.specimenNames[g]+(D.heldOutSpecimens.includes(g)?' *':'');color=g=>specimenColors[g];}
+  else if(c==='alpha'){key=i=>D.alpha[rows[i]];name=g=>g+' mrad';color=g=>angleColors[g];}
+  else if(c==='heldout'){key=i=>D.heldOut[rows[i]];name=g=>g?'held-out specimens':'training specimens';color=g=>g?'#d62728':'#9aa5b1';}
+  else{const cl=view['clusters_'+c];key=i=>cl[i];name=g=>'cluster '+g;color=g=>CLUSTER_COLORS[g%CLUSTER_COLORS.length];}
+  const groups=new Map();
+  for(let i=0;i<rows.length;i++){const g=key(i);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(i);}
+  [...groups.keys()].sort((a,b)=>a-b).forEach(g=>{const idx=groups.get(g);
+   traces.push(Object.assign({},base,{x:idx.map(i=>xy[0][i]),y:idx.map(i=>xy[1][i]),text:idx.map(i=>text[i]),
+    customdata:idx.map(i=>rows[i]),name:name(g),marker:{size:6,color:color(g),opacity:0.85}}));});
+ }
+ const layout={margin:{l:40,r:10,t:30,b:40},xaxis:{title:{text:'UMAP 1'},zeroline:false},yaxis:{title:{text:'UMAP 2'},zeroline:false},
+  hovermode:'closest',legend:{font:{size:11}},title:{text:rows.length+' frames \\u00b7 '+byId('set').value+' \\u00b7 '+byId('subset').value,font:{size:13}}};
+ Plotly.react('plot',traces,layout,{responsive:true,displaylogo:false}).then(()=>{
+  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));}});
+}
+function show(f){byId('thumb').src=imgPath(f);const d=describe(f);
+ byId('info').innerHTML='<b>frame</b><span>'+f+'</span><b>specimen</b><span>'+d.specimen+'</span><b>angle</b><span>'+d.angle+
+  '</span><b>thickness</b><span>'+d.thickness+'</span><b>Bragg centres</b><span>'+d.centres+'</span>';}
+['set','subset','nb','color'].forEach(id=>byId(id).addEventListener('change',draw));
+draw();
+"""
+
+
+def frames_page(labels, split) -> None:
+    saved = np.load(ANALYSIS / "frame.npz")
+    metrics = json.loads((ANALYSIS / "metrics.json").read_text())
+    n = len(labels["frame_file"])
+    views = {}
+    for key in saved.files:
+        set_name, subset, field = key.split("|")
+        view = views.setdefault(f"{set_name}|{subset}", {})
+        if field == "rows":
+            view["rows"] = saved[key].tolist()
+        elif field.startswith("umap"):
+            view[field] = [rounded(saved[key][:, 0], 3), rounded(saved[key][:, 1], 3)]
+        else:
+            view[field.replace("clusters_", "clusters_")] = saved[key].tolist()
+    data = {"n": n, "specimen": labels["frame_specimen"].tolist(),
+            "specimenNames": [s[:8] for s in labels["specimens"].tolist()],
+            "alpha": [int(a) for a in labels["frame_alpha_mrad"]], "thickness": labels["frame_thickness"].tolist(),
+            "heldOut": (~split["train"]).astype(int).tolist(), "heldOutSpecimens": split["held_out"].tolist(),
+            "centres": np.bincount(labels["peak_frame"], minlength=n).tolist(),
+            "neighbors": metrics["settings"]["umap_neighbors"], "ks": metrics["settings"]["frame_k"], "views": views}
+    (HTML / "data" / "frames.js").write_text("window.FRAMES=" + dumps(data) + ";")
+    intro = ("<p>One point per diffraction frame (2,500 frames: 34 crystals, three convergence angles, 25 thicknesses). "
+             "Features are reduced with PCA, clustered with k-means and drawn with UMAP. PCA and k-means were fitted on "
+             "the 24 training crystals only; crystals marked * were held out.</p>")
+    (HTML / "frames.html").write_text(page("Frame-level features", intro, FRAMES_BODY,
+                                           ["plotly.min.js", "data/frames.js"], FRAMES_JS))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Patches page
+# ---------------------------------------------------------------------------------------------------------------------
+
+PATCHES_BODY = """
+<div class="controls">
+ <label>UMAP neighbours <select id="nb"></select></label>
+ <label>Colour by <select id="color"></select></label>
+ <span class="note">Each point is one 16 x 16 pixel patch token. Hover to see where it sits in its frame.</span>
+</div>
+<div class="wrap"><div id="plot"></div>
+ <div class="side"><h3 style="margin-top:0">Frame, patch outlined</h3><canvas id="frame" width="256" height="256" style="width:280px;height:280px"></canvas>
+  <h3>The patch, enlarged</h3><canvas id="zoom" width="160" height="160"></canvas>
+  <div class="kv" id="info"><b>Hover a point</b><span></span></div></div></div>
+"""
+
+PATCHES_JS = """
+const D=window.PATCHES;
+function fill(id,items){const s=byId(id);items.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;
+ o.textContent=t;s.appendChild(o);});}
+fill('nb',D.neighbors.map(n=>[n,n]));
+fill('color',D.ks.map(k=>['k'+k,'cluster, k = '+k]).concat([['centres','Bragg centres in patch'],
+ ['intensity','mean intensity of patch'],['strength','summed centre strength (log)'],['radius','distance from pattern centre'],
+ ['beam','share of patch inside direct beam'],['alpha','convergence angle'],['thickness','thickness'],['heldout','held-out specimen']]));
+byId('color').value='k'+D.ks[Math.min(2,D.ks.length-1)];
+const angleColors={1:'#1f77b4',2:'#2ca02c',4:'#d62728'};
+const centreColors=['#c9d1d9','#fdae61','#d7191c','#7b3294'];
+const idx=[...Array(D.n).keys()];
+function draw(){
+ const xy=D['umap_n'+byId('nb').value];const c=byId('color').value;let traces=[];
+ const base={type:'scattergl',mode:'markers',hoverinfo:'none'};
+ const cont={intensity:['mean intensity',D.intensity],strength:['log10(1+strength)',D.strength],radius:['radius (px)',D.radius],
+  beam:['beam share',D.beam],thickness:['thickness (\\u00c5)',D.frame.map(f=>D.thickness[f])]};
+ if(cont[c]){
+  traces=[Object.assign({},base,{x:xy[0],y:xy[1],customdata:idx,showlegend:false,
+   marker:{size:3,color:cont[c][1],colorscale:'Viridis',showscale:true,colorbar:{title:{text:cont[c][0]}}}})];
+ }else{
+  let key,name,color;
+  if(c==='centres'){key=i=>Math.min(D.centres[i],3);name=g=>g<3?g+' centre'+(g===1?'':'s'):'3 or more';color=g=>centreColors[g];}
+  else if(c==='alpha'){key=i=>D.alpha[D.frame[i]];name=g=>g+' mrad';color=g=>angleColors[g];}
+  else if(c==='heldout'){key=i=>D.heldOut[D.frame[i]];name=g=>g?'held-out specimens':'training specimens';color=g=>g?'#d62728':'#9aa5b1';}
+  else{const cl=D.clusters[c];key=i=>cl[i];name=g=>'cluster '+g;color=g=>CLUSTER_COLORS[g%CLUSTER_COLORS.length];}
+  const groups=new Map();
+  for(let i=0;i<D.n;i++){const g=key(i);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(i);}
+  [...groups.keys()].sort((a,b)=>a-b).forEach(g=>{const ids=groups.get(g);
+   traces.push(Object.assign({},base,{x:ids.map(i=>xy[0][i]),y:ids.map(i=>xy[1][i]),customdata:ids,
+    name:name(g)+' ('+ids.length+')',marker:{size:3,color:color(g),opacity:0.8}}));});
+ }
+ const layout={margin:{l:40,r:10,t:30,b:40},xaxis:{title:{text:'UMAP 1'},zeroline:false},yaxis:{title:{text:'UMAP 2'},zeroline:false},
+  hovermode:'closest',legend:{font:{size:11},itemsizing:'constant'},
+  title:{text:D.n+' patch tokens drawn at random from all frames',font:{size:13}}};
+ Plotly.react('plot',traces,layout,{responsive:true,displaylogo:false}).then(()=>{
+  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));}});
+}
+let wanted=-1;
+function show(i){
+ wanted=i;const f=D.frame[i],r=D.row[i],c=D.col[i];const img=new Image();
+ img.onload=()=>{if(wanted!==i)return;
+  const a=byId('frame').getContext('2d');a.drawImage(img,0,0,256,256);a.strokeStyle='#ffe119';a.lineWidth=2;
+  a.strokeRect(c*16-1,r*16-1,18,18);
+  const z=byId('zoom').getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(img,c*16,r*16,16,16,0,0,160,160);};
+ img.src=imgPath(f);
+ const k=byId('color').value;const cl=D.clusters[k]?D.clusters[k][i]:D.clusters['k'+D.ks[Math.min(2,D.ks.length-1)]][i];
+ const kName=D.clusters[k]?k.slice(1):D.ks[Math.min(2,D.ks.length-1)];
+ byId('info').innerHTML='<b>frame</b><span>'+f+'</span><b>patch</b><span>row '+r+', column '+c+
+  '</span><b>specimen</b><span>'+D.specimenNames[D.specimen[f]]+(D.heldOut[f]?' (held out)':'')+
+  '</span><b>angle</b><span>'+D.alpha[f]+' mrad</span><b>thickness</b><span>'+D.thickness[f]+' \\u00c5</span>'+
+  '<b>cluster (k = '+kName+')</b><span><span class="swatch" style="background:'+CLUSTER_COLORS[cl%CLUSTER_COLORS.length]+'"></span>'+cl+
+  '</span><b>Bragg centres</b><span>'+D.centres[i]+'</span><b>mean intensity</b><span>'+D.intensity[i]+
+  '</span><b>radius</b><span>'+D.radius[i]+' px</span>';
+}
+['nb','color'].forEach(id=>byId(id).addEventListener('change',draw));
+draw();
+"""
+
+
+def patches_page(labels, split, patch) -> None:
+    metrics = json.loads((ANALYSIS / "metrics.json").read_text())
+    rows = patch["umap_rows"]
+    frame, position = rows // 256, rows % 256
+    flat = lambda name: patch[f"prop_{name}"].reshape(-1)[rows]          # noqa: E731
+    ks = metrics["settings"]["patch_k"]
+    data = {"n": int(len(rows)), "frame": frame.tolist(), "row": (position // 16).tolist(),
+            "col": (position % 16).tolist(), "neighbors": metrics["settings"]["umap_neighbors"], "ks": ks,
+            "clusters": {f"k{k}": patch[f"clusters_k{k}"].reshape(-1)[rows].tolist() for k in ks},
+            "centres": flat("n_centers").tolist(), "intensity": rounded(flat("mean_w"), 3),
+            "strength": rounded(np.log10(1 + flat("strength")), 2), "radius": rounded(flat("radius"), 1),
+            "beam": rounded(flat("beam"), 2),
+            "specimen": labels["frame_specimen"].tolist(), "specimenNames": [s[:8] for s in labels["specimens"].tolist()],
+            "alpha": [int(a) for a in labels["frame_alpha_mrad"]], "thickness": labels["frame_thickness"].tolist(),
+            "heldOut": (~split["train"]).astype(int).tolist()}
+    for nb in data["neighbors"]:
+        xy = patch[f"umap_n{nb}"]
+        data[f"umap_n{nb}"] = [rounded(xy[:, 0], 3), rounded(xy[:, 1], 3)]
+    (HTML / "data" / "patches.js").write_text("window.PATCHES=" + dumps(data) + ";")
+    intro = ("<p>One point per patch token from block 2 of DINOv3 ViT-S/16: the 384-value vector that the detection "
+             "head reads for one 16 x 16 pixel patch. Clusters come from k-means in PCA space, fitted on the training "
+             "crystals; cluster 0 is the brightest group of patches and higher numbers are darker.</p>")
+    (HTML / "patches.html").write_text(page("Patch-token features", intro, PATCHES_BODY,
+                                            ["plotly.min.js", "data/patches.js"], PATCHES_JS))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Overlay page
+# ---------------------------------------------------------------------------------------------------------------------
+
+OVERLAY_BODY = """
+<div class="controls">
+ <label>Crystal <select id="specimen"></select></label>
+ <label>Angle <select id="angle"></select></label>
+ <label>Thickness <input type="range" id="depth" min="0" max="24" value="0" style="width:220px"><span id="depthText"></span></label>
+ <label>Clusters k <select id="k"></select></label>
+ <label>Overlay <input type="range" id="opacity" min="0" max="100" value="45" style="width:110px"></label>
+ <label><input type="checkbox" id="centres"> Bragg centres</label>
+ <label><input type="checkbox" id="grid" checked> patch grid</label>
+</div>
+<div class="wrap">
+ <div><div class="note" style="margin-bottom:4px">Diffraction frame (log scale)</div>
+  <canvas id="left" width="512" height="512" style="border:1px solid #d8dee4;background:#000"></canvas></div>
+ <div><div class="note" style="margin-bottom:4px">Same frame with each patch coloured by its token's cluster</div>
+  <canvas id="right" width="512" height="512" style="border:1px solid #d8dee4;background:#000;cursor:crosshair"></canvas>
+  <div class="kv" id="info" style="font-size:13px"><b>Hover a patch</b><span></span></div></div>
+ <div style="flex:1;min-width:300px"><div class="note" style="margin-bottom:4px">Clusters, averaged over all 2,500 frames.
+  Click a row to show only that cluster.</div><table id="legend"></table></div>
+</div>
+"""
+
+OVERLAY_JS = """
+const M=window.OVERLAY;const cache={},loading={};let solo=null;let image=null;
+window.__FILE_DATA=(i,d)=>{cache[i]=d;if(i===currentFile())render();};
+function fill(id,items){const s=byId(id);s.innerHTML='';items.forEach(([v,t])=>{const o=document.createElement('option');
+ o.value=v;o.textContent=t;s.appendChild(o);});}
+fill('specimen',M.specimenNames.map((n,i)=>[i,n+(M.heldOutSpecimens.includes(i)?' (held out)':'')]));
+fill('k',M.ks.map(k=>[k,k]));byId('k').value=M.ks[Math.min(2,M.ks.length-1)];
+function anglesOf(s){return M.files.map((f,i)=>[f,i]).filter(([f])=>f.specimen==s).sort((a,b)=>a[0].alpha-b[0].alpha);}
+function setAngles(){const keep=byId('angle').selectedOptions[0]?byId('angle').selectedOptions[0].textContent:null;
+ fill('angle',anglesOf(byId('specimen').value).map(([f,i])=>[i,f.alpha+' mrad']));
+ for(const o of byId('angle').options){if(o.textContent===keep)byId('angle').value=o.value;}}
+function currentFile(){return Number(byId('angle').value);}
+function ensure(i){if(cache[i])return true;if(!loading[i]){loading[i]=true;const s=document.createElement('script');
+ s.src='data/file_'+pad(i,3)+'.js';document.head.appendChild(s);}return false;}
+function clusterOf(d,k,depth,p){return parseInt(d.clusters['k'+k][depth][p],36);}
+function render(){
+ const i=currentFile(),depth=Number(byId('depth').value),k=Number(byId('k').value);
+ byId('depthText').textContent=M.thickness[depth]+' \\u00c5';
+ const frame=M.files[i].firstFrame+depth;
+ const img=new Image();image=img;
+ img.onload=()=>{if(image!==img)return;paint(img,i,depth,k);};img.src=imgPath(frame);
+ legend(i,depth,k);
+}
+function paint(img,i,depth,k){
+ const L=byId('left').getContext('2d'),R=byId('right').getContext('2d');
+ L.imageSmoothingEnabled=false;R.imageSmoothingEnabled=false;
+ L.globalAlpha=1;L.drawImage(img,0,0,512,512);R.globalAlpha=1;R.drawImage(img,0,0,512,512);
+ if(!ensure(i))return;const d=cache[i];
+ R.globalAlpha=Number(byId('opacity').value)/100;
+ for(let p=0;p<256;p++){const c=clusterOf(d,k,depth,p);if(solo!==null&&c!==solo)continue;
+  R.fillStyle=CLUSTER_COLORS[c%CLUSTER_COLORS.length];R.fillRect((p%16)*32,Math.floor(p/16)*32,32,32);}
+ R.globalAlpha=1;
+ if(byId('grid').checked){R.strokeStyle='rgba(255,255,255,0.18)';R.lineWidth=1;R.beginPath();
+  for(let g=1;g<16;g++){R.moveTo(g*32+0.5,0);R.lineTo(g*32+0.5,512);R.moveTo(0,g*32+0.5);R.lineTo(512,g*32+0.5);}R.stroke();}
+ if(byId('centres').checked){const pk=d.peaks[depth];
+  for(const ctx of [L,R]){ctx.fillStyle='#00e5ff';for(let j=0;j<pk.length;j+=2){
+   ctx.fillRect((pk[j+1]/8+0.5)*2-1.5,(pk[j]/8+0.5)*2-1.5,3,3);}}}
+}
+function legend(i,depth,k){
+ const stats=M.clusterStats['k'+k];const d=cache[i];const here=new Array(k).fill(0);
+ if(d){for(let p=0;p<256;p++)here[clusterOf(d,k,depth,p)]++;}
+ let h='<tr><th>cluster</th><th>patches in this frame</th><th>share of all patches</th><th>mean Bragg centres</th>'+
+  '<th>mean intensity</th><th>mean radius (px)</th><th>inside direct beam</th></tr>';
+ stats.forEach((s,c)=>{h+='<tr data-c="'+c+'" style="cursor:pointer'+(solo===c?';background:#fff8c5':'')+'"><td><span class="swatch" style="background:'+
+  CLUSTER_COLORS[c%CLUSTER_COLORS.length]+'"></span>'+c+'</td><td>'+(d?here[c]:'')+'</td><td>'+(100*s.share).toFixed(1)+'%</td><td>'+
+  s.centres.toFixed(2)+'</td><td>'+s.intensity.toFixed(3)+'</td><td>'+s.radius.toFixed(0)+'</td><td>'+(100*s.beam).toFixed(1)+'%</td></tr>';});
+ byId('legend').innerHTML=h;
+ byId('legend').querySelectorAll('tr[data-c]').forEach(tr=>tr.addEventListener('click',()=>{const c=Number(tr.dataset.c);
+  solo=solo===c?null:c;render();}));
+}
+byId('right').addEventListener('mousemove',ev=>{
+ const b=byId('right').getBoundingClientRect();const col=Math.floor((ev.clientX-b.left)/b.width*16),row=Math.floor((ev.clientY-b.top)/b.height*16);
+ if(row<0||row>15||col<0||col>15)return;const i=currentFile(),depth=Number(byId('depth').value),k=Number(byId('k').value),d=cache[i];
+ if(!d)return;const p=row*16+col,c=clusterOf(d,k,depth,p);
+ byId('info').innerHTML='<b>patch</b><span>row '+row+', column '+col+'</span><b>cluster</b><span><span class="swatch" style="background:'+
+  CLUSTER_COLORS[c%CLUSTER_COLORS.length]+'"></span>'+c+'</span><b>Bragg centres</b><span>'+parseInt(d.centres[depth][p],36)+
+  '</span><b>mean intensity</b><span>'+(parseInt(d.intensity[depth].substr(2*p,2),16)/255).toFixed(3)+'</span>';});
+byId('specimen').addEventListener('change',()=>{setAngles();render();});
+['angle','depth','k','opacity','centres','grid'].forEach(id=>byId(id).addEventListener('input',()=>{if(id==='k')solo=null;render();}));
+setAngles();render();
+"""
+
+
+def overlay_page(labels, split, patch) -> None:
+    metrics = json.loads((ANALYSIS / "metrics.json").read_text())
+    ks = metrics["settings"]["patch_k"]
+    n = len(labels["frame_file"])
+    n_files = len(labels["files"])
+    props = {k: patch[f"prop_{k}"] for k in ("n_centers", "mean_w", "radius", "beam")}
+    clusters = {k: patch[f"clusters_k{k}"] for k in ks}          # read each array from the archive once
+    stats = {}
+    for k in ks:
+        c = clusters[k].reshape(-1)
+        stats[f"k{k}"] = [{"share": float((c == j).mean()),
+                           "centres": float(props["n_centers"].reshape(-1)[c == j].mean()) if (c == j).any() else 0.0,
+                           "intensity": float(props["mean_w"].reshape(-1)[c == j].mean()) if (c == j).any() else 0.0,
+                           "radius": float(props["radius"].reshape(-1)[c == j].mean()) if (c == j).any() else 0.0,
+                           "beam": float(props["beam"].reshape(-1)[c == j].mean()) if (c == j).any() else 0.0}
+                          for j in range(k)]
+    files = []
+    order = np.argsort(labels["peak_frame"], kind="stable")
+    peak_frame = labels["peak_frame"][order]
+    peak_row, peak_col = labels["peak_row"][order], labels["peak_col"][order]
+    bounds = np.searchsorted(peak_frame, np.arange(n + 1))
+    for i in range(n_files):
+        rows = np.flatnonzero(labels["frame_file"] == i)
+        assert (np.diff(rows) == 1).all() and (labels["frame_depth_index"][rows] == np.arange(len(rows))).all()
+        files.append({"specimen": int(labels["frame_specimen"][rows[0]]), "alpha": int(labels["frame_alpha_mrad"][rows[0]]),
+                      "firstFrame": int(rows[0])})
+        entry = {"clusters": {f"k{k}": ["".join(CHARS[v] for v in clusters[k][f].reshape(-1)) for f in rows]
+                              for k in ks},
+                 "centres": ["".join(CHARS[min(int(v), 35)] for v in props["n_centers"][f].reshape(-1)) for f in rows],
+                 "intensity": ["".join(f"{int(round(255 * float(v))):02x}" for v in props["mean_w"][f].reshape(-1))
+                               for f in rows],
+                 "peaks": [np.stack([np.rint(8 * peak_row[bounds[f]:bounds[f + 1]]),
+                                     np.rint(8 * peak_col[bounds[f]:bounds[f + 1]])], 1).astype(int).reshape(-1).tolist()
+                           for f in rows]}
+        (HTML / "data" / f"file_{i:03d}.js").write_text(f"window.__FILE_DATA({i}," + dumps(entry) + ");")
+    thickness = labels["frame_thickness"][labels["frame_file"] == 0].tolist()
+    meta = {"files": files, "specimenNames": [s[:8] for s in labels["specimens"].tolist()], "thickness": thickness,
+            "ks": ks, "heldOutSpecimens": split["held_out"].tolist(), "clusterStats": stats}
+    (HTML / "data" / "overlay_meta.js").write_text("window.OVERLAY=" + dumps(meta) + ";")
+    intro = ("<p>Each of the 256 patches of a frame is painted with the cluster of its block-2 token. If the features "
+             "follow what is in the image, the colours should trace the direct beam, the Bragg disks and the background. "
+             "Cluster 0 is the brightest group of patches; higher numbers are darker.</p>")
+    (HTML / "overlay.html").write_text(page("Cluster map on the diffraction frame", intro, OVERLAY_BODY,
+                                            ["data/overlay_meta.js"], OVERLAY_JS))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Summary page
+# ---------------------------------------------------------------------------------------------------------------------
+
+def table(header: list[str], rows: list[list]) -> str:
+    def cell(v):
+        return f"{v:.3f}" if isinstance(v, float) else str(v)
+    head = "".join(f"<th>{h}</th>" for h in header)
+    body = "".join("<tr>" + "".join(f"<td>{cell(v)}</td>" for v in r) + "</tr>" for r in rows)
+    return f"<table><tr>{head}</tr>{body}</table>"
+
+
+def index_page() -> None:
+    m = json.loads((ANALYSIS / "metrics.json").read_text())
+    p, f = m["patch"], m["frame"]
+    knn_cols = ["has centre (balanced acc.)", "n centres (R2)", "offset row (R2)", "offset col (R2)", "intensity (R2)",
+                "radius (R2)", "angle (acc.)"]
+    knn = table(["Features"] + knn_cols, [[name] + [p["knn_scores"][name][c] for c in knn_cols] for name in p["knn_scores"]])
+    k = 12 if 12 in m["settings"]["patch_k"] else m["settings"]["patch_k"][0]
+    cl_cols = ["eta2 n centres", "eta2 intensity", "eta2 radius", "AMI centres 0/1/2/3+", "AMI angle"]
+    clusters = table(["Features", "k"] + cl_cols + ["same cluster as most common at that position"],
+                     [[name, kk.split("=")[1]] + [entry["held-out"][c] for c in cl_cols] +
+                      [entry["position predictability (held-out)"]]
+                      for name, per_k in p["clusters"].items() for kk, entry in per_k.items() if kk.startswith("k=")
+                      and int(kk.split("=")[1]) in (m["settings"]["patch_k"][0], k, m["settings"]["patch_k"][-1])])
+    blocks = table(["Block"] + knn_cols + ["eta2 n centres (k=12)", "position (k=12)"],
+                   [[name] + [b["knn"][c] for c in knn_cols] + [b["clusters held-out"]["eta2 n centres"],
+                                                                b["position predictability (held-out)"]]
+                    for name, b in p["blocks"].items()])
+    frame_rows = []
+    for name, entry in f["sets"].items():
+        r = entry["retrieval (all frames)"]
+        sub = entry["subsets"]["all angles"]["k=12"]["all"] if "k=12" in entry["subsets"]["all angles"] else {}
+        frame_rows.append([name, r["same specimen, nearest frame (acc.)"],
+                           r["same specimen, nearest frame at another angle (acc.)"], entry["angle, held-out (acc.)"],
+                           entry["thickness, held-out (R2)"], sub.get("AMI specimen", float("nan")),
+                           sub.get("AMI angle", float("nan")), sub.get("eta2 thickness", float("nan"))])
+    chance = next(iter(f["sets"].values()))["retrieval (all frames)"]["chance"]
+    frames = table(["Features", "nearest frame is same crystal", "nearest frame at another angle is same crystal",
+                    "angle from neighbours (held-out)", "thickness from neighbours, R2 (held-out)",
+                    "clusters vs crystal, AMI (k=12)", "clusters vs angle, AMI (k=12)",
+                    "clusters vs thickness, eta2 (k=12)"], frame_rows)
+    s = m["settings"]
+    strong_path = ANALYSIS / "metrics_strong.json"
+    strong = ""
+    if strong_path.exists():
+        st = json.loads(strong_path.read_text())
+        cols = ["has strong centre (balanced acc.)", "n strong centres (R2)", "offset row (R2)", "offset col (R2)"]
+        strong = (f"<h2>Patch level: the strongest centres only</h2><p>Most labelled centres come from the simulated "
+                  f"potential and are faint in the measured frame. This repeats the read-out for the strongest "
+                  f"{100 * st['share of centres']:.0f}% of each frame's centres. "
+                  f"{100 * st['held-out patches with a strong centre']:.1f}% of held-out patches hold one, and "
+                  f"{st['held-out single-strong-centre tokens']:,} test tokens hold exactly one (the offset columns).</p>"
+                  + table(["Features"] + cols, [[name] + [sc[c] for c in cols] for name, sc in st["scores"].items()]))
+    body = f"""<main>
+<h2>What this is</h2>
+<p>Patch tokens of the pretrained DINOv3 ViT-S/16 (<code>{s['model']}</code>) for {f['frames']} simulated 4D-STEM
+diffraction frames, reduced with PCA, clustered with k-means and compared with what is physically in each frame.
+PCA and k-means were fitted on {f['train frames']} frames of 24 crystals and applied unchanged to the
+{f['held-out frames']} frames of 10 held-out crystals. Scores below are for the held-out crystals unless stated.</p>
+<ul>
+<li><a href="overlay.html">Cluster overlay</a>: each patch of a frame coloured by its token's cluster.</li>
+<li><a href="patches.html">Patches</a>: UMAP of {s['umap_tokens']:,} patch tokens; hover shows the patch in its frame.</li>
+<li><a href="frames.html">Frames</a>: UMAP of all frames; hover shows the frame.</li>
+</ul>
+<h2>How to read the scores</h2>
+<ul>
+<li><b>R2</b> and <b>eta2</b>: share of the variance of a quantity that is recovered, 0 to 1. R2 comes from the 15
+nearest neighbours in the full feature space; eta2 from cluster membership alone.</li>
+<li><b>AMI</b>: agreement between clusters and a label, 0 for chance and 1 for identical.</li>
+<li><b>Balanced accuracy</b>: 0.5 is chance.</li>
+<li><b>offset row / col</b>: where the Bragg centre sits inside its 16 x 16 patch, for patches with exactly one centre.</li>
+</ul>
+<h2>Patch level: what can be read from one token</h2>
+<p>Nearest-neighbour read-out from {p['knn']['train']:,} tokens of training crystals to {p['knn']['test']:,} tokens of
+held-out crystals ({p['knn']['single-centre test tokens']:,} of them hold exactly one centre).
+{100 * p['share of held-out tokens with a centre']:.1f}% of held-out patches hold at least one Bragg centre.</p>
+{knn}
+{strong}
+<h2>Patch level: what the clusters follow</h2>
+<p>The last column is the share of held-out tokens whose cluster equals the most common cluster at the same patch
+position. A value near 1 means the clusters are mostly a map of position.</p>
+{clusters}
+<h2>Patch level: by transformer block</h2>
+{blocks}
+<h2>Frame level</h2>
+<p>Chance for the two "same crystal" columns is {chance:.3f} (1 in 34).</p>
+{frames}
+<p class="note">Settings: seed {s['seed']}; held-out specimen indices {s['held_out_specimens']}; PCA {s['patch_pca']}
+dimensions for patches and {s['frame_pca']} for frames; UMAP neighbours {s['umap_neighbors']}. Full numbers:
+<code>outputs/analysis/metrics.json</code>.</p>
+</main>"""
+    intro = "<p>DINOv3 patch-token features of 4D-STEM diffraction frames: reduction, clustering and physical meaning.</p>"
+    (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
+
+
+def images() -> None:
+    window = np.load(FEATURES / "window.npy", mmap_mode="r")
+    for i in range(len(window)):
+        frame = np.clip(np.rint(255 * window[i].astype(np.float32)), 0, 255).astype(np.uint8)
+        Image.fromarray(frame).save(HTML / "img" / f"{i:05d}.jpg", quality=88)
+
+
+def main() -> None:
+    (HTML / "data").mkdir(parents=True, exist_ok=True)
+    (HTML / "img").mkdir(parents=True, exist_ok=True)
+    labels = np.load(ROOT / "outputs" / "labels.npz")
+    split = np.load(ANALYSIS / "split.npz")
+    patch = np.load(ANALYSIS / "patch.npz")
+    (HTML / "plotly.min.js").write_text(get_plotlyjs())
+    images()
+    frames_page(labels, split)
+    patches_page(labels, split, patch)
+    overlay_page(labels, split, patch)
+    index_page()
+    size = sum(p.stat().st_size for p in HTML.rglob("*") if p.is_file())
+    print(f"wrote {HTML} ({size / 1e6:.0f} MB, {sum(1 for _ in HTML.rglob('*'))} files)")
+
+
+if __name__ == "__main__":
+    main()
