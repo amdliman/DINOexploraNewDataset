@@ -46,7 +46,7 @@ async function plotState(page) {
     const { page, errors } = await open(browser, 'index.html');
     const tables = await page.locator('table').count();
     const nan = await page.evaluate(() => document.body.innerText.includes('NaN') || document.body.innerText.includes('nan'));
-    check('index: five score tables', tables === 5, `tables ${tables}`);
+    check('index: nine score tables', tables === 9, `tables ${tables}`);
     check('index: no NaN in tables', !nan);
     check('index: no errors', errors.length === 0, errors.join(' | '));
     await page.screenshot({ path: path.join(SHOTS, 'index.png'), fullPage: true });

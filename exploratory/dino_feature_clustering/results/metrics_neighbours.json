@@ -1,0 +1,2512 @@
+{
+ "settings": {
+  "k": 10,
+  "knn_k": 15,
+  "splits": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "held_out": 10,
+  "pca_dims": [
+   10,
+   20,
+   50
+  ],
+  "umap_seeds": [
+   0,
+   1,
+   2
+  ],
+  "umap_neighbors": 15,
+  "frames": 2500,
+  "chance pixel neighbours": 0.004001600640256103,
+  "chance crystal": 0.029411764705882353
+ },
+ "raw pixels (reference)": {
+  "same crystal": 0.9848,
+  "same crystal, other angle": 0.2224
+ },
+ "variance spread": {
+  "b2": {
+   "share of variance in top 5 features": 0.9161003828048706,
+   "features holding 90% of variance": 5
+  },
+  "b5": {
+   "share of variance in top 5 features": 0.7887815237045288,
+   "features holding 90% of variance": 11
+  },
+  "b8": {
+   "share of variance in top 5 features": 0.4083384573459625,
+   "features holding 90% of variance": 162
+  },
+  "b11": {
+   "share of variance in top 5 features": 0.06019868329167366,
+   "features holding 90% of variance": 292
+  },
+  "CLS": {
+   "share of variance in top 5 features": 0.04534903168678284,
+   "features holding 90% of variance": 299
+  }
+ },
+ "results": {
+  "block 2": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.3728,
+      "min": 0.3728,
+      "max": 0.3728
+     },
+     "same crystal": {
+      "mean": 0.7724,
+      "min": 0.7724,
+      "max": 0.7724
+     },
+     "same crystal, other angle": {
+      "mean": 0.0336,
+      "min": 0.0336,
+      "max": 0.0336
+     },
+     "thickness R2": {
+      "mean": 0.8601455954415954,
+      "min": 0.8428297435897436,
+      "max": 0.9094252747252747
+     },
+     "angle accuracy": {
+      "mean": 0.9721523809523809,
+      "min": 0.9573333333333334,
+      "max": 0.984
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.352448,
+      "min": 0.35184000000000004,
+      "max": 0.35287999999999997
+     },
+     "same crystal": {
+      "mean": 0.71568,
+      "min": 0.7136,
+      "max": 0.7172
+     },
+     "same crystal, other angle": {
+      "mean": 0.0328,
+      "min": 0.0324,
+      "max": 0.0332
+     },
+     "thickness R2": {
+      "mean": 0.8570725893365893,
+      "min": 0.8400011396011396,
+      "max": 0.90861221001221
+     },
+     "angle accuracy": {
+      "mean": 0.9716380952380954,
+      "min": 0.9573333333333334,
+      "max": 0.9826666666666667
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.36396799999999996,
+      "min": 0.36388,
+      "max": 0.36412
+     },
+     "same crystal": {
+      "mean": 0.7424799999999999,
+      "min": 0.7412,
+      "max": 0.744
+     },
+     "same crystal, other angle": {
+      "mean": 0.03336,
+      "min": 0.0332,
+      "max": 0.0336
+     },
+     "thickness R2": {
+      "mean": 0.8599837444037444,
+      "min": 0.8429537321937322,
+      "max": 0.909103663003663
+     },
+     "angle accuracy": {
+      "mean": 0.9716190476190476,
+      "min": 0.9573333333333334,
+      "max": 0.9826666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.3694879999999999,
+      "min": 0.36928,
+      "max": 0.36964
+     },
+     "same crystal": {
+      "mean": 0.76272,
+      "min": 0.7624,
+      "max": 0.7632
+     },
+     "same crystal, other angle": {
+      "mean": 0.03376,
+      "min": 0.0336,
+      "max": 0.034
+     },
+     "thickness R2": {
+      "mean": 0.860070358974359,
+      "min": 0.8429637606837607,
+      "max": 0.9092023199023199
+     },
+     "angle accuracy": {
+      "mean": 0.9721523809523809,
+      "min": 0.9573333333333334,
+      "max": 0.984
+     }
+    }
+   },
+   "dims": 384,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.676944,
+      "min": 0.6764,
+      "max": 0.6772400000000001
+     },
+     "same crystal": {
+      "mean": 0.96512,
+      "min": 0.9648,
+      "max": 0.9656
+     },
+     "same crystal, other angle": {
+      "mean": 0.08368,
+      "min": 0.0828,
+      "max": 0.084
+     },
+     "thickness R2": {
+      "mean": 0.9206360667480666,
+      "min": 0.9107040455840456,
+      "max": 0.9364229548229548
+     },
+     "angle accuracy": {
+      "mean": 0.9919619047619047,
+      "min": 0.9857142857142858,
+      "max": 0.9986666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.39989600000000003,
+      "min": 0.39312,
+      "max": 0.40732
+     },
+     "same crystal": {
+      "mean": 0.7971999999999999,
+      "min": 0.7924,
+      "max": 0.8068
+     },
+     "same crystal, other angle": {
+      "mean": 0.05536,
+      "min": 0.0496,
+      "max": 0.0672
+     },
+     "thickness R2": {
+      "mean": 0.9322038371998372,
+      "min": 0.9224654131054131,
+      "max": 0.9476833943833944
+     },
+     "angle accuracy": {
+      "mean": 0.992552380952381,
+      "min": 0.99,
+      "max": 0.9973333333333333
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.5424640000000001,
+      "min": 0.53868,
+      "max": 0.54684
+     },
+     "same crystal": {
+      "mean": 0.92256,
+      "min": 0.9168,
+      "max": 0.926
+     },
+     "same crystal, other angle": {
+      "mean": 0.07616000000000002,
+      "min": 0.0708,
+      "max": 0.0792
+     },
+     "thickness R2": {
+      "mean": 0.9266347496947496,
+      "min": 0.9177907692307692,
+      "max": 0.9464423687423688
+     },
+     "angle accuracy": {
+      "mean": 0.9911809523809524,
+      "min": 0.9871428571428571,
+      "max": 0.996
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6358879999999999,
+      "min": 0.63388,
+      "max": 0.63732
+     },
+     "same crystal": {
+      "mean": 0.95464,
+      "min": 0.9532,
+      "max": 0.9556
+     },
+     "same crystal, other angle": {
+      "mean": 0.08032,
+      "min": 0.0792,
+      "max": 0.0812
+     },
+     "thickness R2": {
+      "mean": 0.9212518290598292,
+      "min": 0.9121652421652422,
+      "max": 0.9396664224664225
+     },
+     "angle accuracy": {
+      "mean": 0.9919619047619047,
+      "min": 0.9857142857142858,
+      "max": 0.9986666666666667
+     }
+    }
+   }
+  },
+  "block 5": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.53064,
+      "min": 0.53064,
+      "max": 0.53064
+     },
+     "same crystal": {
+      "mean": 0.9408,
+      "min": 0.9408,
+      "max": 0.9408
+     },
+     "same crystal, other angle": {
+      "mean": 0.098,
+      "min": 0.098,
+      "max": 0.098
+     },
+     "thickness R2": {
+      "mean": 0.926151496947497,
+      "min": 0.9017490598290598,
+      "max": 0.9415262515262516
+     },
+     "angle accuracy": {
+      "mean": 0.9784571428571429,
+      "min": 0.964,
+      "max": 0.9893333333333333
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.45536000000000004,
+      "min": 0.45368,
+      "max": 0.45632
+     },
+     "same crystal": {
+      "mean": 0.85968,
+      "min": 0.8572,
+      "max": 0.8616
+     },
+     "same crystal, other angle": {
+      "mean": 0.08528000000000001,
+      "min": 0.0824,
+      "max": 0.088
+     },
+     "thickness R2": {
+      "mean": 0.9189842604802605,
+      "min": 0.896351339031339,
+      "max": 0.9341759462759462
+     },
+     "angle accuracy": {
+      "mean": 0.9795619047619046,
+      "min": 0.968,
+      "max": 0.9866666666666667
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.499336,
+      "min": 0.49863999999999997,
+      "max": 0.50004
+     },
+     "same crystal": {
+      "mean": 0.9102399999999999,
+      "min": 0.9096,
+      "max": 0.9112
+     },
+     "same crystal, other angle": {
+      "mean": 0.09336,
+      "min": 0.0924,
+      "max": 0.0944
+     },
+     "thickness R2": {
+      "mean": 0.9253659096459096,
+      "min": 0.9006275783475783,
+      "max": 0.9401763125763126
+     },
+     "angle accuracy": {
+      "mean": 0.9779428571428571,
+      "min": 0.964,
+      "max": 0.9866666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.5211119999999999,
+      "min": 0.52104,
+      "max": 0.52132
+     },
+     "same crystal": {
+      "mean": 0.93272,
+      "min": 0.932,
+      "max": 0.934
+     },
+     "same crystal, other angle": {
+      "mean": 0.09759999999999999,
+      "min": 0.0972,
+      "max": 0.098
+     },
+     "thickness R2": {
+      "mean": 0.9260585022385023,
+      "min": 0.9010384045584046,
+      "max": 0.9414028083028083
+     },
+     "angle accuracy": {
+      "mean": 0.9781904761904763,
+      "min": 0.964,
+      "max": 0.988
+     }
+    }
+   },
+   "dims": 384,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.6833359999999999,
+      "min": 0.68292,
+      "max": 0.68376
+     },
+     "same crystal": {
+      "mean": 0.9916,
+      "min": 0.9912,
+      "max": 0.992
+     },
+     "same crystal, other angle": {
+      "mean": 0.32711999999999997,
+      "min": 0.3248,
+      "max": 0.3308
+     },
+     "thickness R2": {
+      "mean": 0.9494725909645909,
+      "min": 0.9438631257631258,
+      "max": 0.9558341880341881
+     },
+     "angle accuracy": {
+      "mean": 0.9631238095238095,
+      "min": 0.95,
+      "max": 0.9746666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.46996000000000004,
+      "min": 0.46432,
+      "max": 0.47948
+     },
+     "same crystal": {
+      "mean": 0.9079200000000001,
+      "min": 0.9028,
+      "max": 0.914
+     },
+     "same crystal, other angle": {
+      "mean": 0.15832000000000002,
+      "min": 0.152,
+      "max": 0.1692
+     },
+     "thickness R2": {
+      "mean": 0.9525433194953195,
+      "min": 0.9459472527472528,
+      "max": 0.9614205128205128
+     },
+     "angle accuracy": {
+      "mean": 0.9607238095238095,
+      "min": 0.9466666666666667,
+      "max": 0.9733333333333334
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.5740080000000001,
+      "min": 0.56864,
+      "max": 0.57984
+     },
+     "same crystal": {
+      "mean": 0.9676,
+      "min": 0.9656,
+      "max": 0.97
+     },
+     "same crystal, other angle": {
+      "mean": 0.23392,
+      "min": 0.2196,
+      "max": 0.2472
+     },
+     "thickness R2": {
+      "mean": 0.9532188424908424,
+      "min": 0.9464186813186813,
+      "max": 0.9611449328449329
+     },
+     "angle accuracy": {
+      "mean": 0.9726095238095238,
+      "min": 0.9573333333333334,
+      "max": 0.9866666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.648648,
+      "min": 0.6472,
+      "max": 0.65084
+     },
+     "same crystal": {
+      "mean": 0.98528,
+      "min": 0.9848,
+      "max": 0.9856
+     },
+     "same crystal, other angle": {
+      "mean": 0.30376000000000003,
+      "min": 0.2976,
+      "max": 0.3088
+     },
+     "thickness R2": {
+      "mean": 0.9520293154253154,
+      "min": 0.9458377289377289,
+      "max": 0.9593028083028083
+     },
+     "angle accuracy": {
+      "mean": 0.9611809523809522,
+      "min": 0.95,
+      "max": 0.9746666666666667
+     }
+    }
+   }
+  },
+  "block 8": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.6060800000000001,
+      "min": 0.6060800000000001,
+      "max": 0.6060800000000001
+     },
+     "same crystal": {
+      "mean": 0.9684000000000001,
+      "min": 0.9684,
+      "max": 0.9684
+     },
+     "same crystal, other angle": {
+      "mean": 0.1772,
+      "min": 0.1772,
+      "max": 0.1772
+     },
+     "thickness R2": {
+      "mean": 0.9438590264550264,
+      "min": 0.9352628815628816,
+      "max": 0.9547196581196581
+     },
+     "angle accuracy": {
+      "mean": 0.9658666666666667,
+      "min": 0.9546666666666667,
+      "max": 0.976
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.461456,
+      "min": 0.4566,
+      "max": 0.46487999999999996
+     },
+     "same crystal": {
+      "mean": 0.86008,
+      "min": 0.8484,
+      "max": 0.8668
+     },
+     "same crystal, other angle": {
+      "mean": 0.11928000000000001,
+      "min": 0.1124,
+      "max": 0.1224
+     },
+     "thickness R2": {
+      "mean": 0.9431245584045584,
+      "min": 0.9280849816849817,
+      "max": 0.954407326007326
+     },
+     "angle accuracy": {
+      "mean": 0.9638095238095238,
+      "min": 0.9493333333333334,
+      "max": 0.9813333333333333
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.5321279999999999,
+      "min": 0.52972,
+      "max": 0.5342
+     },
+     "same crystal": {
+      "mean": 0.92272,
+      "min": 0.9216,
+      "max": 0.9248
+     },
+     "same crystal, other angle": {
+      "mean": 0.15016000000000002,
+      "min": 0.1456,
+      "max": 0.1516
+     },
+     "thickness R2": {
+      "mean": 0.9423768677248677,
+      "min": 0.9313649572649573,
+      "max": 0.9533223443223443
+     },
+     "angle accuracy": {
+      "mean": 0.9633142857142858,
+      "min": 0.9506666666666667,
+      "max": 0.9813333333333333
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.58004,
+      "min": 0.579,
+      "max": 0.58108
+     },
+     "same crystal": {
+      "mean": 0.952,
+      "min": 0.9516,
+      "max": 0.9524
+     },
+     "same crystal, other angle": {
+      "mean": 0.16992000000000002,
+      "min": 0.1688,
+      "max": 0.1708
+     },
+     "thickness R2": {
+      "mean": 0.9435441302401303,
+      "min": 0.9342553113553114,
+      "max": 0.9535339438339439
+     },
+     "angle accuracy": {
+      "mean": 0.9661333333333333,
+      "min": 0.9573333333333334,
+      "max": 0.976
+     }
+    }
+   },
+   "dims": 384,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.646176,
+      "min": 0.64596,
+      "max": 0.6464000000000001
+     },
+     "same crystal": {
+      "mean": 0.986,
+      "min": 0.986,
+      "max": 0.986
+     },
+     "same crystal, other angle": {
+      "mean": 0.30456,
+      "min": 0.302,
+      "max": 0.3072
+     },
+     "thickness R2": {
+      "mean": 0.9391130533170534,
+      "min": 0.9316614163614163,
+      "max": 0.943691282051282
+     },
+     "angle accuracy": {
+      "mean": 0.945904761904762,
+      "min": 0.9371428571428572,
+      "max": 0.9613333333333334
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.445288,
+      "min": 0.43756000000000006,
+      "max": 0.45064000000000004
+     },
+     "same crystal": {
+      "mean": 0.8371999999999999,
+      "min": 0.834,
+      "max": 0.84
+     },
+     "same crystal, other angle": {
+      "mean": 0.15456,
+      "min": 0.1428,
+      "max": 0.1628
+     },
+     "thickness R2": {
+      "mean": 0.9391728677248677,
+      "min": 0.9280286935286935,
+      "max": 0.9501980626780627
+     },
+     "angle accuracy": {
+      "mean": 0.9385333333333333,
+      "min": 0.9226666666666666,
+      "max": 0.9613333333333334
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.540904,
+      "min": 0.5392,
+      "max": 0.5438
+     },
+     "same crystal": {
+      "mean": 0.9333600000000001,
+      "min": 0.932,
+      "max": 0.9368
+     },
+     "same crystal, other angle": {
+      "mean": 0.22632,
+      "min": 0.2104,
+      "max": 0.2348
+     },
+     "thickness R2": {
+      "mean": 0.9386998811558811,
+      "min": 0.9309277167277167,
+      "max": 0.9431406267806268
+     },
+     "angle accuracy": {
+      "mean": 0.9454285714285714,
+      "min": 0.9385714285714286,
+      "max": 0.9613333333333334
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.606072,
+      "min": 0.6046,
+      "max": 0.60784
+     },
+     "same crystal": {
+      "mean": 0.9701599999999999,
+      "min": 0.9692,
+      "max": 0.9712
+     },
+     "same crystal, other angle": {
+      "mean": 0.27599999999999997,
+      "min": 0.2724,
+      "max": 0.2832
+     },
+     "thickness R2": {
+      "mean": 0.9398436906796906,
+      "min": 0.9313032967032967,
+      "max": 0.9446525356125356
+     },
+     "angle accuracy": {
+      "mean": 0.9482095238095237,
+      "min": 0.94,
+      "max": 0.9586666666666667
+     }
+    }
+   }
+  },
+  "block 11": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.65532,
+      "min": 0.65532,
+      "max": 0.65532
+     },
+     "same crystal": {
+      "mean": 0.982,
+      "min": 0.982,
+      "max": 0.982
+     },
+     "same crystal, other angle": {
+      "mean": 0.2364,
+      "min": 0.2364,
+      "max": 0.2364
+     },
+     "thickness R2": {
+      "mean": 0.9133519902319902,
+      "min": 0.908822792022792,
+      "max": 0.9182363532763532
+     },
+     "angle accuracy": {
+      "mean": 0.9499619047619048,
+      "min": 0.9314285714285714,
+      "max": 0.968
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.50044,
+      "min": 0.496,
+      "max": 0.5083599999999999
+     },
+     "same crystal": {
+      "mean": 0.88336,
+      "min": 0.8768,
+      "max": 0.888
+     },
+     "same crystal, other angle": {
+      "mean": 0.13008,
+      "min": 0.1208,
+      "max": 0.1416
+     },
+     "thickness R2": {
+      "mean": 0.9180137908017908,
+      "min": 0.9079548717948718,
+      "max": 0.9251674074074074
+     },
+     "angle accuracy": {
+      "mean": 0.9290285714285714,
+      "min": 0.9057142857142857,
+      "max": 0.944
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.5915840000000001,
+      "min": 0.5891200000000001,
+      "max": 0.59312
+     },
+     "same crystal": {
+      "mean": 0.94808,
+      "min": 0.9444,
+      "max": 0.9504
+     },
+     "same crystal, other angle": {
+      "mean": 0.17279999999999998,
+      "min": 0.1608,
+      "max": 0.1788
+     },
+     "thickness R2": {
+      "mean": 0.916062542938543,
+      "min": 0.9084319088319088,
+      "max": 0.9266361253561254
+     },
+     "angle accuracy": {
+      "mean": 0.9429523809523808,
+      "min": 0.9171428571428571,
+      "max": 0.968
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.635232,
+      "min": 0.63416,
+      "max": 0.6362
+     },
+     "same crystal": {
+      "mean": 0.9692000000000001,
+      "min": 0.968,
+      "max": 0.9708
+     },
+     "same crystal, other angle": {
+      "mean": 0.21752,
+      "min": 0.2132,
+      "max": 0.2264
+     },
+     "thickness R2": {
+      "mean": 0.9151925014245015,
+      "min": 0.9110716809116809,
+      "max": 0.9219108831908832
+     },
+     "angle accuracy": {
+      "mean": 0.9464190476190476,
+      "min": 0.9257142857142857,
+      "max": 0.9666666666666667
+     }
+    }
+   },
+   "dims": 384,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.666968,
+      "min": 0.66668,
+      "max": 0.66728
+     },
+     "same crystal": {
+      "mean": 0.9832799999999999,
+      "min": 0.9832,
+      "max": 0.9836
+     },
+     "same crystal, other angle": {
+      "mean": 0.27592,
+      "min": 0.2748,
+      "max": 0.2784
+     },
+     "thickness R2": {
+      "mean": 0.9125456345136346,
+      "min": 0.9084876678876679,
+      "max": 0.9193566951566952
+     },
+     "angle accuracy": {
+      "mean": 0.9505714285714287,
+      "min": 0.9346666666666666,
+      "max": 0.9693333333333334
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.5070159999999999,
+      "min": 0.50312,
+      "max": 0.51424
+     },
+     "same crystal": {
+      "mean": 0.8848,
+      "min": 0.8784,
+      "max": 0.8908
+     },
+     "same crystal, other angle": {
+      "mean": 0.14384000000000002,
+      "min": 0.1332,
+      "max": 0.1544
+     },
+     "thickness R2": {
+      "mean": 0.9173516434676434,
+      "min": 0.910671452991453,
+      "max": 0.9207960113960114
+     },
+     "angle accuracy": {
+      "mean": 0.9241714285714286,
+      "min": 0.9028571428571428,
+      "max": 0.9373333333333334
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.602216,
+      "min": 0.6004400000000001,
+      "max": 0.60404
+     },
+     "same crystal": {
+      "mean": 0.9503999999999999,
+      "min": 0.9476,
+      "max": 0.9524
+     },
+     "same crystal, other angle": {
+      "mean": 0.2016,
+      "min": 0.1944,
+      "max": 0.208
+     },
+     "thickness R2": {
+      "mean": 0.9156367049247048,
+      "min": 0.9072799755799756,
+      "max": 0.9279259259259259
+     },
+     "angle accuracy": {
+      "mean": 0.9427047619047618,
+      "min": 0.9214285714285714,
+      "max": 0.9666666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6468640000000001,
+      "min": 0.646,
+      "max": 0.64756
+     },
+     "same crystal": {
+      "mean": 0.9754400000000001,
+      "min": 0.9744,
+      "max": 0.9768
+     },
+     "same crystal, other angle": {
+      "mean": 0.25007999999999997,
+      "min": 0.2408,
+      "max": 0.2544
+     },
+     "thickness R2": {
+      "mean": 0.9142441758241757,
+      "min": 0.9083904761904762,
+      "max": 0.9222802279202279
+     },
+     "angle accuracy": {
+      "mean": 0.9481333333333334,
+      "min": 0.932,
+      "max": 0.9653333333333334
+     }
+    }
+   }
+  },
+  "CLS": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.7022,
+      "min": 0.7022,
+      "max": 0.7022
+     },
+     "same crystal": {
+      "mean": 0.9911999999999999,
+      "min": 0.9912,
+      "max": 0.9912
+     },
+     "same crystal, other angle": {
+      "mean": 0.22080000000000002,
+      "min": 0.2208,
+      "max": 0.2208
+     },
+     "thickness R2": {
+      "mean": 0.8758568921448922,
+      "min": 0.8501965811965811,
+      "max": 0.8992695156695156
+     },
+     "angle accuracy": {
+      "mean": 0.9670285714285715,
+      "min": 0.9571428571428572,
+      "max": 0.9746666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.585856,
+      "min": 0.5827600000000001,
+      "max": 0.58864
+     },
+     "same crystal": {
+      "mean": 0.9385600000000001,
+      "min": 0.9368,
+      "max": 0.9404
+     },
+     "same crystal, other angle": {
+      "mean": 0.12416,
+      "min": 0.1188,
+      "max": 0.1348
+     },
+     "thickness R2": {
+      "mean": 0.8873891786731786,
+      "min": 0.8646836467236467,
+      "max": 0.9062553846153846
+     },
+     "angle accuracy": {
+      "mean": 0.9528571428571428,
+      "min": 0.9228571428571428,
+      "max": 0.968
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.649344,
+      "min": 0.6474,
+      "max": 0.6512
+     },
+     "same crystal": {
+      "mean": 0.9748800000000001,
+      "min": 0.9736,
+      "max": 0.9756
+     },
+     "same crystal, other angle": {
+      "mean": 0.16432,
+      "min": 0.16,
+      "max": 0.1692
+     },
+     "thickness R2": {
+      "mean": 0.8806102612942613,
+      "min": 0.8554536752136752,
+      "max": 0.9079731054131054
+     },
+     "angle accuracy": {
+      "mean": 0.9594857142857143,
+      "min": 0.9328571428571428,
+      "max": 0.9746666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.687168,
+      "min": 0.6856,
+      "max": 0.6884
+     },
+     "same crystal": {
+      "mean": 0.98576,
+      "min": 0.9848,
+      "max": 0.9864
+     },
+     "same crystal, other angle": {
+      "mean": 0.19896,
+      "min": 0.1956,
+      "max": 0.2012
+     },
+     "thickness R2": {
+      "mean": 0.8793798795278797,
+      "min": 0.8588932844932845,
+      "max": 0.9044596011396011
+     },
+     "angle accuracy": {
+      "mean": 0.9661714285714286,
+      "min": 0.9542857142857143,
+      "max": 0.9786666666666667
+     }
+    }
+   },
+   "dims": 384,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.7095519999999998,
+      "min": 0.70912,
+      "max": 0.70992
+     },
+     "same crystal": {
+      "mean": 0.99208,
+      "min": 0.992,
+      "max": 0.9924
+     },
+     "same crystal, other angle": {
+      "mean": 0.27232,
+      "min": 0.27,
+      "max": 0.2748
+     },
+     "thickness R2": {
+      "mean": 0.8782485535205534,
+      "min": 0.856195115995116,
+      "max": 0.8978091168091168
+     },
+     "angle accuracy": {
+      "mean": 0.9662285714285714,
+      "min": 0.9573333333333334,
+      "max": 0.976
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.5945280000000001,
+      "min": 0.59196,
+      "max": 0.59824
+     },
+     "same crystal": {
+      "mean": 0.94248,
+      "min": 0.9412,
+      "max": 0.9436
+     },
+     "same crystal, other angle": {
+      "mean": 0.13624,
+      "min": 0.1324,
+      "max": 0.1408
+     },
+     "thickness R2": {
+      "mean": 0.8905455433455434,
+      "min": 0.864917037037037,
+      "max": 0.9129098575498575
+     },
+     "angle accuracy": {
+      "mean": 0.9476380952380952,
+      "min": 0.9114285714285715,
+      "max": 0.9614285714285714
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.657456,
+      "min": 0.65492,
+      "max": 0.6603600000000001
+     },
+     "same crystal": {
+      "mean": 0.9780800000000001,
+      "min": 0.976,
+      "max": 0.9804
+     },
+     "same crystal, other angle": {
+      "mean": 0.19615999999999997,
+      "min": 0.1876,
+      "max": 0.2024
+     },
+     "thickness R2": {
+      "mean": 0.8831738901098902,
+      "min": 0.8632449002849003,
+      "max": 0.9083295726495726
+     },
+     "angle accuracy": {
+      "mean": 0.9572952380952382,
+      "min": 0.93,
+      "max": 0.9693333333333334
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.694472,
+      "min": 0.6928,
+      "max": 0.69572
+     },
+     "same crystal": {
+      "mean": 0.9864,
+      "min": 0.9852,
+      "max": 0.9872
+     },
+     "same crystal, other angle": {
+      "mean": 0.24744000000000002,
+      "min": 0.2424,
+      "max": 0.2512
+     },
+     "thickness R2": {
+      "mean": 0.8818889442409443,
+      "min": 0.865937851037851,
+      "max": 0.9015291168091168
+     },
+     "angle accuracy": {
+      "mean": 0.9653714285714287,
+      "min": 0.9571428571428572,
+      "max": 0.9746666666666667
+     }
+    }
+   }
+  },
+  "blocks 2 + 5": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.50732,
+      "min": 0.50732,
+      "max": 0.50732
+     },
+     "same crystal": {
+      "mean": 0.9056,
+      "min": 0.9056,
+      "max": 0.9056
+     },
+     "same crystal, other angle": {
+      "mean": 0.0728,
+      "min": 0.0728,
+      "max": 0.0728
+     },
+     "thickness R2": {
+      "mean": 0.9315856947496947,
+      "min": 0.9174233618233618,
+      "max": 0.9510832722832723
+     },
+     "angle accuracy": {
+      "mean": 0.9801333333333334,
+      "min": 0.972,
+      "max": 0.9857142857142858
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.42908,
+      "min": 0.42756,
+      "max": 0.43091999999999997
+     },
+     "same crystal": {
+      "mean": 0.8281599999999999,
+      "min": 0.8236,
+      "max": 0.8316
+     },
+     "same crystal, other angle": {
+      "mean": 0.06255999999999999,
+      "min": 0.062,
+      "max": 0.0632
+     },
+     "thickness R2": {
+      "mean": 0.928104673992674,
+      "min": 0.9170957264957265,
+      "max": 0.9465200244200245
+     },
+     "angle accuracy": {
+      "mean": 0.9779428571428571,
+      "min": 0.9693333333333334,
+      "max": 0.9871428571428571
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.47675999999999996,
+      "min": 0.47615999999999997,
+      "max": 0.47736
+     },
+     "same crystal": {
+      "mean": 0.87672,
+      "min": 0.8756,
+      "max": 0.878
+     },
+     "same crystal, other angle": {
+      "mean": 0.0716,
+      "min": 0.0712,
+      "max": 0.0724
+     },
+     "thickness R2": {
+      "mean": 0.9308959592999593,
+      "min": 0.9165927065527065,
+      "max": 0.9500293040293041
+     },
+     "angle accuracy": {
+      "mean": 0.9792952380952382,
+      "min": 0.9706666666666667,
+      "max": 0.9857142857142858
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.4981920000000001,
+      "min": 0.4976,
+      "max": 0.49867999999999996
+     },
+     "same crystal": {
+      "mean": 0.8977599999999999,
+      "min": 0.8972,
+      "max": 0.8984
+     },
+     "same crystal, other angle": {
+      "mean": 0.07272,
+      "min": 0.0724,
+      "max": 0.0728
+     },
+     "thickness R2": {
+      "mean": 0.9314663931623933,
+      "min": 0.917008660968661,
+      "max": 0.9508211233211233
+     },
+     "angle accuracy": {
+      "mean": 0.9795809523809524,
+      "min": 0.9693333333333334,
+      "max": 0.9857142857142858
+     }
+    }
+   },
+   "dims": 768,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.717808,
+      "min": 0.71776,
+      "max": 0.71784
+     },
+     "same crystal": {
+      "mean": 0.9883199999999999,
+      "min": 0.988,
+      "max": 0.9888
+     },
+     "same crystal, other angle": {
+      "mean": 0.23568000000000003,
+      "min": 0.2336,
+      "max": 0.2388
+     },
+     "thickness R2": {
+      "mean": 0.9506085942205942,
+      "min": 0.9448500284900285,
+      "max": 0.9611354090354091
+     },
+     "angle accuracy": {
+      "mean": 0.9853714285714286,
+      "min": 0.9757142857142858,
+      "max": 0.9906666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.41637599999999997,
+      "min": 0.41312,
+      "max": 0.4218
+     },
+     "same crystal": {
+      "mean": 0.8483199999999999,
+      "min": 0.8452,
+      "max": 0.8532
+     },
+     "same crystal, other angle": {
+      "mean": 0.11888000000000001,
+      "min": 0.116,
+      "max": 0.126
+     },
+     "thickness R2": {
+      "mean": 0.9580964021164021,
+      "min": 0.9530472934472934,
+      "max": 0.9681150183150183
+     },
+     "angle accuracy": {
+      "mean": 0.9887238095238094,
+      "min": 0.9828571428571429,
+      "max": 0.992
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.556072,
+      "min": 0.5466,
+      "max": 0.56352
+     },
+     "same crystal": {
+      "mean": 0.9511999999999998,
+      "min": 0.9468,
+      "max": 0.9524
+     },
+     "same crystal, other angle": {
+      "mean": 0.17912,
+      "min": 0.17,
+      "max": 0.1904
+     },
+     "thickness R2": {
+      "mean": 0.9554194367114366,
+      "min": 0.9505446153846154,
+      "max": 0.9690616605616605
+     },
+     "angle accuracy": {
+      "mean": 0.9876190476190476,
+      "min": 0.9828571428571429,
+      "max": 0.9906666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6562319999999999,
+      "min": 0.6537200000000001,
+      "max": 0.65816
+     },
+     "same crystal": {
+      "mean": 0.97728,
+      "min": 0.9756,
+      "max": 0.978
+     },
+     "same crystal, other angle": {
+      "mean": 0.20848,
+      "min": 0.1988,
+      "max": 0.2196
+     },
+     "thickness R2": {
+      "mean": 0.9530908245828245,
+      "min": 0.9483153276353277,
+      "max": 0.9663118437118438
+     },
+     "angle accuracy": {
+      "mean": 0.9862285714285715,
+      "min": 0.98,
+      "max": 0.9906666666666667
+     }
+    }
+   }
+  },
+  "blocks 2 + 11": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.6248400000000001,
+      "min": 0.6248400000000001,
+      "max": 0.6248400000000001
+     },
+     "same crystal": {
+      "mean": 0.932,
+      "min": 0.932,
+      "max": 0.932
+     },
+     "same crystal, other angle": {
+      "mean": 0.1132,
+      "min": 0.1132,
+      "max": 0.1132
+     },
+     "thickness R2": {
+      "mean": 0.9060930516890517,
+      "min": 0.8880508262108262,
+      "max": 0.9327266178266178
+     },
+     "angle accuracy": {
+      "mean": 0.979695238095238,
+      "min": 0.976,
+      "max": 0.984
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.484192,
+      "min": 0.47964,
+      "max": 0.487
+     },
+     "same crystal": {
+      "mean": 0.8521599999999999,
+      "min": 0.85,
+      "max": 0.8548
+     },
+     "same crystal, other angle": {
+      "mean": 0.06864,
+      "min": 0.0648,
+      "max": 0.0732
+     },
+     "thickness R2": {
+      "mean": 0.8901919495319495,
+      "min": 0.8460871794871795,
+      "max": 0.9338432234432235
+     },
+     "angle accuracy": {
+      "mean": 0.9773142857142858,
+      "min": 0.9746666666666667,
+      "max": 0.9814285714285714
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.559712,
+      "min": 0.5585600000000001,
+      "max": 0.56108
+     },
+     "same crystal": {
+      "mean": 0.89976,
+      "min": 0.8972,
+      "max": 0.9012
+     },
+     "same crystal, other angle": {
+      "mean": 0.10128,
+      "min": 0.0904,
+      "max": 0.108
+     },
+     "thickness R2": {
+      "mean": 0.9010185543345545,
+      "min": 0.8792795441595441,
+      "max": 0.9340076923076923
+     },
+     "angle accuracy": {
+      "mean": 0.9813523809523808,
+      "min": 0.9785714285714285,
+      "max": 0.984
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.60648,
+      "min": 0.60544,
+      "max": 0.60736
+     },
+     "same crystal": {
+      "mean": 0.9216,
+      "min": 0.9208,
+      "max": 0.9228
+     },
+     "same crystal, other angle": {
+      "mean": 0.11024,
+      "min": 0.106,
+      "max": 0.1136
+     },
+     "thickness R2": {
+      "mean": 0.9050066145706145,
+      "min": 0.8852188034188034,
+      "max": 0.9330313797313797
+     },
+     "angle accuracy": {
+      "mean": 0.9807809523809524,
+      "min": 0.9757142857142858,
+      "max": 0.9853333333333333
+     }
+    }
+   },
+   "dims": 768,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.719432,
+      "min": 0.7186,
+      "max": 0.72028
+     },
+     "same crystal": {
+      "mean": 0.98368,
+      "min": 0.9836,
+      "max": 0.984
+     },
+     "same crystal, other angle": {
+      "mean": 0.24336000000000002,
+      "min": 0.2412,
+      "max": 0.2448
+     },
+     "thickness R2": {
+      "mean": 0.9273136524216525,
+      "min": 0.9210996011396011,
+      "max": 0.9370879772079772
+     },
+     "angle accuracy": {
+      "mean": 0.9876190476190476,
+      "min": 0.9853333333333333,
+      "max": 0.9946666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.48627200000000004,
+      "min": 0.47775999999999996,
+      "max": 0.49732000000000004
+     },
+     "same crystal": {
+      "mean": 0.85992,
+      "min": 0.8544,
+      "max": 0.8664
+     },
+     "same crystal, other angle": {
+      "mean": 0.14192,
+      "min": 0.1352,
+      "max": 0.1588
+     },
+     "thickness R2": {
+      "mean": 0.9142126707366707,
+      "min": 0.8851158974358975,
+      "max": 0.9425971916971917
+     },
+     "angle accuracy": {
+      "mean": 0.9829714285714285,
+      "min": 0.9685714285714285,
+      "max": 0.9946666666666667
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.595192,
+      "min": 0.5893200000000001,
+      "max": 0.6014
+     },
+     "same crystal": {
+      "mean": 0.9408800000000002,
+      "min": 0.94,
+      "max": 0.9424
+     },
+     "same crystal, other angle": {
+      "mean": 0.20048,
+      "min": 0.1832,
+      "max": 0.2156
+     },
+     "thickness R2": {
+      "mean": 0.9274178559218559,
+      "min": 0.9181667236467237,
+      "max": 0.9371378917378917
+     },
+     "angle accuracy": {
+      "mean": 0.9878476190476191,
+      "min": 0.9814285714285714,
+      "max": 0.9946666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6735520000000002,
+      "min": 0.67192,
+      "max": 0.67596
+     },
+     "same crystal": {
+      "mean": 0.9719200000000001,
+      "min": 0.9696,
+      "max": 0.9732
+     },
+     "same crystal, other angle": {
+      "mean": 0.21944,
+      "min": 0.214,
+      "max": 0.2288
+     },
+     "thickness R2": {
+      "mean": 0.9288743492063493,
+      "min": 0.9223194301994302,
+      "max": 0.9385649002849002
+     },
+     "angle accuracy": {
+      "mean": 0.9871428571428572,
+      "min": 0.9813333333333333,
+      "max": 0.9933333333333333
+     }
+    }
+   }
+  },
+  "blocks 2 + 5 + 8 + 11": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.6291599999999999,
+      "min": 0.6291599999999999,
+      "max": 0.6291599999999999
+     },
+     "same crystal": {
+      "mean": 0.9512,
+      "min": 0.9512,
+      "max": 0.9512
+     },
+     "same crystal, other angle": {
+      "mean": 0.1252,
+      "min": 0.1252,
+      "max": 0.1252
+     },
+     "thickness R2": {
+      "mean": 0.9379078404558404,
+      "min": 0.9284819291819292,
+      "max": 0.9572471306471306
+     },
+     "angle accuracy": {
+      "mean": 0.9830476190476191,
+      "min": 0.9786666666666667,
+      "max": 0.988
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.476344,
+      "min": 0.47156000000000003,
+      "max": 0.47976
+     },
+     "same crystal": {
+      "mean": 0.8586400000000001,
+      "min": 0.8544,
+      "max": 0.8612
+     },
+     "same crystal, other angle": {
+      "mean": 0.08296,
+      "min": 0.0764,
+      "max": 0.0872
+     },
+     "thickness R2": {
+      "mean": 0.9398079641839642,
+      "min": 0.9283942612942613,
+      "max": 0.960175702075702
+     },
+     "angle accuracy": {
+      "mean": 0.9812,
+      "min": 0.972,
+      "max": 0.9857142857142858
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.553728,
+      "min": 0.55164,
+      "max": 0.55568
+     },
+     "same crystal": {
+      "mean": 0.9128000000000001,
+      "min": 0.91,
+      "max": 0.9148
+     },
+     "same crystal, other angle": {
+      "mean": 0.10600000000000001,
+      "min": 0.1024,
+      "max": 0.1092
+     },
+     "thickness R2": {
+      "mean": 0.9391742303622305,
+      "min": 0.9283041595441596,
+      "max": 0.96133894993895
+     },
+     "angle accuracy": {
+      "mean": 0.9824952380952381,
+      "min": 0.9773333333333334,
+      "max": 0.9866666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6038,
+      "min": 0.60304,
+      "max": 0.60448
+     },
+     "same crystal": {
+      "mean": 0.9344000000000001,
+      "min": 0.9336,
+      "max": 0.9356
+     },
+     "same crystal, other angle": {
+      "mean": 0.11664000000000001,
+      "min": 0.1136,
+      "max": 0.1196
+     },
+     "thickness R2": {
+      "mean": 0.9379730858770859,
+      "min": 0.9271371184371184,
+      "max": 0.958276800976801
+     },
+     "angle accuracy": {
+      "mean": 0.9835619047619047,
+      "min": 0.98,
+      "max": 0.988
+     }
+    }
+   },
+   "dims": 1536,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.716248,
+      "min": 0.71596,
+      "max": 0.7168
+     },
+     "same crystal": {
+      "mean": 0.99136,
+      "min": 0.9912,
+      "max": 0.992
+     },
+     "same crystal, other angle": {
+      "mean": 0.33208000000000004,
+      "min": 0.3304,
+      "max": 0.3336
+     },
+     "thickness R2": {
+      "mean": 0.9470582043142043,
+      "min": 0.941083028083028,
+      "max": 0.9555216117216118
+     },
+     "angle accuracy": {
+      "mean": 0.9759809523809524,
+      "min": 0.9628571428571429,
+      "max": 0.992
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.473216,
+      "min": 0.46403999999999995,
+      "max": 0.47788
+     },
+     "same crystal": {
+      "mean": 0.8672000000000001,
+      "min": 0.8616,
+      "max": 0.8716
+     },
+     "same crystal, other angle": {
+      "mean": 0.1672,
+      "min": 0.1616,
+      "max": 0.172
+     },
+     "thickness R2": {
+      "mean": 0.9492680862840862,
+      "min": 0.9396688644688644,
+      "max": 0.9550735042735042
+     },
+     "angle accuracy": {
+      "mean": 0.9662666666666666,
+      "min": 0.9514285714285714,
+      "max": 0.9866666666666667
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.581088,
+      "min": 0.57836,
+      "max": 0.58404
+     },
+     "same crystal": {
+      "mean": 0.94984,
+      "min": 0.948,
+      "max": 0.9532
+     },
+     "same crystal, other angle": {
+      "mean": 0.22784,
+      "min": 0.2196,
+      "max": 0.2424
+     },
+     "thickness R2": {
+      "mean": 0.9485044428164429,
+      "min": 0.9373785103785104,
+      "max": 0.9583247863247863
+     },
+     "angle accuracy": {
+      "mean": 0.9748952380952381,
+      "min": 0.9685714285714285,
+      "max": 0.9893333333333333
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.658824,
+      "min": 0.65532,
+      "max": 0.6634800000000001
+     },
+     "same crystal": {
+      "mean": 0.9782399999999999,
+      "min": 0.9764,
+      "max": 0.9812
+     },
+     "same crystal, other angle": {
+      "mean": 0.2904,
+      "min": 0.28,
+      "max": 0.3052
+     },
+     "thickness R2": {
+      "mean": 0.9478758111518111,
+      "min": 0.9401576312576313,
+      "max": 0.9584529914529915
+     },
+     "angle accuracy": {
+      "mean": 0.9782666666666666,
+      "min": 0.9714285714285714,
+      "max": 0.988
+     }
+    }
+   }
+  },
+  "block 2 + CLS": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.71136,
+      "min": 0.71136,
+      "max": 0.71136
+     },
+     "same crystal": {
+      "mean": 0.97,
+      "min": 0.97,
+      "max": 0.97
+     },
+     "same crystal, other angle": {
+      "mean": 0.1624,
+      "min": 0.1624,
+      "max": 0.1624
+     },
+     "thickness R2": {
+      "mean": 0.8724744892144892,
+      "min": 0.8422420512820513,
+      "max": 0.8828109401709402
+     },
+     "angle accuracy": {
+      "mean": 0.984057142857143,
+      "min": 0.9757142857142858,
+      "max": 0.9893333333333333
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.5922240000000001,
+      "min": 0.59096,
+      "max": 0.59356
+     },
+     "same crystal": {
+      "mean": 0.89656,
+      "min": 0.8944,
+      "max": 0.8988
+     },
+     "same crystal, other angle": {
+      "mean": 0.11040000000000001,
+      "min": 0.1016,
+      "max": 0.1144
+     },
+     "thickness R2": {
+      "mean": 0.8129211282051283,
+      "min": 0.7312667806267806,
+      "max": 0.870268253968254
+     },
+     "angle accuracy": {
+      "mean": 0.9855428571428572,
+      "min": 0.9813333333333333,
+      "max": 0.99
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.6583680000000001,
+      "min": 0.65732,
+      "max": 0.6601600000000001
+     },
+     "same crystal": {
+      "mean": 0.93768,
+      "min": 0.9356,
+      "max": 0.9392
+     },
+     "same crystal, other angle": {
+      "mean": 0.14392,
+      "min": 0.1356,
+      "max": 0.1472
+     },
+     "thickness R2": {
+      "mean": 0.8665269548229549,
+      "min": 0.81284547008547,
+      "max": 0.8901841595441595
+     },
+     "angle accuracy": {
+      "mean": 0.9857333333333334,
+      "min": 0.984,
+      "max": 0.988
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6980640000000001,
+      "min": 0.69716,
+      "max": 0.69928
+     },
+     "same crystal": {
+      "mean": 0.9590400000000001,
+      "min": 0.9588,
+      "max": 0.9596
+     },
+     "same crystal, other angle": {
+      "mean": 0.1596,
+      "min": 0.1532,
+      "max": 0.1656
+     },
+     "thickness R2": {
+      "mean": 0.8722231094831094,
+      "min": 0.8357810826210826,
+      "max": 0.8886186813186814
+     },
+     "angle accuracy": {
+      "mean": 0.9865142857142857,
+      "min": 0.98,
+      "max": 0.9906666666666667
+     }
+    }
+   },
+   "dims": 768,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.7510479999999999,
+      "min": 0.7505200000000001,
+      "max": 0.7514000000000001
+     },
+     "same crystal": {
+      "mean": 0.98872,
+      "min": 0.9884,
+      "max": 0.9892
+     },
+     "same crystal, other angle": {
+      "mean": 0.25104,
+      "min": 0.2496,
+      "max": 0.254
+     },
+     "thickness R2": {
+      "mean": 0.9122428522588523,
+      "min": 0.8998444444444444,
+      "max": 0.9203128205128205
+     },
+     "angle accuracy": {
+      "mean": 0.9953714285714286,
+      "min": 0.992,
+      "max": 1.0
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.550664,
+      "min": 0.54384,
+      "max": 0.558
+     },
+     "same crystal": {
+      "mean": 0.89872,
+      "min": 0.8924,
+      "max": 0.9048
+     },
+     "same crystal, other angle": {
+      "mean": 0.14656,
+      "min": 0.1392,
+      "max": 0.1512
+     },
+     "thickness R2": {
+      "mean": 0.8656039120879122,
+      "min": 0.8227786894586895,
+      "max": 0.9099726495726496
+     },
+     "angle accuracy": {
+      "mean": 0.9883238095238095,
+      "min": 0.9771428571428571,
+      "max": 0.996
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.6478959999999999,
+      "min": 0.643,
+      "max": 0.65384
+     },
+     "same crystal": {
+      "mean": 0.95128,
+      "min": 0.95,
+      "max": 0.954
+     },
+     "same crystal, other angle": {
+      "mean": 0.19864,
+      "min": 0.1868,
+      "max": 0.2036
+     },
+     "thickness R2": {
+      "mean": 0.9105344647944648,
+      "min": 0.8865966951566951,
+      "max": 0.9251670655270655
+     },
+     "angle accuracy": {
+      "mean": 0.9945142857142857,
+      "min": 0.9914285714285714,
+      "max": 0.9973333333333333
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.714808,
+      "min": 0.71132,
+      "max": 0.71732
+     },
+     "same crystal": {
+      "mean": 0.9743999999999999,
+      "min": 0.9732,
+      "max": 0.9756
+     },
+     "same crystal, other angle": {
+      "mean": 0.22367999999999996,
+      "min": 0.2148,
+      "max": 0.2316
+     },
+     "thickness R2": {
+      "mean": 0.9136099063899064,
+      "min": 0.8932366951566951,
+      "max": 0.9269974358974359
+     },
+     "angle accuracy": {
+      "mean": 0.994495238095238,
+      "min": 0.9928571428571429,
+      "max": 0.9973333333333333
+     }
+    }
+   }
+  },
+  "blocks 2 + 5 + 8 + 11 + CLS": {
+   "raw": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.70372,
+      "min": 0.70372,
+      "max": 0.70372
+     },
+     "same crystal": {
+      "mean": 0.9751999999999998,
+      "min": 0.9752,
+      "max": 0.9752
+     },
+     "same crystal, other angle": {
+      "mean": 0.1868,
+      "min": 0.1868,
+      "max": 0.1868
+     },
+     "thickness R2": {
+      "mean": 0.9202727505087506,
+      "min": 0.9040480911680912,
+      "max": 0.9349529914529915
+     },
+     "angle accuracy": {
+      "mean": 0.9874285714285713,
+      "min": 0.9826666666666667,
+      "max": 0.9906666666666667
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.567488,
+      "min": 0.56484,
+      "max": 0.57056
+     },
+     "same crystal": {
+      "mean": 0.8995200000000001,
+      "min": 0.8964,
+      "max": 0.9028
+     },
+     "same crystal, other angle": {
+      "mean": 0.12327999999999999,
+      "min": 0.116,
+      "max": 0.1288
+     },
+     "thickness R2": {
+      "mean": 0.9129308050468051,
+      "min": 0.8715639886039885,
+      "max": 0.9373638583638584
+     },
+     "angle accuracy": {
+      "mean": 0.9826666666666666,
+      "min": 0.9728571428571429,
+      "max": 0.988
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.6389280000000002,
+      "min": 0.63628,
+      "max": 0.64268
+     },
+     "same crystal": {
+      "mean": 0.9424800000000001,
+      "min": 0.9384,
+      "max": 0.946
+     },
+     "same crystal, other angle": {
+      "mean": 0.1592,
+      "min": 0.1448,
+      "max": 0.166
+     },
+     "thickness R2": {
+      "mean": 0.9214726121286121,
+      "min": 0.8983957834757834,
+      "max": 0.9410247863247864
+     },
+     "angle accuracy": {
+      "mean": 0.9874095238095238,
+      "min": 0.9826666666666667,
+      "max": 0.9933333333333333
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.683168,
+      "min": 0.68144,
+      "max": 0.6848
+     },
+     "same crystal": {
+      "mean": 0.96032,
+      "min": 0.96,
+      "max": 0.9612
+     },
+     "same crystal, other angle": {
+      "mean": 0.17336000000000001,
+      "min": 0.1668,
+      "max": 0.1784
+     },
+     "thickness R2": {
+      "mean": 0.9214952901912904,
+      "min": 0.9032854700854701,
+      "max": 0.9372891330891331
+     },
+     "angle accuracy": {
+      "mean": 0.9874095238095238,
+      "min": 0.9826666666666667,
+      "max": 0.9933333333333333
+     }
+    }
+   },
+   "dims": 1920,
+   "standardized": {
+    "full": {
+     "pixel neighbours kept": {
+      "mean": 0.7325839999999999,
+      "min": 0.73152,
+      "max": 0.73324
+     },
+     "same crystal": {
+      "mean": 0.9932000000000001,
+      "min": 0.9932,
+      "max": 0.9932
+     },
+     "same crystal, other angle": {
+      "mean": 0.34336,
+      "min": 0.342,
+      "max": 0.346
+     },
+     "thickness R2": {
+      "mean": 0.94224442002442,
+      "min": 0.9389705738705738,
+      "max": 0.9495387057387057
+     },
+     "angle accuracy": {
+      "mean": 0.9785904761904762,
+      "min": 0.972,
+      "max": 0.9893333333333333
+     }
+    },
+    "PCA 10": {
+     "pixel neighbours kept": {
+      "mean": 0.5131920000000001,
+      "min": 0.49783999999999995,
+      "max": 0.523
+     },
+     "same crystal": {
+      "mean": 0.89064,
+      "min": 0.8804,
+      "max": 0.8996
+     },
+     "same crystal, other angle": {
+      "mean": 0.18439999999999998,
+      "min": 0.1632,
+      "max": 0.2012
+     },
+     "thickness R2": {
+      "mean": 0.9451566691086691,
+      "min": 0.9361148962148962,
+      "max": 0.95551221001221
+     },
+     "angle accuracy": {
+      "mean": 0.970209523809524,
+      "min": 0.9586666666666667,
+      "max": 0.9946666666666667
+     }
+    },
+    "PCA 20": {
+     "pixel neighbours kept": {
+      "mean": 0.6180239999999999,
+      "min": 0.615,
+      "max": 0.62248
+     },
+     "same crystal": {
+      "mean": 0.95984,
+      "min": 0.9572,
+      "max": 0.9624
+     },
+     "same crystal, other angle": {
+      "mean": 0.2404,
+      "min": 0.2304,
+      "max": 0.2552
+     },
+     "thickness R2": {
+      "mean": 0.9440288237688238,
+      "min": 0.9354319902319902,
+      "max": 0.9536084249084249
+     },
+     "angle accuracy": {
+      "mean": 0.9755809523809524,
+      "min": 0.9666666666666667,
+      "max": 0.9906666666666667
+     }
+    },
+    "PCA 50": {
+     "pixel neighbours kept": {
+      "mean": 0.6845840000000001,
+      "min": 0.6803600000000001,
+      "max": 0.68832
+     },
+     "same crystal": {
+      "mean": 0.9815200000000001,
+      "min": 0.9808,
+      "max": 0.9824
+     },
+     "same crystal, other angle": {
+      "mean": 0.29639999999999994,
+      "min": 0.2828,
+      "max": 0.3092
+     },
+     "thickness R2": {
+      "mean": 0.9436010744810746,
+      "min": 0.9353393162393162,
+      "max": 0.95231221001221
+     },
+     "angle accuracy": {
+      "mean": 0.9815809523809523,
+      "min": 0.9773333333333334,
+      "max": 0.992
+     }
+    }
+   }
+  }
+ },
+ "umap": {
+  "block 2": {
+   "raw": {
+    "pixel neighbours kept": {
+     "mean": 0.22528,
+     "min": 0.22396,
+     "max": 0.2266
+    },
+    "same crystal": {
+     "mean": 0.29386666666666666,
+     "min": 0.2876,
+     "max": 0.2972
+    },
+    "same crystal, other angle": {
+     "mean": 0.0328,
+     "min": 0.0308,
+     "max": 0.0344
+    },
+    "thickness R2": {
+     "mean": 0.8740022385022385,
+     "min": 0.8661075702075702,
+     "max": 0.8809273504273505
+    },
+    "angle accuracy": {
+     "mean": 0.981904761904762,
+     "min": 0.9814285714285714,
+     "max": 0.9828571428571429
+    }
+   },
+   "standardized": {
+    "pixel neighbours kept": {
+     "mean": 0.37144,
+     "min": 0.36968,
+     "max": 0.3738
+    },
+    "same crystal": {
+     "mean": 0.4930666666666667,
+     "min": 0.4848,
+     "max": 0.5044
+    },
+    "same crystal, other angle": {
+     "mean": 0.049600000000000005,
+     "min": 0.0404,
+     "max": 0.0584
+    },
+    "thickness R2": {
+     "mean": 0.637563776963777,
+     "min": 0.5843871794871796,
+     "max": 0.7337356532356532
+    },
+    "angle accuracy": {
+     "mean": 0.9933333333333333,
+     "min": 0.9928571428571429,
+     "max": 0.9942857142857143
+    }
+   }
+  },
+  "block 5": {
+   "raw": {
+    "pixel neighbours kept": {
+     "mean": 0.3399733333333333,
+     "min": 0.33864,
+     "max": 0.34124
+    },
+    "same crystal": {
+     "mean": 0.47333333333333333,
+     "min": 0.4668,
+     "max": 0.4792
+    },
+    "same crystal, other angle": {
+     "mean": 0.0608,
+     "min": 0.0576,
+     "max": 0.0632
+    },
+    "thickness R2": {
+     "mean": 0.7814985754985755,
+     "min": 0.7475835164835165,
+     "max": 0.8026422466422467
+    },
+    "angle accuracy": {
+     "mean": 0.9495238095238095,
+     "min": 0.9471428571428572,
+     "max": 0.9514285714285714
+    }
+   },
+   "standardized": {
+    "pixel neighbours kept": {
+     "mean": 0.4117866666666667,
+     "min": 0.41024000000000005,
+     "max": 0.4126
+    },
+    "same crystal": {
+     "mean": 0.5862666666666666,
+     "min": 0.5812,
+     "max": 0.5892
+    },
+    "same crystal, other angle": {
+     "mean": 0.06893333333333333,
+     "min": 0.064,
+     "max": 0.0736
+    },
+    "thickness R2": {
+     "mean": 0.6291403744403744,
+     "min": 0.5761156288156288,
+     "max": 0.6741623931623932
+    },
+    "angle accuracy": {
+     "mean": 0.96,
+     "min": 0.96,
+     "max": 0.96
+    }
+   }
+  },
+  "CLS": {
+   "raw": {
+    "pixel neighbours kept": {
+     "mean": 0.5545733333333334,
+     "min": 0.54832,
+     "max": 0.55784
+    },
+    "same crystal": {
+     "mean": 0.7563999999999999,
+     "min": 0.748,
+     "max": 0.7608
+    },
+    "same crystal, other angle": {
+     "mean": 0.062,
+     "min": 0.0604,
+     "max": 0.0648
+    },
+    "thickness R2": {
+     "mean": 0.3189603581603581,
+     "min": 0.2731875457875458,
+     "max": 0.36555958485958484
+    },
+    "angle accuracy": {
+     "mean": 0.9633333333333333,
+     "min": 0.9628571428571429,
+     "max": 0.9642857142857143
+    }
+   },
+   "standardized": {
+    "pixel neighbours kept": {
+     "mean": 0.5678533333333333,
+     "min": 0.5622,
+     "max": 0.57368
+    },
+    "same crystal": {
+     "mean": 0.7799999999999999,
+     "min": 0.7752,
+     "max": 0.7888
+    },
+    "same crystal, other angle": {
+     "mean": 0.05786666666666666,
+     "min": 0.0528,
+     "max": 0.062
+    },
+    "thickness R2": {
+     "mean": 0.45427464387464395,
+     "min": 0.37130207570207585,
+     "max": 0.5696137973137974
+    },
+    "angle accuracy": {
+     "mean": 0.9638095238095238,
+     "min": 0.9628571428571429,
+     "max": 0.9642857142857143
+    }
+   }
+  },
+  "blocks 2 + 5 + 8 + 11 + CLS": {
+   "raw": {
+    "pixel neighbours kept": {
+     "mean": 0.50504,
+     "min": 0.50112,
+     "max": 0.5092800000000001
+    },
+    "same crystal": {
+     "mean": 0.6542666666666667,
+     "min": 0.6516,
+     "max": 0.6572
+    },
+    "same crystal, other angle": {
+     "mean": 0.05893333333333334,
+     "min": 0.0508,
+     "max": 0.0708
+    },
+    "thickness R2": {
+     "mean": 0.5752893365893366,
+     "min": 0.5665725274725275,
+     "max": 0.5862737484737485
+    },
+    "angle accuracy": {
+     "mean": 0.980952380952381,
+     "min": 0.9728571428571429,
+     "max": 0.9857142857142858
+    }
+   },
+   "standardized": {
+    "pixel neighbours kept": {
+     "mean": 0.48179999999999995,
+     "min": 0.47992,
+     "max": 0.483
+    },
+    "same crystal": {
+     "mean": 0.6368,
+     "min": 0.6256,
+     "max": 0.6476
+    },
+    "same crystal, other angle": {
+     "mean": 0.06693333333333333,
+     "min": 0.0488,
+     "max": 0.0788
+    },
+    "thickness R2": {
+     "mean": 0.6123667887667888,
+     "min": 0.5529897435897436,
+     "max": 0.6585482295482296
+    },
+    "angle accuracy": {
+     "mean": 0.9614285714285714,
+     "min": 0.9614285714285714,
+     "max": 0.9614285714285714
+    }
+   }
+  }
+ }
+}

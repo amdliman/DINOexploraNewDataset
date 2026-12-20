@@ -466,6 +466,56 @@ def index_page() -> None:
                   f"{100 * st['held-out patches with a strong centre']:.1f}% of held-out patches hold one, and "
                   f"{st['held-out single-strong-centre tokens']:,} test tokens hold exactly one (the offset columns).</p>"
                   + table(["Features"] + cols, [[name] + [sc[c] for c in cols] for name, sc in st["scores"].items()]))
+    def span(v):
+        return f"{v['mean']:.3f} [{v['min']:.3f}, {v['max']:.3f}]"
+
+    linear = ""
+    readouts_path = ANALYSIS / "metrics_readouts.json"
+    if readouts_path.exists():
+        ro = json.loads(readouts_path.read_text())
+        targets = ["n centres", "n strong", "offset row", "offset col"]
+        order = ["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)] + ["raw pixels"]
+        top5 = ro["variance spread"]["DINO block 2"]["share of variance in top 5 features"]
+        linear = (
+            "<h2>Patch level: linear read-out (the one to rely on)</h2>"
+            f"<p>Ridge regression on standardized features, from {ro['settings']['train tokens']:,} tokens of fit crystals "
+            f"to {ro['settings']['test tokens']:,} tokens of held-out crystals, over {len(ro['settings']['splits'])} "
+            "crystal splits: R2, mean with the range in brackets. &quot;Position only&quot; is one indicator per patch "
+            "position. Strong centres are the strongest 10% of each frame's centres; the offset columns use patches "
+            "holding exactly one.</p>"
+            + table(["Features", "All centres, count", "Strong centres, count", "Row offset in patch", "Column offset in patch"],
+                    [[n] + [span(ro["linear"][n][t]) for t in targets] for n in order])
+            + "<p>What each feature set adds when given together with the position indicators (paired by split):</p>"
+            + table(["Added to position", "All centres, count", "Strong centres, count"],
+                    [[n] + [span(ro["gain over position"][n][t]) for t in targets[:2]] for n in order[1:]])
+            + f"<p class='note'>The nearest-neighbour tables further down use unstandardized features, where five of the 384 "
+              f"block-2 features carry {100 * top5:.0f}% of the variance, and a 15-neighbour position control that "
+              "understates position. Read them with that in mind.</p>")
+
+    neigh = ""
+    neigh_path = ANALYSIS / "metrics_neighbours.json"
+    if neigh_path.exists():
+        nb = json.loads(neigh_path.read_text())
+        keys = ["pixel neighbours kept", "same crystal", "same crystal, other angle", "thickness R2"]
+        ref = nb["raw pixels (reference)"]
+        def rows_for(space):
+            out = [[n, nb["results"][n]["dims"]] + [span(nb["results"][n]["standardized"][space][k]) for k in keys]
+                   for n in nb["results"]]
+            out.append(["raw pixels (reference)", 65536, "1.000 by definition", f"{ref['same crystal']:.3f}",
+                        f"{ref['same crystal, other angle']:.3f}", "not run"])
+            return out
+        head = ["Features", "Input dims", "Pixel neighbours kept", "Nearest frame is same crystal",
+                "Same crystal at another angle", "Thickness R2 (held-out)"]
+        neigh = (
+            "<h2>Frame level: do similar frames sit together, and does combining blocks help?</h2>"
+            f"<p>A frame's similar frames are its {nb['settings']['k']} nearest by raw pixel distance. Features are the mean "
+            "patch token of one or more blocks, or the CLS token, standardized. "
+            f"Mean over {len(nb['settings']['splits'])} crystal splits, range in brackets. Chance is "
+            f"{nb['settings']['chance pixel neighbours']:.3f} for pixel neighbours and {nb['settings']['chance crystal']:.3f} "
+            "for the crystal columns.</p>"
+            + "<p>In the full standardized feature space:</p>" + table(head, rows_for("full"))
+            + "<p>After PCA to 20 dimensions:</p>" + table(head, rows_for("PCA 20")))
+
     body = f"""<main>
 <h2>What this is</h2>
 <p>Patch tokens of the pretrained DINOv3 ViT-S/16 (<code>{s['model']}</code>) for {f['frames']} simulated 4D-STEM
@@ -485,7 +535,8 @@ nearest neighbours in the full feature space; eta2 from cluster membership alone
 <li><b>Balanced accuracy</b>: 0.5 is chance.</li>
 <li><b>offset row / col</b>: where the Bragg centre sits inside its 16 x 16 patch, for patches with exactly one centre.</li>
 </ul>
-<h2>Patch level: what can be read from one token</h2>
+{linear}
+<h2>Patch level: what can be read from one token (nearest neighbours)</h2>
 <p>Nearest-neighbour read-out from {p['knn']['train']:,} tokens of training crystals to {p['knn']['test']:,} tokens of
 held-out crystals ({p['knn']['single-centre test tokens']:,} of them hold exactly one centre).
 {100 * p['share of held-out tokens with a centre']:.1f}% of held-out patches hold at least one Bragg centre.</p>
@@ -500,6 +551,7 @@ position. A value near 1 means the clusters are mostly a map of position.</p>
 <h2>Frame level</h2>
 <p>Chance for the two "same crystal" columns is {chance:.3f} (1 in 34).</p>
 {frames}
+{neigh}
 <p class="note">Settings: seed {s['seed']}; held-out specimen indices {s['held_out_specimens']}; PCA {s['patch_pca']}
 dimensions for patches and {s['frame_pca']} for frames; UMAP neighbours {s['umap_neighbors']}. Full numbers:
 <code>outputs/analysis/metrics.json</code>.</p>

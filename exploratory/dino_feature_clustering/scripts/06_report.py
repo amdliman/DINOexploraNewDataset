@@ -46,6 +46,223 @@ def repo_overlap(specimens: list[str]) -> tuple[list[str], list[str]]:
     return held, anywhere
 
 
+def neighbour_section() -> tuple[str, str, str]:
+    """The frame-neighbour study (07_neighbours.py): a report section, finding 6 and a sentence for finding 5."""
+    path = ANALYSIS / "metrics_neighbours.json"
+    if not path.exists():
+        return "", "", ""
+    nb = json.loads(path.read_text())
+    res, um, st, ref = nb["results"], nb["umap"], nb["settings"], nb["raw pixels (reference)"]
+    keys = ["pixel neighbours kept", "same crystal", "same crystal, other angle", "thickness R2"]
+    heads = ["Pixel neighbors kept", "Nearest frame is same crystal", "Same crystal at another angle", "Thickness (R²)"]
+    names = list(res)
+    singles = [n for n in names if "+" not in n]
+    combos = [n for n in names if "+" in n]
+    spaces = {"full": "all dimensions", "PCA 20": "PCA to 20 dimensions"}
+
+    def rng(v):
+        return f"{v['mean']:.3f} [{v['min']:.3f}, {v['max']:.3f}]"
+
+    def label(n):
+        return "CLS token" if n == "CLS" else "Mean " + n
+
+    # Effect of the reduction: block 2 and CLS, raw and standardized, in three spaces.
+    rows_a = []
+    for name in ("block 2", "CLS"):
+        for tag in ("raw", "standardized"):
+            text = ("Mean block-2 token" if name == "block 2" else "CLS token") + (", standardized" if tag == "standardized" else "")
+            for space, title in (("full", "384 dims"), ("PCA 20", "PCA 20 dims")):
+                rows_a.append([text, title] + [res[name][tag][space][k]["mean"] for k in keys[:3]])
+            rows_a.append([text, "UMAP 2 dims"] + [um[name][tag][k]["mean"] for k in keys[:3]])
+    table_a = md_table(["Features", "Space"] + heads[:3], rows_a)
+
+    def combo_table(space):
+        rows = [[label(n), res[n]["dims"]] + [rng(res[n]["standardized"][space][k]) for k in keys] for n in names]
+        rows.append(["Raw pixels (reference)", 65536, "1.000 by definition", f"{ref['same crystal']:.3f}",
+                     f"{ref['same crystal, other angle']:.3f}", "not run"])
+        return md_table([f"Features (standardized, {spaces[space]})", "Input dims"] + heads, rows)
+
+    def best(group, key, space):
+        value, n = max((res[n]["standardized"][space][key]["mean"], n) for n in group)
+        return n, res[n]["standardized"][space][key]
+
+    def verdict(single, combo):
+        if combo["min"] > single["max"]:
+            return "combination higher in every split"
+        if combo["max"] < single["min"]:
+            return "combination lower in every split"
+        return "ranges overlap"
+
+    rows_c = []
+    for space in spaces:
+        for h, k in zip(heads, keys):
+            (sn, sv), (cn, cv) = best(singles, k, space), best(combos, k, space)
+            rows_c.append([h, spaces[space], f"{label(sn)}, {rng(sv)}", f"{label(cn)}, {rng(cv)}", verdict(sv, cv)])
+    table_c = md_table(["Score", "Space", "Best single set", "Best combination", "Comparison"], rows_c)
+
+    spread = nb["variance spread"]
+    b2r, b2s = res["block 2"]["raw"]["PCA 20"], res["block 2"]["standardized"]["PCA 20"]
+    cr, cs, cf = res["CLS"]["raw"]["PCA 20"], res["CLS"]["standardized"]["PCA 20"], res["CLS"]["standardized"]["full"]
+    b2f = res["block 2"]["standardized"]["full"]
+    same_by_dims = [res["CLS"]["standardized"][f"PCA {d}"]["same crystal"]["mean"] for d in st["pca_dims"]]
+    pk, ca = "pixel neighbours kept", "same crystal, other angle"
+    (ps_n, ps), (pc_n, pc) = best(singles, pk, "full"), best(combos, pk, "full")
+    (qs_n, qs), (qc_n, qc) = best(singles, pk, "PCA 20"), best(combos, pk, "PCA 20")
+    (xs_n, xs), (xc_n, xc) = best(singles, ca, "full"), best(combos, ca, "full")
+    (ys_n, ys), (yc_n, yc) = best(singles, ca, "PCA 20"), best(combos, ca, "PCA 20")
+
+    section = f"""
+### Do similar frames sit together, and does combining blocks help?
+
+"Similar frames" are a frame's {st['k']} nearest frames by raw pixel distance. *Pixel neighbors kept* is the share
+of those that are also among the {st['k']} nearest in a feature space (chance {st['chance pixel neighbours']:.3f}).
+A frame is represented by its mean patch token from one or more blocks, or by the CLS token. Standardization and
+PCA are fitted on the fit crystals. Numbers are means over {len(st['splits'])} crystal splits, with the range in
+brackets where shown; the UMAP rows use one split and {len(st['umap_seeds'])} UMAP seeds.
+
+**Effect of the reduction.**
+
+{table_a}
+
+Each reduction loses some of the neighborhoods. PCA to 20 dimensions takes the standardized CLS token from
+{cf[pk]['mean']:.3f} to {cs[pk]['mean']:.3f} pixel neighbors kept, and the standardized block-2 token from
+{b2f[pk]['mean']:.3f} to {b2s[pk]['mean']:.3f}. UMAP to two dimensions loses more: for the standardized CLS token the
+nearest frame is the same crystal {100 * cs['same crystal']['mean']:.0f}% of the time in 20 dimensions and
+{100 * um['CLS']['standardized']['same crystal']['mean']:.0f}% in the 2-D map. Adjacent points in the UMAP figures
+are therefore not reliable evidence of the same crystal. With PCA to {', '.join(str(d) for d in st['pca_dims'][:-1])} and
+{st['pca_dims'][-1]} dimensions, the same-crystal score of the standardized CLS token is
+{', '.join(f'{v:.3f}' for v in same_by_dims[:-1])} and {same_by_dims[-1]:.3f}.
+
+**Effect of standardizing.** In the mean block-2 token, five of the 384 features carry
+{100 * spread['b2']['share of variance in top 5 features']:.0f}% of the variance (block 5:
+{100 * spread['b5']['share of variance in top 5 features']:.0f}%, block 8:
+{100 * spread['b8']['share of variance in top 5 features']:.0f}%, block 11:
+{100 * spread['b11']['share of variance in top 5 features']:.0f}%, CLS:
+{100 * spread['CLS']['share of variance in top 5 features']:.0f}%). After PCA to 20 dimensions, scaling each
+feature to unit variance raises block 2 from {b2r[pk]['mean']:.3f} to {b2s[pk]['mean']:.3f} pixel neighbors kept and
+from {b2r['same crystal']['mean']:.3f} to {b2s['same crystal']['mean']:.3f} same-crystal. For the CLS token the change
+is {cr[pk]['mean']:.3f} to {cs[pk]['mean']:.3f}.
+
+**Effect of combining blocks.** In the full standardized feature space:
+
+{combo_table('full')}
+
+After PCA to 20 dimensions:
+
+{combo_table('PCA 20')}
+
+Best single set against best combination (standardized features):
+
+{table_c}
+
+Combining blocks gives small gains before the reduction and none after it. In the full space the best combination
+keeps {pc['mean']:.3f} of the pixel neighbors against {ps['mean']:.3f} for the best single set, and links a
+crystal across convergence angles {100 * xc['mean']:.0f}% of the time against {100 * xs['mean']:.0f}%. After
+PCA to 20 dimensions the corresponding pairs are {qc['mean']:.3f} against {qs['mean']:.3f} and
+{100 * yc['mean']:.0f}% against {100 * ys['mean']:.0f}%. The frames' own pixels link a crystal across angles
+{100 * ref[ca]:.0f}% of the time.
+"""
+    finding = f"""6. **Similar frames sit together in feature space, each reduction loses part of that, and combining blocks helps
+   a little only before the reduction.** The standardized CLS token keeps {100 * cf[pk]['mean']:.0f}% of a frame's
+   pixel neighbors in 384 dimensions, {100 * cs[pk]['mean']:.0f}% after PCA to 20 and
+   {100 * um['CLS']['standardized'][pk]['mean']:.0f}% after UMAP to two. Standardizing matters for early blocks
+   (block 2 after PCA: {100 * b2r[pk]['mean']:.0f}% to {100 * b2s[pk]['mean']:.0f}%). In the full space the best
+   combination ({pc_n}) keeps {100 * pc['mean']:.0f}% against {100 * ps['mean']:.0f}% for the best
+   single set; after PCA to 20 dimensions the two are level ({100 * qc['mean']:.0f}% and {100 * qs['mean']:.0f}%).
+"""
+    extra = (f" In the full standardized feature space the best set reaches\n"
+             f"   {100 * max(xc['mean'], xs['mean']):.0f}%, against {100 * ref[ca]:.0f}% from the frames' own pixels; after PCA to 20\n"
+             f"   dimensions the best is {100 * max(yc['mean'], ys['mean']):.0f}%.")
+    return section, finding, extra
+
+
+def readout_section(st: dict, r_strong: float, r_all: float) -> dict:
+    """The linear read-outs (08_readouts.py): corrected findings 2 and 3, their section and the notes that go with them."""
+    R = json.loads((ANALYSIS / "metrics_readouts.json").read_text())
+    lin, gain, knn, cfg = R["linear"], R["gain over position"], R["knn sensitivity (split 0)"], R["settings"]
+    targets = ["n centres", "n strong", "offset row", "offset col"]
+
+    def rng(v):
+        return f"{v['mean']:.3f} [{v['min']:.3f}, {v['max']:.3f}]"
+
+    def m(name, target):
+        return lin[name][target]["mean"]
+
+    order = ["position only"] + [f"DINO block {b}" for b in (2, 5, 8, 11)] + ["raw pixels"]
+    table_alone = md_table(["Features", "All centers, count", "Strong centers, count", "Row offset in patch", "Column offset in patch"],
+                           [[n] + [rng(lin[n][t]) for t in targets] for n in order])
+    table_gain = md_table(["Added to position", "All centers, count", "Strong centers, count"],
+                          [[n] + [rng(gain[n][t]) for t in targets[:2]] for n in order[1:]])
+    kr, ks = knn["DINO block 2, raw"], knn["DINO block 2, standardized"]
+    top5 = R["variance spread"]["DINO block 2"]["share of variance in top 5 features"]
+    singles = cfg["single strong test tokens"]
+    old = st["scores"]
+    g = gain["DINO block 2"]["n strong"]
+
+    finding2 = f"""2. **Position explains most of what a token predicts about how many centers its patch holds.** For the strongest
+   {100 * cfg['strong share']:.0f}% of centers per frame, a linear read-out scores R² {m('position only', 'n strong'):.2f} from
+   patch position alone, {m('DINO block 2', 'n strong'):.2f} from block-2 tokens and
+   {m('DINO block 2 + position', 'n strong'):.2f} from both. Across {len(cfg['splits'])} crystal splits the tokens add
+   {g['mean']:.3f} [{g['min']:.3f}, {g['max']:.3f}] to position. For all labeled centers the three figures are
+   {m('position only', 'n centres'):.2f}, {m('DINO block 2', 'n centres'):.2f} and {m('DINO block 2 + position', 'n centres'):.2f}.
+"""
+    finding3 = f"""3. **Block-2 tokens carry part of a center's position inside its patch, and deeper blocks lose it.** For a single
+   strong center the row and column offsets are read out with R² {m('DINO block 2', 'offset row'):.2f} and
+   {m('DINO block 2', 'offset col'):.2f} from block 2, {m('DINO block 5', 'offset row'):.2f} and
+   {m('DINO block 5', 'offset col'):.2f} from block 5, {m('DINO block 8', 'offset row'):.2f} and
+   {m('DINO block 8', 'offset col'):.2f} from block 8, and {m('DINO block 11', 'offset row'):.2f} and
+   {m('DINO block 11', 'offset col'):.2f} from block 11. Position alone gives {m('position only', 'offset row'):.2f} and
+   {m('position only', 'offset col'):.2f}, and the patch's raw pixels {m('raw pixels', 'offset row'):.2f} and
+   {m('raw pixels', 'offset col'):.2f}.
+"""
+    section = f"""### What one token predicts (linear read-out)
+
+Ridge regression on standardized features, from {cfg['train tokens']:,} tokens of fit crystals to
+{cfg['test tokens']:,} tokens of held-out crystals, over {len(cfg['splits'])} crystal splits. Entries are R², mean
+with the range over splits in brackets. "Position only" is one indicator per patch position, which is the mean of
+each position. Strong centers are the strongest {100 * cfg['strong share']:.0f}% of each frame's centers by the
+rule's strength `I_G`. The offset columns use patches that hold exactly one strong center ({min(singles):,} to
+{max(singles):,} test tokens per split).
+
+{table_alone}
+
+What each feature set adds when it is given together with the position indicators (paired by split):
+
+{table_gain}
+
+Position explains the counts, because strong centers sit near the pattern center (median radius {r_strong:.0f} px,
+against {r_all:.0f} px for all centers). Tokens add a few hundredths, and raw pixels add nothing. The offset is
+where tokens differ from position: it is readable from block 2 and fades through blocks 5 and 8 to nothing at
+block 11.
+"""
+    knn_note = f"""> **Read the two nearest-neighbor tables below with care; the linear read-out above is the one to rely on.**
+> They use distances between unstandardized features, and five of the 384 block-2 features carry
+> {100 * top5:.0f}% of the variance. Standardizing changes the block-2 strong-center count from R² {kr['n strong']:.2f}
+> to {ks['n strong']:.2f} and the offsets from {kr['offset row']:.2f} and {kr['offset col']:.2f} to
+> {ks['offset row']:.2f} and {ks['offset col']:.2f}. Their "position only" row uses 15 neighbors among about 230
+> tokens per position, which understates position: it shows {old['position only']['n strong centres (R2)']:.2f} on the
+> strong-center count where one indicator per position gives {m('position only', 'n strong'):.2f}.
+"""
+    relation1 = f"""- A center's position inside its patch is partly readable from block 2 (R² {m('DINO block 2', 'offset row'):.2f} and
+  {m('DINO block 2', 'offset col'):.2f}) and not from block 11 ({m('DINO block 11', 'offset row'):.2f} and
+  {m('DINO block 11', 'offset col'):.2f}). That ordering matches the registered finding that block 2 reads the frame
+  and later blocks do not, and its modest size fits Stage 2B (`PRIORITIZE_READOUT`: maxima tied to the token grid)."""
+    changes = f"""## Changes since the first version
+
+- **Findings 2 and 3 are replaced.** The first version said that tokens recover the strong-center count with R²
+  {old['DINO block 2']['n strong centres (R2)']:.2f} against {old['position only']['n strong centres (R2)']:.2f} from
+  position alone, and a center's position inside its patch with R² {old['DINO block 2']['offset row (R2)']:.2f} and
+  {old['DINO block 2']['offset col (R2)']:.2f}. Those came from nearest neighbors on unstandardized features with a
+  15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
+  {m('position only', 'n strong'):.2f} on the count, and block 2 scores {m('DINO block 2', 'offset row'):.2f} and
+  {m('DINO block 2', 'offset col'):.2f} on the offsets.
+- **Finding 5 is reworded and finding 6 is new**, from a study of frame neighbors with standardized features.
+- **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
+"""
+    return {"finding2": finding2, "finding3": finding3, "section": section, "knn_note": knn_note, "relation1": relation1,
+            "changes": changes}
+
+
 def main() -> None:
     m = json.loads((ANALYSIS / "metrics.json").read_text())
     st = json.loads((ANALYSIS / "metrics_strong.json").read_text())
@@ -104,6 +321,9 @@ def main() -> None:
         [[i, f"`{u}`", int(files_per[i]), "held out" if i in held_out else "fit",
           "V1 held-out list" if u in in_heldout_list else ("yes" if u in in_repo else "no")] for i, u in enumerate(specimens)])
 
+    neighbours, finding6, finding5_extra = neighbour_section()
+    ro = readout_section(st, r_strong, r_all)
+
     report = f"""# DINO patch-token features against diffraction content
 
 **Exploratory analysis for Iman's review. It is outside the registered V3 protocol.** It trains no encoder and no
@@ -123,22 +343,14 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    {100 * c12['DINO block 2']['held-out']['eta2 radius']:.0f}% in distance from the pattern center, but
    {100 * c12['DINO block 2']['held-out']['eta2 n centres']:.0f}% in the number of labeled centers. Clusters made from
    patch position alone reach {100 * c12['position only']['held-out']['eta2 n centres']:.0f}% on centers.
-2. **A token tells how many strong spots its patch holds, but barely where they are.** For the strongest
-   {100 * st['share of centres']:.0f}% of centers per frame, nearest neighbors in token space recover the count with
-   R² {sd['n strong centres (R2)']:.2f}, against {spx['n strong centres (R2)']:.2f} from the patch's raw pixels and
-   {spos['n strong centres (R2)']:.2f} from position alone. The position of a single strong center inside its patch
-   is recovered with R² {sd['offset row (R2)']:.2f} (row) and {sd['offset col (R2)']:.2f} (column).
-3. **Over all labeled centers, tokens add nothing beyond position.** Count R² is {d['n centres (R2)']:.2f} from
-   tokens and {pos['n centres (R2)']:.2f} from position alone. Most labeled centers come from the potential and are
-   faint in the measured frame.
-4. **Frame-level features follow convergence angle and thickness.** From the mean block-2 token, held-out angle
+{ro['finding2']}{ro['finding3']}4. **Frame-level features follow convergence angle and thickness.** From the mean block-2 token, held-out angle
    accuracy is {b2['angle, held-out (acc.)']:.2f} and thickness R² is {b2['thickness, held-out (R2)']:.2f}; pooled
    raw pixels give {raw['angle, held-out (acc.)']:.2f} and {raw['thickness, held-out (R2)']:.2f}.
-5. **Crystal identity does not carry across convergence angles.** The nearest frame is the same crystal
-   {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another angle only
-   {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
-   {100 * cls['retrieval (all frames)'][cross]:.0f}%.
-
+5. **Crystal identity carries across convergence angles only weakly.** With the mean block-2 token the nearest
+   frame is the same crystal {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another
+   angle only {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
+   {100 * cls['retrieval (all frames)'][cross]:.0f}%.{finding5_extra}
+{finding6}
 ## Points for review
 
 - **Reserved data.** The split registry is on Perlmutter and was not consulted. This analysis read frames and
@@ -152,6 +364,7 @@ Bragg disks, the crystal, the convergence angle, the thickness?
   The physical-SSL and Poisson-only encoders were not available, so nothing here compares adaptations.
 - **Convergence angle.** The files do not store it. It was assigned as 1, 2 or 4 mrad from the probe size.
 
+{ro['changes']}
 ## Data
 
 | Item | Value |
@@ -214,13 +427,15 @@ of held-out tokens fall in the cluster most common at their position, against
 UMAP of {s['umap_tokens']:,} patch tokens drawn at random. Intensity and radius vary smoothly across the map; the
 number of labeled centers does not.
 
-### What one token predicts, all labeled centers
+{ro['section']}
+{ro['knn_note']}
+### What one token predicts, all labeled centers (nearest neighbors)
 
 {t_knn}
 
 The offset columns use the {p['knn']['single-centre test tokens']:,} held-out test tokens that hold exactly one center.
 
-### What one token predicts, strongest centers only
+### What one token predicts, strongest centers only (nearest neighbors)
 
 The strongest {100 * st['share of centres']:.0f}% of each frame's centers by the rule's strength `I_G`.
 {100 * st['held-out patches with a strong centre']:.1f}% of held-out patches hold one. The offset columns use
@@ -228,17 +443,14 @@ The strongest {100 * st['share of centres']:.0f}% of each frame's centers by the
 
 {t_strong}
 
-Position alone predicts whether a patch has a strong center as well as the token does, because strong centers sit
-near the pattern center (median radius {r_strong:.0f} px, against {r_all:.0f} px for all centers). The token's
-advantage is in the count.
+Position alone predicts whether a patch has a strong center as well as the token does.
 
-### By transformer block (all labeled centers)
+### By transformer block (all labeled centers, nearest neighbors)
 
 {t_blocks}
 
-The count R² rises with depth while intensity R² falls. This is a nearest-neighbor count read-out, not the linear
-2-pixel localization of the registered studies, so it does not contradict the finding that block 2 serves the
-detection head best.
+The count R² rises with depth while intensity R² falls. The linear read-out shows the same rise in the count,
+together with the loss of the within-patch offset.
 
 ### Frame level
 
@@ -256,21 +468,21 @@ crystals; the two retrieval columns use all frames.
 | ![](figures/frames_block2_1mrad_crystal.png) | ![](figures/frames_cls_1mrad_crystal.png) |
 
 Within one angle each crystal traces a strand ordered by thickness.
-
+{neighbours}
 ## Relation to the registered results
 
-- The weak sub-patch position signal (R² at most {max(sd['offset row (R2)'], sd['offset col (R2)']):.2f}) points the
-  same way as Stage 2B (`PRIORITIZE_READOUT`: maxima tied to the token grid) and the half-patch shift losses of
-  Stage 3C-M.
+{ro['relation1']}
 - The strong position and angle content of the tokens fits the Stage 3C result that a wrong-frame control matched
   the hybrid's gain through angle, depth and acquisition cues.
 - Nothing here bears on the physical-SSL versus original comparison, which needs the archived encoders.
 
 ## Limits
 
-- Nearest-neighbor read-outs are a coarse probe. A low score shows the information is not close to the surface,
-  not that it is absent.
-- One seed, one split of {len(specimens)} crystals, clean frames only, one simulated data source.
+- The clusters and the nearest-neighbor tables use unstandardized tokens, whose distances are set by a few
+  high-variance features. They describe the dominant structure of the tokens, which is brightness and position, and
+  not everything the tokens hold.
+- The clusters and the nearest-neighbor tables use one split of {len(specimens)} crystals; the linear read-outs and
+  the frame-neighbor study use five. Clean frames only, one simulated data source.
 - Cluster agreement depends on k; the tables for k = 5 to 20 are in `results/metrics.json`.
 - UMAP distorts distances. Two neighbor settings ({s['umap_neighbors'][0]} and {s['umap_neighbors'][1]}) were run;
   the figures use {s['umap_neighbors'][0]}.
@@ -278,7 +490,7 @@ Within one angle each crystal traces a strand ordered by thickness.
 
 ## Reproduce
 
-See `README.md`. The five scripts in `scripts/` run in order on CPU; feature extraction took about seven minutes
+See `README.md`. The scripts in `scripts/` run in order on CPU; feature extraction took about seven minutes
 and the analysis about thirteen on four cores. The interactive pages (67 MB with the frame images) are built by
 `scripts/04_html.py` and are not in this folder.
 
@@ -291,8 +503,9 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     (REVIEW / "results").mkdir(parents=True)
     shutil.copytree(FIGURES, REVIEW / "figures")
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("metrics.json", "metrics_strong.json"):
-        shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
+    for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json"):
+        if (ANALYSIS / name).exists():
+            shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"
             "> below are that machine's. Start with [REPORT.md](REPORT.md).\n\n")
     (REVIEW / "README.md").write_text(note + (ROOT / "README.md").read_text())

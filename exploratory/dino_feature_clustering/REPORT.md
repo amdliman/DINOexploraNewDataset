@@ -17,21 +17,36 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    53% in distance from the pattern center, but
    12% in the number of labeled centers. Clusters made from
    patch position alone reach 16% on centers.
-2. **A token tells how many strong spots its patch holds, but barely where they are.** For the strongest
-   10% of centers per frame, nearest neighbors in token space recover the count with
-   R² 0.50, against 0.24 from the patch's raw pixels and
-   0.18 from position alone. The position of a single strong center inside its patch
-   is recovered with R² 0.07 (row) and 0.17 (column).
-3. **Over all labeled centers, tokens add nothing beyond position.** Count R² is 0.22 from
-   tokens and 0.23 from position alone. Most labeled centers come from the potential and are
-   faint in the measured frame.
+2. **Position explains most of what a token predicts about how many centers its patch holds.** For the strongest
+   10% of centers per frame, a linear read-out scores R² 0.51 from
+   patch position alone, 0.50 from block-2 tokens and
+   0.54 from both. Across 5 crystal splits the tokens add
+   0.032 [0.004, 0.046] to position. For all labeled centers the three figures are
+   0.25, 0.27 and 0.29.
+3. **Block-2 tokens carry part of a center's position inside its patch, and deeper blocks lose it.** For a single
+   strong center the row and column offsets are read out with R² 0.26 and
+   0.22 from block 2, 0.24 and
+   0.12 from block 5, 0.07 and
+   0.07 from block 8, and -0.03 and
+   0.02 from block 11. Position alone gives -0.06 and
+   0.06, and the patch's raw pixels 0.10 and
+   0.02.
 4. **Frame-level features follow convergence angle and thickness.** From the mean block-2 token, held-out angle
    accuracy is 0.97 and thickness R² is 0.91; pooled
    raw pixels give 0.90 and 0.37.
-5. **Crystal identity does not carry across convergence angles.** The nearest frame is the same crystal
-   77% of the time, but among frames at another angle only
-   3% (chance 3%). The CLS token reaches
-   22%.
+5. **Crystal identity carries across convergence angles only weakly.** With the mean block-2 token the nearest
+   frame is the same crystal 77% of the time, but among frames at another
+   angle only 3% (chance 3%). The CLS token reaches
+   22%. In the full standardized feature space the best set reaches
+   34%, against 22% from the frames' own pixels; after PCA to 20
+   dimensions the best is 24%.
+6. **Similar frames sit together in feature space, each reduction loses part of that, and combining blocks helps
+   a little only before the reduction.** The standardized CLS token keeps 71% of a frame's
+   pixel neighbors in 384 dimensions, 66% after PCA to 20 and
+   57% after UMAP to two. Standardizing matters for early blocks
+   (block 2 after PCA: 36% to 54%). In the full space the best
+   combination (block 2 + CLS) keeps 75% against 71% for the best
+   single set; after PCA to 20 dimensions the two are level (65% and 66%).
 
 ## Points for review
 
@@ -45,6 +60,18 @@ Bragg disks, the crystal, the convergence angle, the thickness?
   (`vit_small_patch16_dinov3.lvd1689m`), not the project checkpoint, and it was not compared with it.
   The physical-SSL and Poisson-only encoders were not available, so nothing here compares adaptations.
 - **Convergence angle.** The files do not store it. It was assigned as 1, 2 or 4 mrad from the probe size.
+
+## Changes since the first version
+
+- **Findings 2 and 3 are replaced.** The first version said that tokens recover the strong-center count with R²
+  0.50 against 0.18 from
+  position alone, and a center's position inside its patch with R² 0.07 and
+  0.17. Those came from nearest neighbors on unstandardized features with a
+  15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
+  0.51 on the count, and block 2 scores 0.26 and
+  0.22 on the offsets.
+- **Finding 5 is reworded and finding 6 is new**, from a study of frame neighbors with standardized features.
+- **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 
 ## Data
 
@@ -112,7 +139,48 @@ of held-out tokens fall in the cluster most common at their position, against
 UMAP of 40,000 patch tokens drawn at random. Intensity and radius vary smoothly across the map; the
 number of labeled centers does not.
 
-### What one token predicts, all labeled centers
+### What one token predicts (linear read-out)
+
+Ridge regression on standardized features, from 200,000 tokens of fit crystals to
+100,000 tokens of held-out crystals, over 5 crystal splits. Entries are R², mean
+with the range over splits in brackets. "Position only" is one indicator per patch position, which is the mean of
+each position. Strong centers are the strongest 10% of each frame's centers by the
+rule's strength `I_G`. The offset columns use patches that hold exactly one strong center (6,428 to
+9,601 test tokens per split).
+
+| Features | All centers, count | Strong centers, count | Row offset in patch | Column offset in patch |
+| :--- | ---: | ---: | ---: | ---: |
+| position only | 0.252 [0.208, 0.299] | 0.509 [0.458, 0.589] | -0.058 [-0.227, 0.075] | 0.059 [-0.140, 0.257] |
+| DINO block 2 | 0.272 [0.224, 0.314] | 0.496 [0.447, 0.531] | 0.258 [0.224, 0.304] | 0.217 [0.138, 0.290] |
+| DINO block 5 | 0.297 [0.253, 0.343] | 0.504 [0.472, 0.538] | 0.242 [0.222, 0.271] | 0.119 [0.009, 0.208] |
+| DINO block 8 | 0.309 [0.259, 0.346] | 0.510 [0.472, 0.540] | 0.074 [0.028, 0.116] | 0.074 [-0.046, 0.205] |
+| DINO block 11 | 0.330 [0.276, 0.377] | 0.512 [0.479, 0.537] | -0.027 [-0.076, 0.021] | 0.024 [-0.129, 0.174] |
+| raw pixels | 0.073 [0.050, 0.096] | 0.267 [0.213, 0.299] | 0.095 [0.066, 0.114] | 0.024 [-0.038, 0.095] |
+
+What each feature set adds when it is given together with the position indicators (paired by split):
+
+| Added to position | All centers, count | Strong centers, count |
+| :--- | ---: | ---: |
+| DINO block 2 | 0.036 [0.014, 0.058] | 0.032 [0.004, 0.046] |
+| DINO block 5 | 0.051 [0.030, 0.081] | 0.045 [0.011, 0.069] |
+| DINO block 8 | 0.059 [0.039, 0.089] | 0.035 [0.001, 0.055] |
+| DINO block 11 | 0.081 [0.003, 0.138] | 0.039 [-0.021, 0.078] |
+| raw pixels | -0.005 [-0.010, -0.003] | -0.001 [-0.017, 0.008] |
+
+Position explains the counts, because strong centers sit near the pattern center (median radius 34 px,
+against 85 px for all centers). Tokens add a few hundredths, and raw pixels add nothing. The offset is
+where tokens differ from position: it is readable from block 2 and fades through blocks 5 and 8 to nothing at
+block 11.
+
+> **Read the two nearest-neighbor tables below with care; the linear read-out above is the one to rely on.**
+> They use distances between unstandardized features, and five of the 384 block-2 features carry
+> 90% of the variance. Standardizing changes the block-2 strong-center count from R² 0.50
+> to 0.27 and the offsets from 0.07 and 0.17 to
+> 0.21 and 0.20. Their "position only" row uses 15 neighbors among about 230
+> tokens per position, which understates position: it shows 0.18 on the
+> strong-center count where one indicator per position gives 0.51.
+
+### What one token predicts, all labeled centers (nearest neighbors)
 
 | Features | Number of centers (R²) | Has a center (balanced acc.) | Row offset in patch (R²) | Column offset in patch (R²) | Patch intensity (R²) | Radius (R²) | Angle (acc.) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -122,7 +190,7 @@ number of labeled centers does not.
 
 The offset columns use the 5,237 held-out test tokens that hold exactly one center.
 
-### What one token predicts, strongest centers only
+### What one token predicts, strongest centers only (nearest neighbors)
 
 The strongest 10% of each frame's centers by the rule's strength `I_G`.
 11.1% of held-out patches hold one. The offset columns use
@@ -135,11 +203,9 @@ The strongest 10% of each frame's centers by the rule's strength `I_G`.
 | raw pixels | 0.245 | 0.624 | 0.143 | 0.156 |
 | position only | 0.183 | 0.799 | -0.374 | -0.230 |
 
-Position alone predicts whether a patch has a strong center as well as the token does, because strong centers sit
-near the pattern center (median radius 34 px, against 85 px for all centers). The token's
-advantage is in the count.
+Position alone predicts whether a patch has a strong center as well as the token does.
 
-### By transformer block (all labeled centers)
+### By transformer block (all labeled centers, nearest neighbors)
 
 | Block | Number of centers (R²) | Patch intensity (R²) | Radius (R²) | Angle (acc.) | Row offset (R²) | Column offset (R²) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -148,9 +214,8 @@ advantage is in the count.
 | block 8 | 0.286 | 0.910 | 0.959 | 0.809 | -0.090 | -0.057 |
 | block 11 | 0.366 | 0.879 | 0.939 | 0.935 | -0.099 | -0.092 |
 
-The count R² rises with depth while intensity R² falls. This is a nearest-neighbor count read-out, not the linear
-2-pixel localization of the registered studies, so it does not contradict the finding that block 2 serves the
-detection head best.
+The count R² rises with depth while intensity R² falls. The linear read-out shows the same rise in the count,
+together with the loss of the within-patch offset.
 
 ### Frame level
 
@@ -173,20 +238,119 @@ crystals; the two retrieval columns use all frames.
 
 Within one angle each crystal traces a strand ordered by thickness.
 
+### Do similar frames sit together, and does combining blocks help?
+
+"Similar frames" are a frame's 10 nearest frames by raw pixel distance. *Pixel neighbors kept* is the share
+of those that are also among the 10 nearest in a feature space (chance 0.004).
+A frame is represented by its mean patch token from one or more blocks, or by the CLS token. Standardization and
+PCA are fitted on the fit crystals. Numbers are means over 5 crystal splits, with the range in
+brackets where shown; the UMAP rows use one split and 3 UMAP seeds.
+
+**Effect of the reduction.**
+
+| Features | Space | Pixel neighbors kept | Nearest frame is same crystal | Same crystal at another angle |
+| :--- | ---: | ---: | ---: | ---: |
+| Mean block-2 token | 384 dims | 0.373 | 0.772 | 0.034 |
+| Mean block-2 token | PCA 20 dims | 0.364 | 0.742 | 0.033 |
+| Mean block-2 token | UMAP 2 dims | 0.225 | 0.294 | 0.033 |
+| Mean block-2 token, standardized | 384 dims | 0.677 | 0.965 | 0.084 |
+| Mean block-2 token, standardized | PCA 20 dims | 0.542 | 0.923 | 0.076 |
+| Mean block-2 token, standardized | UMAP 2 dims | 0.371 | 0.493 | 0.050 |
+| CLS token | 384 dims | 0.702 | 0.991 | 0.221 |
+| CLS token | PCA 20 dims | 0.649 | 0.975 | 0.164 |
+| CLS token | UMAP 2 dims | 0.555 | 0.756 | 0.062 |
+| CLS token, standardized | 384 dims | 0.710 | 0.992 | 0.272 |
+| CLS token, standardized | PCA 20 dims | 0.657 | 0.978 | 0.196 |
+| CLS token, standardized | UMAP 2 dims | 0.568 | 0.780 | 0.058 |
+
+Each reduction loses some of the neighborhoods. PCA to 20 dimensions takes the standardized CLS token from
+0.710 to 0.657 pixel neighbors kept, and the standardized block-2 token from
+0.677 to 0.542. UMAP to two dimensions loses more: for the standardized CLS token the
+nearest frame is the same crystal 98% of the time in 20 dimensions and
+78% in the 2-D map. Adjacent points in the UMAP figures
+are therefore not reliable evidence of the same crystal. With PCA to 10, 20 and
+50 dimensions, the same-crystal score of the standardized CLS token is
+0.942, 0.978 and 0.986.
+
+**Effect of standardizing.** In the mean block-2 token, five of the 384 features carry
+92% of the variance (block 5:
+79%, block 8:
+41%, block 11:
+6%, CLS:
+5%). After PCA to 20 dimensions, scaling each
+feature to unit variance raises block 2 from 0.364 to 0.542 pixel neighbors kept and
+from 0.742 to 0.923 same-crystal. For the CLS token the change
+is 0.649 to 0.657.
+
+**Effect of combining blocks.** In the full standardized feature space:
+
+| Features (standardized, all dimensions) | Input dims | Pixel neighbors kept | Nearest frame is same crystal | Same crystal at another angle | Thickness (R²) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Mean block 2 | 384 | 0.677 [0.676, 0.677] | 0.965 [0.965, 0.966] | 0.084 [0.083, 0.084] | 0.921 [0.911, 0.936] |
+| Mean block 5 | 384 | 0.683 [0.683, 0.684] | 0.992 [0.991, 0.992] | 0.327 [0.325, 0.331] | 0.949 [0.944, 0.956] |
+| Mean block 8 | 384 | 0.646 [0.646, 0.646] | 0.986 [0.986, 0.986] | 0.305 [0.302, 0.307] | 0.939 [0.932, 0.944] |
+| Mean block 11 | 384 | 0.667 [0.667, 0.667] | 0.983 [0.983, 0.984] | 0.276 [0.275, 0.278] | 0.913 [0.908, 0.919] |
+| CLS token | 384 | 0.710 [0.709, 0.710] | 0.992 [0.992, 0.992] | 0.272 [0.270, 0.275] | 0.878 [0.856, 0.898] |
+| Mean blocks 2 + 5 | 768 | 0.718 [0.718, 0.718] | 0.988 [0.988, 0.989] | 0.236 [0.234, 0.239] | 0.951 [0.945, 0.961] |
+| Mean blocks 2 + 11 | 768 | 0.719 [0.719, 0.720] | 0.984 [0.984, 0.984] | 0.243 [0.241, 0.245] | 0.927 [0.921, 0.937] |
+| Mean blocks 2 + 5 + 8 + 11 | 1536 | 0.716 [0.716, 0.717] | 0.991 [0.991, 0.992] | 0.332 [0.330, 0.334] | 0.947 [0.941, 0.956] |
+| Mean block 2 + CLS | 768 | 0.751 [0.751, 0.751] | 0.989 [0.988, 0.989] | 0.251 [0.250, 0.254] | 0.912 [0.900, 0.920] |
+| Mean blocks 2 + 5 + 8 + 11 + CLS | 1920 | 0.733 [0.732, 0.733] | 0.993 [0.993, 0.993] | 0.343 [0.342, 0.346] | 0.942 [0.939, 0.950] |
+| Raw pixels (reference) | 65536 | 1.000 by definition | 0.985 | 0.222 | not run |
+
+After PCA to 20 dimensions:
+
+| Features (standardized, PCA to 20 dimensions) | Input dims | Pixel neighbors kept | Nearest frame is same crystal | Same crystal at another angle | Thickness (R²) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Mean block 2 | 384 | 0.542 [0.539, 0.547] | 0.923 [0.917, 0.926] | 0.076 [0.071, 0.079] | 0.927 [0.918, 0.946] |
+| Mean block 5 | 384 | 0.574 [0.569, 0.580] | 0.968 [0.966, 0.970] | 0.234 [0.220, 0.247] | 0.953 [0.946, 0.961] |
+| Mean block 8 | 384 | 0.541 [0.539, 0.544] | 0.933 [0.932, 0.937] | 0.226 [0.210, 0.235] | 0.939 [0.931, 0.943] |
+| Mean block 11 | 384 | 0.602 [0.600, 0.604] | 0.950 [0.948, 0.952] | 0.202 [0.194, 0.208] | 0.916 [0.907, 0.928] |
+| CLS token | 384 | 0.657 [0.655, 0.660] | 0.978 [0.976, 0.980] | 0.196 [0.188, 0.202] | 0.883 [0.863, 0.908] |
+| Mean blocks 2 + 5 | 768 | 0.556 [0.547, 0.564] | 0.951 [0.947, 0.952] | 0.179 [0.170, 0.190] | 0.955 [0.951, 0.969] |
+| Mean blocks 2 + 11 | 768 | 0.595 [0.589, 0.601] | 0.941 [0.940, 0.942] | 0.200 [0.183, 0.216] | 0.927 [0.918, 0.937] |
+| Mean blocks 2 + 5 + 8 + 11 | 1536 | 0.581 [0.578, 0.584] | 0.950 [0.948, 0.953] | 0.228 [0.220, 0.242] | 0.949 [0.937, 0.958] |
+| Mean block 2 + CLS | 768 | 0.648 [0.643, 0.654] | 0.951 [0.950, 0.954] | 0.199 [0.187, 0.204] | 0.911 [0.887, 0.925] |
+| Mean blocks 2 + 5 + 8 + 11 + CLS | 1920 | 0.618 [0.615, 0.622] | 0.960 [0.957, 0.962] | 0.240 [0.230, 0.255] | 0.944 [0.935, 0.954] |
+| Raw pixels (reference) | 65536 | 1.000 by definition | 0.985 | 0.222 | not run |
+
+Best single set against best combination (standardized features):
+
+| Score | Space | Best single set | Best combination | Comparison |
+| :--- | ---: | ---: | ---: | ---: |
+| Pixel neighbors kept | all dimensions | CLS token, 0.710 [0.709, 0.710] | Mean block 2 + CLS, 0.751 [0.751, 0.751] | combination higher in every split |
+| Nearest frame is same crystal | all dimensions | CLS token, 0.992 [0.992, 0.992] | Mean blocks 2 + 5 + 8 + 11 + CLS, 0.993 [0.993, 0.993] | combination higher in every split |
+| Same crystal at another angle | all dimensions | Mean block 5, 0.327 [0.325, 0.331] | Mean blocks 2 + 5 + 8 + 11 + CLS, 0.343 [0.342, 0.346] | combination higher in every split |
+| Thickness (R²) | all dimensions | Mean block 5, 0.949 [0.944, 0.956] | Mean blocks 2 + 5, 0.951 [0.945, 0.961] | ranges overlap |
+| Pixel neighbors kept | PCA to 20 dimensions | CLS token, 0.657 [0.655, 0.660] | Mean block 2 + CLS, 0.648 [0.643, 0.654] | combination lower in every split |
+| Nearest frame is same crystal | PCA to 20 dimensions | CLS token, 0.978 [0.976, 0.980] | Mean blocks 2 + 5 + 8 + 11 + CLS, 0.960 [0.957, 0.962] | combination lower in every split |
+| Same crystal at another angle | PCA to 20 dimensions | Mean block 5, 0.234 [0.220, 0.247] | Mean blocks 2 + 5 + 8 + 11 + CLS, 0.240 [0.230, 0.255] | ranges overlap |
+| Thickness (R²) | PCA to 20 dimensions | Mean block 5, 0.953 [0.946, 0.961] | Mean blocks 2 + 5, 0.955 [0.951, 0.969] | ranges overlap |
+
+Combining blocks gives small gains before the reduction and none after it. In the full space the best combination
+keeps 0.751 of the pixel neighbors against 0.710 for the best single set, and links a
+crystal across convergence angles 34% of the time against 33%. After
+PCA to 20 dimensions the corresponding pairs are 0.648 against 0.657 and
+24% against 23%. The frames' own pixels link a crystal across angles
+22% of the time.
+
 ## Relation to the registered results
 
-- The weak sub-patch position signal (R² at most 0.17) points the
-  same way as Stage 2B (`PRIORITIZE_READOUT`: maxima tied to the token grid) and the half-patch shift losses of
-  Stage 3C-M.
+- A center's position inside its patch is partly readable from block 2 (R² 0.26 and
+  0.22) and not from block 11 (-0.03 and
+  0.02). That ordering matches the registered finding that block 2 reads the frame
+  and later blocks do not, and its modest size fits Stage 2B (`PRIORITIZE_READOUT`: maxima tied to the token grid).
 - The strong position and angle content of the tokens fits the Stage 3C result that a wrong-frame control matched
   the hybrid's gain through angle, depth and acquisition cues.
 - Nothing here bears on the physical-SSL versus original comparison, which needs the archived encoders.
 
 ## Limits
 
-- Nearest-neighbor read-outs are a coarse probe. A low score shows the information is not close to the surface,
-  not that it is absent.
-- One seed, one split of 34 crystals, clean frames only, one simulated data source.
+- The clusters and the nearest-neighbor tables use unstandardized tokens, whose distances are set by a few
+  high-variance features. They describe the dominant structure of the tokens, which is brightness and position, and
+  not everything the tokens hold.
+- The clusters and the nearest-neighbor tables use one split of 34 crystals; the linear read-outs and
+  the frame-neighbor study use five. Clean frames only, one simulated data source.
 - Cluster agreement depends on k; the tables for k = 5 to 20 are in `results/metrics.json`.
 - UMAP distorts distances. Two neighbor settings (15 and 50) were run;
   the figures use 15.
@@ -194,7 +358,7 @@ Within one angle each crystal traces a strand ordered by thickness.
 
 ## Reproduce
 
-See `README.md`. The five scripts in `scripts/` run in order on CPU; feature extraction took about seven minutes
+See `README.md`. The scripts in `scripts/` run in order on CPU; feature extraction took about seven minutes
 and the analysis about thirteen on four cores. The interactive pages (67 MB with the frame images) are built by
 `scripts/04_html.py` and are not in this folder.
 

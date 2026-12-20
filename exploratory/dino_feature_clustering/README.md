@@ -26,6 +26,8 @@ cd /mnt/data/dino_feature_clustering
 HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/02_extract.py   # patch tokens of blocks 2, 5, 8, 11 (CPU)
 .venv/bin/python scripts/03_analyze.py                         # PCA, k-means, UMAP, scores, controls
 .venv/bin/python scripts/05_strong_centres.py                  # optional: read-out for the strongest centres only
+.venv/bin/python scripts/07_neighbours.py                      # frame neighbours, standardization, block combinations
+.venv/bin/python scripts/08_readouts.py                        # linear read-outs with a full position control
 .venv/bin/python scripts/04_html.py                            # interactive pages (adds the step-5 table if present)
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report
@@ -41,6 +43,8 @@ The two `node` scripts need Playwright with its headless Chromium (`npm install 
 | 2 | `outputs/features/tokens_b{02,05,08,11}.npy`, `cls.npy`, `window.npy` |
 | 3 | `outputs/analysis/metrics.json`, `patch.npz`, `frame.npz`, `split.npz` |
 | 5 | `outputs/analysis/metrics_strong.json` |
+| 7 | `outputs/analysis/metrics_neighbours.json` |
+| 8 | `outputs/analysis/metrics_readouts.json` |
 | 4 | `outputs/html/` |
 | figures | `outputs/figures/` |
 | 6 | `review/` |
@@ -63,7 +67,8 @@ ssh -L 8000:localhost:8000 <this-host>      # then open http://localhost:8000
 - **Split:** 10 of the 34 crystals are held out. PCA and k-means are fitted on the other 24 and applied to all.
 - **Clustering:** k-means in PCA space (50 dimensions for patches, 20 for frames). UMAP is for the pictures only.
 - **Controls:** the same pipeline on the raw pixels of each patch, and on the patch position alone.
-- **Scores:** nearest-neighbour read-outs in the full feature space, and cluster-versus-label agreement.
+- **Scores:** linear read-outs on standardized features (step 8, the ones to rely on), nearest-neighbour read-outs
+  in the full feature space (steps 3 and 5, which depend on feature scale), and cluster-versus-label agreement.
 
 ## Limits
 
