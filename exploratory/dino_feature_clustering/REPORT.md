@@ -47,6 +47,14 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    (block 2 after PCA: 36% to 54%). In the full space the best
    combination (block 2 + CLS) keeps 75% against 71% for the best
    single set; after PCA to 20 dimensions the two are level (65% and 66%).
+7. **A reduction aligned with the physics explains every physical quantity better than PCA of block 2, on held-out
+   crystals.** With 12 clusters, thickness goes from 5% to
+   60%, the scattered fraction from 2% to
+   50%, disk overlap from 35% to
+   56% and radius from 54% to
+   77%. Standardizing and combining four blocks, with no supervision, already takes
+   thickness to 49%. Radius, center counts and kinematic intensity are still explained
+   better by patch position alone.
 
 ## Points for review
 
@@ -70,7 +78,8 @@ Bragg disks, the crystal, the convergence angle, the thickness?
   15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
   0.51 on the count, and block 2 scores 0.26 and
   0.22 on the offsets.
-- **Finding 5 is reworded and finding 6 is new**, from a study of frame neighbors with standardized features.
+- **Finding 5 is reworded and findings 6 and 7 are new**, from a study of frame neighbors with standardized
+  features and a study of thirteen physical quantities.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 
 ## Data
@@ -341,6 +350,66 @@ crystal across convergence angles 34% of the time against 33%. After
 PCA to 20 dimensions the corresponding pairs are 0.648 against 0.657 and
 24% against 23%. The frames' own pixels link a crystal across angles
 22% of the time.
+
+### Which representation explains the physical quantities
+
+`dataPots` is the magnitude of the Fourier transform of the specimen potential near qz = 0, so its square blurred by
+the probe is the kinematic (single-scattering) pattern of a frame. From it and from the labeled centers, thirteen
+physical quantities were built for every patch: where the patch is, what Bragg centers and probe-sized disks it
+holds, how many disks overlap in it, its kinematic intensity, its measured intensity relative to the kinematic one,
+and four quantities of the whole frame (thickness, convergence angle, the share of intensity scattered out of the
+direct beam, and the correlation of the measured with the kinematic pattern).
+
+Three reductions of the same patches are compared, each followed by 12 k-means clusters fitted on fit crystals:
+
+- **Block 2, PCA:** the reduction of the first version of this report.
+- **Four blocks, standardized, PCA:** tokens of blocks 2, 5, 8 and 11 together, each feature scaled to unit variance.
+- **Four blocks, physics-aligned:** a ridge regression from those features onto the thirteen quantities, fitted on
+  fit crystals; the reduced space is the thirteen predicted quantities. This is a supervised reduction, so only its
+  held-out scores mean anything. For the interactive pages the ridge penalty (100000) was chosen inside the fit crystals, by fitting on 18 of them and scoring on the other 6.
+
+Share of each quantity's variance explained by the 12 clusters (η²), held-out crystals, mean of
+3 crystal splits:
+
+| Quantity | Block 2, PCA (first version) | Four blocks, standardized, PCA | Four blocks, physics-aligned | Raw pixels, aligned (control) | Position only (control) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Radius | 0.541 | 0.659 | 0.775 | 0.402 | 0.985 |
+| Bragg center count | 0.116 | 0.154 | 0.237 | 0.080 | 0.273 |
+| Strong center count | 0.391 | 0.357 | 0.501 | 0.343 | 0.546 |
+| Bragg disk coverage | 0.574 | 0.518 | 0.689 | 0.637 | 0.511 |
+| Disk overlap | 0.350 | 0.254 | 0.564 | 0.479 | 0.255 |
+| Overlapping disks per pixel | 0.229 | 0.322 | 0.569 | 0.391 | 0.108 |
+| Intensity | 0.797 | 0.641 | 0.806 | 0.973 | 0.474 |
+| Kinematic intensity | 0.610 | 0.674 | 0.804 | 0.483 | 0.921 |
+| Excess over kinematic | 0.236 | 0.230 | 0.388 | 0.339 | 0.485 |
+| Thickness | 0.049 | 0.486 | 0.597 | 0.095 | 0.000 |
+| Convergence angle | 0.215 | 0.589 | 0.705 | 0.431 | 0.000 |
+| Scattered fraction | 0.023 | 0.355 | 0.502 | 0.051 | 0.000 |
+| Agreement with kinematic pattern | 0.031 | 0.310 | 0.388 | 0.068 | 0.000 |
+
+Linear read-out of each quantity from the reduced space (R²), same crystals and splits:
+
+| Quantity | Block 2, PCA (first version) | Four blocks, standardized, PCA | Four blocks, physics-aligned | Raw pixels, aligned (control) | Position only (control) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Radius | 0.828 | 0.955 | 0.988 | 0.384 | 1.000 |
+| Bragg center count | 0.201 | 0.306 | 0.374 | 0.060 | 0.245 |
+| Strong center count | 0.416 | 0.457 | 0.570 | 0.277 | 0.500 |
+| Bragg disk coverage | 0.587 | 0.634 | 0.729 | 0.528 | 0.505 |
+| Disk overlap | 0.376 | 0.382 | 0.549 | 0.319 | 0.245 |
+| Overlapping disks per pixel | 0.455 | 0.588 | 0.656 | 0.323 | 0.099 |
+| Intensity | 0.958 | 0.866 | 0.992 | 1.000 | 0.455 |
+| Kinematic intensity | 0.825 | 0.905 | 0.938 | 0.462 | 0.925 |
+| Excess over kinematic | 0.393 | 0.471 | 0.725 | 0.202 | 0.438 |
+| Thickness | 0.615 | 0.903 | 0.949 | 0.039 | -0.001 |
+| Convergence angle | 0.854 | 0.887 | 0.968 | 0.276 | -0.002 |
+| Scattered fraction | 0.368 | 0.463 | 0.627 | -0.116 | -0.147 |
+| Agreement with kinematic pattern | 0.341 | 0.470 | 0.349 | 0.005 | -0.015 |
+
+The aligned reduction scores above the first version on 13 of the 13 quantities. Against patch
+position alone it is higher for Bragg disk coverage, disk overlap, overlapping disks per pixel, intensity, thickness, convergence angle, scattered fraction, agreement with kinematic pattern, and lower for radius, Bragg center count, strong center count, kinematic intensity, excess over kinematic. The second
+group varies mostly with distance from the pattern center, so no features are needed for it. The excess over the
+kinematic intensity is in that group, which makes it a weak indicator of double scattering in particular; it also
+cannot separate double scattering from thermal diffuse scattering.
 
 ## Relation to the registered results
 

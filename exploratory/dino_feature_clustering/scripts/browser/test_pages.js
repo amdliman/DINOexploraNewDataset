@@ -190,6 +190,60 @@ async function plotState(page) {
     await page.close();
   }
 
+  // ---- compare (main page set only)
+  if (fs.existsSync(path.join(HTML, 'compare.html'))) {
+    const { page, errors } = await open(browser, 'compare.html');
+    await page.waitForFunction(() => document.getElementById('bars').data && document.getElementById('bars').data.length > 0);
+    const barState = async () => page.evaluate(() => { const gd = document.getElementById('bars');
+      return { traces: gd.data.length, shown: gd.data.filter(t => t.visible === true).length, quantities: gd.data[0].x.length,
+               finite: gd.data.every(t => t.y.every(Number.isFinite)), max: Math.max(...gd.data.flatMap(t => t.y)),
+               title: gd.layout.yaxis.title.text }; });
+    let b = await barState();
+    check('compare: bar chart has 13 quantities and 5 representations shown', b.quantities === 13 && b.shown === 5 && b.finite && b.max <= 1.0001, JSON.stringify(b));
+    await page.selectOption('#metric', 'r2'); b = await barState();
+    check('compare: switching to the linear read-out redraws', b.title.includes('R2') && b.finite, b.title);
+    await page.selectOption('#metric', 'eta2');
+    const ready = () => page.waitForFunction(() => window.__lastPainted !== undefined || true).then(() => page.waitForTimeout(700));
+    await ready();
+    const state = async () => page.evaluate(() => ({ panels: document.querySelectorAll('#panels canvas').length,
+      subs: [...document.querySelectorAll('[id^=sub_]')].map(e => e.innerText).filter(t => t.length > 0),
+      cap: document.getElementById('cap_quantity').innerText, info: document.getElementById('frameinfo').innerText,
+      quantities: [...document.getElementById('quantity').options].map(o => o.value),
+      loaded: Object.keys(window.COMPARE.files).length }));
+    let s = await state();
+    check('compare: five panels, three captions with a percentage', s.panels === 5 && s.subs.length === 3 && s.subs.every(t => /\d+%/.test(t)), JSON.stringify(s.subs));
+    check('compare: nine quantity maps offered', s.quantities.length === 9, s.quantities.join(','));
+    check('compare: frame line reports dynamical measures', s.info.includes('scattered') && s.info.includes('kinematic'), s.info);
+    await page.screenshot({ path: path.join(SHOTS, 'compare_overlap.png'), fullPage: true });
+    for (const q of s.quantities) {
+      await page.selectOption('#quantity', q); await page.waitForTimeout(120);
+      const cap = await page.evaluate(() => document.getElementById('cap_quantity').innerText);
+      check(`compare: quantity ${q} draws`, cap.length > 10, cap);
+    }
+    await page.selectOption('#quantity', 'disk coverage'); await page.selectOption('#angle', { label: '4 mrad' }).catch(() => {});
+    await page.fill('#depth', '2'); await page.dispatchEvent('#depth', 'input'); await page.waitForTimeout(900);
+    const box = await page.locator('#cv_physics').boundingBox();
+    await page.mouse.move(box.x + box.width * (8.5 / 16), box.y + box.height * (3.5 / 16));
+    const info = await page.evaluate(() => document.getElementById('info').innerText.replace(/\n/g, ' '));
+    check('compare: hovering a patch reports its value and three clusters', info.includes('row 3, column 8') && (info.match(/cluster,/g) || []).length === 3, info);
+    // every crystal and angle loads its comparison file
+    let ok = 0, total = 0;
+    for (let sp = 0; sp < 34; sp++) {
+      await page.selectOption('#specimen', String(sp));
+      const angles = await page.evaluate(() => [...document.getElementById('angle').options].map(o => o.value));
+      for (const a of angles) { total++; await page.selectOption('#angle', a);
+        const got = await page.waitForFunction(i => { try { return !!cache[i]; } catch (e) { return false; } }, Number(a), { timeout: 8000 }).then(() => true).catch(() => false);
+        if (got) ok++; }
+    }
+    check('compare: all 100 comparison files load', ok === total && total === 100, `${ok}/${total}`);
+    await page.selectOption('#specimen', '2'); await page.waitForTimeout(300);
+    await page.selectOption('#angle', { label: '2 mrad' }).catch(() => {}); await page.selectOption('#quantity', 'disk multiplicity');
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(SHOTS, 'compare_multiplicity.png'), fullPage: true });
+    check('compare: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    await page.close();
+  }
+
   await browser.close();
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nall checks passed');
   process.exit(failures ? 1 : 0);

@@ -31,7 +31,25 @@ VARIANTS = {
                   "standardized (1,536 values)"),
         "overlay": "its combined token (blocks 2, 5, 8 and 11, standardized)",
     },
+    "physics": {
+        "name": "physics-aligned (blocks 2 + 5 + 8 + 11)",
+        "patch": ("patch, represented by thirteen physical quantities predicted from its tokens of blocks 2, 5, 8 and 11 "
+                  "(a supervised reduction fitted on the training crystals)"),
+        "overlay": "its physics-aligned representation (blocks 2, 5, 8 and 11 projected onto thirteen physical quantities)",
+    },
 }
+# Physical quantities of 10_physics.py offered as colourings: key in physics_targets.npz, label, patch level or not.
+EXTRA = (("n strong", "strong Bragg centres in patch", True), ("disk coverage", "Bragg disk coverage of patch", True),
+         ("disk overlap", "disk overlap in patch", True), ("disk multiplicity", "overlapping disks per pixel", True),
+         ("kinematic intensity", "kinematic intensity (log)", True),
+         ("excess over kinematic", "excess over kinematic (log ratio)", True),
+         ("scattered fraction", "scattered fraction of frame", False),
+         ("kinematic agreement", "agreement with kinematic pattern", False))
+
+
+def physics_targets() -> dict:
+    path = ROOT / "outputs" / "analysis" / "physics_targets.npz"
+    return dict(np.load(path)) if path.exists() else {}
 CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 
@@ -79,10 +97,19 @@ NAV = ('<nav><a href="index.html">Summary</a><a href="frames.html">Frames</a><a 
        '<a href="overlay.html">Cluster overlay</a></nav>')
 
 
+def compare_ready() -> bool:
+    base = ROOT / "outputs" / "analysis"
+    return all((base / f).exists() for f in ("metrics_physics.json", "physics_targets.npz", "b2_5_8_11/patch.npz",
+                                              "physics/patch.npz"))
+
+
 def nav() -> str:
-    if VARIANT is None:
-        return NAV
-    return NAV.replace("</nav>", '<a href="../index.html">Block-2 pages</a></nav>')
+    out = NAV
+    if VARIANT is not None:
+        out = out.replace("</nav>", '<a href="../index.html">Block-2 pages</a></nav>')
+    if compare_ready():
+        out = out.replace("</nav>", f'<a href="{ASSET}compare.html">Compare representations</a></nav>')
+    return out
 
 
 def titled(title: str) -> str:
@@ -134,7 +161,8 @@ function fill(id,items){const s=byId(id);items.forEach(([v,t])=>{const o=documen
  o.textContent=t;s.appendChild(o);});}
 fill('set',sets.map(s=>[s,s]));fill('subset',subsets.map(s=>[s,s]));fill('nb',D.neighbors.map(n=>[n,n]));
 fill('color',[['specimen','specimen (crystal)'],['alpha','convergence angle'],['thickness','thickness'],
- ['centres','Bragg centres in frame'],['heldout','held-out specimen']].concat(D.ks.map(k=>['k'+k,'cluster, k = '+k])));
+ ['centres','Bragg centres in frame']].concat(Object.keys(D.extra||{}).map(k=>[k,D.extra[k].label]))
+ .concat([['heldout','held-out specimen']]).concat(D.ks.map(k=>['k'+k,'cluster, k = '+k])));
 const specimenColors=manyColors(D.specimenNames.length);
 const angleColors={1:'#1f77b4',2:'#2ca02c',4:'#d62728'};
 function describe(f){return {specimen:D.specimenNames[D.specimen[f]]+(D.heldOut[f]?' (held out)':''),
@@ -145,10 +173,12 @@ function draw(){
  const text=rows.map(f=>{const d=describe(f);return d.specimen+' \\u00b7 '+d.angle+' \\u00b7 '+d.thickness;});
  let traces=[];
  const base={type:'scattergl',mode:'markers',hovertemplate:'%{text}<extra></extra>'};
- if(c==='thickness'||c==='centres'){
-  const v=rows.map(f=>c==='thickness'?D.thickness[f]:D.centres[f]);
+ const extra=(D.extra||{})[c];
+ if(c==='thickness'||c==='centres'||extra){
+  const v=rows.map(f=>extra?extra.values[f]:(c==='thickness'?D.thickness[f]:D.centres[f]));
+  const barTitle=extra?extra.label:(c==='thickness'?'thickness (\\u00c5)':'centres');
   traces=[Object.assign({},base,{x:xy[0],y:xy[1],text:text,customdata:rows,showlegend:false,
-   marker:{size:6,color:v,colorscale:'Viridis',showscale:true,colorbar:{title:{text:c==='thickness'?'thickness (\\u00c5)':'centres'}}}})];
+   marker:{size:6,color:v,colorscale:'Viridis',showscale:true,colorbar:{title:{text:barTitle}}}})];
  }else{
   let key,name,color;
   if(c==='specimen'){key=i=>D.specimen[rows[i]];name=g=>D.specimenNames[g]+(D.heldOutSpecimens.includes(g)?' *':'');color=g=>specimenColors[g];}
@@ -194,6 +224,9 @@ def frames_page(labels, split) -> None:
             "heldOut": (~split["train"]).astype(int).tolist(), "heldOutSpecimens": split["held_out"].tolist(),
             "centres": np.bincount(labels["peak_frame"], minlength=n).tolist(),
             "neighbors": metrics["settings"]["umap_neighbors"], "ks": metrics["settings"]["frame_k"], "views": views}
+    physics = physics_targets()
+    data["extra"] = {key: {"label": label, "values": rounded(physics[key], 3)}
+                     for key, label, per_patch in EXTRA if not per_patch and key in physics}
     (HTML / "data" / "frames.js").write_text("window.FRAMES=" + dumps(data) + ";")
     intro = ("<p>One point per diffraction frame (2,500 frames: 34 crystals, three convergence angles, 25 thicknesses). "
              "Features are reduced with PCA, clustered with k-means and drawn with UMAP. PCA and k-means were fitted on "
@@ -225,7 +258,8 @@ function fill(id,items){const s=byId(id);items.forEach(([v,t])=>{const o=documen
 fill('nb',D.neighbors.map(n=>[n,n]));
 fill('color',D.ks.map(k=>['k'+k,'cluster, k = '+k]).concat([['centres','Bragg centres in patch'],
  ['intensity','mean intensity of patch'],['strength','summed centre strength (log)'],['radius','distance from pattern centre'],
- ['beam','share of patch inside direct beam'],['alpha','convergence angle'],['thickness','thickness'],['heldout','held-out specimen']]));
+ ['beam','share of patch inside direct beam']]).concat(Object.keys(D.extra||{}).map(k=>[k,D.extra[k].label]))
+ .concat([['alpha','convergence angle'],['thickness','thickness'],['heldout','held-out specimen']]));
 byId('color').value='k'+D.ks[Math.min(2,D.ks.length-1)];
 const angleColors={1:'#1f77b4',2:'#2ca02c',4:'#d62728'};
 const centreColors=['#c9d1d9','#fdae61','#d7191c','#7b3294'];
@@ -235,6 +269,7 @@ function draw(){
  const base={type:'scattergl',mode:'markers',hoverinfo:'none'};
  const cont={intensity:['mean intensity',D.intensity],strength:['log10(1+strength)',D.strength],radius:['radius (px)',D.radius],
   beam:['beam share',D.beam],thickness:['thickness (\\u00c5)',D.frame.map(f=>D.thickness[f])]};
+ Object.keys(D.extra||{}).forEach(k=>{cont[k]=[D.extra[k].label,D.extra[k].values];});
  if(cont[c]){
   traces=[Object.assign({},base,{x:xy[0],y:xy[1],customdata:idx,showlegend:false,
    marker:{size:3,color:cont[c][1],colorscale:'Viridis',showscale:true,colorbar:{title:{text:cont[c][0]}}}})];
@@ -293,6 +328,12 @@ def patches_page(labels, split, patch) -> None:
             "specimen": labels["frame_specimen"].tolist(), "specimenNames": [s[:8] for s in labels["specimens"].tolist()],
             "alpha": [int(a) for a in labels["frame_alpha_mrad"]], "thickness": labels["frame_thickness"].tolist(),
             "heldOut": (~split["train"]).astype(int).tolist()}
+    physics = physics_targets()
+    data["extra"] = {}
+    for key, label, per_patch in EXTRA:
+        if key in physics:
+            values = physics[key].reshape(-1)[rows] if per_patch else physics[key][frame]
+            data["extra"][key] = {"label": label, "values": rounded(values, 3)}
     for nb in data["neighbors"]:
         xy = patch[f"umap_n{nb}"]
         data[f"umap_n{nb}"] = [rounded(xy[:, 0], 3), rounded(xy[:, 1], 3)]
@@ -551,6 +592,10 @@ def index_page() -> None:
         other_sets = ("<p>The same three pages for other feature sets: " + ", ".join(
             f'<a href="{v}/index.html">{VARIANTS[v]["name"]}</a>' for v in built) + ".</p>")
 
+    compare_link = ('<p><a href="compare.html">Compare representations</a>: how much of each physical quantity (radius, '
+                    'Bragg centres, disks, overlap, kinematic and dynamical scattering, thickness) each representation '
+                    'explains, with the same frame shown under three of them.</p>') if compare_ready() else ""
+
     body = f"""<main>
 <h2>What this is</h2>
 <p>Patch tokens of the pretrained DINOv3 ViT-S/16 (<code>{s['model']}</code>) for {f['frames']} simulated 4D-STEM
@@ -563,6 +608,7 @@ PCA and k-means were fitted on {f['train frames']} frames of 24 crystals and app
 <li><a href="frames.html">Frames</a>: UMAP of all frames; hover shows the frame.</li>
 </ul>
 {other_sets}
+{compare_link}
 <h2>How to read the scores</h2>
 <ul>
 <li><b>R2</b> and <b>eta2</b>: share of the variance of a quantity that is recovered, 0 to 1. R2 comes from the 15
@@ -596,10 +642,225 @@ dimensions for patches and {s['frame_pca']} for frames; UMAP neighbours {s['umap
     (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Comparison page
+# ---------------------------------------------------------------------------------------------------------------------
+
+TARGET_LABELS = {"radius": "Radius", "n centres": "Bragg centre count", "n strong": "Strong centre count",
+                 "disk coverage": "Bragg disk coverage", "disk overlap": "Disk overlap",
+                 "disk multiplicity": "Overlapping disks", "intensity": "Intensity",
+                 "kinematic intensity": "Kinematic intensity", "excess over kinematic": "Excess over kinematic",
+                 "thickness": "Thickness", "angle": "Convergence angle", "scattered fraction": "Scattered fraction",
+                 "kinematic agreement": "Kinematic agreement"}
+# Representations shown side by side: key, label, analysis folder, name in metrics_physics.json, bar colour.
+COMPARE_REPS = (("first", "Block 2, PCA (first pages)", "", "block 2, unscaled, PCA (first pages)", "#9aa5b1"),
+                ("combined", "Blocks 2 + 5 + 8 + 11, standardized, PCA", "b2_5_8_11",
+                 "blocks 2 + 5 + 8 + 11, standardized, PCA", "#4363d8"),
+                ("physics", "Blocks 2 + 5 + 8 + 11, physics-aligned", "physics",
+                 "blocks 2 + 5 + 8 + 11, physics-aligned", "#e6194b"))
+COMPARE_K = 12
+
+COMPARE_BODY = """
+<div class="controls">
+ <label>Score <select id="metric"><option value="eta2">share explained by 12 clusters</option>
+  <option value="r2">linear read-out (R2)</option></select></label>
+ <span class="note">Held-out crystals, mean of three crystal splits. Click a legend entry to show or hide a representation.</span>
+</div>
+<div style="padding:12px 18px 0"><div id="bars" style="height:440px;background:#fff;border:1px solid #d8dee4"></div></div>
+<div class="controls" style="margin-top:12px;border-top:1px solid #d8dee4">
+ <label>Crystal <select id="specimen"></select></label>
+ <label>Angle <select id="angle"></select></label>
+ <label>Thickness <input type="range" id="depth" min="0" max="24" value="12" style="width:200px"><span id="depthText"></span></label>
+ <label>Physical quantity <select id="quantity"></select></label>
+ <label>Overlay <input type="range" id="opacity" min="0" max="100" value="55" style="width:100px"></label>
+ <span class="note" id="frameinfo"></span>
+</div>
+<div class="wrap" style="flex-wrap:wrap" id="panels"></div>
+<div class="kv" id="info" style="padding:0 18px 18px;font-size:13px"><b>Hover a patch</b><span></span></div>
+"""
+
+COMPARE_JS = """
+const C=window.COMPARE;const cache={},loading={};let image=null;
+window.__COMPARE_DATA=(i,d)=>{cache[i]=d;if(i===currentFile())render();};
+function fill(id,items){const s=byId(id);s.innerHTML='';items.forEach(([v,t])=>{const o=document.createElement('option');
+ o.value=v;o.textContent=t;s.appendChild(o);});}
+function bars(){const m=byId('metric').value;
+ const traces=C.bars.reps.map(r=>({type:'bar',name:r.label,x:C.bars.targets,y:r[m],visible:r.main?true:'legendonly',
+  marker:{color:r.color},hovertemplate:'%{x}<br>'+r.label+': %{y:.3f}<extra></extra>'}));
+ Plotly.react('bars',traces,{barmode:'group',margin:{l:55,r:10,t:10,b:150},
+  yaxis:{title:{text:m==='eta2'?'share of variance explained by 12 clusters':'linear read-out R2'},range:m==='eta2'?[0,1]:[-0.2,1.02]},
+  xaxis:{tickangle:-30},legend:{orientation:'h',y:-0.5,font:{size:11}}},{responsive:true,displaylogo:false});}
+const STOPS=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+function viridis(v){const x=Math.min(0.9999,Math.max(0,v))*4,i=Math.floor(x),f=x-i,a=STOPS[i],b=STOPS[i+1];
+ return 'rgb('+a.map((c,j)=>Math.round(c+f*(b[j]-c))).join(',')+')';}
+const PANELS=[['frame','Diffraction frame (log scale)']].concat([['quantity','']]).concat(C.reps.map(r=>[r.key,r.label]));
+byId('panels').innerHTML=PANELS.map(([k,t])=>'<div><div class="note" style="margin-bottom:4px;max-width:300px;min-height:30px" id="cap_'+k+'">'+t+
+ '</div><canvas id="cv_'+k+'" width="256" height="256" style="width:300px;height:300px;border:1px solid #d8dee4;background:#000;image-rendering:pixelated;cursor:crosshair"></canvas>'+
+ '<div style="font-size:13px;margin-top:4px;max-width:300px;min-height:34px" id="sub_'+k+'"></div></div>').join('');
+fill('specimen',C.specimenNames.map((n,i)=>[i,n+(C.heldOutSpecimens.includes(i)?' (held out)':'')]));
+fill('quantity',C.quantities.map(q=>[q.key,q.label]));byId('quantity').value='disk overlap';
+byId('specimen').value=C.heldOutSpecimens[0];
+function anglesOf(s){return C.files.map((f,i)=>[f,i]).filter(([f])=>f.specimen==s).sort((a,b)=>a[0].alpha-b[0].alpha);}
+function setAngles(){const keep=byId('angle').selectedOptions[0]?byId('angle').selectedOptions[0].textContent:'2 mrad';
+ fill('angle',anglesOf(byId('specimen').value).map(([f,i])=>[i,f.alpha+' mrad']));
+ for(const o of byId('angle').options){if(o.textContent===keep)byId('angle').value=o.value;}}
+function currentFile(){return Number(byId('angle').value);}
+function ensure(i){if(cache[i])return true;if(!loading[i]){loading[i]=true;const s=document.createElement('script');
+ s.src='data/compare_'+pad(i,3)+'.js';document.head.appendChild(s);}return false;}
+function quantity(){return C.quantities.find(q=>q.key===byId('quantity').value);}
+function render(){
+ const i=currentFile(),depth=Number(byId('depth').value),q=quantity(),frame=C.files[i].firstFrame+depth;
+ byId('depthText').textContent=C.thickness[depth]+' \u00c5';
+ byId('frameinfo').textContent='This frame: '+(100*C.frame.scattered[frame]).toFixed(0)+'% of the intensity scattered out of the direct beam; agreement with the kinematic pattern '+
+  C.frame.agreement[frame].toFixed(2)+'.';
+ byId('cap_quantity').textContent=q.label+' per patch (dark = low, yellow = high)';
+ C.reps.forEach(r=>{byId('sub_'+r.key).innerHTML='Its '+C.k+' clusters explain <b>'+(100*C.eta2[r.key][q.key]).toFixed(0)+'%</b> of '+
+  q.label.toLowerCase()+' on held-out crystals.';});
+ const img=new Image();image=img;img.onload=()=>{if(image!==img)return;paint(img,i,depth,q);};img.src=imgPath(frame);
+}
+function paint(img,i,depth,q){
+ const ctx=k=>{const c=byId('cv_'+k).getContext('2d');c.imageSmoothingEnabled=false;c.globalAlpha=1;return c;};
+ ctx('frame').drawImage(img,0,0,256,256);
+ if(!ensure(i))return;const d=cache[i];
+ const Q=ctx('quantity');const hex=d.q[q.key][depth];
+ for(let p=0;p<256;p++){Q.fillStyle=viridis(parseInt(hex.substr(2*p,2),16)/255);Q.fillRect((p%16)*16,Math.floor(p/16)*16,16,16);}
+ C.reps.forEach(r=>{const R=ctx(r.key);R.drawImage(img,0,0,256,256);R.globalAlpha=Number(byId('opacity').value)/100;
+  const cl=d.clusters[r.key][depth];
+  for(let p=0;p<256;p++){R.fillStyle=CLUSTER_COLORS[parseInt(cl[p],36)%CLUSTER_COLORS.length];R.fillRect((p%16)*16,Math.floor(p/16)*16,16,16);}
+  R.globalAlpha=1;});
+}
+function hover(ev){
+ const b=ev.target.getBoundingClientRect();const col=Math.floor((ev.clientX-b.left)/b.width*16),row=Math.floor((ev.clientY-b.top)/b.height*16);
+ if(row<0||row>15||col<0||col>15)return;const i=currentFile(),depth=Number(byId('depth').value),d=cache[i],q=quantity();if(!d)return;
+ const p=row*16+col,v=q.lo+(q.hi-q.lo)*parseInt(d.q[q.key][depth].substr(2*p,2),16)/255;
+ byId('info').innerHTML='<b>patch</b><span>row '+row+', column '+col+'</span><b>'+q.label+'</b><span>'+v.toFixed(2)+'</span>'+
+  C.reps.map(r=>{const c=parseInt(d.clusters[r.key][depth][p],36);return '<b>cluster, '+r.label+'</b><span><span class="swatch" style="background:'+
+   CLUSTER_COLORS[c%CLUSTER_COLORS.length]+'"></span>'+c+'</span>';}).join('');
+}
+PANELS.forEach(([k])=>byId('cv_'+k).addEventListener('mousemove',hover));
+byId('metric').addEventListener('change',bars);
+byId('specimen').addEventListener('change',()=>{setAngles();render();});
+['angle','depth','quantity','opacity'].forEach(id=>byId(id).addEventListener('input',render));
+bars();setAngles();render();
+"""
+
+
+def compare_page(labels, split) -> None:
+    """Bar chart of what each representation explains, and the same frame under three representations side by side."""
+    base = ROOT / "outputs" / "analysis"
+    study = json.loads((base / "metrics_physics.json").read_text())
+    physics = physics_targets()
+    main_patch = np.load(base / "patch.npz")
+    n = len(labels["frame_file"])
+    targets = study["settings"]["targets"]
+    ones = np.ones((1, 16, 16), np.float32)
+    maps = {"radius": main_patch["prop_radius"], "n centres": main_patch["prop_n_centers"].astype(np.float32),
+            "intensity": main_patch["prop_mean_w"],
+            "thickness": labels["frame_thickness"].astype(np.float32)[:, None, None] * ones,
+            "angle": np.log2(labels["frame_alpha_mrad"]).astype(np.float32)[:, None, None] * ones,
+            "scattered fraction": physics["scattered fraction"][:, None, None] * ones,
+            "kinematic agreement": physics["kinematic agreement"][:, None, None] * ones}
+    maps |= {t: physics[t] for t in targets if t not in maps}
+    clusters = {key: np.load(base / folder / "patch.npz")[f"clusters_k{COMPARE_K}"] for key, _, folder, _, _ in COMPARE_REPS}
+    held = np.repeat(~split["train"], 256)
+
+    def eta2(values, c):
+        values = values.astype(np.float64)
+        total = ((values - values.mean()) ** 2).sum()
+        means = np.bincount(c, weights=values, minlength=COMPARE_K) / np.maximum(np.bincount(c, minlength=COMPARE_K), 1)
+        return float(1 - ((values - means[c]) ** 2).sum() / total)
+
+    shown = {key: {t: eta2(maps[t].reshape(-1)[held], clusters[key].reshape(-1)[held].astype(np.int64)) for t in targets}
+             for key in clusters}
+    quantities, quantized = [], {}
+    for t in targets:
+        if t in ("thickness", "angle", "scattered fraction", "kinematic agreement"):
+            continue                                            # one value per frame: no map to draw
+        lo, hi = (float(v) for v in np.percentile(maps[t], [1, 99]))
+        if hi <= lo:
+            hi = lo + 1.0
+        quantities.append({"key": t, "label": TARGET_LABELS[t], "lo": lo, "hi": hi})
+        quantized[t] = np.clip(np.rint(255 * (maps[t] - lo) / (hi - lo)), 0, 255).astype(np.uint8).reshape(n, 256)
+
+    main_names = {name for _, _, _, name, _ in COMPARE_REPS}
+    colours = {name: colour for _, _, _, name, colour in COMPARE_REPS} | {
+        "raw pixels, physics-aligned (control)": "#f58231", "position only (control)": "#3cb44b"}
+    labels_of = {name: label for _, label, _, name, _ in COMPARE_REPS}
+    spare = ["#911eb4", "#42d4f4", "#bfef45", "#469990", "#9a6324", "#808000", "#000075", "#f032e6", "#800000"]
+    bars = []
+    for name, res in study["results"].items():
+        bars.append({"label": labels_of.get(name, name[0].upper() + name[1:]),
+                     "main": name in main_names or name in ("raw pixels, physics-aligned (control)", "position only (control)"),
+                     "color": colours.get(name) or spare[len(bars) % len(spare)],
+                     "eta2": [round(res["eta2"][t]["mean"], 4) for t in targets],
+                     "r2": [round(res["r2"][t]["mean"], 4) for t in targets]})
+    files = []
+    for i in range(len(labels["files"])):
+        rows = np.flatnonzero(labels["frame_file"] == i)
+        files.append({"specimen": int(labels["frame_specimen"][rows[0]]), "alpha": int(labels["frame_alpha_mrad"][rows[0]]),
+                      "firstFrame": int(rows[0])})
+        entry = {"clusters": {key: ["".join(CHARS[v] for v in clusters[key][f].reshape(-1)) for f in rows] for key in clusters},
+                 "q": {t: ["".join(f"{v:02x}" for v in quantized[t][f]) for f in rows] for t in quantized}}
+        (HTML / "data" / f"compare_{i:03d}.js").write_text(f"window.__COMPARE_DATA({i}," + dumps(entry) + ");")
+    meta = {"k": COMPARE_K, "reps": [{"key": key, "label": label} for key, label, _, _, _ in COMPARE_REPS],
+            "quantities": quantities, "eta2": shown, "bars": {"targets": [TARGET_LABELS[t] for t in targets], "reps": bars},
+            "files": files, "specimenNames": [u[:8] for u in labels["specimens"].tolist()],
+            "thickness": labels["frame_thickness"][labels["frame_file"] == 0].tolist(),
+            "heldOutSpecimens": split["held_out"].tolist(),
+            "frame": {"scattered": rounded(physics["scattered fraction"], 3), "agreement": rounded(physics["kinematic agreement"], 3)}}
+    (HTML / "data" / "compare_meta.js").write_text("window.COMPARE=" + dumps(meta) + ";")
+    intro = ("<p>How much of each physical quantity three representations of the same patches explain. Top: scores on "
+             "held-out crystals. Bottom: one frame, a physical quantity as a map over its 256 patches, and the cluster "
+             "of each patch under each representation; a representation explains a quantity well when its cluster map "
+             "follows the quantity's map. The physics-aligned representation is a supervised reduction fitted on the "
+             "training crystals; crystals marked &quot;held out&quot; were not used to fit anything.</p>")
+    (HTML / "compare.html").write_text(page("Which representation explains the physics", intro, COMPARE_BODY,
+                                            ["plotly.min.js", "data/compare_meta.js"], COMPARE_JS))
+
+
+def aligned_index(m: dict) -> None:
+    """Summary page of the physics-aligned set: what it is and what it explains on the held-out crystals."""
+    v, s = VARIANTS[VARIANT], m["settings"]
+    targets = s["targets"]
+    rows = [["linear read-out (R2)"] + [m["held-out R2"][t] for t in targets]]
+    rows += [[f"{k} clusters (eta2)"] + [m["clusters"][f"k={k}"]["held-out eta2"][t] for t in targets] for k in s["patch_k"]]
+    position = table(["Clusters", "Same cluster as most common at that position"],
+                     [[k, m["clusters"][f"k={k}"]["position predictability (held-out)"]] for k in s["patch_k"]])
+    body = f"""<main>
+<h2>What this is</h2>
+<p>The same clustering and maps as the <a href="../index.html">block-2 pages</a>, in a reduced space chosen to follow
+the physics. Each patch starts as its tokens from blocks 2, 5, 8 and 11, standardized ({s['feature dims']:,} values).
+A ridge regression fitted on the 24 training crystals maps them onto {len(targets)} physical quantities, and the
+reduced space is those {len(targets)} predicted quantities. PCA, used in the other page sets, keeps the directions of
+largest variance, which are brightness and position; this keeps the directions that predict the physics.</p>
+<p><b>This is a supervised reduction.</b> It was fitted with the physical quantities of the training crystals, so
+only its scores on the 10 held-out crystals mean anything. The ridge penalty ({s['ridge chosen']:g}) was chosen
+inside the training crystals, by fitting on 18 of them and scoring on the other 6.</p>
+<ul>
+<li><a href="overlay.html">Cluster overlay</a>: each patch of a frame coloured by its cluster.</li>
+<li><a href="patches.html">Patches</a>: UMAP of {s['umap_tokens']:,} patches; colour by any physical quantity.</li>
+<li><a href="frames.html">Frames</a>: UMAP of all frames, from the mean of each frame's patches.</li>
+<li><a href="../compare.html">Compare representations</a>: this set next to the block-2 and four-block PCA sets.</li>
+</ul>
+<h2>What it explains on the held-out crystals</h2>
+<p>R2 is the share of a quantity's variance recovered by the linear read-out, measured against the training-crystal
+mean. eta2 is the share explained by cluster membership alone.</p>
+{table(["Score"] + [TARGET_LABELS[t] for t in targets], rows)}
+<h2>How far the clusters are a map of position</h2>
+<p>Share of held-out patches whose cluster equals the most common cluster at the same patch position.</p>
+{position}
+</main>"""
+    intro = f"<p>DINOv3 features of 4D-STEM diffraction frames, {v['name']}: a reduction aligned with the physics.</p>"
+    (HTML / "index.html").write_text(page("DINO features vs diffraction physics", intro, body, [], ""))
+
+
 def variant_index() -> None:
     """Short summary page of a variant: what it is, links, and what its clusters follow next to block 2."""
     m = json.loads((ANALYSIS / "metrics.json").read_text())
     v, s = VARIANTS[VARIANT], m["settings"]
+    if VARIANT == "physics":
+        aligned_index(m)
+        return
     cols = [("eta2 intensity", "Intensity (eta2)"), ("eta2 radius", "Radius (eta2)"), ("eta2 n centres", "Number of centres (eta2)")]
     rows = []
     for k in s["patch_k"]:
@@ -658,6 +919,8 @@ def main() -> None:
     overlay_page(labels, split, patch)
     if VARIANT is None:
         index_page()
+        if compare_ready():
+            compare_page(labels, split)
     else:
         variant_index()
     size = sum(p.stat().st_size for p in HTML.rglob("*") if p.is_file())

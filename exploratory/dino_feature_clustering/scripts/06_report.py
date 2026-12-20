@@ -176,6 +176,89 @@ PCA to 20 dimensions the corresponding pairs are {qc['mean']:.3f} against {qs['m
     return section, finding, extra
 
 
+def physics_section() -> tuple[str, str]:
+    """The physical-quantity study (10_physics.py, 11_aligned.py): a report section and finding 7, or empty strings."""
+    path = ANALYSIS / "metrics_physics.json"
+    if not path.exists():
+        return "", ""
+    study = json.loads(path.read_text())
+    res, cfg = study["results"], study["settings"]
+    labels = {"radius": "Radius", "n centres": "Bragg center count", "n strong": "Strong center count",
+              "disk coverage": "Bragg disk coverage", "disk overlap": "Disk overlap",
+              "disk multiplicity": "Overlapping disks per pixel", "intensity": "Intensity",
+              "kinematic intensity": "Kinematic intensity", "excess over kinematic": "Excess over kinematic",
+              "thickness": "Thickness", "angle": "Convergence angle", "scattered fraction": "Scattered fraction",
+              "kinematic agreement": "Agreement with kinematic pattern"}
+    reps = [("block 2, unscaled, PCA (first pages)", "Block 2, PCA (first version)"),
+            ("blocks 2 + 5 + 8 + 11, standardized, PCA", "Four blocks, standardized, PCA"),
+            ("blocks 2 + 5 + 8 + 11, physics-aligned", "Four blocks, physics-aligned"),
+            ("raw pixels, physics-aligned (control)", "Raw pixels, aligned (control)"),
+            ("position only (control)", "Position only (control)")]
+    targets = cfg["targets"]
+
+    def tab(kind):
+        return md_table(["Quantity"] + [label for _, label in reps],
+                        [[labels[t]] + [res[name][kind][t]["mean"] for name, _ in reps] for t in targets])
+
+    first, pca4, aligned, position = (res[name]["eta2"] for name in (reps[0][0], reps[1][0], reps[2][0], reps[4][0]))
+    better = [t for t in targets if aligned[t]["mean"] > first[t]["mean"]]
+    def lower(text):                                          # keep the capital of "Bragg"
+        return text if text.startswith("Bragg") else text[0].lower() + text[1:]
+
+    above_position = [lower(labels[t]) for t in targets if aligned[t]["mean"] > position[t]["mean"]]
+    below_position = [lower(labels[t]) for t in targets if aligned[t]["mean"] <= position[t]["mean"]]
+    chosen = ""
+    aligned_metrics = ANALYSIS / "physics" / "metrics.json"
+    if aligned_metrics.exists():
+        am = json.loads(aligned_metrics.read_text())["settings"]
+        chosen = (f" For the interactive pages the ridge penalty ({am['ridge chosen']:g}) was chosen inside the fit crystals, by "
+                  f"fitting on {24 - len(am['inner validation crystals'])} of them and scoring on the other "
+                  f"{len(am['inner validation crystals'])}.")
+    section = f"""
+### Which representation explains the physical quantities
+
+`dataPots` is the magnitude of the Fourier transform of the specimen potential near qz = 0, so its square blurred by
+the probe is the kinematic (single-scattering) pattern of a frame. From it and from the labeled centers, thirteen
+physical quantities were built for every patch: where the patch is, what Bragg centers and probe-sized disks it
+holds, how many disks overlap in it, its kinematic intensity, its measured intensity relative to the kinematic one,
+and four quantities of the whole frame (thickness, convergence angle, the share of intensity scattered out of the
+direct beam, and the correlation of the measured with the kinematic pattern).
+
+Three reductions of the same patches are compared, each followed by {cfg['k']} k-means clusters fitted on fit crystals:
+
+- **Block 2, PCA:** the reduction of the first version of this report.
+- **Four blocks, standardized, PCA:** tokens of blocks 2, 5, 8 and 11 together, each feature scaled to unit variance.
+- **Four blocks, physics-aligned:** a ridge regression from those features onto the thirteen quantities, fitted on
+  fit crystals; the reduced space is the thirteen predicted quantities. This is a supervised reduction, so only its
+  held-out scores mean anything.{chosen}
+
+Share of each quantity's variance explained by the {cfg['k']} clusters (η²), held-out crystals, mean of
+{len(cfg['splits'])} crystal splits:
+
+{tab('eta2')}
+
+Linear read-out of each quantity from the reduced space (R²), same crystals and splits:
+
+{tab('r2')}
+
+The aligned reduction scores above the first version on {len(better)} of the {len(targets)} quantities. Against patch
+position alone it is higher for {', '.join(above_position)}, and lower for {', '.join(below_position)}. The second
+group varies mostly with distance from the pattern center, so no features are needed for it. The excess over the
+kinematic intensity is in that group, which makes it a weak indicator of double scattering in particular; it also
+cannot separate double scattering from thermal diffuse scattering.
+"""
+    finding = f"""7. **A reduction aligned with the physics explains every physical quantity better than PCA of block 2, on held-out
+   crystals.** With {cfg['k']} clusters, thickness goes from {100 * first['thickness']['mean']:.0f}% to
+   {100 * aligned['thickness']['mean']:.0f}%, the scattered fraction from {100 * first['scattered fraction']['mean']:.0f}% to
+   {100 * aligned['scattered fraction']['mean']:.0f}%, disk overlap from {100 * first['disk overlap']['mean']:.0f}% to
+   {100 * aligned['disk overlap']['mean']:.0f}% and radius from {100 * first['radius']['mean']:.0f}% to
+   {100 * aligned['radius']['mean']:.0f}%. Standardizing and combining four blocks, with no supervision, already takes
+   thickness to {100 * pca4['thickness']['mean']:.0f}%. Radius, center counts and kinematic intensity are still explained
+   better by patch position alone.
+"""
+    return section, finding
+
+
 def readout_section(st: dict, r_strong: float, r_all: float) -> dict:
     """The linear read-outs (08_readouts.py): corrected findings 2 and 3, their section and the notes that go with them."""
     R = json.loads((ANALYSIS / "metrics_readouts.json").read_text())
@@ -266,7 +349,8 @@ block 11.
   15-neighbor position control. With a linear read-out and one indicator per position, position alone scores
   {m('position only', 'n strong'):.2f} on the count, and block 2 scores {m('DINO block 2', 'offset row'):.2f} and
   {m('DINO block 2', 'offset col'):.2f} on the offsets.
-- **Finding 5 is reworded and finding 6 is new**, from a study of frame neighbors with standardized features.
+- **Finding 5 is reworded and findings 6 and 7 are new**, from a study of frame neighbors with standardized
+  features and a study of thirteen physical quantities.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 """
     return {"finding2": finding2, "finding3": finding3, "section": section, "knn_note": knn_note, "relation1": relation1,
@@ -333,6 +417,7 @@ def main() -> None:
 
     neighbours, finding6, finding5_extra = neighbour_section()
     ro = readout_section(st, r_strong, r_all)
+    physics, finding7 = physics_section()
 
     report = f"""# DINO patch-token features against diffraction content
 
@@ -360,7 +445,7 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    frame is the same crystal {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another
    angle only {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
    {100 * cls['retrieval (all frames)'][cross]:.0f}%.{finding5_extra}
-{finding6}
+{finding6}{finding7}
 ## Points for review
 
 - **Reserved data.** The split registry is on Perlmutter and was not consulted. This analysis read frames and
@@ -478,7 +563,7 @@ crystals; the two retrieval columns use all frames.
 | ![](figures/frames_block2_1mrad_crystal.png) | ![](figures/frames_cls_1mrad_crystal.png) |
 
 Within one angle each crystal traces a strand ordered by thickness.
-{neighbours}
+{neighbours}{physics}
 ## Relation to the registered results
 
 {ro['relation1']}
@@ -513,7 +598,8 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     (REVIEW / "results").mkdir(parents=True)
     shutil.copytree(FIGURES, REVIEW / "figures")
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json"):
+    for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json",
+                 "metrics_physics.json"):
         if (ANALYSIS / name).exists():
             shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"
