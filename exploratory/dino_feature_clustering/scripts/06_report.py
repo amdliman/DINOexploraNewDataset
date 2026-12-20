@@ -599,7 +599,7 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     shutil.copytree(FIGURES, REVIEW / "figures")
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json",
-                 "metrics_physics.json"):
+                 "metrics_physics.json", "metrics_maps.json"):
         if (ANALYSIS / name).exists():
             shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"

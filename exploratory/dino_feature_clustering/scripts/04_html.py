@@ -146,11 +146,12 @@ FRAMES_BODY = """
  <label>Frames <select id="subset"></select></label>
  <label>UMAP neighbours <select id="nb"></select></label>
  <label>Colour by <select id="color"></select></label>
- <span class="note">Hover a point to see its diffraction frame. Click legend entries to hide or isolate groups.</span>
+ <span class="note">Hover a point to see its diffraction frame. Click a point to see the frames next to it in the map.</span>
 </div>
 <div class="wrap"><div id="plot"></div>
  <div class="side"><img id="thumb" width="280" height="280" alt="">
   <div class="kv" id="info"><b>Hover a point</b><span></span></div></div></div>
+<div id="gallery" style="padding:0 18px 18px"><span class="note">Click a point: its 8 nearest frames in this map appear here.</span></div>
 """
 
 FRAMES_JS = """
@@ -170,6 +171,7 @@ function describe(f){return {specimen:D.specimenNames[D.specimen[f]]+(D.heldOut[
 function draw(){
  const view=D.views[byId('set').value+'|'+byId('subset').value];
  const xy=view['umap_n'+byId('nb').value];const rows=view.rows;const c=byId('color').value;
+ current={xy:xy,rows:rows};
  const text=rows.map(f=>{const d=describe(f);return d.specimen+' \\u00b7 '+d.angle+' \\u00b7 '+d.thickness;});
  let traces=[];
  const base={type:'scattergl',mode:'markers',hovertemplate:'%{text}<extra></extra>'};
@@ -194,7 +196,20 @@ function draw(){
  const layout={margin:{l:40,r:10,t:30,b:40},xaxis:{title:{text:'UMAP 1'},zeroline:false},yaxis:{title:{text:'UMAP 2'},zeroline:false},
   hovermode:'closest',legend:{font:{size:11}},title:{text:rows.length+' frames \\u00b7 '+byId('set').value+' \\u00b7 '+byId('subset').value,font:{size:13}}};
  Plotly.react('plot',traces,layout,{responsive:true,displaylogo:false}).then(()=>{
-  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));}});
+  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));
+   byId('plot').on('plotly_click',ev=>neighbours(ev.points[0].customdata));}});
+}
+let current=null;
+function neighbours(f){
+ const xy=current.xy,rows=current.rows,i=rows.indexOf(f);if(i<0)return;
+ const d=rows.map((g,j)=>[(xy[0][j]-xy[0][i])**2+(xy[1][j]-xy[1][i])**2,g]);d.sort((a,b)=>a[0]-b[0]);
+ const list=d.slice(0,9).map(e=>e[1]);
+ const same=list.slice(1).filter(g=>D.specimen[g]===D.specimen[f]).length;
+ byId('gallery').innerHTML='<div class="note" style="margin-bottom:6px">The clicked frame (yellow) and its 8 nearest frames in this map. '+
+  'Green border: same crystal ('+same+' of 8).</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+list.map((g,j)=>{const dd=describe(g);
+  const border=j===0?'#e6b800':(D.specimen[g]===D.specimen[f]?'#3cb44b':'#c9d1d9');
+  return '<div style="width:136px;font-size:11px"><img class="nb" src="'+imgPath(g)+'" width="128" height="128" style="display:block;border:4px solid '+border+
+   ';background:#000"><div>'+dd.specimen+'<br>'+dd.angle+' \u00b7 '+dd.thickness+'</div></div>';}).join('')+'</div>';
 }
 function show(f){byId('thumb').src=imgPath(f);const d=describe(f);
  byId('info').innerHTML='<b>frame</b><span>'+f+'</span><b>specimen</b><span>'+d.specimen+'</span><b>angle</b><span>'+d.angle+
@@ -243,12 +258,13 @@ PATCHES_BODY = """
 <div class="controls">
  <label>UMAP neighbours <select id="nb"></select></label>
  <label>Colour by <select id="color"></select></label>
- <span class="note">Each point is one 16 x 16 pixel patch token. Hover to see where it sits in its frame.</span>
+ <span class="note">Each point is one 16 x 16 pixel patch. Hover to see where it sits in its frame. Click a point to see the patches next to it in the map.</span>
 </div>
 <div class="wrap"><div id="plot"></div>
  <div class="side"><h3 style="margin-top:0">Frame, patch outlined</h3><canvas id="frame" width="256" height="256" style="width:280px;height:280px"></canvas>
   <h3>The patch, enlarged</h3><canvas id="zoom" width="160" height="160"></canvas>
   <div class="kv" id="info"><b>Hover a point</b><span></span></div></div></div>
+<div id="gallery" style="padding:0 18px 18px"><span class="note">Click a point: its 8 nearest patches in this map appear here.</span></div>
 """
 
 PATCHES_JS = """
@@ -289,7 +305,20 @@ function draw(){
   hovermode:'closest',legend:{font:{size:11},itemsizing:'constant'},
   title:{text:D.n+' patch tokens drawn at random from all frames',font:{size:13}}};
  Plotly.react('plot',traces,layout,{responsive:true,displaylogo:false}).then(()=>{
-  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));}});
+  if(!window.__hooked){window.__hooked=true;byId('plot').on('plotly_hover',ev=>show(ev.points[0].customdata));
+   byId('plot').on('plotly_click',ev=>neighbours(ev.points[0].customdata));}});
+}
+function neighbours(i){
+ const xy=D['umap_n'+byId('nb').value];const d=new Array(D.n);
+ for(let j=0;j<D.n;j++)d[j]=[(xy[0][j]-xy[0][i])**2+(xy[1][j]-xy[1][i])**2,j];
+ d.sort((a,b)=>a[0]-b[0]);const list=d.slice(0,9).map(e=>e[1]);
+ byId('gallery').innerHTML='<div class="note" style="margin-bottom:6px">The clicked patch (yellow) and its 8 nearest patches in this map, each enlarged.</div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+list.map((j,n)=>{const f=D.frame[j];
+  return '<div style="width:136px;font-size:11px"><canvas class="nb" id="nb'+n+'" width="128" height="128" style="display:block;border:4px solid '+
+   (n===0?'#e6b800':'#c9d1d9')+';background:#000;image-rendering:pixelated"></canvas><div>'+D.specimenNames[D.specimen[f]]+' \u00b7 '+D.alpha[f]+' mrad \u00b7 '+
+   D.thickness[f]+' \u00c5<br>row '+D.row[j]+', col '+D.col[j]+' \u00b7 centres '+D.centres[j]+' \u00b7 intensity '+D.intensity[j]+'</div></div>';}).join('')+'</div>';
+ list.forEach((j,n)=>{const img=new Image();img.onload=()=>{const cv=byId('nb'+n);if(!cv)return;const c=cv.getContext('2d');
+  c.imageSmoothingEnabled=false;c.drawImage(img,D.col[j]*16,D.row[j]*16,16,16,0,0,128,128);cv.dataset.drawn='1';};img.src=imgPath(D.frame[j]);});
 }
 let wanted=-1;
 function show(i){

@@ -96,6 +96,14 @@ async function plotState(page) {
     check('frames: hovering a point loads that frame image', hover.w === 256 && hover.src === wanted,
       `${hover.src} for frame ${p.custom}`);
     check('frames: hover panel names the angle of the hovered group', hover.info.includes('2 mrad'), hover.info.replace(/\n/g, ' '));
+    await page.mouse.click(p.x, p.y);
+    await page.waitForFunction(() => { const im = [...document.querySelectorAll('#gallery img.nb')];
+      return im.length === 9 && im.every(i => i.naturalWidth === 256); }, null, { timeout: 8000 }).catch(() => {});
+    const gallery = await page.evaluate(() => ({ items: [...document.querySelectorAll('#gallery img.nb')].map(i => i.getAttribute('src')),
+      loaded: [...document.querySelectorAll('#gallery img.nb')].filter(i => i.naturalWidth === 256).length,
+      note: document.querySelector('#gallery .note').innerText }));
+    check('frames: clicking a point shows it and its 8 nearest frames', gallery.items.length === 9 && gallery.loaded === 9 && gallery.items[0] === wanted
+      && new Set(gallery.items).size === 9 && /\d of 8/.test(gallery.note), `${gallery.items.length} items, first ${gallery.items[0]}; ${gallery.note}`);
     check('frames: no errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await page.screenshot({ path: path.join(SHOTS, 'frames_angle.png') });
     await page.selectOption('#color', 'specimen'); await page.selectOption('#subset', '1 mrad'); await page.waitForTimeout(800);
@@ -127,6 +135,13 @@ async function plotState(page) {
     await page.waitForFunction(() => document.getElementById('info').innerText.includes('patch'), null, { timeout: 8000 }).catch(() => {});
     const info = await page.evaluate(() => document.getElementById('info').innerText.replace(/\n/g, ' '));
     check('patches: hovering a point fills the side panel', info.includes('row') && info.includes('cluster (k = 12)'), info);
+    await page.mouse.click(p.x, p.y);
+    await page.waitForFunction(() => { const cv = [...document.querySelectorAll('#gallery canvas.nb')];
+      return cv.length === 9 && cv.every(c => c.dataset.drawn === '1'); }, null, { timeout: 8000 }).catch(() => {});
+    const tiles = await page.evaluate(() => ({ n: document.querySelectorAll('#gallery canvas.nb').length,
+      drawn: [...document.querySelectorAll('#gallery canvas.nb')].filter(c => c.dataset.drawn === '1').length,
+      text: document.querySelector('#gallery').innerText.slice(0, 120).replace(/\n/g, ' ') }));
+    check('patches: clicking a point shows it and its 8 nearest patches', tiles.n === 9 && tiles.drawn === 9, JSON.stringify(tiles));
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SHOTS, 'patches_hover.png') });
     await page.selectOption('#color', 'centres'); await page.waitForTimeout(1500);
