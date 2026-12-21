@@ -42,7 +42,10 @@ HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/13_extract_all.py   # tokens
 .venv/bin/python scripts/14_blocks.py                          # which blocks, alone or combined, are best (about 40 min)
 .venv/bin/python scripts/15_conditions.py                      # centre and intensity read-outs by condition (about 3 min)
 .venv/bin/python scripts/16_umap_blocks.py                     # UMAP maps for the best centre block sets (about 40 min)
+.venv/bin/python scripts/18_crystals.py                        # crystal structure of each crystal, where it can be found
 .venv/bin/python scripts/17_umap_interactive.py                # interactive page for those maps (seconds; reads the saved maps)
+.venv/bin/python scripts/20_structure_neighbours.py            # do frames of crystals with the same structure sit together? (1 min)
+.venv/bin/python scripts/19_findings_page.py                   # charts of the findings of steps 16 to 20
 .venv/bin/python scripts/04_html.py                            # again: adds blocks.html
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report
@@ -68,7 +71,10 @@ The two `node` scripts need Playwright with its headless Chromium (`npm install 
 | 14 | `outputs/analysis/metrics_blocks.json` |
 | 15 | `outputs/analysis/metrics_conditions.json` |
 | 16 | `outputs/analysis/metrics_umap_blocks.json`, `umap_blocks.npz`, `outputs/html/umap_blocks.html` |
+| 18 | `outputs/crystals.csv` |
 | 17 | `outputs/html/umap_interactive.html`, `outputs/html/data/umapi_*.js` |
+| 20 | `outputs/analysis/metrics_structure.json` |
+| 19 | `outputs/html/findings.html` |
 | 4 | `outputs/html/` |
 | figures | `outputs/figures/` |
 | 6 | `review/` |
@@ -99,4 +105,8 @@ ssh -L 8000:localhost:8000 <this-host>      # then open http://localhost:8000
 - The encoder is the timm port of the pretrained ViT-S/16. It was not compared with the official checkpoint, which
   is gated, and the repository's fine-tuned encoders are not on this machine.
 - The convergence angle is inferred from the probe size (1, 2 or 4 mrad nominal); it is not stored in the files.
-- Crystal structure metadata (space group, composition) is not in the files, so the crystal label is the specimen ID.
+- Crystal structure metadata (space group, composition) is not in the diffraction files. `18_crystals.py` collects it
+  into `outputs/crystals.csv` from `metadata/catalog_structures.md` (the catalog phase of all 34 crystals, from the
+  Stage 1 specimen table of the DINOexploraNewDataset pipeline), and cross-checks the dataset's own
+  `<crystal folder>/simulation_dataframe.pkl` and the repository's tracked text where they have the crystal. The
+  archives used here were packed without the pkl files.

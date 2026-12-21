@@ -7,6 +7,8 @@ report is read from ``outputs/analysis/metrics.json`` and ``metrics_strong.json`
 the interactive pages and must already be in ``outputs/figures/``.
 """
 
+import collections
+import csv
 import json
 import shutil
 import subprocess
@@ -569,6 +571,7 @@ A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min
 page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder. The page
 `umap_interactive.html` (`17_umap_interactive.py`) draws the same saved maps one at a time, with a menu for the
 block set, distance, seed and coloring; hovering a point shows its frame and clicking lists its nearest points.
+Its colorings include the crystal system and the lattice of the space group, for the crystals where they are known.
 """
     finding = f"""10. **No 2-D map shows where a Bragg center sits; frame maps can be trusted, patch maps only coarsely.** For
    patches with one strong center, the {cfg['knn k for offsets']} nearest patches predict the center offset with R²
@@ -578,6 +581,74 @@ block set, distance, seed and coloring; hovering a point shows its frame and cli
    keep {spread(P, 'feature neighbours kept')} of a point's feature-space neighbors and two seeds share
    {spread(P, 'seed agreement')} of them; frame maps keep {spread(F, 'feature neighbours kept')} and seeds share
    {spread(F, 'seed agreement')}.
+"""
+    return section, finding
+
+
+def structure_section() -> tuple[str, str]:
+    """Crystal structure against the frame maps (20_structure_neighbours.py): a section and finding 11, or empty."""
+    path, table_path = ANALYSIS / "metrics_structure.json", ROOT / "outputs" / "crystals.csv"
+    if not path.exists() or not table_path.exists():
+        return "", ""
+    m = json.loads(path.read_text())
+    cfg, maps = m["settings"], m["maps"]
+    with open(table_path, newline="") as handle:
+        crystal = {int(r["number"]): r for r in csv.DictReader(handle)}
+    key, top, mean = "same structure, nearest other crystal", "shuffled labels, 95th percentile", "shuffled labels, mean"
+    name = lambda s: (("Block " if s.isdigit() else "Blocks ") + s.split(" (")[0].replace("+", " + ")) if s[0].isdigit() else s[0].upper() + s[1:]
+    every = [(s, d, e) for s, by in maps.items() for d, e in by.items()]
+    table = md_table(["Frames described by", "Crystal system (Euclidean)", "Crystal system (cosine)", "Lattice (Euclidean)", "Lattice (cosine)"],
+                     [[name(s), by["euclidean"]["crystal system"][key], by["cosine"]["crystal system"][key],
+                       by["euclidean"]["lattice"][key], by["cosine"]["lattice"][key]] for s, by in maps.items()]
+                     + [["Labels shuffled among crystals, mean"] + [float(np.mean([e[f][mean] for _, d, e in every if d == dist]))
+                                                                    for f in ("crystal system", "lattice") for dist in ("euclidean", "cosine")],
+                        ["Labels shuffled among crystals, 95th percentile"] + [float(np.mean([e[f][top] for _, d, e in every if d == dist]))
+                                                                               for f in ("crystal system", "lattice") for dist in ("euclidean", "cosine")]])
+    span = lambda f: (min(e[f][key] for _, _, e in every), max(e[f][key] for _, _, e in every))
+    above = lambda f: sum(1 for _, _, e in every if max(e[f]["p per seed"]) < 0.05)
+    ref = lambda f, k: float(np.mean([e[f][k] for _, _, e in every]))
+    share = [e["lattice"]["share of matches from the three most frequent pairs"] for _, _, e in every]
+    cls = maps["final CLS"]
+    pair = lambda a, b: (f"{crystal[a]['formula']} and {crystal[b]['formula']} (crystals {a} and {b}, "
+                         + (f"both {crystal[a]['space_group_symbol']}" if crystal[a]['space_group_symbol'] == crystal[b]['space_group_symbol']
+                            else f"{crystal[a]['space_group_symbol']} and {crystal[b]['space_group_symbol']}") + ")")
+    first = collections.Counter(tuple(e["lattice"]["three most frequent pairs"][0][:2]) for _, _, e in every).most_common(1)[0]
+    s_lo, s_hi = span("crystal system")
+    l_lo, l_hi = span("lattice")
+    n_sys, n_lat = len(cfg["classes"]["crystal system"]), len(cfg["classes"]["lattice"])
+    section = f"""### Crystal structure against the frame maps
+
+The catalog structure of each crystal (appendix) was compared with the 2-D frame maps of the previous section. For
+every frame, the nearest frame of a different crystal at the same convergence angle was taken, and the share of frames
+for which that crystal has the same crystal system, or the same lattice (crystal system with the centering of the space
+group), was counted. The reference shuffles the structure labels among the {cfg['crystals']} crystals
+{cfg['shuffles']:,} times, which keeps the neighbors and the class sizes. Values are means of three seeds.
+
+{table}
+
+- **Crystal system: weak.** {s_lo:.2f} to {s_hi:.2f} across the {len(every)} maps, against {ref('crystal system', mean):.2f} for
+  shuffled labels (95th percentile {ref('crystal system', top):.2f}). {above('crystal system')} of the {len(every)} maps are above
+  the 95th percentile in all three seeds. The final CLS token is the clearest
+  ({cls['euclidean']['crystal system'][key]:.2f} and {cls['cosine']['crystal system'][key]:.2f}).
+- **Lattice: above the shuffled level in {'every map' if above('lattice') == len(every) else f"{above('lattice')} of the {len(every)} maps"}.**
+  {l_lo:.2f} to {l_hi:.2f}, against {ref('lattice', mean):.2f} (95th percentile {ref('lattice', top):.2f}).
+- **A few pairs of crystals give most of it.** Three pairs give {100 * min(share):.0f}% to {100 * max(share):.0f}% of the
+  same-lattice matches of a map. The most frequent pair in {first[1]} of the {len(every)} maps is {pair(*first[0])}.
+- In {100 * (1 - s_hi):.0f}% to {100 * (1 - s_lo):.0f}% of cases a frame's nearest other crystal has a different crystal system,
+  so the maps do not arrange the frames by structure.
+
+Limits: {cfg['crystals']} crystals in {n_sys} crystal systems and {n_lat} lattices, so each class has few crystals. Every map
+is fitted on all crystals, and nothing is predicted for held-out crystals. Only the 2-D maps were scored, not the
+features. The structure is the catalog phase, which for one crystal differs from the corrected-structure manifest
+(appendix). The page `findings.html`, with the interactive pages, charts these numbers.
+"""
+    finding = f"""11. **The frame maps follow crystal structure only weakly.** A frame's nearest frame of another crystal at the same
+   convergence angle has the same crystal system in {s_lo:.2f} to {s_hi:.2f} of cases across the {len(every)} frame maps,
+   against {ref('crystal system', mean):.2f} with the structure labels shuffled among crystals (95th percentile
+   {ref('crystal system', top):.2f}); only the final CLS token is clearly above
+   ({cls['cosine']['crystal system'][key]:.2f}). It has the same lattice in {l_lo:.2f} to {l_hi:.2f} of cases against
+   {ref('lattice', mean):.2f} (95th percentile {ref('lattice', top):.2f}), and three pairs of crystals give
+   {100 * min(share):.0f}% to {100 * max(share):.0f}% of those matches.
 """
     return section, finding
 
@@ -677,6 +748,8 @@ block 11.
 - **Findings 9 and 10 are new**, added after the second version: the center and intensity read-outs scored
   separately by convergence angle, thickness, scattering regime and disk overlap, and UMAP maps for the block sets
   that read the center best, with three seeds and two distances.
+- **Finding 11 is new**, with the crystal structures in the appendix: the catalog structure of each crystal became
+  available after the third version, and the frame maps were compared with it.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 """
     return {"finding2": finding2, "finding3": finding3, "section": section, "knn_note": knn_note, "relation1": relation1,
@@ -736,10 +809,34 @@ def main() -> None:
         ["Features", "Angle (acc.)", "Thickness (R²)", "Nearest frame is same crystal", "Nearest frame at another angle is same crystal"],
         [[name, e["angle, held-out (acc.)"], e["thickness, held-out (R2)"], e["retrieval (all frames)"][same],
           e["retrieval (all frames)"][cross]] for name, e in fr.items()])
+    # Crystal structure where 18_crystals.py found it; the diffraction files themselves carry none.
+    structure = {}
+    if (ROOT / "outputs" / "crystals.csv").exists():
+        with open(ROOT / "outputs" / "crystals.csv", newline="") as handle:
+            structure = {int(r["number"]): r for r in csv.DictReader(handle)}
+    known = [i for i in range(len(specimens)) if structure.get(i, {}).get("crystal_system")]
+    with_group = [i for i in known if structure[i]["space_group_symbol"]]
+    field = lambda i, k: structure.get(i, {}).get(k) or "unknown"
     t_crystals = md_table(
-        ["#", "Crystal (archive folder)", "Files", "Role here", "Named in repository"],
-        [[i, f"`{u}`", int(files_per[i]), "held out" if i in held_out else "fit",
+        ["#", "Crystal (archive folder)", "Formula", "Crystal system", "Space group", "Point group", "Materials Project ID", "Files",
+         "Role here", "Named in repository"],
+        [[i, f"`{u}`", field(i, "formula"), field(i, "crystal_system") + ("*" if structure.get(i, {}).get("note") else ""),
+          f"{structure[i]['space_group_symbol']} ({structure[i]['space_group_number']})" if i in with_group else "unknown",
+          field(i, "point_group"), field(i, "mat_id"), int(files_per[i]), "held out" if i in held_out else "fit",
           "V1 held-out list" if u in in_heldout_list else ("yes" if u in in_repo else "no")] for i, u in enumerate(specimens)])
+    from_table = [i for i in known if structure[i]["source"].startswith("catalog table")]
+    confirmed = [i for i in from_table if "agrees with" in structure[i]["source"]]
+    crystal_note = (
+        f"The crystal number used in the pages is the row number below. The diffraction files carry no structure metadata, "
+        f"so the structures were added after the analyses; only the frame maps are compared with them (finding 11). The crystal "
+        f"system is known for {len(known)} of {len(specimens)} crystals and the space group for {len(with_group)} "
+        f"(`scripts/18_crystals.py`, `results/crystals.csv`). {len(from_table)} rows are the catalog phase from the Stage 1 "
+        f"specimen table of the registered pipeline, joined by folder UUID and supplied to this analysis as a table; "
+        f"{len(confirmed)} of them ({', '.join(str(i) for i in confirmed) or 'none'}) could be checked here against a second "
+        f"source (the dataset's own `simulation_dataframe.pkl` for the crystal, or a catalog row in this repository's "
+        f"tracked text) and agree. Space-group symbols are the international short symbols.")
+    crystal_notes = "\n".join(f"\\* Crystal {i}: the row gives the catalog phase. Second assignment, {structure[i]['note']}."
+                              for i in known if structure[i].get("note"))
 
     neighbours, finding6, finding5_extra = neighbour_section()
     ro = readout_section(st, r_strong, r_all)
@@ -747,6 +844,7 @@ def main() -> None:
     blocks_text, finding8 = blocks_section()
     conditions_text, finding9 = conditions_section()
     umap_text, finding10 = umap_section()
+    structure_text, finding11 = structure_section()
 
     report = f"""# DINO patch-token features against diffraction content
 
@@ -774,7 +872,7 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    frame is the same crystal {100 * b2['retrieval (all frames)'][same]:.0f}% of the time, but among frames at another
    angle only {100 * b2['retrieval (all frames)'][cross]:.0f}% (chance {100 * chance:.0f}%). The CLS token reaches
    {100 * cls['retrieval (all frames)'][cross]:.0f}%.{finding5_extra}
-{finding6}{finding7}{finding8}{finding9}{finding10}
+{finding6}{finding7}{finding8}{finding9}{finding10}{finding11}
 ## Points for review
 
 - **Reserved data.** The split registry is on Perlmutter and was not consulted. This analysis read frames and
@@ -892,7 +990,7 @@ crystals; the two retrieval columns use all frames.
 | ![](figures/frames_block2_1mrad_crystal.png) | ![](figures/frames_cls_1mrad_crystal.png) |
 
 Within one angle each crystal traces a strand ordered by thickness.
-{neighbours}{physics}{blocks_text}{conditions_text}{umap_text}
+{neighbours}{physics}{blocks_text}{conditions_text}{umap_text}{structure_text}
 ## Relation to the registered results
 
 {ro['relation1']}
@@ -910,7 +1008,9 @@ Within one angle each crystal traces a strand ordered by thickness.
 - Cluster agreement depends on k; the tables for k = 5 to 20 are in `results/metrics.json`.
 - UMAP distorts distances. Two neighbor settings ({s['umap_neighbors'][0]} and {s['umap_neighbors'][1]}) were run;
   the figures use {s['umap_neighbors'][0]}.
-- The crystal label is the archive folder. Space group and composition were not available.
+- The crystal label is the archive folder. Crystal system and formula are known for {len(known)} of the
+  {len(specimens)} crystals (appendix). They were added after the analyses, and only the frame maps are compared with
+  them (finding 11).
 
 ## Reproduce
 
@@ -920,7 +1020,11 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
 
 ## Appendix: crystals used
 
+{crystal_note}
+
 {t_crystals}
+
+{crystal_notes}
 """
     if REVIEW.exists():
         shutil.rmtree(REVIEW)
@@ -929,9 +1033,11 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
     shutil.copytree(ROOT / "scripts", REVIEW / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("metrics.json", "metrics_strong.json", "metrics_neighbours.json", "metrics_readouts.json",
                  "metrics_physics.json", "metrics_maps.json", "metrics_blocks.json", "metrics_conditions.json",
-                 "metrics_umap_blocks.json"):
+                 "metrics_umap_blocks.json", "metrics_structure.json"):
         if (ANALYSIS / name).exists():
             shutil.copy(ANALYSIS / name, REVIEW / "results" / name)
+    if (ROOT / "outputs" / "crystals.csv").exists():
+        shutil.copy(ROOT / "outputs" / "crystals.csv", REVIEW / "results" / "crystals.csv")
     note = ("> This folder is a copy of an analysis that was run outside this repository, on a separate machine. The paths\n"
             "> below are that machine's. Start with [REPORT.md](REPORT.md).\n\n")
     (REVIEW / "README.md").write_text(note + (ROOT / "README.md").read_text())

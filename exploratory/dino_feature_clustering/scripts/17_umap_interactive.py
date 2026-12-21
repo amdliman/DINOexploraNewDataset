@@ -4,11 +4,14 @@ Reads the saved maps (``umap_blocks.npz``) and scores (``metrics_umap_blocks.jso
 One WebGL plot is on the page at a time. Menus pick the population, block set, distance, seed and colouring.
 Hover shows the diffraction frame (with the patch outlined for patch maps); click lists the 8 nearest points in the map.
 Map data is written as three lazily loaded scripts, ``data/umapi_<population>.js`` (int16 coordinates, base64).
+If ``outputs/crystals.csv`` exists (``18_crystals.py``), the formula, crystal system and lattice of each crystal are
+shown on hover and offered as colourings; crystals without an entry are drawn grey as "unknown".
 
     .venv/bin/python scripts/17_umap_interactive.py
 """
 
 import base64
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -27,6 +30,20 @@ def quantize(emb: np.ndarray) -> dict:
     return {"lo": lo.tolist(), "hi": hi.tolist(), "b64": base64.b64encode(q.tobytes()).decode()}
 
 
+def crystals(n: int) -> dict:
+    """Formula, crystal system, lattice and space group of each crystal; empty strings where unknown."""
+    out = {k: [""] * n for k in ("formula", "system", "lattice", "group", "note")}
+    path = ROOT / "outputs" / "crystals.csv"
+    if path.exists():
+        with open(path, newline="") as handle:
+            for r in csv.DictReader(handle):
+                i = int(r["number"])
+                out["formula"][i], out["system"][i] = r["formula"], r["crystal_system"]
+                out["lattice"][i], out["group"][i] = r["lattice"], r["space_group_symbol"]
+                out["note"][i] = r.get("note", "")
+    return out
+
+
 def main() -> None:
     spec = importlib.util.spec_from_file_location("blocks14", ROOT / "scripts" / "14_blocks.py")
     b14 = importlib.util.module_from_spec(spec)
@@ -41,7 +58,8 @@ def main() -> None:
 
     frame = {"specimen": labels["frame_specimen"].astype(int).tolist(),
              "angle": labels["frame_alpha_mrad"].astype(float).tolist(),
-             "thickness": labels["frame_thickness"].astype(int).tolist()}
+             "thickness": labels["frame_thickness"].astype(int).tolist(),
+             "crystal": crystals(len(labels["specimens"]))}
     strong_all = np.minimum(physics["n strong"].reshape(-1), 2)
     radius_all = base["prop_radius"].reshape(-1)
 
@@ -110,15 +128,20 @@ Hover a point to see its frame. Click a point to list its 8 nearest points in th
 <script src="plotly.min.js"></script><script src="data/umapi_frame.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const F=window.UMAPF;
+const F=window.UMAPF,C=F.crystal;
+const SYSTEM_COLOURS={cubic:'#d62728',hexagonal:'#ff7f0e',trigonal:'#bcbd22',tetragonal:'#2ca02c',orthorhombic:'#17becf',monoclinic:'#1f77b4',triclinic:'#9467bd'};
+const PALETTE=['#d62728','#1f77b4','#2ca02c','#ff7f0e','#9467bd','#8c564b','#e377c2','#17becf','#bcbd22','#7f7f7f','#aec7e8','#ffbb78','#98df8a','#ff9896','#c5b0d5','#c49c94'];
+const UNKNOWN='unknown',GREY='#cfcfcf';
+const STRUCTURE=[['system','crystal system'],['lattice','lattice (from the space group)']];
+function crystalName(g){return 'crystal '+g+(C.formula[g]?' ('+[C.formula[g],C.system[g],C.group[g]].filter(Boolean).join(', ')+')':'');}
 const SPEC=Array.from({length:34},(_,i)=>i);
 function hues(n){return SPEC.slice(0,n).map(i=>`hsl(${Math.round(360*i/n)},${i%3?78:55}%,${i%2?42:62}%)`);}
 const COLOURS={
- frames:[['thickness','thickness (Å)'],['angle','convergence angle'],['specimen','crystal']],
+ frames:[['thickness','thickness (Å)'],['angle','convergence angle'],['specimen','crystal']].concat(STRUCTURE),
  single:[['row','row offset of centre (px)'],['col','column offset of centre (px)'],['angle','convergence angle'],
-  ['thickness','thickness (Å)'],['radius','distance from pattern centre (px)'],['specimen','crystal']],
+  ['thickness','thickness (Å)'],['radius','distance from pattern centre (px)'],['specimen','crystal']].concat(STRUCTURE),
  sampled:[['radius','distance from pattern centre (px)'],['strong','strong centres in patch'],['angle','convergence angle'],
-  ['thickness','thickness (Å)'],['specimen','crystal']]};
+  ['thickness','thickness (Å)'],['specimen','crystal']].concat(STRUCTURE)};
 const LIMITS={row:[0,16],col:[0,16],radius:[0,180],strong:[0,2],thickness:[20,500]};
 let D=null,POP=null,XY=null,hooked=false;
 function decode(m){const b=atob(m.b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
@@ -130,9 +153,10 @@ function load(pop){return new Promise(res=>{
  const s=document.createElement('script');s.src='data/umapi_'+pop+'.js';s.onload=res;document.head.appendChild(s);});}
 function valueOf(c,i){const f=D.frame[i];
  if(c==='thickness')return F.thickness[f];if(c==='angle')return F.angle[f];if(c==='specimen')return F.specimen[f];
+ if(c==='system')return C.system[F.specimen[f]]||UNKNOWN;if(c==='lattice')return C.lattice[F.specimen[f]]||UNKNOWN;
  if(c==='radius')return D.radius[i];if(c==='strong')return D.strong[i];
  if(c==='row')return D.offset[i][0];if(c==='col')return D.offset[i][1];}
-function describe(i){const f=D.frame[i];let t='frame '+f+' · crystal '+F.specimen[f]+' · '+F.angle[f]+' mrad · '+F.thickness[f]+' Å';
+function describe(i){const f=D.frame[i];let t='frame '+f+' · '+crystalName(F.specimen[f])+' · '+F.angle[f]+' mrad · '+F.thickness[f]+' Å';
  if(D.pos){const p=D.pos[i];t+=' · patch row '+Math.floor(p/16)+', col '+(p%16)+' · '+D.radius[i].toFixed(0)+' px from centre · strong centres '+D.strong[i];
   if(D.offset)t+=' · centre offset ('+D.offset[i][0]+', '+D.offset[i][1]+')';}return t;}
 function thumb(el,i,px){el.style.backgroundImage='url(img/'+String(D.frame[i]).padStart(5,'0')+'.jpg)';el.innerHTML='';
@@ -154,12 +178,18 @@ function draw(){
  const text=Array.from({length:n},(_,i)=>describe(i)),idx=Array.from({length:n},(_,i)=>i);
  const base={type:'scattergl',mode:'markers',hovertemplate:'%{text}<extra></extra>'};
  let traces=[];
- if(c==='angle'||c==='specimen'){
-  const col=c==='specimen'?hues(34):{1:'#1f77b4',2:'#2ca02c',4:'#d62728'};
+ const structure=c==='system'||c==='lattice';
+ if(c==='angle'||c==='specimen'||structure){
   const groups=new Map();for(let i=0;i<n;i++){const g=valueOf(c,i);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(i);}
-  [...groups.keys()].sort((a,b)=>a-b).forEach(g=>{const ii=groups.get(g);
+  // Unknown first, so that it is drawn underneath the crystals whose structure is known.
+  const keys=[...groups.keys()].sort((a,b)=>structure?(a===UNKNOWN?-1:b===UNKNOWN?1:a.localeCompare(b)):a-b);
+  const named=keys.filter(g=>g!==UNKNOWN);
+  const colour=g=>c==='specimen'?hues(34)[g]:c==='angle'?{1:'#1f77b4',2:'#2ca02c',4:'#d62728'}[g]:
+   g===UNKNOWN?GREY:c==='system'?SYSTEM_COLOURS[g]:PALETTE[named.indexOf(g)%PALETTE.length];
+  keys.forEach(g=>{const ii=groups.get(g);
    traces.push(Object.assign({},base,{x:ii.map(i=>XY[0][i]),y:ii.map(i=>XY[1][i]),text:ii.map(i=>text[i]),customdata:ii,
-    name:c==='angle'?g+' mrad':'crystal '+g,marker:{size:size,color:col[g]||col}}));});
+    name:c==='angle'?g+' mrad':c==='specimen'?crystalName(g):g+' ('+ii.length+')',
+    marker:{size:size,color:colour(g),opacity:g===UNKNOWN?0.5:1}}));});
  }else{
   const lim=LIMITS[c];
   traces=[Object.assign({},base,{x:Array.from(XY[0]),y:Array.from(XY[1]),text:text,customdata:idx,showlegend:false,
@@ -170,7 +200,12 @@ function draw(){
   yaxis:{title:{text:'UMAP 2'},zeroline:false},hovermode:'closest'},{responsive:true,displaylogo:false}).then(()=>{
   if(!hooked){hooked=true;$('plot').on('plotly_hover',e=>show(e.points[0].customdata));
    $('plot').on('plotly_click',e=>neighbours(e.points[0].customdata));}});
- scores();$('gallery').innerHTML='';}
+ scores();
+ if(structure){const total=C.system.length,known=(c==='lattice'?C.lattice:C.system).filter(Boolean).length;
+  const what=c==='lattice'?'The lattice (crystal system with the centering of the space group)':'The crystal system';
+  $('scores').innerHTML+='<br><b>Structure:</b> '+what+' is known for '+(known===total?'all '+total:known+' of '+total)+' crystals'+
+   (known<total?'; the others are drawn grey.':'.')+C.note.map((t,i)=>t?' Crystal '+i+' is drawn with its catalog structure (second assignment, '+t+').':'').join('');}
+ $('gallery').innerHTML='';}
 function show(i){thumb($('thumb'),i,280);const f=D.frame[i];
  $('info').innerHTML=describe(i).split(' · ').join('<br>');}
 function neighbours(i){const x=XY[0],y=XY[1],d=[];

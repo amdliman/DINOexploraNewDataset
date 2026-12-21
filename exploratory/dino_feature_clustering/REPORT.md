@@ -76,6 +76,13 @@ Bragg disks, the crystal, the convergence angle, the thickness?
    keep 4% to 8% of a point's feature-space neighbors and two seeds share
    9% to 26% of them; frame maps keep 62% to 73% and seeds share
    77% to 83%.
+11. **The frame maps follow crystal structure only weakly.** A frame's nearest frame of another crystal at the same
+   convergence angle has the same crystal system in 0.20 to 0.29 of cases across the 20 frame maps,
+   against 0.14 with the structure labels shuffled among crystals (95th percentile
+   0.22); only the final CLS token is clearly above
+   (0.29). It has the same lattice in 0.16 to 0.20 of cases against
+   0.06 (95th percentile 0.12), and three pairs of crystals give
+   59% to 76% of those matches.
 
 ## Points for review
 
@@ -104,6 +111,8 @@ Bragg disks, the crystal, the convergence angle, the thickness?
 - **Findings 9 and 10 are new**, added after the second version: the center and intensity read-outs scored
   separately by convergence angle, thickness, scattering regime and disk overlap, and UMAP maps for the block sets
   that read the center best, with three seeds and two distances.
+- **Finding 11 is new**, with the crystal structures in the appendix: the catalog structure of each crystal became
+  available after the third version, and the frame maps were compared with it.
 - **The first-version nearest-neighbor tables are kept** and marked as scale-dependent.
 
 ## Data
@@ -663,6 +672,45 @@ A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min
 page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder. The page
 `umap_interactive.html` (`17_umap_interactive.py`) draws the same saved maps one at a time, with a menu for the
 block set, distance, seed and coloring; hovering a point shows its frame and clicking lists its nearest points.
+Its colorings include the crystal system and the lattice of the space group, for the crystals where they are known.
+### Crystal structure against the frame maps
+
+The catalog structure of each crystal (appendix) was compared with the 2-D frame maps of the previous section. For
+every frame, the nearest frame of a different crystal at the same convergence angle was taken, and the share of frames
+for which that crystal has the same crystal system, or the same lattice (crystal system with the centering of the space
+group), was counted. The reference shuffles the structure labels among the 34 crystals
+2,000 times, which keeps the neighbors and the class sizes. Values are means of three seeds.
+
+| Frames described by | Crystal system (Euclidean) | Crystal system (cosine) | Lattice (Euclidean) | Lattice (cosine) |
+| :--- | ---: | ---: | ---: | ---: |
+| Block 3 | 0.232 | 0.211 | 0.180 | 0.177 |
+| Blocks 2 + 3 | 0.232 | 0.198 | 0.197 | 0.161 |
+| Blocks 2 + 3 + 4 | 0.231 | 0.213 | 0.191 | 0.184 |
+| Blocks 2 + 3 + 8 | 0.237 | 0.206 | 0.192 | 0.178 |
+| Blocks 2 + 3 + 4 + 8 | 0.224 | 0.219 | 0.189 | 0.187 |
+| Blocks 1 + 2 + 3 + 4 + 7 + 10 + 11 | 0.230 | 0.213 | 0.195 | 0.173 |
+| All twelve | 0.212 | 0.203 | 0.179 | 0.168 |
+| Blocks 2 + 5 + 8 + 11 | 0.235 | 0.233 | 0.183 | 0.185 |
+| Mean of block 0 + final CLS | 0.254 | 0.240 | 0.195 | 0.168 |
+| Final CLS | 0.280 | 0.290 | 0.177 | 0.185 |
+| Labels shuffled among crystals, mean | 0.141 | 0.141 | 0.059 | 0.059 |
+| Labels shuffled among crystals, 95th percentile | 0.220 | 0.221 | 0.116 | 0.117 |
+
+- **Crystal system: weak.** 0.20 to 0.29 across the 20 maps, against 0.14 for
+  shuffled labels (95th percentile 0.22). 8 of the 20 maps are above
+  the 95th percentile in all three seeds. The final CLS token is the clearest
+  (0.28 and 0.29).
+- **Lattice: above the shuffled level in every map.**
+  0.16 to 0.20, against 0.06 (95th percentile 0.12).
+- **A few pairs of crystals give most of it.** Three pairs give 59% to 76% of the
+  same-lattice matches of a map. The most frequent pair in 19 of the 20 maps is ScSn3 and BaTh3 (crystals 5 and 14, both I4/mmm).
+- In 71% to 80% of cases a frame's nearest other crystal has a different crystal system,
+  so the maps do not arrange the frames by structure.
+
+Limits: 34 crystals in 7 crystal systems and 13 lattices, so each class has few crystals. Every map
+is fitted on all crystals, and nothing is predicted for held-out crystals. Only the 2-D maps were scored, not the
+features. The structure is the catalog phase, which for one crystal differs from the corrected-structure manifest
+(appendix). The page `findings.html`, with the interactive pages, charts these numbers.
 
 ## Relation to the registered results
 
@@ -684,7 +732,9 @@ block set, distance, seed and coloring; hovering a point shows its frame and cli
 - Cluster agreement depends on k; the tables for k = 5 to 20 are in `results/metrics.json`.
 - UMAP distorts distances. Two neighbor settings (15 and 50) were run;
   the figures use 15.
-- The crystal label is the archive folder. Space group and composition were not available.
+- The crystal label is the archive folder. Crystal system and formula are known for 34 of the
+  34 crystals (appendix). They were added after the analyses, and only the frame maps are compared with
+  them (finding 11).
 
 ## Reproduce
 
@@ -694,39 +744,43 @@ and the analysis about thirteen on four cores. The interactive pages (67 MB with
 
 ## Appendix: crystals used
 
-| # | Crystal (archive folder) | Files | Role here | Named in repository |
-| :--- | ---: | ---: | ---: | ---: |
-| 0 | `003a8d21-79d0-47bc-8865-30a20b06b8e3` | 3 | fit | no |
-| 1 | `00b75a97-8e0c-4780-8395-ed8f23b0a9f7` | 3 | fit | no |
-| 2 | `00fa9deb-c82f-4a5d-9610-03d57303d901` | 3 | held out | no |
-| 3 | `01332155-1c1b-4eee-9587-f39d587ea7bc` | 3 | fit | no |
-| 4 | `01455b48-084c-468f-a04b-e3d859cd32cd` | 3 | held out | no |
-| 5 | `015d53e0-89a8-4344-b418-7f678586ce74` | 3 | fit | no |
-| 6 | `01612794-2720-4a1d-963c-6d9c2622a149` | 3 | fit | no |
-| 7 | `01d19623-f729-4c66-bbe4-cbda8dae052d` | 3 | fit | no |
-| 8 | `01ea7588-1916-47d7-a9e2-62d9dd3cccad` | 3 | fit | no |
-| 9 | `01ef6eec-71f3-498b-961a-1ca2758d1c90` | 3 | fit | no |
-| 10 | `034fd6e0-e789-4b53-82f9-3244659928eb` | 3 | held out | no |
-| 11 | `037cdc8f-49c3-4c0d-b9a2-4e12c908001d` | 3 | held out | no |
-| 12 | `039ec774-a031-4ad8-a133-5e08b70eab05` | 3 | fit | no |
-| 13 | `047861f7-2733-425c-a19d-5b1f6a3e0a7b` | 3 | fit | no |
-| 14 | `04a6f2c1-f9ff-4994-9ad8-7e99e701b76c` | 3 | fit | no |
-| 15 | `04fd64a6-ac13-4055-9c96-734dd3b1c726` | 3 | fit | no |
-| 16 | `054903ca-f968-4b39-b520-db2c2bf3c3a1` | 3 | fit | yes |
-| 17 | `0576692f-a212-4af8-a22b-cf855026e326` | 3 | fit | no |
-| 18 | `05f1e3e2-a031-4b75-b5e9-2ebcdb3ab89a` | 3 | fit | no |
-| 19 | `0619bd36-9a94-4c24-971f-909899bcc56b` | 3 | held out | no |
-| 20 | `0637dad1-5d03-470a-b693-166b0f3c53bf` | 3 | fit | V1 held-out list |
-| 21 | `0659cd7b-a73f-4afc-acba-c5e8ad915e08` | 3 | fit | no |
-| 22 | `06f3c795-30ce-4762-b05d-1eab8c3b9ac7` | 3 | fit | yes |
-| 23 | `07240608-109d-4fae-8ac0-79e31609dda1` | 3 | held out | no |
-| 24 | `072a4f00-fd22-4d9f-a195-b1b4446e6cfd` | 3 | fit | no |
-| 25 | `0757c296-192e-44d8-bec3-0bf7e5e8a8b6` | 3 | held out | no |
-| 26 | `084c0291-f6c0-4a3c-b8e9-f84d615feca8` | 3 | held out | no |
-| 27 | `084f1552-f266-42ac-9f76-ba9978201a86` | 3 | fit | no |
-| 28 | `0853fce4-8ea1-4738-870d-0359b275db55` | 3 | fit | no |
-| 29 | `08570bfc-8883-421f-93b5-7bd83c5d1e4b` | 3 | fit | yes |
-| 30 | `0891936e-a018-426d-80f1-139fc9860c97` | 3 | fit | no |
-| 31 | `08aff940-2225-4b7a-9e4a-8a873cd62541` | 3 | fit | no |
-| 32 | `091332fd-46a5-4d86-881c-52e3c3811ba1` | 3 | held out | no |
-| 33 | `0930ce6b-9aec-4f09-a242-f4f5847b6734` | 1 | held out | no |
+The crystal number used in the pages is the row number below. The diffraction files carry no structure metadata, so the structures were added after the analyses; only the frame maps are compared with them (finding 11). The crystal system is known for 34 of 34 crystals and the space group for 34 (`scripts/18_crystals.py`, `results/crystals.csv`). 34 rows are the catalog phase from the Stage 1 specimen table of the registered pipeline, joined by folder UUID and supplied to this analysis as a table; 3 of them (1, 16, 20) could be checked here against a second source (the dataset's own `simulation_dataframe.pkl` for the crystal, or a catalog row in this repository's tracked text) and agree. Space-group symbols are the international short symbols.
+
+| # | Crystal (archive folder) | Formula | Crystal system | Space group | Point group | Materials Project ID | Files | Role here | Named in repository |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | `003a8d21-79d0-47bc-8865-30a20b06b8e3` | Al6Cd4TeO12 | cubic | I-43m (217) | -43m | mp-9535 | 3 | fit | no |
+| 1 | `00b75a97-8e0c-4780-8395-ed8f23b0a9f7` | Co3(O2F)2 | monoclinic | Cm (8) | m | mp-780690 | 3 | fit | no |
+| 2 | `00fa9deb-c82f-4a5d-9610-03d57303d901` | Cu3As4 | orthorhombic | Immm (71) | mmm | mp-1181754 | 3 | held out | no |
+| 3 | `01332155-1c1b-4eee-9587-f39d587ea7bc` | VCl3O | orthorhombic | Pnma (62) | mmm | mp-22938 | 3 | fit | no |
+| 4 | `01455b48-084c-468f-a04b-e3d859cd32cd` | TbNbO4 | tetragonal | P4/nbm (125) | 4/mmm | mp-780033 | 3 | held out | no |
+| 5 | `015d53e0-89a8-4344-b418-7f678586ce74` | ScSn3 | tetragonal | I4/mmm (139) | 4/mmm | mp-981383 | 3 | fit | no |
+| 6 | `01612794-2720-4a1d-963c-6d9c2622a149` | V5B6 | orthorhombic | Cmmm (65) | mmm | mp-1206441 | 3 | fit | no |
+| 7 | `01d19623-f729-4c66-bbe4-cbda8dae052d` | SrMg | cubic | F-43m (216) | -43m | mp-1094336 | 3 | fit | no |
+| 8 | `01ea7588-1916-47d7-a9e2-62d9dd3cccad` | Nd2Ir7 | trigonal | R-3m (166) | -3m | mp-1188750 | 3 | fit | no |
+| 9 | `01ef6eec-71f3-498b-961a-1ca2758d1c90` | Ba2PPd2 | orthorhombic | Pnma (62) | mmm | mp-685613 | 3 | fit | no |
+| 10 | `034fd6e0-e789-4b53-82f9-3244659928eb` | GaN | hexagonal | P63/mmc (194) | 6/mmm | mp-1007824 | 3 | held out | no |
+| 11 | `037cdc8f-49c3-4c0d-b9a2-4e12c908001d` | Mo2H12C4N2O15 | monoclinic | P21/c (14) | 2/m | mp-655025 | 3 | held out | no |
+| 12 | `039ec774-a031-4ad8-a133-5e08b70eab05` | Zr4Ru2N | cubic | Fd-3m (227) | m-3m | mp-1193127 | 3 | fit | no |
+| 13 | `047861f7-2733-425c-a19d-5b1f6a3e0a7b` | BeF2 | hexagonal | P6/mmm (191) | 6/mmm | mp-975644 | 3 | fit | no |
+| 14 | `04a6f2c1-f9ff-4994-9ad8-7e99e701b76c` | BaTh3 | tetragonal | I4/mmm (139) | 4/mmm | mp-984796 | 3 | fit | no |
+| 15 | `04fd64a6-ac13-4055-9c96-734dd3b1c726` | FeCuSe2 | tetragonal | P-42m (111) | -42m | mp-505244 | 3 | fit | no |
+| 16 | `054903ca-f968-4b39-b520-db2c2bf3c3a1` | Cr5Ge3 | tetragonal | I4/mcm (140) | 4/mmm | mp-568324 | 3 | fit | yes |
+| 17 | `0576692f-a212-4af8-a22b-cf855026e326` | Mn8Ga5 | cubic | I-43m (217) | -43m | mp-1194466 | 3 | fit | no |
+| 18 | `05f1e3e2-a031-4b75-b5e9-2ebcdb3ab89a` | Zr6Ni23 | cubic | Fm-3m (225) | m-3m | mp-1194271 | 3 | fit | no |
+| 19 | `0619bd36-9a94-4c24-971f-909899bcc56b` | SrP2 | monoclinic | P21/c (14) | 2/m | mp-1105302 | 3 | held out | no |
+| 20 | `0637dad1-5d03-470a-b693-166b0f3c53bf` | In2CuTe3Br | triclinic | P1 (1) | 1 | mp-1224103 | 3 | fit | V1 held-out list |
+| 21 | `0659cd7b-a73f-4afc-acba-c5e8ad915e08` | NaCl3 | orthorhombic | Pnma (62) | mmm | mp-1189265 | 3 | fit | no |
+| 22 | `06f3c795-30ce-4762-b05d-1eab8c3b9ac7` | NaHF2 | monoclinic | C2 (5) | 2 | mp-1179886 | 3 | fit | yes |
+| 23 | `07240608-109d-4fae-8ac0-79e31609dda1` | BaMgV2CuO8 | orthorhombic | Iba2 (45) | mm2 | mp-1228071 | 3 | held out | no |
+| 24 | `072a4f00-fd22-4d9f-a195-b1b4446e6cfd` | Be3Si3(MoO6)2 | monoclinic | P21/c (14) | 2/m | mp-1265872 | 3 | fit | no |
+| 25 | `0757c296-192e-44d8-bec3-0bf7e5e8a8b6` | LiMnF3 | trigonal* | P3 (143) | 3 | mp-758779 | 3 | held out | no |
+| 26 | `084c0291-f6c0-4a3c-b8e9-f84d615feca8` | Ho6Mn4Al43 | hexagonal | P63/mcm (193) | 6/mmm | mp-1212458 | 3 | held out | no |
+| 27 | `084f1552-f266-42ac-9f76-ba9978201a86` | CrBiO4 | tetragonal | I41/amd (141) | 4/mmm | mp-775434 | 3 | fit | no |
+| 28 | `0853fce4-8ea1-4738-870d-0359b275db55` | Ta11(SiSe4)2 | orthorhombic | Pnnm (58) | mmm | mp-1208587 | 3 | fit | no |
+| 29 | `08570bfc-8883-421f-93b5-7bd83c5d1e4b` | GaPd | trigonal | R-3m (166) | -3m | mp-1224802 | 3 | fit | yes |
+| 30 | `0891936e-a018-426d-80f1-139fc9860c97` | CeUB8 | orthorhombic | Cmmm (65) | mmm | mp-1226540 | 3 | fit | no |
+| 31 | `08aff940-2225-4b7a-9e4a-8a873cd62541` | HfSiOs | hexagonal | P-62m (189) | -6m2 | mp-1079323 | 3 | fit | no |
+| 32 | `091332fd-46a5-4d86-881c-52e3c3811ba1` | Zr2N2O | triclinic | P1 (1) | 1 | mp-775849 | 3 | held out | no |
+| 33 | `0930ce6b-9aec-4f09-a242-f4f5847b6734` | Mg30AlCuO32 | tetragonal | P4/mmm (123) | 4/mmm | mp-1038310 | 1 | held out | no |
+
+\* Crystal 25: the row gives the catalog phase. Second assignment, corrected-structure manifest: triclinic, P1 (1), point group 1.

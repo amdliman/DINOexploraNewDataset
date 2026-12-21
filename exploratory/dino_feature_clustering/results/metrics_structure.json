@@ -1,0 +1,1420 @@
+{
+ "settings": {
+  "shuffles": 2000,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "frames": 2500,
+  "crystals": 34,
+  "classes": {
+   "crystal system": {
+    "cubic": 5,
+    "hexagonal": 4,
+    "monoclinic": 5,
+    "orthorhombic": 8,
+    "tetragonal": 7,
+    "triclinic": 2,
+    "trigonal": 3
+   },
+   "lattice": {
+    "cubic F (fcc lattice)": 3,
+    "cubic I (bcc lattice)": 2,
+    "hexagonal P": 4,
+    "monoclinic C": 2,
+    "monoclinic P": 3,
+    "orthorhombic C": 2,
+    "orthorhombic I": 2,
+    "orthorhombic P": 4,
+    "tetragonal I": 4,
+    "tetragonal P": 3,
+    "triclinic P": 2,
+    "trigonal P (hexagonal lattice)": 1,
+    "trigonal R (rhombohedral)": 2
+   }
+  }
+ },
+ "maps": {
+  "3": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.232,
+     "range over seeds": [
+      0.2284,
+      0.2356
+     ],
+     "shuffled labels, mean": 0.1412016,
+     "shuffled labels, 95th percentile": 0.2220133333333333,
+     "p per seed": [
+      0.038980509745127435,
+      0.031984007996002,
+      0.03248375812093953
+     ],
+     "crystal pairs with a match": 35,
+     "share of matches from the three most frequent pairs": 0.5660919540229885,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.25804597701149423
+      ],
+      [
+       3,
+       21,
+       0.16896551724137931
+      ],
+      [
+       2,
+       23,
+       0.13908045977011493
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.17973333333333333,
+     "range over seeds": [
+      0.1712,
+      0.1896
+     ],
+     "shuffled labels, mean": 0.0594024,
+     "shuffled labels, 95th percentile": 0.11561333333333333,
+     "p per seed": [
+      0.0014992503748125937,
+      0.004997501249375313,
+      0.0009995002498750624
+     ],
+     "crystal pairs with a match": 16,
+     "share of matches from the three most frequent pairs": 0.7307121661721068,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3330860534124629
+      ],
+      [
+       3,
+       21,
+       0.21810089020771514
+      ],
+      [
+       2,
+       23,
+       0.1795252225519288
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.21106666666666665,
+     "range over seeds": [
+      0.2,
+      0.2192
+     ],
+     "shuffled labels, mean": 0.1405472,
+     "shuffled labels, 95th percentile": 0.22120666666666666,
+     "p per seed": [
+      0.111944027986007,
+      0.047476261869065464,
+      0.063968015992004
+     ],
+     "crystal pairs with a match": 33,
+     "share of matches from the three most frequent pairs": 0.5723310170562224,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.28237523689197724
+      ],
+      [
+       3,
+       21,
+       0.15666456096020215
+      ],
+      [
+       2,
+       23,
+       0.13329121920404297
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.17666666666666667,
+     "range over seeds": [
+      0.1728,
+      0.1828
+     ],
+     "shuffled labels, mean": 0.05852193333333333,
+     "shuffled labels, 95th percentile": 0.11507333333333332,
+     "p per seed": [
+      0.0024987506246876563,
+      0.0014992503748125937,
+      0.001999000499750125
+     ],
+     "crystal pairs with a match": 17,
+     "share of matches from the three most frequent pairs": 0.6837735849056604,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3373584905660377
+      ],
+      [
+       3,
+       21,
+       0.18716981132075472
+      ],
+      [
+       2,
+       23,
+       0.15924528301886792
+      ]
+     ]
+    }
+   }
+  },
+  "2+3": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2316,
+     "range over seeds": [
+      0.2084,
+      0.2536
+     ],
+     "shuffled labels, mean": 0.14120459999999999,
+     "shuffled labels, 95th percentile": 0.21827333333333332,
+     "p per seed": [
+      0.07496251874062969,
+      0.01199400299850075,
+      0.031984007996002
+     ],
+     "crystal pairs with a match": 41,
+     "share of matches from the three most frequent pairs": 0.542314335060449,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2556131260794473
+      ],
+      [
+       3,
+       21,
+       0.1692573402417962
+      ],
+      [
+       2,
+       23,
+       0.11744386873920552
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.19653333333333334,
+     "range over seeds": [
+      0.1808,
+      0.208
+     ],
+     "shuffled labels, mean": 0.058760200000000005,
+     "shuffled labels, 95th percentile": 0.11481333333333332,
+     "p per seed": [
+      0.001999000499750125,
+      0.0004997501249375312,
+      0.0009995002498750624
+     ],
+     "crystal pairs with a match": 20,
+     "share of matches from the three most frequent pairs": 0.6390773405698779,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3012211668928087
+      ],
+      [
+       3,
+       21,
+       0.1994572591587517
+      ],
+      [
+       2,
+       23,
+       0.1383989145183175
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.19840000000000002,
+     "range over seeds": [
+      0.1888,
+      0.2112
+     ],
+     "shuffled labels, mean": 0.1401002,
+     "shuffled labels, 95th percentile": 0.21562,
+     "p per seed": [
+      0.05847076461769116,
+      0.14142928535732133,
+      0.10344827586206896
+     ],
+     "crystal pairs with a match": 37,
+     "share of matches from the three most frequent pairs": 0.5719086021505376,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2977150537634409
+      ],
+      [
+       3,
+       21,
+       0.13776881720430106
+      ],
+      [
+       2,
+       23,
+       0.1364247311827957
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.16133333333333333,
+     "range over seeds": [
+      0.156,
+      0.1644
+     ],
+     "shuffled labels, mean": 0.058869133333333344,
+     "shuffled labels, 95th percentile": 0.11467999999999999,
+     "p per seed": [
+      0.005497251374312844,
+      0.004997501249375313,
+      0.0029985007496251873
+     ],
+     "crystal pairs with a match": 17,
+     "share of matches from the three most frequent pairs": 0.7033057851239669,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.36611570247933883
+      ],
+      [
+       3,
+       21,
+       0.16942148760330578
+      ],
+      [
+       2,
+       23,
+       0.16776859504132233
+      ]
+     ]
+    }
+   }
+  },
+  "2+3+4": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2312,
+     "range over seeds": [
+      0.224,
+      0.2428
+     ],
+     "shuffled labels, mean": 0.14004953333333334,
+     "shuffled labels, 95th percentile": 0.21669333333333332,
+     "p per seed": [
+      0.038980509745127435,
+      0.031484257871064465,
+      0.018490754622688656
+     ],
+     "crystal pairs with a match": 31,
+     "share of matches from the three most frequent pairs": 0.4873125720876586,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.25836216839677045
+      ],
+      [
+       3,
+       21,
+       0.13321799307958476
+      ],
+      [
+       2,
+       23,
+       0.09573241061130335
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.19053333333333333,
+     "range over seeds": [
+      0.1888,
+      0.1932
+     ],
+     "shuffled labels, mean": 0.058882333333333335,
+     "shuffled labels, 95th percentile": 0.11468666666666665,
+     "p per seed": [
+      0.0009995002498750624,
+      0.0009995002498750624,
+      0.0004997501249375312
+     ],
+     "crystal pairs with a match": 16,
+     "share of matches from the three most frequent pairs": 0.5913226032190343,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.31350594821553535
+      ],
+      [
+       3,
+       21,
+       0.16165150454863542
+      ],
+      [
+       2,
+       23,
+       0.11616515045486354
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.21293333333333334,
+     "range over seeds": [
+      0.2072,
+      0.2224
+     ],
+     "shuffled labels, mean": 0.14070406666666666,
+     "shuffled labels, 95th percentile": 0.21828666666666666,
+     "p per seed": [
+      0.047976011994003,
+      0.0704647676161919,
+      0.06546726636681659
+     ],
+     "crystal pairs with a match": 31,
+     "share of matches from the three most frequent pairs": 0.5591734502191609,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.28115216030056356
+      ],
+      [
+       3,
+       21,
+       0.16155291170945524
+      ],
+      [
+       2,
+       23,
+       0.11646837820914215
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.1837333333333333,
+     "range over seeds": [
+      0.1784,
+      0.1928
+     ],
+     "shuffled labels, mean": 0.05936246666666667,
+     "shuffled labels, 95th percentile": 0.1154933333333333,
+     "p per seed": [
+      0.0004997501249375312,
+      0.0009995002498750624,
+      0.0014992503748125937
+     ],
+     "crystal pairs with a match": 18,
+     "share of matches from the three most frequent pairs": 0.6480406386066764,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.32583454281567487
+      ],
+      [
+       3,
+       21,
+       0.18722786647314948
+      ],
+      [
+       2,
+       23,
+       0.13497822931785197
+      ]
+     ]
+    }
+   }
+  },
+  "2+3+8": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.23666666666666666,
+     "range over seeds": [
+      0.224,
+      0.2512
+     ],
+     "shuffled labels, mean": 0.14064766666666667,
+     "shuffled labels, 95th percentile": 0.21934,
+     "p per seed": [
+      0.015992003998001,
+      0.03498250874562719,
+      0.03548225887056472
+     ],
+     "crystal pairs with a match": 37,
+     "share of matches from the three most frequent pairs": 0.5769014084507043,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2523943661971831
+      ],
+      [
+       3,
+       21,
+       0.2236619718309859
+      ],
+      [
+       4,
+       15,
+       0.10084507042253521
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.1924,
+     "range over seeds": [
+      0.192,
+      0.1928
+     ],
+     "shuffled labels, mean": 0.05847493333333334,
+     "shuffled labels, 95th percentile": 0.11787999999999998,
+     "p per seed": [
+      0.0009995002498750624,
+      0.0009995002498750624,
+      0.0014992503748125937
+     ],
+     "crystal pairs with a match": 17,
+     "share of matches from the three most frequent pairs": 0.7096327096327096,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.31046431046431044
+      ],
+      [
+       3,
+       21,
+       0.2751212751212751
+      ],
+      [
+       4,
+       15,
+       0.12404712404712405
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2064,
+     "range over seeds": [
+      0.1992,
+      0.216
+     ],
+     "shuffled labels, mean": 0.1415528666666667,
+     "shuffled labels, 95th percentile": 0.2248133333333333,
+     "p per seed": [
+      0.06996501749125437,
+      0.10744627686156921,
+      0.09695152423788106
+     ],
+     "crystal pairs with a match": 35,
+     "share of matches from the three most frequent pairs": 0.6569767441860465,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.28811369509043927
+      ],
+      [
+       3,
+       21,
+       0.25387596899224807
+      ],
+      [
+       2,
+       23,
+       0.11498708010335917
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.17800000000000002,
+     "range over seeds": [
+      0.1752,
+      0.1828
+     ],
+     "shuffled labels, mean": 0.0591364,
+     "shuffled labels, 95th percentile": 0.12041999999999997,
+     "p per seed": [
+      0.0034982508745627187,
+      0.00399800099950025,
+      0.0024987506246876563
+     ],
+     "crystal pairs with a match": 16,
+     "share of matches from the three most frequent pairs": 0.7617977528089888,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3340823970037453
+      ],
+      [
+       3,
+       21,
+       0.2943820224719101
+      ],
+      [
+       2,
+       23,
+       0.13333333333333333
+      ]
+     ]
+    }
+   }
+  },
+  "2+3+4+8": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.22399999999999998,
+     "range over seeds": [
+      0.2176,
+      0.2336
+     ],
+     "shuffled labels, mean": 0.14071146666666667,
+     "shuffled labels, 95th percentile": 0.21909333333333328,
+     "p per seed": [
+      0.031484257871064465,
+      0.05347326336831584,
+      0.04697651174412794
+     ],
+     "crystal pairs with a match": 34,
+     "share of matches from the three most frequent pairs": 0.5708333333333333,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.26785714285714285
+      ],
+      [
+       3,
+       21,
+       0.16785714285714284
+      ],
+      [
+       4,
+       15,
+       0.1351190476190476
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.1892,
+     "range over seeds": [
+      0.1836,
+      0.1996
+     ],
+     "shuffled labels, mean": 0.058947599999999996,
+     "shuffled labels, 95th percentile": 0.11626666666666667,
+     "p per seed": [
+      0.0009995002498750624,
+      0.0009995002498750624,
+      0.001999000499750125
+     ],
+     "crystal pairs with a match": 15,
+     "share of matches from the three most frequent pairs": 0.6758280479210712,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3171247357293869
+      ],
+      [
+       3,
+       21,
+       0.19873150105708245
+      ],
+      [
+       4,
+       15,
+       0.15997181113460182
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.21946666666666667,
+     "range over seeds": [
+      0.2176,
+      0.2208
+     ],
+     "shuffled labels, mean": 0.14056533333333332,
+     "shuffled labels, 95th percentile": 0.2196133333333333,
+     "p per seed": [
+      0.06346826586706647,
+      0.053973013493253376,
+      0.0399800099950025
+     ],
+     "crystal pairs with a match": 34,
+     "share of matches from the three most frequent pairs": 0.5577156743620899,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.27278250303766705
+      ],
+      [
+       3,
+       21,
+       0.16342648845686514
+      ],
+      [
+       4,
+       15,
+       0.12150668286755771
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.1869333333333333,
+     "range over seeds": [
+      0.1784,
+      0.1948
+     ],
+     "shuffled labels, mean": 0.05931253333333333,
+     "shuffled labels, 95th percentile": 0.11587333333333333,
+     "p per seed": [
+      0.0009995002498750624,
+      0.004997501249375313,
+      0.0004997501249375312
+     ],
+     "crystal pairs with a match": 17,
+     "share of matches from the three most frequent pairs": 0.6547788873038516,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3202567760342368
+      ],
+      [
+       3,
+       21,
+       0.19186875891583452
+      ],
+      [
+       4,
+       15,
+       0.14265335235378032
+      ]
+     ]
+    }
+   }
+  },
+  "1+2+3+4+7+10+11": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.22986666666666666,
+     "range over seeds": [
+      0.21,
+      0.2468
+     ],
+     "shuffled labels, mean": 0.14074299999999998,
+     "shuffled labels, 95th percentile": 0.2200133333333333,
+     "p per seed": [
+      0.01699150424787606,
+      0.0769615192403798,
+      0.030484757621189407
+     ],
+     "crystal pairs with a match": 28,
+     "share of matches from the three most frequent pairs": 0.5464037122969838,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.25870069605568446
+      ],
+      [
+       3,
+       21,
+       0.16125290023201855
+      ],
+      [
+       4,
+       15,
+       0.12645011600928074
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.19453333333333334,
+     "range over seeds": [
+      0.1848,
+      0.2088
+     ],
+     "shuffled labels, mean": 0.059065599999999996,
+     "shuffled labels, 95th percentile": 0.11774,
+     "p per seed": [
+      0.0004997501249375312,
+      0.001999000499750125,
+      0.0024987506246876563
+     ],
+     "crystal pairs with a match": 14,
+     "share of matches from the three most frequent pairs": 0.6456477039067855,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.30568882796435914
+      ],
+      [
+       3,
+       21,
+       0.19054146675805347
+      ],
+      [
+       4,
+       15,
+       0.14941740918437285
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.21253333333333332,
+     "range over seeds": [
+      0.194,
+      0.222
+     ],
+     "shuffled labels, mean": 0.14111453333333332,
+     "shuffled labels, 95th percentile": 0.22094,
+     "p per seed": [
+      0.050474762618690654,
+      0.04697651174412794,
+      0.13393303348325838
+     ],
+     "crystal pairs with a match": 33,
+     "share of matches from the three most frequent pairs": 0.581555834378921,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2823086574654956
+      ],
+      [
+       3,
+       21,
+       0.17503136762860727
+      ],
+      [
+       4,
+       15,
+       0.12421580928481807
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.1732,
+     "range over seeds": [
+      0.1664,
+      0.182
+     ],
+     "shuffled labels, mean": 0.05879346666666666,
+     "shuffled labels, 95th percentile": 0.11534666666666665,
+     "p per seed": [
+      0.004497751124437781,
+      0.001999000499750125,
+      0.0024987506246876563
+     ],
+     "crystal pairs with a match": 15,
+     "share of matches from the three most frequent pairs": 0.7136258660508084,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3464203233256351
+      ],
+      [
+       3,
+       21,
+       0.21478060046189376
+      ],
+      [
+       4,
+       15,
+       0.15242494226327943
+      ]
+     ]
+    }
+   }
+  },
+  "all twelve": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.212,
+     "range over seeds": [
+      0.2008,
+      0.2216
+     ],
+     "shuffled labels, mean": 0.14109633333333335,
+     "shuffled labels, 95th percentile": 0.22122,
+     "p per seed": [
+      0.1024487756121939,
+      0.054972513743128434,
+      0.06296851574212893
+     ],
+     "crystal pairs with a match": 33,
+     "share of matches from the three most frequent pairs": 0.530188679245283,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.27735849056603773
+      ],
+      [
+       3,
+       21,
+       0.14654088050314465
+      ],
+      [
+       4,
+       15,
+       0.10628930817610063
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.17946666666666666,
+     "range over seeds": [
+      0.1776,
+      0.1828
+     ],
+     "shuffled labels, mean": 0.05872246666666667,
+     "shuffled labels, 95th percentile": 0.11533333333333334,
+     "p per seed": [
+      0.0004997501249375312,
+      0.0009995002498750624,
+      0.0014992503748125937
+     ],
+     "crystal pairs with a match": 14,
+     "share of matches from the three most frequent pairs": 0.6263001485884101,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3276374442793462
+      ],
+      [
+       3,
+       21,
+       0.17310549777117384
+      ],
+      [
+       4,
+       15,
+       0.12555720653789004
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.20293333333333333,
+     "range over seeds": [
+      0.1932,
+      0.2116
+     ],
+     "shuffled labels, mean": 0.14057139999999999,
+     "shuffled labels, 95th percentile": 0.22146666666666667,
+     "p per seed": [
+      0.0769615192403798,
+      0.09395302348825588,
+      0.12043978010994502
+     ],
+     "crystal pairs with a match": 33,
+     "share of matches from the three most frequent pairs": 0.6090670170827858,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2956636005256242
+      ],
+      [
+       3,
+       21,
+       0.19185282522996058
+      ],
+      [
+       4,
+       15,
+       0.12155059132720106
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.168,
+     "range over seeds": [
+      0.1504,
+      0.1836
+     ],
+     "shuffled labels, mean": 0.05876886666666666,
+     "shuffled labels, 95th percentile": 0.11733333333333333,
+     "p per seed": [
+      0.0009995002498750624,
+      0.00399800099950025,
+      0.011494252873563218
+     ],
+     "crystal pairs with a match": 15,
+     "share of matches from the three most frequent pairs": 0.7357142857142858,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.35714285714285715
+      ],
+      [
+       3,
+       21,
+       0.23174603174603176
+      ],
+      [
+       4,
+       15,
+       0.14682539682539683
+      ]
+     ]
+    }
+   }
+  },
+  "2+5+8+11 (current pages)": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2348,
+     "range over seeds": [
+      0.224,
+      0.25
+     ],
+     "shuffled labels, mean": 0.1404002666666667,
+     "shuffled labels, 95th percentile": 0.22268,
+     "p per seed": [
+      0.03548225887056472,
+      0.015992003998001,
+      0.053973013493253376
+     ],
+     "crystal pairs with a match": 31,
+     "share of matches from the three most frequent pairs": 0.514480408858603,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.24190800681431004
+      ],
+      [
+       3,
+       21,
+       0.1567291311754685
+      ],
+      [
+       4,
+       15,
+       0.11584327086882454
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.18346666666666667,
+     "range over seeds": [
+      0.1788,
+      0.1924
+     ],
+     "shuffled labels, mean": 0.058764933333333325,
+     "shuffled labels, 95th percentile": 0.11587333333333331,
+     "p per seed": [
+      0.0004997501249375312,
+      0.0024987506246876563,
+      0.0014992503748125937
+     ],
+     "crystal pairs with a match": 14,
+     "share of matches from the three most frequent pairs": 0.6584302325581395,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.30959302325581395
+      ],
+      [
+       3,
+       21,
+       0.2005813953488372
+      ],
+      [
+       4,
+       15,
+       0.14825581395348839
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.23333333333333336,
+     "range over seeds": [
+      0.228,
+      0.2376
+     ],
+     "shuffled labels, mean": 0.14055973333333335,
+     "shuffled labels, 95th percentile": 0.22562000000000001,
+     "p per seed": [
+      0.047976011994003,
+      0.030484757621189407,
+      0.03648175912043978
+     ],
+     "crystal pairs with a match": 30,
+     "share of matches from the three most frequent pairs": 0.5857142857142857,
+     "three most frequent pairs": [
+      [
+       3,
+       21,
+       0.24114285714285713
+      ],
+      [
+       5,
+       14,
+       0.24114285714285713
+      ],
+      [
+       4,
+       15,
+       0.10342857142857143
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.18546666666666667,
+     "range over seeds": [
+      0.1828,
+      0.1896
+     ],
+     "shuffled labels, mean": 0.0585442,
+     "shuffled labels, 95th percentile": 0.12133333333333333,
+     "p per seed": [
+      0.001999000499750125,
+      0.0009995002498750624,
+      0.006496751624187906
+     ],
+     "crystal pairs with a match": 13,
+     "share of matches from the three most frequent pairs": 0.7368799424874192,
+     "three most frequent pairs": [
+      [
+       3,
+       21,
+       0.3033788641265277
+      ],
+      [
+       5,
+       14,
+       0.3033788641265277
+      ],
+      [
+       4,
+       15,
+       0.13012221423436376
+      ]
+     ]
+    }
+   }
+  },
+  "mean of block 0 + final CLS": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2541333333333333,
+     "range over seeds": [
+      0.2428,
+      0.2652
+     ],
+     "shuffled labels, mean": 0.14054793333333335,
+     "shuffled labels, 95th percentile": 0.22189333333333336,
+     "p per seed": [
+      0.027486256871564217,
+      0.010994502748625687,
+      0.005997001499250375
+     ],
+     "crystal pairs with a match": 39,
+     "share of matches from the three most frequent pairs": 0.45015739769150054,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.22088142707240294
+      ],
+      [
+       0,
+       17,
+       0.13273871983210914
+      ],
+      [
+       3,
+       21,
+       0.09653725078698845
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.19546666666666668,
+     "range over seeds": [
+      0.188,
+      0.2024
+     ],
+     "shuffled labels, mean": 0.058642799999999995,
+     "shuffled labels, 95th percentile": 0.11721333333333332,
+     "p per seed": [
+      0.0004997501249375312,
+      0.0014992503748125937,
+      0.0009995002498750624
+     ],
+     "crystal pairs with a match": 19,
+     "share of matches from the three most frequent pairs": 0.5852660300136425,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.28717598908594816
+      ],
+      [
+       0,
+       17,
+       0.17257844474761255
+      ],
+      [
+       3,
+       21,
+       0.12551159618008187
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.24,
+     "range over seeds": [
+      0.2304,
+      0.2528
+     ],
+     "shuffled labels, mean": 0.14127220000000001,
+     "shuffled labels, 95th percentile": 0.22627999999999995,
+     "p per seed": [
+      0.04097951024487756,
+      0.017991004497751123,
+      0.03398300849575212
+     ],
+     "crystal pairs with a match": 34,
+     "share of matches from the three most frequent pairs": 0.4766666666666667,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.24
+      ],
+      [
+       0,
+       17,
+       0.14944444444444444
+      ],
+      [
+       3,
+       28,
+       0.08722222222222223
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.16826666666666665,
+     "range over seeds": [
+      0.1584,
+      0.176
+     ],
+     "shuffled labels, mean": 0.058535333333333335,
+     "shuffled labels, 95th percentile": 0.11868666666666665,
+     "p per seed": [
+      0.0029985007496251873,
+      0.0079960019990005,
+      0.001999000499750125
+     ],
+     "crystal pairs with a match": 15,
+     "share of matches from the three most frequent pairs": 0.6798732171156894,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.34231378763866877
+      ],
+      [
+       0,
+       17,
+       0.21315372424722662
+      ],
+      [
+       3,
+       28,
+       0.12440570522979398
+      ]
+     ]
+    }
+   }
+  },
+  "final CLS": {
+   "euclidean": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.27999999999999997,
+     "range over seeds": [
+      0.2744,
+      0.2868
+     ],
+     "shuffled labels, mean": 0.13998580000000002,
+     "shuffled labels, 95th percentile": 0.21882666666666664,
+     "p per seed": [
+      0.0034982508745627187,
+      0.0004997501249375312,
+      0.0024987506246876563
+     ],
+     "crystal pairs with a match": 34,
+     "share of matches from the three most frequent pairs": 0.41285714285714287,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.20047619047619047
+      ],
+      [
+       0,
+       17,
+       0.11047619047619048
+      ],
+      [
+       3,
+       28,
+       0.1019047619047619
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.17733333333333334,
+     "range over seeds": [
+      0.1648,
+      0.1988
+     ],
+     "shuffled labels, mean": 0.0590098,
+     "shuffled labels, 95th percentile": 0.11401333333333331,
+     "p per seed": [
+      0.0024987506246876563,
+      0.004997501249375313,
+      0.0004997501249375312
+     ],
+     "crystal pairs with a match": 14,
+     "share of matches from the three most frequent pairs": 0.6518796992481203,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.3165413533834586
+      ],
+      [
+       0,
+       17,
+       0.17443609022556392
+      ],
+      [
+       3,
+       28,
+       0.16090225563909774
+      ]
+     ]
+    }
+   },
+   "cosine": {
+    "crystal system": {
+     "same structure, nearest other crystal": 0.2902666666666667,
+     "range over seeds": [
+      0.2772,
+      0.304
+     ],
+     "shuffled labels, mean": 0.14038640000000002,
+     "shuffled labels, 95th percentile": 0.21974666666666667,
+     "p per seed": [
+      0.0014992503748125937,
+      0.0014992503748125937,
+      0.0029985007496251873
+     ],
+     "crystal pairs with a match": 37,
+     "share of matches from the three most frequent pairs": 0.3913642627468994,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.18879191548001836
+      ],
+      [
+       0,
+       17,
+       0.1024345429490124
+      ],
+      [
+       3,
+       28,
+       0.10013780431786863
+      ]
+     ]
+    },
+    "lattice": {
+     "same structure, nearest other crystal": 0.18506666666666668,
+     "range over seeds": [
+      0.1724,
+      0.1988
+     ],
+     "shuffled labels, mean": 0.058581600000000005,
+     "shuffled labels, 95th percentile": 0.11668666666666665,
+     "p per seed": [
+      0.0004997501249375312,
+      0.0004997501249375312,
+      0.001999000499750125
+     ],
+     "crystal pairs with a match": 15,
+     "share of matches from the three most frequent pairs": 0.6138328530259366,
+     "three most frequent pairs": [
+      [
+       5,
+       14,
+       0.2961095100864553
+      ],
+      [
+       0,
+       17,
+       0.16066282420749278
+      ],
+      [
+       3,
+       28,
+       0.15706051873198848
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

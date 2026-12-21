@@ -257,6 +257,99 @@ in headless Chromium from disk: all three populations load, hover and click work
 **Files.** `scripts/17_umap_interactive.py`; `outputs/html/data/umapi_*.js` (frames 0.8 MB, single centre 5.9 MB,
 sampled 11 MB, loaded on demand). Not linked from the index.
 
+## 11. Crystal structure labels: colourings and report appendix
+
+*Superseded in part by entry 13: the structure of all 34 crystals is now known, from a catalog table.*
+
+**Done.** `outputs/crystals.csv` holds formula, Materials Project ID, crystal system, space group and lattice for each
+of the 34 crystals, where they can be found. `umap_interactive.html` gained two colourings (crystal system; lattice
+from the space group, e.g. cubic F = fcc lattice, cubic I = bcc lattice) and shows formula, system and space group on
+hover and in the crystal legend; crystals without an entry are grey. The report appendix gained formula, crystal
+system, space group and Materials Project ID columns.
+
+**Found.**
+- The diffraction files hold no structure metadata. The simulation dataset keeps it in
+  `<crystal folder>/simulation_dataframe.pkl` (47 columns: `mat_id`, `pretty_formula`, `space_group_number`,
+  `space_group_symbol`, `space_group_system`, `probeSemiangle`, `rotation_type`, ...). The `unrotated_h5_*` archives
+  were packed without it. 117 such files are on this machine (`/mnt/data/sim_diffraction_gdrive`,
+  `/mnt/data/DINOV3/dinov3/dummy_data/selected_folders`): crystal 1 and 116 crystals outside the 34. All have the
+  same columns and three rows that agree.
+- Structure is known for 3 of the 34 crystals: crystal 1 (`00b75a97`) Co3(O2F)2, monoclinic, Cm (8), mp-780690, from
+  its pkl; crystal 16 (`054903ca`) Cr5Ge3, tetragonal, mp-568324 and crystal 20 (`0637dad1`) In2CuTe3Br, triclinic,
+  mp-1224103, from catalog rows in the repo's tracked text (no space group). The other 31 need the pkl files or
+  Iman's catalog (`master_simulation.pkl` on Perlmutter).
+- These are Materials Project compounds, so "fcc / bcc / hcp" fits few of them. In the 116 other crystals: 13
+  triclinic, 19 monoclinic, 26 orthorhombic, 13 tetragonal, 17 trigonal, 8 hexagonal, 20 cubic (8 F, 5 I, 7 P).
+- The stored `probeSemiangle` of crystal 1's three files is 1, 2 and 4 mrad, equal to the angle inferred from the
+  probe size; the other 93 crystals on disk also use exactly 1, 2 and 4 mrad.
+
+**Limits.** With 3 of 34 crystals labelled the colourings show almost nothing yet, and nothing is scored against
+structure. No search of public copies of the dataset turned up the catalog.
+
+**Files.** `scripts/18_crystals.py`, `17_umap_interactive.py`, `06_report.py`; `outputs/crystals.csv`. To add crystals:
+put each pkl in `metadata/<crystal UUID>/`, then rerun steps 18, 17 and 6.
+
+## 12. Findings in charts
+
+*Chart 4 was replaced in entry 13 (the 34 analysed crystals), and a fifth chart was added.*
+
+**Done.** `outputs/html/findings.html`: four Plotly charts of numbers already in `metrics_umap_blocks.json` and
+`crystals.csv` (nothing recomputed). (1) Centre-offset R² per block set for the linear read-out, neighbours in the
+full features, neighbours in 50 dimensions, and neighbours in the 2-D map with both distances. (2) Range of
+neighbours kept and seed agreement for the three kinds of map. (3) The frame map of 2+3+4 (cosine, seed 0) with the
+three crystals of known structure coloured. (4) Crystal systems and centering of the 116 other crystals of the
+dataset that kept their metadata. Rendered in headless Chromium with no console errors.
+
+**Found.** In the frame map, a crystal's frames sit in three separate places, one per convergence angle: the mean
+distance between a crystal's angle groups is 14.8 map units against a spread of 0.85 inside one group.
+
+**Files.** `scripts/19_findings_page.py`. Not linked from the index.
+
+## 13. Catalog structures of all 34 crystals: checked, loaded, and compared with the frame maps
+
+**Done.** The user supplied a table of the catalog phase of the 34 crystals (Materials Project ID, formula, crystal
+system, space group, point group), made on Perlmutter from the Stage 1 specimen table and joined by folder UUID. It is
+saved as `metadata/catalog_structures.md`. It was checked against everything available here, loaded into
+`outputs/crystals.csv`, and the frame maps were scored against it.
+
+**Found, the check.** No disagreement.
+- The 34 folder UUIDs, their order and the fit / held-out roles equal the ones analysed.
+- The three structures found earlier agree: crystal 1 with its `simulation_dataframe.pkl` (ID, formula, system, space
+  group), crystals 16 and 20 with the catalog rows in the repo's tracked text (ID, formula, system).
+- For all 34 rows the crystal system, the symbol and the point group follow from the space-group number (spglib 2.8.0).
+- Not checkable here: the Materials Project ID, formula and space group of the other 31 rows against a second source.
+  The specimen table is on Perlmutter and Materials Project was not queried.
+- A look at the data (ad hoc, not in a script): the kinematic pattern of the thinnest frame rotated by 90° correlates
+  0.98 to 1.00 with itself for all five cubic crystals and for the three primitive tetragonal ones (4, 15, 33). The
+  four body-centred tetragonal crystals (5, 14, 16, 27) give 0.17 to 0.47, and no hexagonal or trigonal crystal is
+  six-fold (at most 0.74), so the viewing direction is not always the principal axis and this cannot confirm those
+  rows. Among the other crystals only CeUB8 (30, Cmmm) is near four-fold (0.96).
+- Crystal 25 (LiMnF3) has two assignments: trigonal P3 in the catalog, triclinic P1 in the corrected-structure
+  manifest. The catalog one is used and the other is recorded as a note.
+
+**Found, the crystals.** 2 triclinic, 5 monoclinic, 8 orthorhombic, 7 tetragonal, 3 trigonal, 4 hexagonal, 5 cubic
+(3 F-centred, 2 I-centred); 13 lattices. All are compounds; none is an elemental fcc, bcc or hcp metal.
+
+**Found, structure against the frame maps** (20 maps: ten frame descriptions, two distances; mean of three seeds).
+For each frame, the nearest frame of a different crystal at the same convergence angle:
+- has the same crystal system in 20% to 29% of cases, against 14% with the labels shuffled among crystals (95th
+  percentile 22%). Eight of the 20 maps are above the 95th percentile in all three seeds; the final CLS token is
+  the clearest (28% and 29%).
+- has the same lattice in 16% to 20% of cases, against 6% (95th percentile 12%), in every map.
+- Three pairs of crystals give 59% to 76% of the same-lattice matches of a map. The most frequent pair in 19 of the
+  20 maps is ScSn3 and BaTh3 (crystals 5 and 14, both I4/mmm).
+- So the maps do not arrange frames by structure: in 71% to 80% of cases the nearest other crystal has a different
+  crystal system. The signal above chance rests on a few similar pairs.
+
+**Limits.** 34 crystals, few per class. Every map is fitted on all crystals. Only the 2-D maps were scored, not the
+features, and no read-out of structure on held-out crystals was run.
+
+**Files.** `metadata/catalog_structures.md`; `scripts/18_crystals.py` (reads the table and stops if two sources
+disagree), `20_structure_neighbours.py`, `17_umap_interactive.py`, `19_findings_page.py`, `06_report.py`;
+`outputs/crystals.csv`, `outputs/analysis/metrics_structure.json`. Pages `umap_interactive.html` (crystal system and
+lattice colourings now cover every crystal) and `findings.html` (charts 3 to 5). Report: new section "Crystal
+structure against the frame maps", finding 11, and structure columns in the appendix.
+
 ---
 
 ## Standing limits
@@ -266,15 +359,18 @@ sampled 11 MB, loaded on demand). Not linked from the index.
 - 34 crystals, clean frames, one simulated source. Read-outs are linear; a real detection head was not trained.
 - Reserved data: crystal `0637dad1` is on the repo's V1 held-out list; of the 200 crystals downloaded, four are.
   Iman has not yet said which crystals may be used.
-- Convergence angle is inferred from the probe size. Crystal means the archive folder.
+- Convergence angle is inferred from the probe size (confirmed against the stored value for crystal 1 only, entry 11).
+  Crystal means the archive folder.
+- Crystal structure is the catalog phase from a table supplied by the user (entry 13). Three of the 34 rows could be
+  checked against a second source here.
 
 ## What is pushed
 
-- Entries 1 to 10 are pushed for Iman's review, on the user's go-ahead (1 to 9 on 20 December 2026, 10 on
-  21 December 2026): branch
-  `exploratory/dino-feature-clustering`, which is pull request `amdliman/DINOexploraNewDataset#1` (open, `amdliman`
-  requested as reviewer), and the public pages (https://peymanaudioml.github.io/dino-feature-clustering/, with
-  `blocks.html`, `compare.html`, `umap_blocks.html` and `umap_interactive.html`).
-- The pages' index does not link to `umap_blocks.html` or `umap_interactive.html`; the address has to be typed or
-  taken from the report.
+- Entries 1 to 13 are pushed for Iman's review, on the user's go-ahead (1 to 9 on 20 December 2026, 10 to 13 on
+  21 December 2026): branch `exploratory/dino-feature-clustering`, which is pull request
+  `amdliman/DINOexploraNewDataset#1` (open, `amdliman` requested as reviewer), and the public pages
+  (https://peymanaudioml.github.io/dino-feature-clustering/, with `blocks.html`, `compare.html`, `umap_blocks.html`,
+  `umap_interactive.html` and `findings.html`).
+- The pages' index does not link to `umap_blocks.html`, `umap_interactive.html` or `findings.html`; the address has to
+  be typed or taken from the report.
 - The pull request description still describes the first version only; it was not edited.
