@@ -1,0 +1,32 @@
+{
+ "strong centres": 119082,
+ "share of centres": 0.10092028465347584,
+ "held-out patches with a strong centre": 0.1108,
+ "held-out single-strong-centre tokens": 1377,
+ "scores": {
+  "DINO block 2": {
+   "has strong centre (balanced acc.)": 0.796207823200508,
+   "n strong centres (R2)": 0.4983237385749817,
+   "offset row (R2)": 0.06620776653289795,
+   "offset col (R2)": 0.16820114850997925
+  },
+  "DINO block 11": {
+   "has strong centre (balanced acc.)": 0.7825539039675464,
+   "n strong centres (R2)": 0.5291435718536377,
+   "offset row (R2)": -0.055411458015441895,
+   "offset col (R2)": 0.10326951742172241
+  },
+  "raw pixels": {
+   "has strong centre (balanced acc.)": 0.6242248538823686,
+   "n strong centres (R2)": 0.2448762059211731,
+   "offset row (R2)": 0.14327627420425415,
+   "offset col (R2)": 0.15592211484909058
+  },
+  "position only": {
+   "has strong centre (balanced acc.)": 0.7987701596859871,
+   "n strong centres (R2)": 0.1825055480003357,
+   "offset row (R2)": -0.3736381530761719,
+   "offset col (R2)": -0.23035991191864014
+  }
+ }
+}

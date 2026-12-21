@@ -1,0 +1,1834 @@
+{
+ "settings": {
+  "sets": [
+   "3",
+   "2+3",
+   "2+3+4",
+   "2+3+8",
+   "2+3+4+8",
+   "1+2+3+4+7+10+11",
+   "all twelve",
+   "2+5+8+11 (current pages)"
+  ],
+  "metrics": [
+   "euclidean",
+   "cosine"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "neighbours": 15,
+  "min_dist": 0.1,
+  "pca dims": 50,
+  "k": 10,
+  "knn k for offsets": 15,
+  "splits": [
+   0,
+   1,
+   2
+  ],
+  "sampled patches": 40000,
+  "single-centre patches": 20000,
+  "frames": 2500,
+  "chance, neighbours kept": {
+   "sampled patches": 0.0002500062501562539,
+   "single centre": 0.0005000250012500625,
+   "frames": 0.004001600640256103
+  },
+  "random gaps, sampled patches": {
+   "strong centres": 0.3374,
+   "radius (px)": 41.15259840450287,
+   "thickness (A)": 167.286
+  }
+ },
+ "sampled patches": {
+  "3": {
+   "euclidean": {
+    "feature neighbours kept": 0.04330583333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.0430225,
+     0.04374
+    ],
+    "input neighbours kept": 0.05207,
+    "input neighbours kept (range over seeds)": [
+     0.05192,
+     0.0522975
+    ],
+    "pixel neighbours kept": 0.011313333333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.01118,
+     0.01145
+    ],
+    "nearest: same angle": 0.616075,
+    "nearest: same angle (range over seeds)": [
+     0.6142,
+     0.618375
+    ],
+    "nearest: same crystal": 0.05355833333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.051475,
+     0.055175
+    ],
+    "nearest: strong centres gap": 0.20203333333333331,
+    "nearest: strong centres gap (range over seeds)": [
+     0.200925,
+     0.203075
+    ],
+    "nearest: radius (px) gap": 16.77520914756457,
+    "nearest: radius (px) gap (range over seeds)": [
+     16.684466733145715,
+     16.901959562587738
+    ],
+    "nearest: thickness (A) gap": 133.345,
+    "nearest: thickness (A) gap (range over seeds)": [
+     132.5115,
+     134.25
+    ],
+    "seed agreement": 0.12151583333333334
+   },
+   "cosine": {
+    "feature neighbours kept": 0.043311666666666665,
+    "feature neighbours kept (range over seeds)": [
+     0.0429225,
+     0.0437875
+    ],
+    "input neighbours kept": 0.05144583333333333,
+    "input neighbours kept (range over seeds)": [
+     0.051225,
+     0.05183
+    ],
+    "pixel neighbours kept": 0.010254166666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.0101,
+     0.0103475
+    ],
+    "nearest: same angle": 0.6117416666666666,
+    "nearest: same angle (range over seeds)": [
+     0.611075,
+     0.612825
+    ],
+    "nearest: same crystal": 0.052774999999999996,
+    "nearest: same crystal (range over seeds)": [
+     0.050175,
+     0.055175
+    ],
+    "nearest: strong centres gap": 0.213175,
+    "nearest: strong centres gap (range over seeds)": [
+     0.2095,
+     0.216225
+    ],
+    "nearest: radius (px) gap": 17.47379255432288,
+    "nearest: radius (px) gap (range over seeds)": [
+     17.336293144822122,
+     17.546558841705323
+    ],
+    "nearest: thickness (A) gap": 133.899,
+    "nearest: thickness (A) gap (range over seeds)": [
+     133.4325,
+     134.1525
+    ],
+    "seed agreement": 0.102885
+   }
+  },
+  "2+3": {
+   "euclidean": {
+    "feature neighbours kept": 0.036220833333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.0360175,
+     0.0364375
+    ],
+    "input neighbours kept": 0.04552833333333334,
+    "input neighbours kept (range over seeds)": [
+     0.0454525,
+     0.0456725
+    ],
+    "pixel neighbours kept": 0.013003333333333334,
+    "pixel neighbours kept (range over seeds)": [
+     0.0129575,
+     0.0130925
+    ],
+    "nearest: same angle": 0.6161083333333334,
+    "nearest: same angle (range over seeds)": [
+     0.612775,
+     0.6193
+    ],
+    "nearest: same crystal": 0.052625,
+    "nearest: same crystal (range over seeds)": [
+     0.0511,
+     0.05395
+    ],
+    "nearest: strong centres gap": 0.20233333333333334,
+    "nearest: strong centres gap (range over seeds)": [
+     0.200375,
+     0.205325
+    ],
+    "nearest: radius (px) gap": 18.277097213013963,
+    "nearest: radius (px) gap (range over seeds)": [
+     18.220256797170638,
+     18.336307560300828
+    ],
+    "nearest: thickness (A) gap": 128.62433333333334,
+    "nearest: thickness (A) gap (range over seeds)": [
+     127.837,
+     129.337
+    ],
+    "seed agreement": 0.11491833333333334
+   },
+   "cosine": {
+    "feature neighbours kept": 0.036540833333333335,
+    "feature neighbours kept (range over seeds)": [
+     0.03606,
+     0.03728
+    ],
+    "input neighbours kept": 0.04518833333333333,
+    "input neighbours kept (range over seeds)": [
+     0.0447,
+     0.0458875
+    ],
+    "pixel neighbours kept": 0.011650833333333332,
+    "pixel neighbours kept (range over seeds)": [
+     0.0114225,
+     0.0120625
+    ],
+    "nearest: same angle": 0.6058333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.60565,
+     0.606025
+    ],
+    "nearest: same crystal": 0.050575,
+    "nearest: same crystal (range over seeds)": [
+     0.049,
+     0.0517
+    ],
+    "nearest: strong centres gap": 0.216275,
+    "nearest: strong centres gap (range over seeds)": [
+     0.21435,
+     0.21775
+    ],
+    "nearest: radius (px) gap": 19.27064812399546,
+    "nearest: radius (px) gap (range over seeds)": [
+     19.202530562162398,
+     19.40672399766445
+    ],
+    "nearest: thickness (A) gap": 128.77849999999998,
+    "nearest: thickness (A) gap (range over seeds)": [
+     127.5845,
+     129.4905
+    ],
+    "seed agreement": 0.09252749999999998
+   }
+  },
+  "2+3+4": {
+   "euclidean": {
+    "feature neighbours kept": 0.04583,
+    "feature neighbours kept (range over seeds)": [
+     0.0450575,
+     0.046665
+    ],
+    "input neighbours kept": 0.060392499999999995,
+    "input neighbours kept (range over seeds)": [
+     0.05938,
+     0.0614725
+    ],
+    "pixel neighbours kept": 0.013594166666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.01322,
+     0.0138
+    ],
+    "nearest: same angle": 0.6315333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.6297,
+     0.632975
+    ],
+    "nearest: same crystal": 0.05545833333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.05465,
+     0.05635
+    ],
+    "nearest: strong centres gap": 0.19875,
+    "nearest: strong centres gap (range over seeds)": [
+     0.197825,
+     0.199775
+    ],
+    "nearest: radius (px) gap": 16.833779354866348,
+    "nearest: radius (px) gap (range over seeds)": [
+     16.758751078939436,
+     16.96314213733673
+    ],
+    "nearest: thickness (A) gap": 129.53716666666668,
+    "nearest: thickness (A) gap (range over seeds)": [
+     127.469,
+     131.507
+    ],
+    "seed agreement": 0.11609916666666666
+   },
+   "cosine": {
+    "feature neighbours kept": 0.046435000000000004,
+    "feature neighbours kept (range over seeds)": [
+     0.04633,
+     0.04655
+    ],
+    "input neighbours kept": 0.058238333333333336,
+    "input neighbours kept (range over seeds)": [
+     0.0581175,
+     0.0584275
+    ],
+    "pixel neighbours kept": 0.012209166666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.0121775,
+     0.012245
+    ],
+    "nearest: same angle": 0.6340083333333334,
+    "nearest: same angle (range over seeds)": [
+     0.62995,
+     0.6418
+    ],
+    "nearest: same crystal": 0.05416666666666667,
+    "nearest: same crystal (range over seeds)": [
+     0.05295,
+     0.05535
+    ],
+    "nearest: strong centres gap": 0.21101666666666666,
+    "nearest: strong centres gap (range over seeds)": [
+     0.209725,
+     0.213575
+    ],
+    "nearest: radius (px) gap": 17.933309677712124,
+    "nearest: radius (px) gap (range over seeds)": [
+     17.869313488292693,
+     17.97811356277466
+    ],
+    "nearest: thickness (A) gap": 132.01883333333333,
+    "nearest: thickness (A) gap (range over seeds)": [
+     130.8475,
+     133.606
+    ],
+    "seed agreement": 0.13313583333333334
+   }
+  },
+  "2+3+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.05559416666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.055105,
+     0.056325
+    ],
+    "input neighbours kept": 0.07306416666666667,
+    "input neighbours kept (range over seeds)": [
+     0.072355,
+     0.0744325
+    ],
+    "pixel neighbours kept": 0.01344,
+    "pixel neighbours kept (range over seeds)": [
+     0.01339,
+     0.0135325
+    ],
+    "nearest: same angle": 0.5974583333333333,
+    "nearest: same angle (range over seeds)": [
+     0.59535,
+     0.6003
+    ],
+    "nearest: same crystal": 0.05665,
+    "nearest: same crystal (range over seeds)": [
+     0.0563,
+     0.056875
+    ],
+    "nearest: strong centres gap": 0.2016,
+    "nearest: strong centres gap (range over seeds)": [
+     0.201325,
+     0.201975
+    ],
+    "nearest: radius (px) gap": 15.879149928069117,
+    "nearest: radius (px) gap (range over seeds)": [
+     15.768888411593437,
+     15.951322961950302
+    ],
+    "nearest: thickness (A) gap": 127.76799999999999,
+    "nearest: thickness (A) gap (range over seeds)": [
+     127.1925,
+     128.463
+    ],
+    "seed agreement": 0.14668250000000002
+   },
+   "cosine": {
+    "feature neighbours kept": 0.05492166666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.05433,
+     0.0556875
+    ],
+    "input neighbours kept": 0.06916416666666668,
+    "input neighbours kept (range over seeds)": [
+     0.0684,
+     0.0701625
+    ],
+    "pixel neighbours kept": 0.012353333333333332,
+    "pixel neighbours kept (range over seeds)": [
+     0.012325,
+     0.01241
+    ],
+    "nearest: same angle": 0.5910166666666666,
+    "nearest: same angle (range over seeds)": [
+     0.585825,
+     0.595225
+    ],
+    "nearest: same crystal": 0.055475,
+    "nearest: same crystal (range over seeds)": [
+     0.05525,
+     0.05565
+    ],
+    "nearest: strong centres gap": 0.21221666666666664,
+    "nearest: strong centres gap (range over seeds)": [
+     0.209225,
+     0.214775
+    ],
+    "nearest: radius (px) gap": 17.497349464988705,
+    "nearest: radius (px) gap (range over seeds)": [
+     17.37805189795494,
+     17.660764031744
+    ],
+    "nearest: thickness (A) gap": 127.56016666666666,
+    "nearest: thickness (A) gap (range over seeds)": [
+     125.29,
+     129.452
+    ],
+    "seed agreement": 0.13869499999999998
+   }
+  },
+  "2+3+4+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.058855,
+    "feature neighbours kept (range over seeds)": [
+     0.0586325,
+     0.059295
+    ],
+    "input neighbours kept": 0.07749666666666667,
+    "input neighbours kept (range over seeds)": [
+     0.0769475,
+     0.077985
+    ],
+    "pixel neighbours kept": 0.013424166666666668,
+    "pixel neighbours kept (range over seeds)": [
+     0.013285,
+     0.0136325
+    ],
+    "nearest: same angle": 0.5757833333333333,
+    "nearest: same angle (range over seeds)": [
+     0.558575,
+     0.59545
+    ],
+    "nearest: same crystal": 0.05950833333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.058575,
+     0.0606
+    ],
+    "nearest: strong centres gap": 0.19926666666666668,
+    "nearest: strong centres gap (range over seeds)": [
+     0.19875,
+     0.19965
+    ],
+    "nearest: radius (px) gap": 16.038388233820598,
+    "nearest: radius (px) gap (range over seeds)": [
+     15.616770645427703,
+     16.81854620769024
+    ],
+    "nearest: thickness (A) gap": 126.40083333333332,
+    "nearest: thickness (A) gap (range over seeds)": [
+     125.957,
+     126.674
+    ],
+    "seed agreement": 0.16288583333333334
+   },
+   "cosine": {
+    "feature neighbours kept": 0.059155000000000006,
+    "feature neighbours kept (range over seeds)": [
+     0.05867,
+     0.0600475
+    ],
+    "input neighbours kept": 0.074335,
+    "input neighbours kept (range over seeds)": [
+     0.0734875,
+     0.0754575
+    ],
+    "pixel neighbours kept": 0.012255,
+    "pixel neighbours kept (range over seeds)": [
+     0.0121,
+     0.01246
+    ],
+    "nearest: same angle": 0.57745,
+    "nearest: same angle (range over seeds)": [
+     0.5647,
+     0.601675
+    ],
+    "nearest: same crystal": 0.05975833333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.059125,
+     0.060975
+    ],
+    "nearest: strong centres gap": 0.207925,
+    "nearest: strong centres gap (range over seeds)": [
+     0.206475,
+     0.20915
+    ],
+    "nearest: radius (px) gap": 16.77897784012953,
+    "nearest: radius (px) gap (range over seeds)": [
+     16.584129919600485,
+     16.98077426249981
+    ],
+    "nearest: thickness (A) gap": 126.18116666666667,
+    "nearest: thickness (A) gap (range over seeds)": [
+     125.5095,
+     126.892
+    ],
+    "seed agreement": 0.16506583333333333
+   }
+  },
+  "1+2+3+4+7+10+11": {
+   "euclidean": {
+    "feature neighbours kept": 0.07592083333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.0748125,
+     0.0765075
+    ],
+    "input neighbours kept": 0.10131583333333333,
+    "input neighbours kept (range over seeds)": [
+     0.1001825,
+     0.1022075
+    ],
+    "pixel neighbours kept": 0.016511666666666664,
+    "pixel neighbours kept (range over seeds)": [
+     0.0162525,
+     0.0168525
+    ],
+    "nearest: same angle": 0.7150500000000001,
+    "nearest: same angle (range over seeds)": [
+     0.712025,
+     0.71775
+    ],
+    "nearest: same crystal": 0.07628333333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.074825,
+     0.077625
+    ],
+    "nearest: strong centres gap": 0.19721666666666668,
+    "nearest: strong centres gap (range over seeds)": [
+     0.1954,
+     0.1982
+    ],
+    "nearest: radius (px) gap": 14.410930126126607,
+    "nearest: radius (px) gap (range over seeds)": [
+     14.317591704511642,
+     14.458189038085937
+    ],
+    "nearest: thickness (A) gap": 115.35033333333332,
+    "nearest: thickness (A) gap (range over seeds)": [
+     113.946,
+     116.87
+    ],
+    "seed agreement": 0.2561875
+   },
+   "cosine": {
+    "feature neighbours kept": 0.0756975,
+    "feature neighbours kept (range over seeds)": [
+     0.07518,
+     0.07636
+    ],
+    "input neighbours kept": 0.0963875,
+    "input neighbours kept (range over seeds)": [
+     0.09578,
+     0.0973325
+    ],
+    "pixel neighbours kept": 0.015496666666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.01525,
+     0.01563
+    ],
+    "nearest: same angle": 0.7235083333333333,
+    "nearest: same angle (range over seeds)": [
+     0.721725,
+     0.72525
+    ],
+    "nearest: same crystal": 0.07495,
+    "nearest: same crystal (range over seeds)": [
+     0.074125,
+     0.07645
+    ],
+    "nearest: strong centres gap": 0.19355,
+    "nearest: strong centres gap (range over seeds)": [
+     0.19135,
+     0.194925
+    ],
+    "nearest: radius (px) gap": 14.681662216273944,
+    "nearest: radius (px) gap (range over seeds)": [
+     14.658077391529083,
+     14.709657939314843
+    ],
+    "nearest: thickness (A) gap": 113.73133333333332,
+    "nearest: thickness (A) gap (range over seeds)": [
+     113.1835,
+     114.467
+    ],
+    "seed agreement": 0.26442916666666666
+   }
+  },
+  "all twelve": {
+   "euclidean": {
+    "feature neighbours kept": 0.08143083333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.08129,
+     0.081585
+    ],
+    "input neighbours kept": 0.1118075,
+    "input neighbours kept (range over seeds)": [
+     0.11144,
+     0.112085
+    ],
+    "pixel neighbours kept": 0.014801666666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.014525,
+     0.0150625
+    ],
+    "nearest: same angle": 0.6643166666666667,
+    "nearest: same angle (range over seeds)": [
+     0.63815,
+     0.69195
+    ],
+    "nearest: same crystal": 0.076025,
+    "nearest: same crystal (range over seeds)": [
+     0.074325,
+     0.0777
+    ],
+    "nearest: strong centres gap": 0.19799999999999998,
+    "nearest: strong centres gap (range over seeds)": [
+     0.196325,
+     0.1996
+    ],
+    "nearest: radius (px) gap": 15.455056731685003,
+    "nearest: radius (px) gap (range over seeds)": [
+     15.259089936566353,
+     15.765244873523713
+    ],
+    "nearest: thickness (A) gap": 112.50349999999999,
+    "nearest: thickness (A) gap (range over seeds)": [
+     109.559,
+     115.8195
+    ],
+    "seed agreement": 0.17877583333333333
+   },
+   "cosine": {
+    "feature neighbours kept": 0.08473333333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.08377,
+     0.08592
+    ],
+    "input neighbours kept": 0.10898666666666668,
+    "input neighbours kept (range over seeds)": [
+     0.1080475,
+     0.11013
+    ],
+    "pixel neighbours kept": 0.014114166666666669,
+    "pixel neighbours kept (range over seeds)": [
+     0.0139875,
+     0.01429
+    ],
+    "nearest: same angle": 0.6740333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.6545,
+     0.6871
+    ],
+    "nearest: same crystal": 0.07560833333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.07505,
+     0.07645
+    ],
+    "nearest: strong centres gap": 0.20124166666666668,
+    "nearest: strong centres gap (range over seeds)": [
+     0.199775,
+     0.2027
+    ],
+    "nearest: radius (px) gap": 14.908436382230121,
+    "nearest: radius (px) gap (range over seeds)": [
+     14.844565040373801,
+     15.01797087020874
+    ],
+    "nearest: thickness (A) gap": 115.651,
+    "nearest: thickness (A) gap (range over seeds)": [
+     115.1285,
+     116.55
+    ],
+    "seed agreement": 0.20608833333333332
+   }
+  },
+  "2+5+8+11 (current pages)": {
+   "euclidean": {
+    "feature neighbours kept": 0.07876916666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.077735,
+     0.0794725
+    ],
+    "input neighbours kept": 0.09862666666666665,
+    "input neighbours kept (range over seeds)": [
+     0.0974925,
+     0.099225
+    ],
+    "pixel neighbours kept": 0.01389,
+    "pixel neighbours kept (range over seeds)": [
+     0.013645,
+     0.014225
+    ],
+    "nearest: same angle": 0.7313666666666666,
+    "nearest: same angle (range over seeds)": [
+     0.726075,
+     0.7404
+    ],
+    "nearest: same crystal": 0.08823333333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.087225,
+     0.08875
+    ],
+    "nearest: strong centres gap": 0.20161666666666667,
+    "nearest: strong centres gap (range over seeds)": [
+     0.1994,
+     0.204725
+    ],
+    "nearest: radius (px) gap": 15.382619766561191,
+    "nearest: radius (px) gap (range over seeds)": [
+     15.189869552087783,
+     15.717373540616036
+    ],
+    "nearest: thickness (A) gap": 100.68216666666667,
+    "nearest: thickness (A) gap (range over seeds)": [
+     99.641,
+     102.6335
+    ],
+    "seed agreement": 0.1976525
+   },
+   "cosine": {
+    "feature neighbours kept": 0.07926083333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.07913,
+     0.079505
+    ],
+    "input neighbours kept": 0.09600916666666666,
+    "input neighbours kept (range over seeds)": [
+     0.0956475,
+     0.09628
+    ],
+    "pixel neighbours kept": 0.013895833333333335,
+    "pixel neighbours kept (range over seeds)": [
+     0.0138075,
+     0.0139725
+    ],
+    "nearest: same angle": 0.744525,
+    "nearest: same angle (range over seeds)": [
+     0.743225,
+     0.74585
+    ],
+    "nearest: same crystal": 0.09101666666666668,
+    "nearest: same crystal (range over seeds)": [
+     0.0908,
+     0.09135
+    ],
+    "nearest: strong centres gap": 0.20028333333333334,
+    "nearest: strong centres gap (range over seeds)": [
+     0.197425,
+     0.20335
+    ],
+    "nearest: radius (px) gap": 15.888734620253246,
+    "nearest: radius (px) gap (range over seeds)": [
+     15.750892162179946,
+     16.160254700279236
+    ],
+    "nearest: thickness (A) gap": 104.2595,
+    "nearest: thickness (A) gap (range over seeds)": [
+     103.566,
+     105.0865
+    ],
+    "seed agreement": 0.2536325
+   }
+  }
+ },
+ "single centre": {
+  "3": {
+   "euclidean": {
+    "feature neighbours kept": 0.17520833333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.17366,
+     0.1772
+    ],
+    "input neighbours kept": 0.18058833333333335,
+    "input neighbours kept (range over seeds)": [
+     0.17845,
+     0.182745
+    ],
+    "nearest: same angle": 0.8297,
+    "nearest: same angle (range over seeds)": [
+     0.8261,
+     0.83355
+    ],
+    "centre offset R2, 15 map neighbours": -0.015712316736012352,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.030027427359949527,
+     0.000582711590164838
+    ],
+    "seed agreement": 0.19805666666666666,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.17917019703171413,
+    "centre offset R2, 15 neighbours in the full features": 0.18912530608459774,
+    "centre offset R2, linear read-out (step 14)": 0.24736359971356042
+   },
+   "cosine": {
+    "feature neighbours kept": 0.17145,
+    "feature neighbours kept (range over seeds)": [
+     0.17034,
+     0.17216
+    ],
+    "input neighbours kept": 0.17924833333333332,
+    "input neighbours kept (range over seeds)": [
+     0.178285,
+     0.180155
+    ],
+    "nearest: same angle": 0.84855,
+    "nearest: same angle (range over seeds)": [
+     0.84695,
+     0.85025
+    ],
+    "centre offset R2, 15 map neighbours": -0.010562363583066286,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.017612279924745233,
+     0.003338180786372047
+    ],
+    "seed agreement": 0.21728166666666668,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.17643389997883566,
+    "centre offset R2, 15 neighbours in the full features": 0.18342261788320094,
+    "centre offset R2, linear read-out (step 14)": 0.24736359971356042
+   }
+  },
+  "2+3": {
+   "euclidean": {
+    "feature neighbours kept": 0.21982333333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.21956,
+     0.22022
+    ],
+    "input neighbours kept": 0.22581666666666667,
+    "input neighbours kept (range over seeds)": [
+     0.2248,
+     0.226655
+    ],
+    "nearest: same angle": 0.8401166666666667,
+    "nearest: same angle (range over seeds)": [
+     0.83545,
+     0.84265
+    ],
+    "centre offset R2, 15 map neighbours": 0.014899378115915773,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.007701035479205476,
+     0.025944486858247535
+    ],
+    "seed agreement": 0.2683,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.19187445354088392,
+    "centre offset R2, 15 neighbours in the full features": 0.1988274658239221,
+    "centre offset R2, linear read-out (step 14)": 0.2603602975685638
+   },
+   "cosine": {
+    "feature neighbours kept": 0.21521500000000002,
+    "feature neighbours kept (range over seeds)": [
+     0.214365,
+     0.216785
+    ],
+    "input neighbours kept": 0.22469666666666666,
+    "input neighbours kept (range over seeds)": [
+     0.224015,
+     0.225865
+    ],
+    "nearest: same angle": 0.8509500000000001,
+    "nearest: same angle (range over seeds)": [
+     0.84805,
+     0.8547
+    ],
+    "centre offset R2, 15 map neighbours": 0.02762251874712701,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.013116936697223839,
+     0.048740788157914626
+    ],
+    "seed agreement": 0.24601166666666666,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.1922701157428697,
+    "centre offset R2, 15 neighbours in the full features": 0.1830770108518639,
+    "centre offset R2, linear read-out (step 14)": 0.2603602975685638
+   }
+  },
+  "2+3+4": {
+   "euclidean": {
+    "feature neighbours kept": 0.21239,
+    "feature neighbours kept (range over seeds)": [
+     0.2117,
+     0.213135
+    ],
+    "input neighbours kept": 0.220715,
+    "input neighbours kept (range over seeds)": [
+     0.22001,
+     0.221845
+    ],
+    "nearest: same angle": 0.8471166666666669,
+    "nearest: same angle (range over seeds)": [
+     0.84325,
+     0.8506
+    ],
+    "centre offset R2, 15 map neighbours": 0.02936339497388826,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.0231128968114232,
+     0.0352190693149001
+    ],
+    "seed agreement": 0.2742016666666667,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.18716545670322984,
+    "centre offset R2, 15 neighbours in the full features": 0.20136177864584845,
+    "centre offset R2, linear read-out (step 14)": 0.2656413998047826
+   },
+   "cosine": {
+    "feature neighbours kept": 0.21294666666666665,
+    "feature neighbours kept (range over seeds)": [
+     0.21114,
+     0.214315
+    ],
+    "input neighbours kept": 0.22312666666666667,
+    "input neighbours kept (range over seeds)": [
+     0.22109,
+     0.224985
+    ],
+    "nearest: same angle": 0.8558,
+    "nearest: same angle (range over seeds)": [
+     0.8518,
+     0.86015
+    ],
+    "centre offset R2, 15 map neighbours": 0.03375603037541689,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.01568491744687293,
+     0.05733669335199112
+    ],
+    "seed agreement": 0.23097,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.19125978507009425,
+    "centre offset R2, 15 neighbours in the full features": 0.18285913960116296,
+    "centre offset R2, linear read-out (step 14)": 0.2656413998047826
+   }
+  },
+  "2+3+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.22173666666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.22026,
+     0.223295
+    ],
+    "input neighbours kept": 0.23297166666666666,
+    "input neighbours kept (range over seeds)": [
+     0.231405,
+     0.23471
+    ],
+    "nearest: same angle": 0.8391500000000001,
+    "nearest: same angle (range over seeds)": [
+     0.8339,
+     0.8431
+    ],
+    "centre offset R2, 15 map neighbours": -0.003682590388350275,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.010905056088805376,
+     0.010504774917542814
+    ],
+    "seed agreement": 0.298365,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.20142175619991232,
+    "centre offset R2, 15 neighbours in the full features": 0.19177115330834157,
+    "centre offset R2, linear read-out (step 14)": 0.26437103151968777
+   },
+   "cosine": {
+    "feature neighbours kept": 0.22816,
+    "feature neighbours kept (range over seeds)": [
+     0.227395,
+     0.22927
+    ],
+    "input neighbours kept": 0.24216833333333332,
+    "input neighbours kept (range over seeds)": [
+     0.24142,
+     0.242995
+    ],
+    "nearest: same angle": 0.84355,
+    "nearest: same angle (range over seeds)": [
+     0.84175,
+     0.84525
+    ],
+    "centre offset R2, 15 map neighbours": 0.042528977753020926,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.03847042495090591,
+     0.047782889522169934
+    ],
+    "seed agreement": 0.2742266666666667,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.19996925082856457,
+    "centre offset R2, 15 neighbours in the full features": 0.18247194041465353,
+    "centre offset R2, linear read-out (step 14)": 0.26437103151968777
+   }
+  },
+  "2+3+4+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.21802,
+    "feature neighbours kept (range over seeds)": [
+     0.217205,
+     0.218625
+    ],
+    "input neighbours kept": 0.22964500000000002,
+    "input neighbours kept (range over seeds)": [
+     0.228755,
+     0.23086
+    ],
+    "nearest: same angle": 0.8355,
+    "nearest: same angle (range over seeds)": [
+     0.83285,
+     0.8381
+    ],
+    "centre offset R2, 15 map neighbours": 0.03474751962420631,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.01676182333711973,
+     0.04676729049757337
+    ],
+    "seed agreement": 0.25450666666666666,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.18903459380864165,
+    "centre offset R2, 15 neighbours in the full features": 0.18850389443595902,
+    "centre offset R2, linear read-out (step 14)": 0.26491067374205
+   },
+   "cosine": {
+    "feature neighbours kept": 0.22168000000000002,
+    "feature neighbours kept (range over seeds)": [
+     0.221645,
+     0.221705
+    ],
+    "input neighbours kept": 0.23527833333333334,
+    "input neighbours kept (range over seeds)": [
+     0.23465,
+     0.235645
+    ],
+    "nearest: same angle": 0.8483499999999999,
+    "nearest: same angle (range over seeds)": [
+     0.846,
+     0.8502
+    ],
+    "centre offset R2, 15 map neighbours": 0.05144975149818528,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.035545799628694474,
+     0.0596770120604402
+    ],
+    "seed agreement": 0.332275,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.19102243432971136,
+    "centre offset R2, 15 neighbours in the full features": 0.17973779038701523,
+    "centre offset R2, linear read-out (step 14)": 0.26491067374205
+   }
+  },
+  "1+2+3+4+7+10+11": {
+   "euclidean": {
+    "feature neighbours kept": 0.2603816666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.25929,
+     0.26226
+    ],
+    "input neighbours kept": 0.27384166666666665,
+    "input neighbours kept (range over seeds)": [
+     0.272265,
+     0.275885
+    ],
+    "nearest: same angle": 0.8891,
+    "nearest: same angle (range over seeds)": [
+     0.8875,
+     0.8901
+    ],
+    "centre offset R2, 15 map neighbours": 0.0027045783778877086,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.014675013980533632,
+     0.03632669517613857
+    ],
+    "seed agreement": 0.3404183333333333,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.1764537233925094,
+    "centre offset R2, 15 neighbours in the full features": 0.1812424995001615,
+    "centre offset R2, linear read-out (step 14)": 0.2581150366456484
+   },
+   "cosine": {
+    "feature neighbours kept": 0.26166,
+    "feature neighbours kept (range over seeds)": [
+     0.25927,
+     0.26426
+    ],
+    "input neighbours kept": 0.2778233333333333,
+    "input neighbours kept (range over seeds)": [
+     0.274865,
+     0.28057
+    ],
+    "nearest: same angle": 0.89635,
+    "nearest: same angle (range over seeds)": [
+     0.89225,
+     0.8987
+    ],
+    "centre offset R2, 15 map neighbours": 0.039518211057928875,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     0.03152042900760501,
+     0.04512430676712311
+    ],
+    "seed agreement": 0.3490583333333333,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.17674963791621992,
+    "centre offset R2, 15 neighbours in the full features": 0.1714247488883612,
+    "centre offset R2, linear read-out (step 14)": 0.2581150366456484
+   }
+  },
+  "all twelve": {
+   "euclidean": {
+    "feature neighbours kept": 0.24307166666666666,
+    "feature neighbours kept (range over seeds)": [
+     0.241195,
+     0.24634
+    ],
+    "input neighbours kept": 0.2612333333333333,
+    "input neighbours kept (range over seeds)": [
+     0.25908,
+     0.264425
+    ],
+    "nearest: same angle": 0.8503666666666666,
+    "nearest: same angle (range over seeds)": [
+     0.8477,
+     0.853
+    ],
+    "centre offset R2, 15 map neighbours": -0.048783120033669865,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.06468750401409173,
+     -0.029704218894406758
+    ],
+    "seed agreement": 0.30689500000000003,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.13478436983560868,
+    "centre offset R2, 15 neighbours in the full features": 0.14545321647247694,
+    "centre offset R2, linear read-out (step 14)": 0.2529776463974996
+   },
+   "cosine": {
+    "feature neighbours kept": 0.247355,
+    "feature neighbours kept (range over seeds)": [
+     0.245875,
+     0.248675
+    ],
+    "input neighbours kept": 0.2655533333333333,
+    "input neighbours kept (range over seeds)": [
+     0.263495,
+     0.2675
+    ],
+    "nearest: same angle": 0.8633833333333333,
+    "nearest: same angle (range over seeds)": [
+     0.8613,
+     0.86515
+    ],
+    "centre offset R2, 15 map neighbours": -0.022723546191596094,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.0395258081200047,
+     -0.0031313259788763683
+    ],
+    "seed agreement": 0.29740000000000005,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.14120421231674152,
+    "centre offset R2, 15 neighbours in the full features": 0.1459423807606159,
+    "centre offset R2, linear read-out (step 14)": 0.2529776463974996
+   }
+  },
+  "2+5+8+11 (current pages)": {
+   "euclidean": {
+    "feature neighbours kept": 0.25334,
+    "feature neighbours kept (range over seeds)": [
+     0.251355,
+     0.255105
+    ],
+    "input neighbours kept": 0.26829,
+    "input neighbours kept (range over seeds)": [
+     0.26754,
+     0.269435
+    ],
+    "nearest: same angle": 0.9744666666666667,
+    "nearest: same angle (range over seeds)": [
+     0.9735,
+     0.9757
+    ],
+    "centre offset R2, 15 map neighbours": -0.0789439434834811,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.08153102618416637,
+     -0.07458365648150306
+    ],
+    "seed agreement": 0.3635216666666667,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.11497049195802368,
+    "centre offset R2, 15 neighbours in the full features": 0.11811484898681203,
+    "centre offset R2, linear read-out (step 14)": null
+   },
+   "cosine": {
+    "feature neighbours kept": 0.25916500000000003,
+    "feature neighbours kept (range over seeds)": [
+     0.257185,
+     0.260725
+    ],
+    "input neighbours kept": 0.27523000000000003,
+    "input neighbours kept (range over seeds)": [
+     0.27363,
+     0.27623
+    ],
+    "nearest: same angle": 0.9632833333333334,
+    "nearest: same angle (range over seeds)": [
+     0.9608,
+     0.9663
+    ],
+    "centre offset R2, 15 map neighbours": -0.09616457987422067,
+    "centre offset R2, 15 map neighbours (range over seeds)": [
+     -0.10130429539932484,
+     -0.09005611569314433
+    ],
+    "seed agreement": 0.38755999999999996,
+    "centre offset R2, 15 neighbours in the 50-dim input": 0.12256957195192257,
+    "centre offset R2, 15 neighbours in the full features": 0.1240849285955769,
+    "centre offset R2, linear read-out (step 14)": null
+   }
+  }
+ },
+ "frames": {
+  "3": {
+   "euclidean": {
+    "feature neighbours kept": 0.62832,
+    "feature neighbours kept (range over seeds)": [
+     0.62436,
+     0.63096
+    ],
+    "input neighbours kept": 0.6418933333333333,
+    "input neighbours kept (range over seeds)": [
+     0.6382,
+     0.64488
+    ],
+    "pixel neighbours kept": 0.5158266666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.51176,
+     0.51816
+    ],
+    "nearest: same crystal": 0.6826666666666666,
+    "nearest: same crystal (range over seeds)": [
+     0.6776,
+     0.6916
+    ],
+    "nearest: same angle": 0.9981333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.9964,
+     0.9992
+    ],
+    "seed agreement": 0.7890666666666667
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6651733333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.6632,
+     0.66644
+    ],
+    "input neighbours kept": 0.674,
+    "input neighbours kept (range over seeds)": [
+     0.6714,
+     0.67628
+    ],
+    "pixel neighbours kept": 0.5602533333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.55884,
+     0.5628
+    ],
+    "nearest: same crystal": 0.7150666666666666,
+    "nearest: same crystal (range over seeds)": [
+     0.7076,
+     0.7212
+    ],
+    "nearest: same angle": 0.9983999999999998,
+    "nearest: same angle (range over seeds)": [
+     0.998,
+     0.9988
+    ],
+    "seed agreement": 0.8048266666666667
+   }
+  },
+  "2+3": {
+   "euclidean": {
+    "feature neighbours kept": 0.6168666666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.61256,
+     0.6198
+    ],
+    "input neighbours kept": 0.6331066666666666,
+    "input neighbours kept (range over seeds)": [
+     0.62852,
+     0.63556
+    ],
+    "pixel neighbours kept": 0.5072133333333334,
+    "pixel neighbours kept (range over seeds)": [
+     0.50036,
+     0.51124
+    ],
+    "nearest: same crystal": 0.6512,
+    "nearest: same crystal (range over seeds)": [
+     0.6432,
+     0.6612
+    ],
+    "nearest: same angle": 0.9979999999999999,
+    "nearest: same angle (range over seeds)": [
+     0.9968,
+     0.9996
+    ],
+    "seed agreement": 0.76728
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6554666666666666,
+    "feature neighbours kept (range over seeds)": [
+     0.65272,
+     0.66048
+    ],
+    "input neighbours kept": 0.6673066666666667,
+    "input neighbours kept (range over seeds)": [
+     0.66356,
+     0.67288
+    ],
+    "pixel neighbours kept": 0.55104,
+    "pixel neighbours kept (range over seeds)": [
+     0.54752,
+     0.5544
+    ],
+    "nearest: same crystal": 0.7002666666666667,
+    "nearest: same crystal (range over seeds)": [
+     0.6992,
+     0.7012
+    ],
+    "nearest: same angle": 0.9957333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.9948,
+     0.9972
+    ],
+    "seed agreement": 0.80924
+   }
+  },
+  "2+3+4": {
+   "euclidean": {
+    "feature neighbours kept": 0.6284533333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.62148,
+     0.63236
+    ],
+    "input neighbours kept": 0.6517466666666667,
+    "input neighbours kept (range over seeds)": [
+     0.64732,
+     0.65436
+    ],
+    "pixel neighbours kept": 0.5151333333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.50752,
+     0.52104
+    ],
+    "nearest: same crystal": 0.674,
+    "nearest: same crystal (range over seeds)": [
+     0.6636,
+     0.6836
+    ],
+    "nearest: same angle": 0.9953333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.9944,
+     0.9964
+    ],
+    "seed agreement": 0.78064
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6736666666666666,
+    "feature neighbours kept (range over seeds)": [
+     0.67284,
+     0.67432
+    ],
+    "input neighbours kept": 0.6894133333333334,
+    "input neighbours kept (range over seeds)": [
+     0.68844,
+     0.69036
+    ],
+    "pixel neighbours kept": 0.5704666666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.5676,
+     0.57216
+    ],
+    "nearest: same crystal": 0.7239999999999999,
+    "nearest: same crystal (range over seeds)": [
+     0.7192,
+     0.7276
+    ],
+    "nearest: same angle": 0.9965333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.9948,
+     0.998
+    ],
+    "seed agreement": 0.8182666666666667
+   }
+  },
+  "2+3+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.6311333333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.62964,
+     0.63264
+    ],
+    "input neighbours kept": 0.6544133333333333,
+    "input neighbours kept (range over seeds)": [
+     0.6526,
+     0.65548
+    ],
+    "pixel neighbours kept": 0.5143733333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.51196,
+     0.51708
+    ],
+    "nearest: same crystal": 0.6699999999999999,
+    "nearest: same crystal (range over seeds)": [
+     0.6652,
+     0.674
+    ],
+    "nearest: same angle": 0.9937333333333332,
+    "nearest: same angle (range over seeds)": [
+     0.9932,
+     0.994
+    ],
+    "seed agreement": 0.7847733333333334
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6626,
+    "feature neighbours kept (range over seeds)": [
+     0.65848,
+     0.66728
+    ],
+    "input neighbours kept": 0.6778400000000001,
+    "input neighbours kept (range over seeds)": [
+     0.67416,
+     0.6834
+    ],
+    "pixel neighbours kept": 0.5541333333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.55252,
+     0.5554
+    ],
+    "nearest: same crystal": 0.6990666666666666,
+    "nearest: same crystal (range over seeds)": [
+     0.6972,
+     0.7028
+    ],
+    "nearest: same angle": 0.9953333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.994,
+     0.9964
+    ],
+    "seed agreement": 0.8061200000000001
+   }
+  },
+  "2+3+4+8": {
+   "euclidean": {
+    "feature neighbours kept": 0.6465866666666668,
+    "feature neighbours kept (range over seeds)": [
+     0.64364,
+     0.65112
+    ],
+    "input neighbours kept": 0.6697733333333332,
+    "input neighbours kept (range over seeds)": [
+     0.66756,
+     0.67276
+    ],
+    "pixel neighbours kept": 0.5301866666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.52592,
+     0.53556
+    ],
+    "nearest: same crystal": 0.6790666666666666,
+    "nearest: same crystal (range over seeds)": [
+     0.6712,
+     0.6888
+    ],
+    "nearest: same angle": 0.9948,
+    "nearest: same angle (range over seeds)": [
+     0.9928,
+     0.9968
+    ],
+    "seed agreement": 0.79164
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6794133333333333,
+    "feature neighbours kept (range over seeds)": [
+     0.67724,
+     0.68116
+    ],
+    "input neighbours kept": 0.6948666666666666,
+    "input neighbours kept (range over seeds)": [
+     0.6932,
+     0.69656
+    ],
+    "pixel neighbours kept": 0.5738666666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.57176,
+     0.5774
+    ],
+    "nearest: same crystal": 0.7245333333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.72,
+     0.7328
+    ],
+    "nearest: same angle": 0.9965333333333334,
+    "nearest: same angle (range over seeds)": [
+     0.9956,
+     0.9976
+    ],
+    "seed agreement": 0.80796
+   }
+  },
+  "1+2+3+4+7+10+11": {
+   "euclidean": {
+    "feature neighbours kept": 0.6471600000000001,
+    "feature neighbours kept (range over seeds)": [
+     0.6428,
+     0.65196
+    ],
+    "input neighbours kept": 0.6709733333333334,
+    "input neighbours kept (range over seeds)": [
+     0.66744,
+     0.67584
+    ],
+    "pixel neighbours kept": 0.5349333333333334,
+    "pixel neighbours kept (range over seeds)": [
+     0.53096,
+     0.53848
+    ],
+    "nearest: same crystal": 0.6965333333333333,
+    "nearest: same crystal (range over seeds)": [
+     0.6936,
+     0.7024
+    ],
+    "nearest: same angle": 0.9942666666666667,
+    "nearest: same angle (range over seeds)": [
+     0.9936,
+     0.9956
+    ],
+    "seed agreement": 0.8091066666666666
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6697466666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.66532,
+     0.67512
+    ],
+    "input neighbours kept": 0.6887733333333333,
+    "input neighbours kept (range over seeds)": [
+     0.68572,
+     0.69328
+    ],
+    "pixel neighbours kept": 0.5648399999999999,
+    "pixel neighbours kept (range over seeds)": [
+     0.5598,
+     0.56988
+    ],
+    "nearest: same crystal": 0.7169333333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.7072,
+     0.7324
+    ],
+    "nearest: same angle": 0.9946666666666667,
+    "nearest: same angle (range over seeds)": [
+     0.9936,
+     0.9952
+    ],
+    "seed agreement": 0.81488
+   }
+  },
+  "all twelve": {
+   "euclidean": {
+    "feature neighbours kept": 0.6419866666666666,
+    "feature neighbours kept (range over seeds)": [
+     0.63464,
+     0.64568
+    ],
+    "input neighbours kept": 0.6690266666666668,
+    "input neighbours kept (range over seeds)": [
+     0.66296,
+     0.67224
+    ],
+    "pixel neighbours kept": 0.5367866666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.52764,
+     0.54252
+    ],
+    "nearest: same crystal": 0.6828,
+    "nearest: same crystal (range over seeds)": [
+     0.6736,
+     0.6936
+    ],
+    "nearest: same angle": 0.9942666666666667,
+    "nearest: same angle (range over seeds)": [
+     0.9928,
+     0.9952
+    ],
+    "seed agreement": 0.80784
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6693466666666668,
+    "feature neighbours kept (range over seeds)": [
+     0.66564,
+     0.67512
+    ],
+    "input neighbours kept": 0.6892533333333333,
+    "input neighbours kept (range over seeds)": [
+     0.68716,
+     0.69324
+    ],
+    "pixel neighbours kept": 0.5687466666666666,
+    "pixel neighbours kept (range over seeds)": [
+     0.56392,
+     0.57524
+    ],
+    "nearest: same crystal": 0.7201333333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.7092,
+     0.7276
+    ],
+    "nearest: same angle": 0.9933333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.9932,
+     0.9936
+    ],
+    "seed agreement": 0.8176
+   }
+  },
+  "2+5+8+11 (current pages)": {
+   "euclidean": {
+    "feature neighbours kept": 0.6539733333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.65068,
+     0.6566
+    ],
+    "input neighbours kept": 0.6742399999999998,
+    "input neighbours kept (range over seeds)": [
+     0.67228,
+     0.67804
+    ],
+    "pixel neighbours kept": 0.5403600000000001,
+    "pixel neighbours kept (range over seeds)": [
+     0.53952,
+     0.5416
+    ],
+    "nearest: same crystal": 0.7006666666666668,
+    "nearest: same crystal (range over seeds)": [
+     0.6936,
+     0.7076
+    ],
+    "nearest: same angle": 0.9925333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.992,
+     0.9932
+    ],
+    "seed agreement": 0.8056533333333333
+   },
+   "cosine": {
+    "feature neighbours kept": 0.6811866666666666,
+    "feature neighbours kept (range over seeds)": [
+     0.67916,
+     0.68272
+    ],
+    "input neighbours kept": 0.6947866666666668,
+    "input neighbours kept (range over seeds)": [
+     0.69288,
+     0.69644
+    ],
+    "pixel neighbours kept": 0.5756,
+    "pixel neighbours kept (range over seeds)": [
+     0.57148,
+     0.5778
+    ],
+    "nearest: same crystal": 0.7406666666666667,
+    "nearest: same crystal (range over seeds)": [
+     0.7352,
+     0.7448
+    ],
+    "nearest: same angle": 0.9926666666666666,
+    "nearest: same angle (range over seeds)": [
+     0.992,
+     0.9932
+    ],
+    "seed agreement": 0.8274133333333333
+   }
+  },
+  "mean of block 0 + final CLS": {
+   "euclidean": {
+    "feature neighbours kept": 0.7075733333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.70052,
+     0.71952
+    ],
+    "input neighbours kept": 0.7209866666666667,
+    "input neighbours kept (range over seeds)": [
+     0.71488,
+     0.7318
+    ],
+    "pixel neighbours kept": 0.6410266666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.6344,
+     0.6528
+    ],
+    "nearest: same crystal": 0.816,
+    "nearest: same crystal (range over seeds)": [
+     0.8048,
+     0.8288
+    ],
+    "nearest: same angle": 0.9982666666666665,
+    "nearest: same angle (range over seeds)": [
+     0.9976,
+     0.9988
+    ],
+    "seed agreement": 0.7882933333333333
+   },
+   "cosine": {
+    "feature neighbours kept": 0.7294933333333334,
+    "feature neighbours kept (range over seeds)": [
+     0.72512,
+     0.733
+    ],
+    "input neighbours kept": 0.7397066666666666,
+    "input neighbours kept (range over seeds)": [
+     0.73664,
+     0.7428
+    ],
+    "pixel neighbours kept": 0.6719733333333333,
+    "pixel neighbours kept (range over seeds)": [
+     0.66672,
+     0.67492
+    ],
+    "nearest: same crystal": 0.8513333333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.8408,
+     0.86
+    ],
+    "nearest: same angle": 0.9986666666666667,
+    "nearest: same angle (range over seeds)": [
+     0.9976,
+     0.9992
+    ],
+    "seed agreement": 0.8224666666666667
+   }
+  },
+  "final CLS": {
+   "euclidean": {
+    "feature neighbours kept": 0.7000266666666667,
+    "feature neighbours kept (range over seeds)": [
+     0.6954,
+     0.70508
+    ],
+    "input neighbours kept": 0.70804,
+    "input neighbours kept (range over seeds)": [
+     0.70348,
+     0.713
+    ],
+    "pixel neighbours kept": 0.6075866666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.6046,
+     0.61292
+    ],
+    "nearest: same crystal": 0.8173333333333334,
+    "nearest: same crystal (range over seeds)": [
+     0.8104,
+     0.8232
+    ],
+    "nearest: same angle": 0.9929333333333333,
+    "nearest: same angle (range over seeds)": [
+     0.9912,
+     0.9956
+    ],
+    "seed agreement": 0.8179466666666667
+   },
+   "cosine": {
+    "feature neighbours kept": 0.7174933333333332,
+    "feature neighbours kept (range over seeds)": [
+     0.71444,
+     0.71988
+    ],
+    "input neighbours kept": 0.7218933333333334,
+    "input neighbours kept (range over seeds)": [
+     0.71892,
+     0.72416
+    ],
+    "pixel neighbours kept": 0.6191066666666667,
+    "pixel neighbours kept (range over seeds)": [
+     0.61892,
+     0.61948
+    ],
+    "nearest: same crystal": 0.8332,
+    "nearest: same crystal (range over seeds)": [
+     0.826,
+     0.8372
+    ],
+    "nearest: same angle": 0.9940000000000001,
+    "nearest: same angle (range over seeds)": [
+     0.9932,
+     0.9944
+    ],
+    "seed agreement": 0.82384
+   }
+  }
+ },
+ "other settings": {
+  "sampled patches | 2+3+4 | n=50 | min_dist=0.1": {
+   "feature neighbours kept": 0.033205,
+   "input neighbours kept": 0.04248,
+   "pixel neighbours kept": 0.0094575,
+   "nearest: same angle": 0.63905,
+   "nearest: same crystal": 0.04815,
+   "nearest: strong centres gap": 0.201975,
+   "nearest: radius (px) gap": 16.803757821583748,
+   "nearest: thickness (A) gap": 130.2585
+  },
+  "sampled patches | 2+3+4 | n=15 | min_dist=0.0": {
+   "feature neighbours kept": 0.054405,
+   "input neighbours kept": 0.0727875,
+   "pixel neighbours kept": 0.01605,
+   "nearest: same angle": 0.6401,
+   "nearest: same crystal": 0.0666,
+   "nearest: strong centres gap": 0.195125,
+   "nearest: radius (px) gap": 16.507695974373817,
+   "nearest: thickness (A) gap": 126.041
+  },
+  "sampled patches | 2+3+4 | n=15 | min_dist=0.5": {
+   "feature neighbours kept": 0.0255325,
+   "input neighbours kept": 0.031665,
+   "pixel neighbours kept": 0.0078,
+   "nearest: same angle": 0.583675,
+   "nearest: same crystal": 0.0438,
+   "nearest: strong centres gap": 0.206425,
+   "nearest: radius (px) gap": 19.086559568309784,
+   "nearest: thickness (A) gap": 139.109
+  },
+  "sampled patches | 2+3+4 | n=15 | min_dist=0.1 (default, seed 0)": {
+   "feature neighbours kept": 0.0450575,
+   "input neighbours kept": 0.05938,
+   "pixel neighbours kept": 0.01322,
+   "nearest: same angle": 0.632975,
+   "nearest: same crystal": 0.05465,
+   "nearest: strong centres gap": 0.199775,
+   "nearest: radius (px) gap": 16.779444848322868,
+   "nearest: thickness (A) gap": 129.6355
+  },
+  "single centre | 2+3+4 | n=50 | min_dist=0.1": {
+   "feature neighbours kept": 0.124895,
+   "input neighbours kept": 0.1307,
+   "nearest: same angle": 0.84635,
+   "centre offset R2, 15 map neighbours": -0.023408451488489357
+  },
+  "single centre | 2+3+4 | n=15 | min_dist=0.0": {
+   "feature neighbours kept": 0.238425,
+   "input neighbours kept": 0.2485,
+   "nearest: same angle": 0.84785,
+   "centre offset R2, 15 map neighbours": 0.048510210701250465
+  },
+  "single centre | 2+3+4 | n=15 | min_dist=0.5": {
+   "feature neighbours kept": 0.1154,
+   "input neighbours kept": 0.119845,
+   "nearest: same angle": 0.84485,
+   "centre offset R2, 15 map neighbours": -0.042446564979202905
+  },
+  "single centre | 2+3+4 | n=15 | min_dist=0.1 (default, seed 0)": {
+   "feature neighbours kept": 0.212335,
+   "input neighbours kept": 0.22029,
+   "nearest: same angle": 0.8475,
+   "centre offset R2, 15 map neighbours": 0.0352190693149001
+  }
+ }
+}

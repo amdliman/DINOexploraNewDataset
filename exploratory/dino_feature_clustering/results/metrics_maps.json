@@ -1,0 +1,203 @@
+{
+ "settings": {
+  "k": 10,
+  "chance frames": 0.004001600640256103,
+  "chance patches": 0.0002500062501562539
+ },
+ "frames": {
+  "block 2 (first pages) | CLS token | n=15": {
+   "pixel neighbours kept": 0.55784,
+   "nearest: same crystal": 0.7604,
+   "nearest: same angle": 0.9968,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.07466714549139142,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "block 2 (first pages) | CLS token | n=50": {
+   "pixel neighbours kept": 0.45524,
+   "nearest: same crystal": 0.6348,
+   "nearest: same angle": 0.9944,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.09331270079128444,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "block 2 (first pages) | mean block-2 token | n=15": {
+   "pixel neighbours kept": 0.22396,
+   "nearest: same crystal": 0.2876,
+   "nearest: same angle": 0.988,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.13072809460107238,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "block 2 (first pages) | mean block-2 token | n=50": {
+   "pixel neighbours kept": 0.17484,
+   "nearest: same crystal": 0.2324,
+   "nearest: same angle": 0.9832,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.14740825091134757,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, fused | mean token, blocks 2 + 5 + 8 + 11, with CLS | n=15": {
+   "pixel neighbours kept": 0.483,
+   "nearest: same crystal": 0.6476,
+   "nearest: same angle": 0.9936,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.07696532822418958,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, fused | mean token, blocks 2 + 5 + 8 + 11, with CLS | n=50": {
+   "pixel neighbours kept": 0.33755999999999997,
+   "nearest: same crystal": 0.4572,
+   "nearest: same angle": 0.9904,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.10867746312655509,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, fused | mean token, blocks 2 + 5 + 8 + 11 | n=15": {
+   "pixel neighbours kept": 0.4372,
+   "nearest: same crystal": 0.568,
+   "nearest: same angle": 0.99,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.08558183762021362,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, fused | mean token, blocks 2 + 5 + 8 + 11 | n=50": {
+   "pixel neighbours kept": 0.29012,
+   "nearest: same crystal": 0.3964,
+   "nearest: same angle": 0.9908,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.11682502548713238,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, physics-aligned | physics-aligned, mean over the frame's patches | n=15": {
+   "pixel neighbours kept": 0.2886,
+   "nearest: same crystal": 0.4232,
+   "nearest: same angle": 1.0,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.08942976302169263,
+   "random: scattered-fraction gap": 0.2795456683393568
+  },
+  "blocks 2 + 5 + 8 + 11, physics-aligned | physics-aligned, mean over the frame's patches | n=50": {
+   "pixel neighbours kept": 0.21076,
+   "nearest: same crystal": 0.292,
+   "nearest: same angle": 0.9944,
+   "nearest: thickness gap (A)": 20.0,
+   "nearest: thickness gap, same crystal and angle (A)": 20.0,
+   "nearest: scattered-fraction gap": 0.10893755043428391,
+   "random: scattered-fraction gap": 0.2795456683393568
+  }
+ },
+ "patches": {
+  "block 2 (first pages) | n=15": {
+   "pixel neighbours kept": 0.01642,
+   "nearest: same angle": 0.541475,
+   "nearest: same crystal": 0.05605,
+   "nearest: intensity gap": 0.023954383168410278,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 18.041202283859253,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.022698828125,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.9139693359375,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.19925,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 139.9655,
+   "random: thickness (A) gap": 166.621
+  },
+  "block 2 (first pages) | n=50": {
+   "pixel neighbours kept": 0.012790000000000001,
+   "nearest: same angle": 0.5228,
+   "nearest: same crystal": 0.04565,
+   "nearest: intensity gap": 0.02487003012074274,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 18.850437762475014,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.022792578125,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.9288888671875,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.203275,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 143.6535,
+   "random: thickness (A) gap": 166.621
+  },
+  "blocks 2 + 5 + 8 + 11, fused | n=15": {
+   "pixel neighbours kept": 0.013892499999999999,
+   "nearest: same angle": 0.729025,
+   "nearest: same crystal": 0.083075,
+   "nearest: intensity gap": 0.048067235788353715,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 15.213355466294288,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.02434013671875,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.80163681640625,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.19845,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 100.5545,
+   "random: thickness (A) gap": 166.621
+  },
+  "blocks 2 + 5 + 8 + 11, fused | n=50": {
+   "pixel neighbours kept": 0.0095325,
+   "nearest: same angle": 0.7098,
+   "nearest: same crystal": 0.065675,
+   "nearest: intensity gap": 0.04860072601714055,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 15.408036330652237,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.02549033203125,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.8328037109375,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.19895,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 100.751,
+   "random: thickness (A) gap": 166.621
+  },
+  "blocks 2 + 5 + 8 + 11, physics-aligned | n=15": {
+   "pixel neighbours kept": 0.009357500000000001,
+   "nearest: same angle": 0.9963,
+   "nearest: same crystal": 0.160675,
+   "nearest: intensity gap": 0.022145107915130212,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 7.284957160830498,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.016202734375,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.51002587890625,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.159925,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 49.276,
+   "random: thickness (A) gap": 166.621
+  },
+  "blocks 2 + 5 + 8 + 11, physics-aligned | n=50": {
+   "pixel neighbours kept": 0.007209999999999999,
+   "nearest: same angle": 0.98525,
+   "nearest: same crystal": 0.108975,
+   "nearest: intensity gap": 0.023857713022234384,
+   "random: intensity gap": 0.10398534100764664,
+   "nearest: radius (px) gap": 7.491878907585144,
+   "random: radius (px) gap": 41.084658615350726,
+   "nearest: disk overlap gap": 0.0164224609375,
+   "random: disk overlap gap": 0.0373841796875,
+   "nearest: overlapping disks gap": 0.5340865234375,
+   "random: overlapping disks gap": 1.2450498046875,
+   "nearest: strong centres gap": 0.16295,
+   "random: strong centres gap": 0.33615,
+   "nearest: thickness (A) gap": 52.655,
+   "random: thickness (A) gap": 166.621
+  }
+ }
+}
