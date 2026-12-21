@@ -187,8 +187,8 @@ the scoring. On all held-out patches the script reproduces step 14 (largest R² 
 −0.62), and overlap is tied to the convergence angle, so the bins are not independent effects. The excess over
 kinematic cannot separate double scattering from thermal diffuse scattering (entry 5).
 
-**Files.** `scripts/15_conditions.py`; `outputs/analysis/metrics_conditions.json`, `conditions_run.log`. Not in the
-report, the pages or the pushed branch.
+**Files.** `scripts/15_conditions.py`; `outputs/analysis/metrics_conditions.json`, `conditions_run.log`. In the
+report and the pushed branch (finding 9); not in the pages.
 
 ## 9. UMAP maps for the block sets that read the Bragg centre best
 
@@ -247,6 +247,16 @@ page draws seed 0 only.
 `umap_blocks_run.log`; page `outputs/html/umap_blocks.html` (static images; the first interactive version lost its
 WebGL plots with nine figures on one page); figures `outputs/figures/umap_blocks_*.png`.
 
+## 10. Interactive page for the UMAP maps
+
+**Done.** `outputs/html/umap_interactive.html` draws the saved step-16 maps (no recomputation) as one Plotly plot at a
+time. Menus: points (frames, one-strong-centre patches, sampled patches), block set, distance, seed, colouring. Hover
+shows the frame (patch outlined, centre marked for patch maps); click lists the 8 nearest points in the map. Tested
+in headless Chromium from disk: all three populations load, hover and click work, no console errors.
+
+**Files.** `scripts/17_umap_interactive.py`; `outputs/html/data/umapi_*.js` (frames 0.8 MB, single centre 5.9 MB,
+sampled 11 MB, loaded on demand). Not linked from the index.
+
 ---
 
 ## Standing limits
@@ -260,9 +270,11 @@ WebGL plots with nine figures on one page); figures `outputs/figures/umap_blocks
 
 ## What is pushed
 
-- Entries 1 to 9 are pushed for Iman's review, on the user's go-ahead (20 December 2026): branch
+- Entries 1 to 10 are pushed for Iman's review, on the user's go-ahead (1 to 9 on 20 December 2026, 10 on
+  21 December 2026): branch
   `exploratory/dino-feature-clustering`, which is pull request `amdliman/DINOexploraNewDataset#1` (open, `amdliman`
   requested as reviewer), and the public pages (https://peymanaudioml.github.io/dino-feature-clustering/, with
-  `blocks.html`, `compare.html` and `umap_blocks.html`).
-- The pages' index does not link to `umap_blocks.html`; the address has to be typed or taken from the report.
+  `blocks.html`, `compare.html`, `umap_blocks.html` and `umap_interactive.html`).
+- The pages' index does not link to `umap_blocks.html` or `umap_interactive.html`; the address has to be typed or
+  taken from the report.
 - The pull request description still describes the first version only; it was not edited.

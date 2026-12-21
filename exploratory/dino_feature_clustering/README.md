@@ -42,6 +42,7 @@ HF_HOME=/mnt/data/hf_cache .venv/bin/python scripts/13_extract_all.py   # tokens
 .venv/bin/python scripts/14_blocks.py                          # which blocks, alone or combined, are best (about 40 min)
 .venv/bin/python scripts/15_conditions.py                      # centre and intensity read-outs by condition (about 3 min)
 .venv/bin/python scripts/16_umap_blocks.py                     # UMAP maps for the best centre block sets (about 40 min)
+.venv/bin/python scripts/17_umap_interactive.py                # interactive page for those maps (seconds; reads the saved maps)
 .venv/bin/python scripts/04_html.py                            # again: adds blocks.html
 node scripts/browser/test_pages.js                             # optional: drives every page in headless Chromium
 node scripts/browser/make_figures.js                           # static figures for the report
@@ -65,6 +66,9 @@ The two `node` scripts need Playwright with its headless Chromium (`npm install 
 | 12 | `outputs/analysis/metrics_maps.json` |
 | 13 | `outputs/features/tokens_b00.npy` to `tokens_b11.npy`, `cls_blocks.npy` |
 | 14 | `outputs/analysis/metrics_blocks.json` |
+| 15 | `outputs/analysis/metrics_conditions.json` |
+| 16 | `outputs/analysis/metrics_umap_blocks.json`, `umap_blocks.npz`, `outputs/html/umap_blocks.html` |
+| 17 | `outputs/html/umap_interactive.html`, `outputs/html/data/umapi_*.js` |
 | 4 | `outputs/html/` |
 | figures | `outputs/figures/` |
 | 6 | `review/` |

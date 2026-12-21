@@ -660,7 +660,9 @@ Other UMAP settings, for blocks 2 + 3 + 4:
 | neighbors 50, min_dist 0.1 | 0.033 | 0.125 | -0.023 |
 
 A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min_dist keep fewer. The maps and the
-page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder.
+page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder. The page
+`umap_interactive.html` (`17_umap_interactive.py`) draws the same saved maps one at a time, with a menu for the
+block set, distance, seed and coloring; hovering a point shows its frame and clicking lists its nearest points.
 
 ## Relation to the registered results
 

@@ -566,7 +566,9 @@ Other UMAP settings, for blocks {extra.replace('+', ' + ')}:
 {t_other}
 
 A smaller min_dist keeps slightly more neighbors; more neighbors or a larger min_dist keep fewer. The maps and the
-page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder.
+page `umap_blocks.html` that shows them side by side are with the interactive pages, not in this folder. The page
+`umap_interactive.html` (`17_umap_interactive.py`) draws the same saved maps one at a time, with a menu for the
+block set, distance, seed and coloring; hovering a point shows its frame and clicking lists its nearest points.
 """
     finding = f"""10. **No 2-D map shows where a Bragg center sits; frame maps can be trusted, patch maps only coarsely.** For
    patches with one strong center, the {cfg['knn k for offsets']} nearest patches predict the center offset with R²
